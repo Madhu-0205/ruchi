@@ -233,7 +233,7 @@ export function Celebration({ active }: { active: boolean }) {
         animate={{ scale: 2.2, opacity: 0 }}
         transition={{ duration: 1.1, ease: EASE_OUT }}
         className="absolute h-32 w-32 rounded-full"
-        style={{ background: "radial-gradient(circle, rgb(185 127 16 / 0.25), transparent 70%)" }}
+        style={{ background: "radial-gradient(circle, rgb(139 101 38 / 0.25), transparent 70%)" }}
       />
       {motes.map((m, i) => (
         <motion.span

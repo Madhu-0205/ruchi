@@ -2,30 +2,33 @@
 
 /* ─────────────────────────────────────────────────────────────
    RUCHI — design tokens
-   Warm cream foundation · terracotta flame · sage · gold
-   Charcoal ink for text; accents used sparingly and meaningfully.
+   Warm cream + soft ivory foundation · terracotta · olive · forest green
+   Warm cocoa-brown ink; accents used sparingly and meaningfully.
+   Semantic names are stable: changing a value here re-themes the whole app.
    Editorial scale: fluid clamp() display sizes, generous rhythm.
    ───────────────────────────────────────────────────────────── */
 @theme {
-  /* Foundation */
-  --color-cream: #faf6ef;
-  --color-cream-deep: #f3ecdf;
-  --color-surface: #ffffff;
-  --color-surface-warm: #fffdf9;
-  --color-ink: #26201a;
-  --color-ink-soft: #4c443b;
-  --color-muted: #7d7367;
-  --color-line: #eae2d4;
-  --color-line-strong: #ddd2bf;
+  /* Foundation — cream & ivory dominate, cocoa carries the text */
+  --color-cream: #fbf4e9; /* warm cream: page */
+  --color-cream-deep: #f4e9d8; /* recessed cream */
+  --color-surface: #fff9f1; /* soft ivory: cards */
+  --color-surface-warm: #fffdf8; /* lifted warm white */
+  --color-ink: #422719; /* warm dark brown: headings + wordmark */
+  --color-ink-soft: #5c3d2a; /* body-strong brown */
+  --color-muted: #7c6656; /* secondary text (4.5:1 on cream) */
+  --color-line: #e8d9c8; /* subtle warm border */
+  --color-line-strong: #d8c5ae;
 
-  /* Brand */
-  --color-flame: #e4572e;
-  --color-flame-deep: #c7431f;
-  --color-flame-soft: #fceee6;
-  --color-sage: #43755a;
-  --color-sage-soft: #e8f1ea;
-  --color-gold: #b97f10;
-  --color-gold-soft: #fbf2dd;
+  /* Brand — terracotta for action, olive/forest for nature, ochre for reward */
+  --color-flame: #c9562b; /* terracotta */
+  --color-flame-deep: #a8431f;
+  --color-flame-soft: #f5d4bd; /* light peach */
+  --color-sage: #35452d; /* deep botanical green */
+  --color-sage-soft: #e9eee0;
+  --color-olive: #858744; /* muted olive — decorative / large text */
+  --color-olive-soft: #eff0de;
+  --color-gold: #8b6526; /* muted ochre for savings + reward */
+  --color-gold-soft: #f5ead2;
 
   /* Type */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
@@ -33,11 +36,11 @@
   --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
 
   /* Depth — soft, warm, rarely stacked more than one level */
-  --shadow-soft: 0 1px 2px rgb(38 32 26 / 0.04), 0 4px 14px -6px rgb(38 32 26 / 0.08);
-  --shadow-card: 0 1px 3px rgb(38 32 26 / 0.05), 0 10px 28px -12px rgb(38 32 26 / 0.12);
-  --shadow-lifted: 0 2px 4px rgb(38 32 26 / 0.05), 0 18px 44px -16px rgb(38 32 26 / 0.2);
-  --shadow-cta: 0 8px 22px -8px rgb(199 67 31 / 0.55);
-  --shadow-modal: 0 24px 70px -20px rgb(38 32 26 / 0.32);
+  --shadow-soft: 0 1px 2px rgb(66 39 25 / 0.05), 0 4px 14px -6px rgb(66 39 25 / 0.09);
+  --shadow-card: 0 1px 3px rgb(66 39 25 / 0.06), 0 10px 28px -12px rgb(66 39 25 / 0.13);
+  --shadow-lifted: 0 2px 4px rgb(66 39 25 / 0.06), 0 18px 44px -16px rgb(66 39 25 / 0.22);
+  --shadow-cta: 0 8px 22px -8px rgb(168 67 31 / 0.45);
+  --shadow-modal: 0 24px 70px -20px rgb(66 39 25 / 0.32);
 
   /* Motion */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
@@ -145,8 +148,8 @@ a {
 /* Soft radial warmth behind heroes */
 .warm-glow {
   background:
-    radial-gradient(600px 300px at 12% -4%, rgb(228 87 46 / 0.07), transparent 65%),
-    radial-gradient(520px 260px at 88% 0%, rgb(67 117 90 / 0.06), transparent 60%);
+    radial-gradient(600px 300px at 12% -4%, rgb(201 86 43 / 0.08), transparent 65%),
+    radial-gradient(520px 260px at 88% 0%, rgb(133 135 68 / 0.07), transparent 60%);
 }
 
 /* Restrained glass — cream glass for nav chrome only */
@@ -185,7 +188,7 @@ a {
     rgb(255 255 255 / 0.35) 0%,
     transparent 30%,
     transparent 70%,
-    rgb(228 87 46 / 0.04) 100%
+    rgb(201 86 43 / 0.05) 100%
   );
 }
 
@@ -202,7 +205,11 @@ a {
 /* Cooking Mode: stop the page from scrolling behind the overlay */
 .cooking-lock { overflow: hidden; }
 
-/* ── Boot splash ─────────────────────────────────────── */
+/* ── Boot splash + logo intro ────────────────────────── */
+/* The brand intro is the boot surface: cream wash, the botanical bowl and
+   leaf assemble, steam settles, then the RUCHI wordmark arrives. It plays
+   once per app open (the splash is unmounted, never re-mounted) and is
+   purely CSS — no layout shift, no JS animation loop. */
 .boot-splash {
   position: fixed;
   inset: 0;
@@ -211,6 +218,103 @@ a {
   align-items: center;
   justify-content: center;
   background: var(--color-cream);
+}
+
+.intro-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 8px;
+  animation: introWash 700ms var(--ease-out-soft) both;
+}
+
+.intro-mark {
+  width: 96px;
+  height: 96px;
+  animation: introMark 900ms var(--ease-out-soft) 120ms both;
+}
+.intro-mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Staged assembly: bowl → leaves → steam. SVG groups animate in place. */
+.intro-bowl,
+.intro-rim,
+.intro-opening,
+.intro-foot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: introBowl 620ms var(--ease-out-soft) 120ms both;
+}
+.intro-rim,
+.intro-opening {
+  animation-delay: 200ms;
+}
+.intro-foot {
+  animation-delay: 240ms;
+}
+.intro-stem,
+.intro-leaf {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: introLeaf 720ms var(--ease-out-soft) 320ms both;
+}
+.intro-leaf-forest {
+  animation-delay: 400ms;
+}
+.intro-steam {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: introSteam 760ms var(--ease-out-soft) 560ms both;
+}
+
+.intro-word {
+  font-family: var(--font-display);
+  font-size: 27px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-indent: 0.18em; /* optically re-centre the tracked caps */
+  line-height: 1;
+  color: var(--color-ink);
+  animation: introWord 560ms var(--ease-out-soft) 780ms both;
+}
+.intro-tagline {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-indent: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-olive);
+  animation: introWord 520ms var(--ease-out-soft) 960ms both;
+}
+
+@keyframes introWash {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes introMark {
+  from { opacity: 0; transform: translateY(6px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes introBowl {
+  from { opacity: 0; transform: translateY(10px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes introLeaf {
+  from { opacity: 0; transform: translateY(8px) scale(0.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes introSteam {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes introWord {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 /* ── Focus ───────────────────────────────────────────── */

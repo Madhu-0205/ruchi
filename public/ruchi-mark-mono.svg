@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="RUCHI">
+  <!--
+    RUCHI monochrome mark — the same botanical bowl and leaf sprig drawn in a
+    single cocoa tone for dark surfaces, print and any one-colour context.
+    Geometry mirrors public/ruchi-logo.svg (guarded by branding.test.ts).
+  -->
+  <g transform="translate(-6 -10)">
+    <g fill="none" stroke="#422719" stroke-linecap="round" opacity="0.55">
+      <path d="M214 262 C200 238 220 220 208 196 C203 185 208 174 216 167" stroke-width="9"/>
+      <path d="M258 258 C248 240 262 226 254 208" stroke-width="7"/>
+    </g>
+    <path d="M370 300 C392 258 416 226 448 198" fill="none" stroke="#422719" stroke-width="12" stroke-linecap="round"/>
+    <path d="M388 250 C394 222 414 202 442 192 C438 220 420 242 396 254 C391 256 388 254 388 250 Z" fill="#422719"/>
+    <path d="M424 212 C430 184 452 162 476 152 C474 182 458 204 434 216 C428 219 425 217 424 212 Z" fill="#422719"/>
+    <path d="M96 288 C102 378 168 428 252 428 C336 428 402 378 408 288 Z" fill="none" stroke="#422719" stroke-width="16" stroke-linejoin="round"/>
+    <ellipse cx="252" cy="288" rx="156" ry="30" fill="none" stroke="#422719" stroke-width="12"/>
+    <path d="M228 428 h48 a10 10 0 0 1 0 20 h-48 a10 10 0 0 1 0 -20 z" fill="#422719"/>
+  </g>
+</svg>

@@ -14,16 +14,19 @@ export function RuchiLogo({
   size = 48,
   priority = false,
   className = "",
+  tone = "color",
 }: {
   /** Rendered edge in px. Aspect ratio is fixed by the artwork (1:1). */
   size?: number;
   /** Set on the highest-LCP instance (Home hero) to skip lazy injection. */
   priority?: boolean;
   className?: string;
+  /** Full-colour mark, or the single-tone variant for dark/print surfaces. */
+  tone?: "color" | "mono";
 }) {
   return (
     <Image
-      src="/ruchi-logo.svg"
+      src={tone === "mono" ? "/ruchi-mark-mono.svg" : "/ruchi-logo.svg"}
       alt="RUCHI"
       width={size}
       height={size}

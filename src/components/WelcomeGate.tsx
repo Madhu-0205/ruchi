@@ -45,7 +45,7 @@ export default function WelcomeGate() {
               className="absolute -inset-6 rounded-full opacity-70"
               style={{
                 background:
-                  "radial-gradient(closest-side, rgb(228 87 46 / 0.12), transparent)",
+                  "radial-gradient(closest-side, rgb(201 86 43 / 0.12), transparent)",
               }}
             />
             <RuchiLogo size={72} priority />

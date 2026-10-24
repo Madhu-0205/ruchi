@@ -767,14 +767,14 @@ function CompletionView({
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(58% 46% at 50% 40%, rgb(185 127 16 / 0.18), transparent 72%)",
+              "radial-gradient(58% 46% at 50% 40%, rgb(139 101 38 / 0.18), transparent 72%)",
           }}
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(120% 90% at 50% 115%, transparent 52%, rgb(6 6 8 / 0.55))",
+              "radial-gradient(120% 90% at 50% 115%, transparent 52%, rgb(30 18 12 / 0.55))",
           }}
         />
       </div>

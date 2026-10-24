@@ -119,6 +119,115 @@ describe("brand: integration points", () => {
   });
 });
 
+describe("brand: palette tokens", () => {
+  it("the semantic tokens carry the premium botanical palette", () => {
+    const css = read("src/app/globals.css");
+    const tokens: Record<string, string> = {
+      "--color-cream": "#fbf4e9",
+      "--color-surface": "#fff9f1",
+      "--color-flame": "#c9562b",
+      "--color-flame-soft": "#f5d4bd",
+      "--color-olive": "#858744",
+      "--color-sage": "#35452d",
+      "--color-ink": "#422719",
+      "--color-line": "#e8d9c8",
+    };
+    for (const [token, value] of Object.entries(tokens)) {
+      expect(css, token).toContain(`${token}: ${value};`);
+    }
+  });
+
+  it("no retired brand hexes remain in application source", () => {
+    const retired = ["#e4572e", "#faf6ef", "#c7431f", "#43755a", "#b97f10", "#26201a"];
+    const offenders: string[] = [];
+    const walk = (dir: string) => {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        if (entry.name === "node_modules" || entry.name === ".next" || entry.name.startsWith(".")) continue;
+        const p = path.join(dir, entry.name);
+        if (entry.isDirectory()) walk(p);
+        else if (/\.(ts|tsx|js|jsx|mjs|css)$/.test(entry.name) && p !== __filename) {
+          const src = readFileSync(p, "utf8").toLowerCase();
+          if (retired.some((hex) => src.includes(hex))) offenders.push(p);
+        }
+      }
+    };
+    walk(path.join(ROOT, "src"));
+    expect(offenders, `Retired palette values remain in: ${offenders.join(", ")}`).toEqual([]);
+  });
+});
+
+describe("brand: animated opening", () => {
+  const canonical = read("public/ruchi-logo.svg");
+  const intro = read("src/components/LogoIntro.tsx");
+  const shell = read("src/components/SafeArea.tsx");
+
+  /** Path data, whitespace-normalized, for cross-file comparison. */
+  const pathsOf = (src: string) =>
+    [...src.matchAll(/d="([^"]+)"/g)].map((m) => m[1]!.replace(/\s+/g, " ").trim());
+
+  it("the intro mark is the same artwork as the canonical logo", () => {
+    const canon = pathsOf(canonical);
+    const animated = new Set(pathsOf(intro));
+    expect(canon.length).toBeGreaterThan(4);
+    for (const d of canon) expect(animated.has(d), `missing path: ${d.slice(0, 40)}`).toBe(true);
+  });
+
+  it("the intro is inline SVG (no image request) and decorative only", () => {
+    expect(intro).toContain("<svg");
+    expect(intro).not.toContain("<img");
+    expect(intro).toContain("aria-hidden");
+  });
+
+  it("the intro plays once per app open and cannot replay on navigation", () => {
+    // Rendered only by the app shell, from the derived boot-splash gate.
+    expect(shell).toContain("LogoIntro");
+    expect(shell).toContain("useState(false)");
+    expect(shell).toMatch(/!introDone \|\| splashUp/);
+    expect(shell).not.toContain("splashGone");
+
+    const importers: string[] = [];
+    const walk = (dir: string) => {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        if (entry.name === "node_modules" || entry.name === ".next" || entry.name.startsWith(".")) continue;
+        const p = path.join(dir, entry.name);
+        if (entry.isDirectory()) walk(p);
+        else if (/\.(ts|tsx)$/.test(entry.name) && p !== __filename) {
+          if (readFileSync(p, "utf8").includes("LogoIntro")) importers.push(path.relative(ROOT, p));
+        }
+      }
+    };
+    walk(path.join(ROOT, "src"));
+    expect(importers.sort()).toEqual([
+      path.join("src", "components", "LogoIntro.tsx"),
+      path.join("src", "components", "SafeArea.tsx"),
+    ]);
+  });
+
+  it("the opening is brief and respects reduced motion", () => {
+    const ms = /const INTRO_MS = (\d+);/.exec(shell)?.[1];
+    const reduced = /const INTRO_REDUCED_MS = (\d+);/.exec(shell)?.[1];
+    expect(Number(ms)).toBeGreaterThanOrEqual(1200);
+    expect(Number(ms)).toBeLessThanOrEqual(1800);
+    expect(Number(reduced)).toBeLessThan(Number(ms));
+    expect(shell).toContain("useReducedMotion");
+
+    const css = read("src/app/globals.css");
+    expect(css).toContain(".intro-word");
+    expect(css).toContain("@keyframes introBowl");
+    expect(css).toContain("@media (prefers-reduced-motion: reduce)");
+  });
+
+  it("a single-tone variant exists and is exposed by the logo component", () => {
+    const mono = read("public/ruchi-mark-mono.svg");
+    expect(mono).toContain("<svg");
+    expect(mono).not.toContain("<text");
+    // One ink colour only.
+    const fills = new Set([...mono.matchAll(/(?:fill|stroke)="(#[0-9a-fA-F]{6})"/g)].map((m) => m[1]!.toLowerCase()));
+    expect([...fills]).toEqual(["#422719"]);
+    expect(read("src/components/RuchiLogo.tsx")).toContain('tone === "mono"');
+  });
+});
+
 describe("auth boundary: no third-party AI in auth flows", () => {
   it("auth modules never import or reference the AI bridge", () => {
     for (const f of [

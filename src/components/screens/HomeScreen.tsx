@@ -1111,7 +1111,7 @@ export default function HomeScreen() {
             className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(560px 260px at 20% -10%, rgb(228 87 46 / 0.25), transparent 60%), radial-gradient(480px 240px at 85% 110%, rgb(67 117 90 / 0.2), transparent 60%)",
+                "radial-gradient(560px 260px at 20% -10%, rgb(201 86 43 / 0.24), transparent 60%), radial-gradient(480px 240px at 85% 110%, rgb(53 69 45 / 0.16), transparent 60%)",
             }}
           />
           <p className="relative font-display text-display-lg font-semibold leading-tight">

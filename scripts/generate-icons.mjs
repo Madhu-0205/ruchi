@@ -35,22 +35,22 @@ for (const size of SIZES) {
 // Apple touch icon: iOS composites its own rounded corners, so this one is
 // rendered on an opaque cream background at full-bleed square proportions.
 const apple = await sharp(Buffer.from(svg), { density: 384 })
-  .resize(180, 180, { fit: "contain", background: { r: 0xfb, g: 0xf7, b: 0xf1, alpha: 1 } })
+  .resize(180, 180, { fit: "contain", background: { r: 0xfb, g: 0xf4, b: 0xe9, alpha: 1 } })
   .png()
   .toBuffer();
 await writeFile(path.join(OUT_DIR, "ruchi-logo-apple-touch.png"), apple);
 console.log("✓ public/ruchi-logo-apple-touch.png");
 
-// Maskable icon (Android adaptive): full-bleed opaque flame square with the
-// mark scaled into the safe zone (inner ~80% circle) so circular masks never
-// clip the R or the leaf.
-const MARK = 400; // 512 * 0.78 — inside the 80% safe zone
+// Maskable icon (Android adaptive): full-bleed cream square with the mark
+// scaled into the safe zone (inner ~80% circle) so circular masks never clip
+// the bowl or the leaf.
+const MARK = 380; // 512 * 0.74 — inside the 80% safe zone
 const mark = await sharp(Buffer.from(svg), { density: 384 })
   .resize(MARK, MARK, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } })
   .png()
   .toBuffer();
 await sharp({
-  create: { width: 512, height: 512, channels: 4, background: { r: 0xe4, g: 0x57, b: 0x2e, alpha: 1 } },
+  create: { width: 512, height: 512, channels: 4, background: { r: 0xfb, g: 0xf4, b: 0xe9, alpha: 1 } },
 })
   .composite([{ input: mark, left: Math.round((512 - MARK) / 2), top: Math.round((512 - MARK) / 2) }])
   .png()

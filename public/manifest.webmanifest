@@ -4,8 +4,8 @@
   "description": "Don't ask what to cook. Show RUCHI what you have.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#fbf7f1",
-  "theme_color": "#fbf7f1",
+  "background_color": "#fbf4e9",
+  "theme_color": "#fbf4e9",
   "icons": [
     {
       "src": "/ruchi-logo-192.png",

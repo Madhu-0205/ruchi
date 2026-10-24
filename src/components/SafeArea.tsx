@@ -12,7 +12,7 @@
 
 import { useEffect, useState, useCallback } from "react";
 import { usePathname } from "next/navigation";
-import { AnimatePresence } from "framer-motion";
+import { AnimatePresence, useReducedMotion } from "framer-motion";
 import { deriveAuthFlowState, useRuchi } from "@/lib/store";
 import { useScreen } from "@/lib/store/screens";
 import HomeScreen from "@/components/screens/HomeScreen";
@@ -25,12 +25,18 @@ import ScanScreen from "@/components/screens/ScanScreen";
 import BottomNav from "@/components/BottomNav";
 import TopNav from "@/components/TopNav";
 import WelcomeGate from "@/components/WelcomeGate";
+import { LogoIntro } from "@/components/LogoIntro";
 import { PageTransition } from "@/components/motion";
 import { startContentSession } from "@/lib/content";
 import { applyDeepLink } from "@/lib/notifications/deep-link";
 
 /** Max ms the splash may hold before falling through to the real UI. */
 const SPLASH_CAP_MS = 4000;
+
+/** Brand-intro duration. Long enough to read, short enough to never annoy. */
+const INTRO_MS = 1500;
+/** Reduced motion: show the finished mark briefly, then go straight in. */
+const INTRO_REDUCED_MS = 350;
 
 export default function SafeArea({ children }: { children: React.ReactNode }) {
   const screen = useScreen((s) => s.screen);
@@ -109,27 +115,34 @@ export default function SafeArea({ children }: { children: React.ReactNode }) {
     return () => document.body.classList.remove("cooking-lock");
   }, [screen]);
 
-  // App has mounted — the static boot splash is superseded by this gate.
-  // The splash is a React-rendered child of <body> (layout.tsx), so it must
-  // be removed BY REACT's reconciler (via state), never by native DOM calls.
-  // A native `.remove()` desynchronizes React's fiber child list from the
-  // real DOM: body-level commits (Next.js metadata/announcer, top-level
-  // re-renders) then target stale siblings → insertBefore/removeChild
-  // NotFoundError crashes during screen transitions.
-  const [splashGone, setSplashGone] = useState(false);
+  // Brand intro: one short, CSS-driven opening per app load. The splash is
+  // unmounted BY REACT (via state) — never by a native DOM call, which
+  // desynchronizes the fiber tree from the DOM and crashes later commits.
+  // `introDone` never flips back, so navigation can never replay it.
+  const reduceMotion = useReducedMotion();
+  const [introDone, setIntroDone] = useState(false);
   useEffect(() => {
-    // rAF: flips one frame after mount (splash already painted), avoiding a
-    // synchronous setState-in-effect while keeping removal React-owned.
-    const id = requestAnimationFrame(() => setSplashGone(true));
-    return () => cancelAnimationFrame(id);
-  }, []);
+    const t = setTimeout(
+      () => setIntroDone(true),
+      reduceMotion ? INTRO_REDUCED_MS : INTRO_MS,
+    );
+    return () => clearTimeout(t);
+  }, [reduceMotion]);
 
   const showNav =
     screen === "home" || screen === "discover" || screen === "kitchen" || screen === "profile";
 
-  // While the splash is up, render nothing behind it (cheap, and no
-  // flash of unauthenticated or authenticated content underneath).
-  if (splashUp) return <span hidden>{children}</span>;
+  // The intro holds the screen for its own short beat AND while the session
+  // check is still settling (bounded by the cap). Rendering nothing behind
+  // it is cheap and prevents a flash of the wrong experience.
+  if (!introDone || splashUp) {
+    return (
+      <>
+        <LogoIntro />
+        <span hidden>{children}</span>
+      </>
+    );
+  }
 
   // Public document routes (the privacy policy) render THEIR OWN
   // server-rendered children — the SPA shell (gate, screens, nav) must
@@ -168,17 +181,6 @@ export default function SafeArea({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="grain min-h-dvh">
-      {/* React-owned boot splash: rendered on the server AND the first client
-          render (SSR/CSR parity), then unmounted through React itself once the
-          app shell takes over. Visually identical to the pre-hydration splash —
-          `splashGone` flips one effect after mount, while the splash is still
-          covering the screen. */}
-      {!splashGone && (
-        <div id="boot-splash" className="boot-splash" aria-hidden>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/ruchi-logo-192.png" alt="" width={72} height={72} />
-        </div>
-      )}
       {nav}
       <main className="relative z-[1] mx-auto w-full max-w-md px-4 pb-28 lg:max-w-6xl lg:px-8 lg:pb-16">
         <AnimatePresence mode="wait" initial={false}>

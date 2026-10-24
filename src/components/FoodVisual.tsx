@@ -12,12 +12,12 @@ import type { Recipe } from "@/lib/types";
 // ─────────────────────────────────────────────────────────────
 
 const PALETTES: { bg: string; ring: string }[] = [
-  { bg: "linear-gradient(135deg, #fceee6 0%, #f7d9c4 55%, #f0c09d 100%)", ring: "rgb(199 67 31 / 0.14)" },
-  { bg: "linear-gradient(135deg, #e8f1ea 0%, #d3e5d8 55%, #b9d3c2 100%)", ring: "rgb(67 117 90 / 0.14)" },
-  { bg: "linear-gradient(135deg, #fbf2dd 0%, #f3e2b8 55%, #e9cf94 100%)", ring: "rgb(185 127 16 / 0.14)" },
-  { bg: "linear-gradient(150deg, #fdf6ec 0%, #f6e3ce 50%, #eccfae 100%)", ring: "rgb(38 32 26 / 0.10)" },
-  { bg: "linear-gradient(140deg, #fdece4 0%, #f4d7cd 55%, #e5b8a9 100%)", ring: "rgb(199 67 31 / 0.12)" },
-  { bg: "linear-gradient(140deg, #eef3e6 0%, #dde8cc 55%, #c6d6ae 100%)", ring: "rgb(67 117 90 / 0.12)" },
+  { bg: "linear-gradient(135deg, #fbeadb 0%, #f5d4bd 55%, #e9b492 100%)", ring: "rgb(201 86 43 / 0.16)" },
+  { bg: "linear-gradient(135deg, #edf1e3 0%, #dde5cd 55%, #c3d0ae 100%)", ring: "rgb(67 117 90 / 0.14)" },
+  { bg: "linear-gradient(135deg, #f7f1de 0%, #eae2bd 55%, #d6cb9b 100%)", ring: "rgb(133 135 68 / 0.18)" },
+  { bg: "linear-gradient(150deg, #fdf8ee 0%, #f4e7d2 50%, #e7d2b4 100%)", ring: "rgb(66 39 25 / 0.10)" },
+  { bg: "linear-gradient(140deg, #fbe9dd 0%, #f3d6c6 55%, #e3b8a3 100%)", ring: "rgb(201 86 43 / 0.14)" },
+  { bg: "linear-gradient(140deg, #eff2e4 0%, #e0e6c9 55%, #c8d2a8 100%)", ring: "rgb(133 135 68 / 0.14)" },
 ];
 
 /** Deterministic palette index for a recipe — same dish, same look, always. */
@@ -58,7 +58,7 @@ export function FoodVisual({
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(120% 90% at 30% 20%, rgb(255 255 255 / 0.5), transparent 55%), radial-gradient(120% 100% at 80% 90%, rgb(38 32 26 / 0.07), transparent 60%)",
+            "radial-gradient(120% 90% at 30% 20%, rgb(255 255 255 / 0.5), transparent 55%), radial-gradient(120% 100% at 80% 90%, rgb(66 39 25 / 0.08), transparent 60%)",
         }}
       />
       {/* gentle top sheen — editorial light source, always the same side */}

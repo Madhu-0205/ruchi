@@ -28,7 +28,7 @@ export function Button({
       "bg-ink text-cream hover:bg-ink-soft shadow-soft hover:shadow-lifted active:scale-[0.98]",
     flame:
       "bg-flame text-white hover:bg-flame-deep shadow-cta hover:shadow-lifted active:scale-[0.98]",
-    dark: "bg-ink text-cream hover:bg-black shadow-soft active:scale-[0.98]",
+    dark: "bg-ink text-cream hover:bg-ink-soft shadow-soft active:scale-[0.98]",
     secondary:
       "bg-surface text-ink border border-line hover:border-line-strong shadow-soft hover:shadow-lifted active:scale-[0.98]",
     ghost: "bg-transparent text-ink hover:bg-ink/5 active:scale-[0.98]",
@@ -340,7 +340,7 @@ export function RingProgress({
           cy={size / 2}
           r={r}
           fill="none"
-          stroke="rgb(250 246 239 / 0.12)"
+          stroke="rgb(251 244 233 / 0.14)"
           strokeWidth={stroke}
         />
         <circle

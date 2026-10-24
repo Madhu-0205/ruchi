@@ -16,6 +16,68 @@ export type VisionFailure =
   | { kind: "unavailable" }; // anything else → scanner unavailable / provider error
 
 /**
+ * Fine-grained reason the vision chain fell back, recorded by the service and
+ * read by the scan screen. Strings (not a union-only contract) because the
+ * observability buffer stores them too.
+ */
+export type VisionFallbackReason =
+  | "auth-required" // route returned 401 — session missing/expired
+  | "network" // fetch never reached the route
+  | "rate-limited" // provider quota / 429
+  | "provider-unavailable" // provider 5xx / busy (503) / timeout
+  | "server-error" // anything else from the route (incl. not configured)
+  | "no-ingredients-detected"; // a valid, empty answer
+
+/**
+ * Map the route's HTTP outcome to a fallback reason.
+ *
+ * The route only exposes its stable `code`; provider text never leaves the
+ * server. `not-configured` stays a generic server error — it is not "busy"
+ * and retrying will not help.
+ */
+export function classifyVisionResponse(
+  status: number,
+  code?: string | null,
+): VisionFallbackReason {
+  if (status === 401) return "auth-required";
+  if (code === "not-configured") return "server-error";
+  if (status === 429 || code === "rate-limited") return "rate-limited";
+  if (code === "provider-unavailable" || code === "timeout") return "provider-unavailable";
+  if (status === 503) return "provider-unavailable";
+  if (status === 504) return "provider-unavailable";
+  return "server-error";
+}
+
+/** UI state for the text fallback — one honest message per real cause. */
+export type ScanErrorState =
+  | "network" // client could not reach the route
+  | "scanner-busy" // provider capacity/quota — retrying can work
+  | "sign-in-required" // session missing/expired
+  | "vision-unavailable"; // configuration or unclassified server failure
+
+/** Map a recorded fallback reason (or a thrown failure kind) to UI state. */
+export function scanErrorForFallback(reason: string | null): ScanErrorState {
+  switch (reason) {
+    case "network":
+      return "network";
+    case "rate-limited":
+    case "provider-unavailable":
+      return "scanner-busy";
+    case "auth-required":
+      return "sign-in-required";
+    default:
+      // Includes "unavailable" from a thrown, unclassified error and
+      // "server-error" / "no-ingredients-detected" (never shown here).
+      return "vision-unavailable";
+  }
+}
+
+/** Whether re-running the exact same photo could succeed. */
+export function isTransientScanError(state: string | null): boolean {
+  return state === "network" || state === "scanner-busy";
+}
+
+/**
  * Classify an error thrown by `getVisionService().detectIngredients`.
  * AbortError → cancellation (stay silent). TypeError / fetch-style network
  * messages → network. Everything else → unavailable.

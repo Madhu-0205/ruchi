@@ -14,7 +14,14 @@ The client never holds a provider key. The server route:
 - requires `GEMINI_API_KEY` on the server;
 - enforces a 25 s timeout, 8 MB upload cap, MIME/type/size checks, and a Zod
   schema on the model output;
-- returns `{ ingredients: string[] }` or an error code.
+- retries transient provider statuses (408/429/500/502/503/504) with SDK
+  backoff, then falls back from `gemini-2.5-flash` to
+  `gemini-2.5-flash-lite` when the primary is unavailable;
+- classifies every provider failure with `lib/ai/provider-errors.ts` and
+  returns a stable `code` (`provider-unavailable`, `rate-limited`,
+  `provider-auth`, `timeout`, `blocked`, `upstream-failure`) instead of one
+  undifferentiated error;
+- returns `{ ingredients: string[] }` or `{ error, code }`.
 
 Mapping model names onto RUCHI's canonical ingredient catalog happens client-side
 through the existing alias index (`findIngredient` / `byAlias`), the same index
@@ -23,28 +30,40 @@ rows the user confirms — the model cannot invent catalog ingredients.
 
 ## Why scanning can fail with this setup
 
-Every failure becomes the honest text fallback ("I have…"). The current failure
-surface is real and expected for a server-backed, paid, login-gated AI provider:
+Every failure becomes an honest fallback, and the message must name the real
+cause. The production incident on 2026-10-24 was **Gemini returning 503
+UNAVAILABLE ("high demand")**; the route made exactly one un-retried attempt
+and reported every provider error as one 502, so all clients (web, PWA, Android
+WebView) saw the generic "scanner unavailable" message during the spike. The
+failure surface is now:
 
 1. **Server API key not configured** — `/api/analyze-ingredients` returns 503
-   (`not-configured`). The client shows the scanner-unavailable fallback.
-2. **Signed-out user** — the route returns 401 (`unauthorized`). Treated as
-   scanner unavailable; the user can still type ingredients manually.
-3. **Network / timeout / rate limit / safety block on the Gemini call** —
-   502/504/429 from the route → scanner unavailable or busy.
-4. **Empty or malformed model JSON** — empty ingredients list or invalid JSON →
+   (`not-configured`). The client shows the scanner-unavailable fallback; this
+   is not retryable.
+2. **Signed-out user / expired session** — the route returns 401
+   (`unauthorized`). The scan screen asks the user to sign in again; manual
+   entry still works.
+3. **Provider busy / overloaded** — 503 (`provider-unavailable`) or 429
+   (`rate-limited`) after retries and the Flash-Lite fallback are exhausted.
+   The scan screen says the scanner is busy and offers a one-tap retry of the
+   same photo.
+4. **Provider auth / safety refusal / timeout** — mapped to their own codes,
+   logged server-side, never exposed as provider text.
+5. **Empty or malformed model JSON** — empty ingredients list or invalid JSON →
    explicit "couldn't spot any ingredients" message, never a fake result.
-5. **Client-side network failure reaching the route** — `fetch` throws (offline,
-   blocked, DNS, etc.) → now surfaced as a "that didn't go through" network
-   message rather than a generic "couldn't read the photo".
+6. **Client-side network failure reaching the route** — `fetch` throws (offline,
+   blocked, DNS, etc.) → a "that didn't go through" message with a retry, not a
+   generic "couldn't read the photo".
 
 The service (`lib/ai/vision.ts`) resolves `null` for every one of these (that is
 the `IngredientVisionService` contract — callers never crash), but it also
-records the fine-grained reason via `recordVisionFallback` (`network` /
-`auth-required` / `server-error` / `no-ingredients-detected` / `provider-error`).
-The scan screen reads `getLastVisionFallback()` and classifies with
-`classifyVisionError` (`lib/ai/errors.ts`), so the message matches the real
-cause instead of blaming the photo. Model names the catalog could not map
+records the fine-grained reason via `recordVisionFallback` (`auth-required` /
+`network` / `rate-limited` / `provider-unavailable` / `server-error` /
+`no-ingredients-detected`) from the route's status + `code`
+(`classifyVisionResponse`). The scan screen maps that reason with
+`scanErrorForFallback` (`lib/ai/errors.ts`) and offers a retry only for
+transient states, so the message matches the real cause instead of blaming the
+photo — and a temporary capacity spike no longer looks like a dead feature. Model names the catalog could not map
 (`analysis.uncertainItems`) are turned into confirmable rows by
 `visionAnalysisToRows` (`lib/ai/scan.ts`) — they are shown for user confirmation,
 never silently dropped.

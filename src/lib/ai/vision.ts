@@ -20,7 +20,7 @@ import { parseIngredientText } from "@/lib/engine/parse";
 import { getSupabase } from "@/lib/auth/supabase";
 import { ACCEPTED_IMAGE_TYPES } from "./image";
 import { logAiEvent, recordVisionFallback } from "./observability";
-import { classifyVisionError } from "./errors";
+import { classifyVisionError, classifyVisionResponse } from "./errors";
 import type {
   IngredientVisionService,
   VisionAnalysis,
@@ -62,19 +62,19 @@ export class GeminiIngredientVisionService implements IngredientVisionService {
         signal: req.signal,
       });
 
-      if (res.status === 401) {
-        recordVisionFallback("auth-required");
-        logAiEvent("fallback_triggered", { stage: "vision-auth-required" });
-        return null;
-      }
-
       const data = (await res.json().catch(() => null)) as AnalyzeResponse | null;
 
       if (!res.ok) {
-        recordVisionFallback("server-error");
+        // Preserve WHY the route failed. "Busy right now" (503/429) is a
+        // different problem from an expired session (401) or a server that
+        // isn't configured — collapsing them into one message is what made
+        // this look like a dead scanner.
+        const reason = classifyVisionResponse(res.status, data?.code);
+        recordVisionFallback(reason);
         logAiEvent("fallback_triggered", {
           stage: "vision-http-" + res.status,
           code: data?.code ?? "unknown",
+          reason,
         });
         return null;
       }

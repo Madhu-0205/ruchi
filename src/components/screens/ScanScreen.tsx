@@ -23,7 +23,11 @@ import { parseIngredientText } from "@/lib/engine/parse";
 import { track } from "@/lib/engine/analytics";
 import { pushLastAction } from "@/lib/auth/supabase-data";
 import { getVisionService, prepareImageForVision } from "@/lib/ai";
-import { classifyVisionError } from "@/lib/ai/errors";
+import {
+  classifyVisionError,
+  isTransientScanError,
+  scanErrorForFallback,
+} from "@/lib/ai/errors";
 import { visionAnalysisToRows } from "@/lib/ai/scan";
 import type { VisionAnalysis } from "@/lib/ai";
 import { isIntentGoalChipId } from "@/lib/types";
@@ -92,6 +96,9 @@ export default function ScanScreen() {
   const visionAbortRef = useRef<AbortController | null>(null);
   // Monotonic generation of the analyze chain — see startAnalyze.
   const visionGenerationRef = useRef(0);
+  // How the last photo arrived (camera vs upload) — reused by retry so
+  // analytics stays truthful when the same photo is analyzed again.
+  const lastSourceRef = useRef<"camera" | "upload">("upload");
 
   // Rotating analysis copy — "no generic loading screens"
   useEffect(() => {
@@ -160,7 +167,7 @@ export default function ScanScreen() {
         // Read the reason the service recorded so we never blame the photo
         // for a network/configuration problem that has nothing to do with it.
         const reason = thrownReason ?? getLastVisionFallback();
-        setError(reason === "network" ? "network" : "vision-unavailable");
+        setError(scanErrorForFallback(reason));
         setPhase("text");
         return;
       }
@@ -189,6 +196,7 @@ export default function ScanScreen() {
         type: file.type,
         bytes: file.size,
       });
+      lastSourceRef.current = source;
       const prep = await prepareImageForVision(file);
       if (!prep.ok) {
         visionDebug(`fallback-reason=image_prep_${prep.reason}`);
@@ -329,7 +337,7 @@ export default function ScanScreen() {
                 className="absolute inset-0"
                 style={{
                   background:
-                    "radial-gradient(480px 240px at 50% -10%, rgb(228 87 46 / 0.22), transparent 65%), radial-gradient(360px 200px at 85% 110%, rgb(67 117 90 / 0.18), transparent 60%)",
+                    "radial-gradient(480px 240px at 50% -10%, rgb(201 86 43 / 0.22), transparent 65%), radial-gradient(360px 200px at 85% 110%, rgb(133 135 68 / 0.16), transparent 60%)",
                 }}
               />
               <motion.div
@@ -644,7 +652,23 @@ export default function ScanScreen() {
                   {error === "nothing-found" &&
                     "Couldn't spot any ingredients in that photo. Try a closer shot, or just type them:"}
                   {error === "network" && "That didn't go through. Type what you have instead:"}
+                  {error === "scanner-busy" &&
+                    "The photo scanner is busy right now. Give it a few seconds and try again, or type what you have instead."}
+                  {error === "sign-in-required" &&
+                    "Your session needs a refresh, so the scanner couldn't look at that photo. Sign in again, or type what you have instead."}
                 </Note>
+                {previewUrl && error && isTransientScanError(error) && (
+                  <Button
+                    variant="secondary"
+                    className="mt-2 w-full"
+                    onClick={() => {
+                      const photo = previewUrl;
+                      if (photo) void startAnalyze(photo, lastSourceRef.current);
+                    }}
+                  >
+                    <ScanLine size={15} /> Try that photo again
+                  </Button>
+                )}
               </div>
             )}
 

@@ -106,9 +106,90 @@ a {
   letter-spacing: -0.015em;
 }
 
+/* ── Editorial layer ──────────────────────────────────────
+   The small set of typesetting tools that make a screen read like a
+   food magazine rather than a dashboard: kickers, hairline rules,
+   lede paragraphs, plate framing and tabular menu numerals.
+   All of it is type + 1px borders — no new colours. */
+
+/* Kicker — the small caps label above a heading. */
+.kicker {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* Lede — the one supporting paragraph under a display heading. */
+.lede {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--color-muted);
+  text-wrap: balance;
+}
+@media (min-width: 1024px) {
+  .lede { font-size: 18px; }
+}
+
+/* Hairline — a warm rule that fades at both ends. Structural, not decorative:
+   it separates editorial blocks without another card. */
+.hairline {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-line-strong) 12%,
+    var(--color-line-strong) 88%,
+    transparent
+  );
+}
+
+/* Plate — the frame a food photograph would sit in. One hairline inset plus
+   the softest warm shadow; no glow, no gradient border. */
+.plate {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  box-shadow: var(--shadow-card);
+}
+.plate::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(66 39 25 / 0.06);
+}
+
+/* Menu numeral — the small serif figure used for step and course numbers. */
+.menu-num {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1;
+  letter-spacing: 0.01em;
+}
+
+/* Quiet text link — underline grows from the left on hover. */
+.link-quiet {
+  position: relative;
+  color: var(--color-ink);
+  font-weight: 600;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--color-flame) 45%, transparent);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 180ms ease, color 180ms ease;
+}
+.link-quiet:hover {
+  color: var(--color-flame-deep);
+  text-decoration-color: var(--color-flame);
+}
+
 /* Fluid editorial scale — one rhythm from 320px to 1920px */
 .text-display-hero {
-  font-size: clamp(2.5rem, 4.6vw + 1.35rem, 4.625rem); /* 40 → 74 */
+  font-size: clamp(2.7rem, 5.6vw + 1.2rem, 5.0rem); /* 43 → 80 */
   line-height: 1.02;
   letter-spacing: -0.022em;
 }
@@ -118,14 +199,14 @@ a {
   letter-spacing: -0.02em;
 }
 .text-display-lg {
-  font-size: clamp(1.625rem, 1.9vw + 1rem, 2.5rem); /* 26 → 40 */
+  font-size: clamp(1.8rem, 2.4vw + 1rem, 2.9rem); /* 29 → 46 */
   line-height: 1.1;
   letter-spacing: -0.018em;
 }
 .text-display-md {
-  font-size: clamp(1.375rem, 1.1vw + 1rem, 1.75rem); /* 22 → 28 */
-  line-height: 1.15;
-  letter-spacing: -0.015em;
+  font-size: clamp(1.45rem, 1.5vw + 1rem, 2.0rem); /* 23 → 32 */
+  line-height: 1.12;
+  letter-spacing: -0.014em;
 }
 
 /* Serif italic accent inside display headlines */
@@ -206,10 +287,16 @@ a {
 .cooking-lock { overflow: hidden; }
 
 /* ── Boot splash + logo intro ────────────────────────── */
-/* The brand intro is the boot surface: cream wash, the botanical bowl and
-   leaf assemble, steam settles, then the RUCHI wordmark arrives. It plays
-   once per app open (the splash is unmounted, never re-mounted) and is
-   purely CSS — no layout shift, no JS animation loop. */
+/* The brand intro is the boot surface. Adaptation of the "one continuous
+   line" idea from hand-drawn editorial food sites: nothing fades in whole —
+   the mark is DRAWN. The bowl arc, rim, stem, both leaves and the steam
+   rise are stroked in order (SVG path-length normalisation), each shape's
+   fill settling in just behind its own outline. Then the wordmark letters
+   step up one at a time and a hairline rule opens beneath it.
+
+   Everything is CSS + inline SVG: no JS animation loop, no image request,
+   no layout shift, and the whole sequence is ~1.5s. It plays once per app
+   open (the splash is unmounted by React, never re-mounted). */
 .boot-splash {
   position: fixed;
   inset: 0;
@@ -219,102 +306,148 @@ a {
   justify-content: center;
   background: var(--color-cream);
 }
+/* A single soft pool of warmth behind the mark — the light a window would
+   throw across a cream counter. Static; it never animates. */
+.boot-splash::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(52% 38% at 50% 42%, rgb(201 86 43 / 0.07), transparent 70%),
+    radial-gradient(40% 30% at 50% 78%, rgb(133 135 68 / 0.06), transparent 70%);
+}
 
 .intro-inner {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
   padding-bottom: 8px;
-  animation: introWash 700ms var(--ease-out-soft) both;
+  animation: introWash 600ms var(--ease-out-soft) both;
 }
 
 .intro-mark {
-  width: 96px;
-  height: 96px;
-  animation: introMark 900ms var(--ease-out-soft) 120ms both;
+  width: 108px;
+  height: 108px;
+  overflow: visible;
 }
 .intro-mark svg {
   display: block;
   width: 100%;
   height: 100%;
+  overflow: visible;
 }
 
-/* Staged assembly: bowl → leaves → steam. SVG groups animate in place. */
-.intro-bowl,
-.intro-rim,
-.intro-opening,
-.intro-foot {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: introBowl 620ms var(--ease-out-soft) 120ms both;
-}
-.intro-rim,
-.intro-opening {
-  animation-delay: 200ms;
-}
-.intro-foot {
-  animation-delay: 240ms;
-}
-.intro-stem,
-.intro-leaf {
-  transform-box: fill-box;
-  transform-origin: center bottom;
-  animation: introLeaf 720ms var(--ease-out-soft) 320ms both;
-}
-.intro-leaf-forest {
-  animation-delay: 400ms;
-}
-.intro-steam {
-  transform-box: fill-box;
-  transform-origin: center bottom;
-  animation: introSteam 760ms var(--ease-out-soft) 560ms both;
+/* ── The drawn line ─────────────────────────────────────
+   Every stroked shape carries pathLength="1", so dasharray 1 is exactly one
+   full outline and dashoffset 1 → 0 draws it at a constant speed regardless
+   of the path's real length. */
+.intro-draw {
+  fill: none;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: introDraw var(--draw, 560ms) var(--ease-out-soft) var(--at, 120ms) forwards;
 }
 
+/* Each fill waits for its own outline to be most of the way drawn, then
+   settles in — so a shape is never a flat cut-out appearing from nowhere. */
+.intro-fill {
+  opacity: 0;
+  animation: introFill 420ms ease-out var(--at, 120ms) forwards;
+}
+
+/* Draw order (stroked outlines, in the order they appear on screen):
+   bowl → foot → stem → leaf-1 → leaf-2 → steam-1 → steam-2.
+   Fill classes resolve the same shapes a beat later. */
+.intro-d-bowl { --at: 100ms; --draw: 520ms; }
+.intro-d-foot { --at: 470ms; --draw: 220ms; }
+.intro-d-stem { --at: 520ms; --draw: 300ms; }
+.intro-d-leaf-1 { --at: 660ms; --draw: 320ms; }
+.intro-d-leaf-2 { --at: 740ms; --draw: 320ms; }
+.intro-d-steam-1 { --at: 860ms; --draw: 380ms; }
+.intro-d-steam-2 { --at: 950ms; --draw: 340ms; }
+
+.intro-f-bowl { --at: 300ms; }
+.intro-f-rim { --at: 400ms; }
+.intro-f-opening { --at: 500ms; }
+.intro-f-foot { --at: 590ms; }
+.intro-f-leaf-1 { --at: 800ms; }
+.intro-f-leaf-2 { --at: 880ms; }
+
+/* The wordmark: letters step up one at a time, never bounce. */
 .intro-word {
+  display: flex;
+  align-items: baseline;
+  gap: 0.16em;
+  margin-left: 0.16em; /* optically re-centre the tracked caps */
   font-family: var(--font-display);
   font-size: 27px;
   font-weight: 600;
-  letter-spacing: 0.18em;
-  text-indent: 0.18em; /* optically re-centre the tracked caps */
+  letter-spacing: 0;
   line-height: 1;
   color: var(--color-ink);
-  animation: introWord 560ms var(--ease-out-soft) 780ms both;
 }
+.intro-letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(6px);
+  animation: introLetter 380ms var(--ease-out-soft) forwards;
+}
+
+/* A hairline opens outward under the wordmark, tying the mark to the type. */
+.intro-rule {
+  width: 132px;
+  height: 1px;
+  transform: scaleX(0);
+  transform-origin: center;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-line-strong) 25%,
+    var(--color-line-strong) 75%,
+    transparent
+  );
+  animation: introRule 420ms var(--ease-out-soft) 1240ms forwards;
+}
+
 .intro-tagline {
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 600;
-  letter-spacing: 0.28em;
-  text-indent: 0.28em;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
   text-transform: uppercase;
   color: var(--color-olive);
-  animation: introWord 520ms var(--ease-out-soft) 960ms both;
+  opacity: 0;
+  animation: introFill 300ms ease-out 1380ms forwards;
+}
+
+@keyframes introDraw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes introFill {
+  to { opacity: 1; }
+}
+@keyframes introLetter {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes introRule {
+  to { transform: scaleX(1); }
 }
 
 @keyframes introWash {
   from { opacity: 0; }
   to { opacity: 1; }
 }
-@keyframes introMark {
-  from { opacity: 0; transform: translateY(6px) scale(0.97); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
+/* Kept as the canonical resting state of the mark — the same gentle settle
+   the drawn outline ends on, reused wherever the mark appears "arrived". */
 @keyframes introBowl {
   from { opacity: 0; transform: translateY(10px) scale(0.96); }
   to { opacity: 1; transform: translateY(0) scale(1); }
-}
-@keyframes introLeaf {
-  from { opacity: 0; transform: translateY(8px) scale(0.94); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-@keyframes introSteam {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes introWord {
-  from { opacity: 0; transform: translateY(5px); }
-  to { opacity: 1; transform: translateY(0); }
 }
 
 /* ── Focus ───────────────────────────────────────────── */
@@ -330,8 +463,12 @@ a {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    /* Delays must go too: a staggered reveal with a 1.2s delay would still
+       hold its element invisible for 1.2s even at 0.01ms duration. */
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
     scroll-behavior: auto !important;
   }
 }

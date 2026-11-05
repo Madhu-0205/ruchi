@@ -108,11 +108,13 @@ export default function KitchenScreen() {
 
   return (
     <div className="pt-8 lg:pt-14">
-      <header className="mb-7 lg:mb-10">
-        <h1 className="font-display text-display-xl font-semibold">Kitchen</h1>
-        <p className="mt-2 max-w-lg text-[15.5px] leading-relaxed text-muted">
+      <header className="mb-6 lg:mb-8">
+        <p className="kicker">The pantry</p>
+        <h1 className="mt-2 font-display text-display-xl font-semibold">Kitchen</h1>
+        <p className="lede mt-2.5 max-w-lg">
           What you have, saved. RUCHI uses this to filter every recommendation.
         </p>
+        <hr className="hairline mt-6" />
       </header>
 
       {/* ── What can I make right now? (the point of this screen) ── */}

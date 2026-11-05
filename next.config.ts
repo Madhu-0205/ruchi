@@ -10,11 +10,17 @@ import type { NextConfig } from "next";
 // HSTS asserts HTTPS for a year.
 // ─────────────────────────────────────────────────────────────
 
+// React Refresh (the dev-only HMR runtime) evaluates module source with
+// `eval`, so a strict script-src stops Next from hydrating at all in
+// development — the server-rendered splash stays on screen forever. Allow
+// eval in development ONLY; the production header below is unchanged.
+const DEV = process.env.NODE_ENV !== "production";
+
 const CSP = [
   "default-src 'self'",
   // Next.js hydration blobs are nonce-able only with middleware; 'unsafe-inline'
   // scripts on a static SPA shell is the accepted production posture here.
-  "script-src 'self' 'unsafe-inline'",
+  DEV ? "script-src 'self' 'unsafe-inline' 'unsafe-eval'" : "script-src 'self' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "media-src 'self'",

@@ -50,6 +50,22 @@ export function homeHeadline(kitchenSize: number, cookCount: number): string {
   return HOME_HEADLINES[cookCount % HOME_HEADLINES.length]!;
 }
 
+/**
+ * The signature line for an empty kitchen — leads with the product's
+ * differentiator, not a welcome. Two variants carrying the empty-kitchen
+ * voice, picked deterministically by cook count. Used on Home for the
+ * specific "show me what you have" story/action slot, not as a rotating
+ * banner for the existing hero statement.
+ */
+export const HOME_HEADLINE_EMPTY_SIGNATURE = [
+  "Show me what\nyou have — I'll decide.",
+  "Your kitchen has\ndinner covered.",
+] as const;
+
+export function homeEmptySignatureVariant(cookCount: number): string {
+  return HOME_HEADLINE_EMPTY_SIGNATURE[cookCount % HOME_HEADLINE_EMPTY_SIGNATURE.length]!;
+}
+
 /** Supporting line under the headline — warm, never a task list. */
 export const HOME_SUB_LINES = [
   "Scan what you have. RUCHI turns it into dinner.",
@@ -110,6 +126,8 @@ export const FIND_MY_MEAL_SUB = "We'll figure out dinner.";
 export function intentWhisper(intents: string[]): string {
   return INTENT_WHISPERS[intents[0] ?? ""] ?? FIND_MY_MEAL_SUB;
 }
+
+export const SCAN_INTENT_WHISPER = "The camera reads the ingredients, RUCHI reads the dinner.";
 
 export const RECENTLY_COOKED_HEADING = "Recently cooked";
 export const COOK_AGAIN_LABEL = "Cook again";

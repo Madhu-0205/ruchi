@@ -109,12 +109,15 @@ export default function DiscoverScreen() {
 
   return (
     <div className="pt-8 lg:pt-14">
-      {/* Editorial header */}
-      <header className="mb-7 lg:mb-10">
-        <h1 className="font-display text-display-xl font-semibold">Discover</h1>
-        <p className="mt-2 max-w-lg text-[15.5px] leading-relaxed text-muted">
+      {/* Editorial header — kicker, display line, lede, then a hairline that
+          separates the masthead from the working surface below it. */}
+      <header className="mb-6 lg:mb-8">
+        <p className="kicker">The whole kitchen</p>
+        <h1 className="mt-2 font-display text-display-xl font-semibold">Discover</h1>
+        <p className="lede mt-2.5 max-w-lg">
           Curated shelves, not a bottomless feed. That&apos;s the point.
         </p>
+        <hr className="hairline mt-6" />
       </header>
 
       {/* Search + filter toggle */}

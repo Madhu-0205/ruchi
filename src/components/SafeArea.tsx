@@ -33,8 +33,12 @@ import { applyDeepLink } from "@/lib/notifications/deep-link";
 /** Max ms the splash may hold before falling through to the real UI. */
 const SPLASH_CAP_MS = 4000;
 
-/** Brand-intro duration. Long enough to read, short enough to never annoy. */
-const INTRO_MS = 1500;
+/**
+ * Brand-intro duration. The drawn sequence runs ~1.7s (bowl → rim → stem →
+ * leaves → steam → wordmark → rule), so the hand-off is timed to land just
+ * after the tagline rather than clipping it. Never longer than 1.8s.
+ */
+const INTRO_MS = 1750;
 /** Reduced motion: show the finished mark briefly, then go straight in. */
 const INTRO_REDUCED_MS = 350;
 

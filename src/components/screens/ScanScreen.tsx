@@ -330,29 +330,39 @@ export default function ScanScreen() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
           >
-            <div className="relative mb-6 overflow-hidden rounded-[2rem] bg-ink p-8 text-center text-cream sm:p-10">
+            <div className="relative mb-6 overflow-hidden rounded-[2rem] bg-ink px-8 pb-12 pt-8 text-center text-cream ring-1 ring-cream/10 sm:px-10 sm:pb-14 sm:pt-10">
               {/* ambient warmth */}
               <div
                 aria-hidden
                 className="absolute inset-0"
                 style={{
                   background:
-                    "radial-gradient(480px 240px at 50% -10%, rgb(201 86 43 / 0.22), transparent 65%), radial-gradient(360px 200px at 85% 110%, rgb(133 135 68 / 0.16), transparent 60%)",
+                    "radial-gradient(480px 240px at 50% -10%, rgb(201 86 43 / 0.28), transparent 65%), radial-gradient(360px 200px at 85% 110%, rgb(133 135 68 / 0.18), transparent 60%)",
                 }}
               />
+              {/* Viewfinder marks — four hairline corners. This is what makes
+                  the panel read as a camera frame rather than a brown box,
+                  and it matches the "fit your ingredients inside the frame"
+                  line below without adding an image. */}
+              <div aria-hidden className="pointer-events-none absolute inset-5 sm:inset-7">
+                <span className="absolute left-0 top-0 h-6 w-6 rounded-tl-lg border-l border-t border-cream/25" />
+                <span className="absolute right-0 top-0 h-6 w-6 rounded-tr-lg border-r border-t border-cream/25" />
+                <span className="absolute bottom-0 left-0 h-6 w-6 rounded-bl-lg border-b border-l border-cream/25" />
+                <span className="absolute bottom-0 right-0 h-6 w-6 rounded-br-lg border-b border-r border-cream/25" />
+              </div>
               <motion.div
                 initial={{ scale: 0.85, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ type: "spring", damping: 14 }}
-                className="relative mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-cream/10"
+                className="relative mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-cream/25 bg-cream/[0.07]"
               >
-                <ScanLine size={30} strokeWidth={2} className="text-flame" />
+                <ScanLine size={28} strokeWidth={1.8} className="text-flame" />
               </motion.div>
               <h1 className="relative mt-5 font-display text-display-lg font-semibold">
-                What do you have?
+                Show me the kitchen
               </h1>
               <p className="relative mx-auto mt-3 max-w-sm text-[14.5px] leading-relaxed text-cream/70">
-                Show RUCHI your ingredients and we&apos;ll figure out dinner.
+                One photo and RUCHI reads what you have — then it decides dinner from that.
               </p>
               {/* Glass accent: the ONE floating control on this screen — the
                   capture action bar. Same glass-dark language as CookingMode's
@@ -376,7 +386,7 @@ export default function ScanScreen() {
                 </button>
               </GlassSurface>
               <p className="relative mt-5 text-[11px] text-cream/50">
-                Fit your ingredients inside the frame · processed instantly, never stored
+                Fit your ingredients inside the frame · one clear cluster at a time · processed instantly, never stored
               </p>
             </div>
 
@@ -401,7 +411,7 @@ export default function ScanScreen() {
                 </button>
               </div>
               <p className="mt-1.5 text-center text-[11px] text-muted">
-                Add a note and RUCHI reads it with your photo.
+                A note helps — &ldquo;I want something high protein, under ₹100&rdquo;.
               </p>
             </div>
 
@@ -597,9 +607,8 @@ export default function ScanScreen() {
               </Button>
             </div>
 
-            {/* Goal quick-picks (photo + goal) */}
-            <div className="mt-6">
-              <SectionTitle>What matters tonight?</SectionTitle>
+            {/* Goal quick-picks (photo + goal) */}            <div className="mt-6">
+              <SectionTitle>What did you have in mind?</SectionTitle>
               <div className="flex flex-wrap gap-2">
                 {GOAL_CHIPS.map((g) => (
                   <Chip
@@ -608,6 +617,7 @@ export default function ScanScreen() {
                     onClick={() =>
                       setGoals((cur) =>
                         cur.includes(g.id) ? cur.filter((x) => x !== g.id) : [...cur, g.id],
+
                       )
                     }
                   >
@@ -670,11 +680,9 @@ export default function ScanScreen() {
                   </Button>
                 )}
               </div>
-            )}
-
-            <h1 className="font-display text-display-lg font-semibold">I have…</h1>
+            )}                <h1 className="font-display text-display-lg font-semibold">I have…</h1>
             <p className="mt-1.5 text-[14px] text-muted">
-              Just list them naturally — like you&apos;d tell a flatmate.
+              Type them naturally, like you&apos;d tell a flatmate.
             </p>
             <textarea
               value={textValue}
@@ -684,9 +692,8 @@ export default function ScanScreen() {
               placeholder="I have 4 eggs, some paneer, 2 tomatoes, onion and rice"
               aria-label="Type your ingredients"
               className="mt-4 w-full resize-none rounded-2xl border border-line bg-surface px-4 py-3.5 text-[15px] shadow-soft outline-none transition-colors focus:border-ink/40"
-            />
-            <Button variant="flame" size="lg" className="mt-3 w-full shadow-cta" onClick={parseText} disabled={!textValue.trim()}>
-              <Sparkles size={16} /> Find my meals →
+            />              <Button variant="flame" size="lg" className="mt-3 w-full shadow-cta" onClick={parseText} disabled={!textValue.trim()}>
+              <Sparkles size={16} /> Find meals from these →
             </Button>
 
             <div className="mt-8 flex flex-wrap gap-2">

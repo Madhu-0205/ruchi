@@ -19,6 +19,7 @@ import { getRecommendationService, aiConfigured } from "@/lib/ai";
 import {
   homeHeadline,
   homeSubLine,
+  homeEmptySignatureVariant,
   returnVisitLine,
   keptInPocket,
   FEATURED_CTA_HINT,
@@ -91,6 +92,10 @@ export default function HomeScreen() {
 
   const [query, setQuery] = useState("");
   const [intents, setIntents] = useState<Intent[]>(["high-protein"]);
+
+  // Empty-kitchen signature line — the product's own sentence, shown once
+  // in the dedicated Scan card, not competing with the hero statement.
+  const emptySignatureLine = homeEmptySignatureVariant(history.length);
 
   // ── Scan → home goal transfer ────────────────────────────────
   // The scan screen publishes the goal chips it confirmed as a revisioned
@@ -448,7 +453,9 @@ export default function HomeScreen() {
               రుచి · RUCHI
             </p>
           </div>
-          <h1 className="mt-4 font-display text-display-hero font-semibold lg:mt-0">
+          {/* text-balance keeps the statement from leaving a single orphan
+              word on the last rendered line (per-line spans inherit it). */}
+          <h1 className="mt-4 text-balance font-display text-display-hero font-semibold lg:mt-0">
             {/* Context changes swap in with a subtle exit→enter — never a hard replace. */}
             <TextSwap textKey={headline}>
               {headline.split("\n").map((line, i) => (
@@ -1038,6 +1045,16 @@ export default function HomeScreen() {
         </section>
       )}
 
+      {/* ── Signature scan offer — the product's leading empty-kitchen action ── */}
+      {isEmptyKitchen && (
+        <SignatureScanOffer onScan={() => {
+          track("scan_from_home", { via: "signature-offer" });
+          go("scan");
+        }}
+          emptySignatureLine={emptySignatureLine}
+        />
+      )}
+
       {/* ── Cook something good — editorial rows ─────────── */}
       <Reveal>
       <section className="mt-16">
@@ -1216,6 +1233,45 @@ function FeaturedMeal({
 const DEMO_INGREDIENTS = ["egg", "paneer", "tomato", "onion"] as const;
 /** Pinned demo dish — the hero's worked example (id exists in the catalog). */
 const DEMO_RECIPE_ID = "paneer-egg-bhurji";
+
+function SignatureScanOffer({ onScan, emptySignatureLine }: { onScan: () => void; emptySignatureLine: string }) {
+  return (
+    <section className="mt-16">
+      <div className="mx-auto max-w-2xl">
+        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-flame">
+          Scan, or just start tapping
+        </p>            <h2 className="mt-3 font-display text-display-lg font-semibold leading-snug text-balance">
+              Show RUCHI what&apos;s in your kitchen
+              <span className="accent-italic text-flame">
+                and we&apos;ll decide together.
+              </span>
+            </h2>
+        <p className="mt-4 max-w-lg text-[16px] leading-relaxed text-muted">
+          One photo, the camera reading your ingredients. RUCHI turns that
+          into 3–4 meals you can actually make — exact quantities, beginner
+          steps, protein and cost, no guessing.
+        </p>
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <button
+            onClick={onScan}
+            className="relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-2xl bg-flame px-8 py-4 text-[16px] font-bold text-white shadow-cta transition-all duration-200 hover:bg-flame-deep active:scale-[0.98]"
+          >
+            <ShimmerSweep />
+            <Camera size={18} strokeWidth={2.2} />
+            <span className="relative">Scan ingredients</span>
+          </button>
+          <span className="hidden sm:flex items-center text-[13px] text-muted">
+            {emptySignatureLine}
+          </span>
+        </div>
+        <p className="mt-4 max-w-sm text-[13.5px] leading-relaxed text-muted">
+          Don&apos;t have a photo handy? Tap what&apos;s in your kitchen below —
+          the same promise, one tap at a time.
+        </p>
+      </div>
+    </section>
+  );
+}
 
 function HeroVisual({ onScan, className = "" }: { onScan: () => void; className?: string }) {
   const demo = INGREDIENTS.filter((i) => (DEMO_INGREDIENTS as readonly string[]).includes(i.id));

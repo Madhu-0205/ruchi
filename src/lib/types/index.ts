@@ -268,7 +268,8 @@ export type AnalyticsEventName =
   | "re_attention_cooking_started"
   | "re_attention_cooking_completed"
   | "content_shown" // personality-engine line surfaced (rotation-quality signal)
-  | "delivery_saved_metric"; // intended-delivery → cooked conversion metric
+  | "delivery_saved_metric" // intended-delivery → cooked conversion metric
+  | "scan_from_home";
 
 export interface AnalyticsEvent {
   name: AnalyticsEventName;

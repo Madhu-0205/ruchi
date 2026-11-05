@@ -3,11 +3,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowLeft, ChefHat, Flame, ShoppingBag, Sparkles } from "lucide-react";
-import { Button, Card, MetaLine, NumberFlow, Pill, SectionTitle, ShimmerSweep, Stat } from "@/components/ui";
+import { Button, Card, MetaLine, NumberFlow, SectionTitle, ShimmerSweep, Stat } from "@/components/ui";
 import { SpringButton } from "@/components/motion";
 import { heroReveal } from "@/lib/motion";
 import { pushLastAction } from "@/lib/auth/supabase-data";
 import { FoodVisual } from "@/components/FoodVisual";
+import { RecipeStory } from "@/components/RecipeStory";
 import { useScreen } from "@/lib/store/screens";
 import { useRuchi } from "@/lib/store";
 import { getRecipe } from "@/lib/data/recipes";
@@ -106,15 +107,23 @@ export default function MealDetailScreen() {
 
   return (
     <div className="pb-8 lg:pb-16">
-      {/* Back bar */}
-      <div className="-mx-4 mb-2 flex items-center justify-between px-4 pt-4 lg:mx-0 lg:px-0 lg:pt-8 sm:-mx-4 sm:px-4">
+      {/* Back bar — quiet editorial chrome: a plain back link on the left,
+          the dish's own classification on the right. */}
+      <div className="mb-4 flex items-center justify-between gap-4 pt-4 lg:pt-8">
         <button
           onClick={back}
-          className="flex items-center gap-1.5 rounded-full bg-surface px-3.5 py-2 text-[14px] font-semibold text-muted shadow-soft transition-colors hover:text-ink"
+          className="group -my-2 inline-flex items-center gap-1.5 py-2 text-[13.5px] font-semibold text-muted transition-colors hover:text-ink"
         >
-          <ArrowLeft size={16} /> Back
+          <ArrowLeft
+            size={15}
+            className="transition-transform duration-200 group-hover:-translate-x-0.5"
+          />
+          Back
         </button>
-        <Pill className="capitalize">{recipe.difficulty} · {recipe.cuisine}</Pill>
+        <p className="kicker capitalize">
+          {recipe.difficulty} <span aria-hidden className="mx-1 text-line-strong">/</span>{" "}
+          {recipe.cuisine}
+        </p>
       </div>
 
       {/* ── Editorial hero — image settles first, text follows ── */}
@@ -128,11 +137,14 @@ export default function MealDetailScreen() {
         </motion.div>
 
         <motion.div {...heroReveal.title} className="mt-7 lg:mt-0">
-          <h1 className="font-display text-display-xl font-semibold">{recipe.name}</h1>
-          {recipe.teluguName && <p className="mt-2 text-[15px] text-muted">{recipe.teluguName}</p>}
-          <p className="mt-4 max-w-md text-[15.5px] leading-relaxed text-ink-soft sm:text-[16px]">
-            {recipe.description}
-          </p>
+          <p className="kicker">{recipe.category}</p>
+          <h1 className="mt-2 font-display text-display-xl font-semibold text-balance">
+            {recipe.name}
+          </h1>
+          {recipe.teluguName && (
+            <p className="mt-2 font-display text-[16px] italic text-muted">{recipe.teluguName}</p>
+          )}
+          <p className="lede mt-4 max-w-md">{recipe.description}</p>
 
           {/* Metadata line — typographic, not pills */}
           <MetaLine
@@ -167,7 +179,7 @@ export default function MealDetailScreen() {
       </div>
 
       {/* ── Nutrition band ───────────────────────────────── */}
-      <Card className="mt-9 p-5 lg:mt-12">
+      <Card className="mt-9 p-5 lg:mt-10">
         <div className="grid grid-cols-4 gap-3">
           <Stat
             value={<NumberFlow value={nutrition.protein} suffix="g" />}
@@ -220,11 +232,14 @@ export default function MealDetailScreen() {
         </p>
       </div>
 
+      {/* ── The dish, assembled (decorative retelling of the same data) ── */}
+      <RecipeStory recipe={recipe} protein={nutrition.protein} costPerServing={costPerServing} />
+
       {/* ── Ingredients — YOU HAVE / YOU NEED / PANTRY ────────── */}
       {/* The signature cookability pattern: three quiet groups instead of
           one long list. The user sees ownership at a glance — what they
           have, what's genuinely missing, what RUCHI assumes. */}
-      <div className="mt-9">
+      <div id="ingredients" className="mt-10 scroll-mt-24">
         <SectionTitle
           right={
             <span className="text-[12px] font-medium text-muted">

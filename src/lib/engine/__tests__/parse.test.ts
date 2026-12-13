@@ -2,6 +2,7 @@
 // must find EVERY ingredient. Dropping one silently breaks recommendations.
 
 import { describe, expect, it } from "vitest";
+import { INGREDIENTS, normalizeCanonicalTerm } from "@/lib/data/ingredients";
 import { bestMatch, parseIngredientText } from "@/lib/engine/parse";
 
 const ids = (text: string) => parseIngredientText(text).map((p) => p.ingredient.id);
@@ -58,6 +59,33 @@ describe("parseIngredientText", () => {
 
   it("is idempotent on repeated ingredients (no duplicates)", () => {
     expect(ids("eggs and more eggs")).toEqual(["egg"]);
+  });
+
+  it("takes the longest alias at a position, not a shorter one inside it", () => {
+    // "sunflower oil" and "oil" are both aliases of oil, and "sunflower oil"
+    // is longer, so the whole phrase is the reported span.
+    const nested = parseIngredientText("sunflower oil");
+    expect(nested.map((p) => [p.ingredient.id, p.raw])).toEqual([["oil", "sunflower oil"]]);
+    // "oil" coming first in the text still keeps its own span, and the longer
+    // alias after it does not add a second mention of the same ingredient.
+    const both = parseIngredientText("oil and sunflower oil");
+    expect(both.map((p) => [p.ingredient.id, p.raw])).toEqual([["oil", "oil"]]);
+    expect(ids("sunflower oil and onion")).toEqual(["oil", "onion"]);
+  });
+
+  it("keeps every alias with exactly one ingredient", () => {
+    const owner = new Map<string, string>();
+    const clashes: string[] = [];
+    for (const ing of INGREDIENTS) {
+      for (const raw of [ing.name, ing.id, ...ing.aliases]) {
+        const alias = normalizeCanonicalTerm(raw);
+        if (!alias) continue;
+        const other = owner.get(alias);
+        if (other && other !== ing.id) clashes.push(`${alias}: ${other} and ${ing.id}`);
+        else owner.set(alias, ing.id);
+      }
+    }
+    expect(clashes).toEqual([]);
   });
 });
 

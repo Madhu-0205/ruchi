@@ -66,6 +66,47 @@ function escapeLiteral(value: string): string {
 }
 
 /**
+ * Every alias of every ingredient, matched by ONE pattern. The pattern is
+ * built once at import so a call does not compile 721 regexes. Alternatives
+ * are longest-first, so the longest alias wins at a position and no span can
+ * serve two ingredients (the scan resumes after each match).
+ */
+interface AliasTable {
+  pattern: RegExp;
+  byAlias: Map<string, Ingredient>;
+}
+
+function buildAliasTable(): AliasTable {
+  const byAlias = new Map<string, Ingredient>();
+  for (const ing of INGREDIENTS) {
+    const names = new Set([ing.name, ing.id, ...ing.aliases].map((n) => normalize(n)));
+    // simple English plurals so "tomatoes"/"eggs"/"onions" match their alias
+    for (const a of [...names]) {
+      if (!a || a.endsWith("s")) continue;
+      names.add(`${a}s`);
+      if (/(s|x|z|ch|sh)$/.test(a)) names.add(`${a}es`);
+      if (/o$/.test(a)) names.add(`${a}es`); // tomatoes, potatoes
+    }
+    for (const alias of names) {
+      if (!alias || byAlias.has(alias)) continue;
+      byAlias.set(alias, ing);
+    }
+  }
+  const alternatives = [...byAlias.keys()]
+    .sort((a, b) => b.length - a.length)
+    .map(escapeLiteral);
+  // Unicode word boundaries: Telugu (and other scripts) are matched by
+  // letter class, not by an ASCII-only range.
+  const pattern = new RegExp(
+    `(?<![\\p{L}\\p{N}])(?:${alternatives.join("|")})(?![\\p{L}\\p{N}])`,
+    "gu",
+  );
+  return { pattern, byAlias };
+}
+
+const ALIAS_TABLE = buildAliasTable();
+
+/**
  * Parse free text into catalog mentions. Finds EVERY ingredient mentioned —
  * "I have 4 eggs, some paneer, 2 tomatoes, onion and rice" → all five.
  * Longest alias wins ("spring onion" beats "onion"), matched spans are
@@ -84,38 +125,15 @@ export function parseIngredientText(text: string): ParsedMention[] {
     end: number;
   }
   const cands: Cand[] = [];
-  for (const ing of INGREDIENTS) {
-    const names = new Set([ing.name, ing.id, ...ing.aliases].map((n) => normalize(n)));
-    // simple English plurals so "tomatoes"/"eggs"/"onions" match their alias
-    for (const a of [...names]) {
-      if (!a || a.endsWith("s")) continue;
-      names.add(`${a}s`);
-      if (/(s|x|z|ch|sh)$/.test(a)) names.add(`${a}es`);
-      if (/o$/.test(a)) names.add(`${a}es`); // tomatoes, potatoes
-    }
-    for (const alias of names) {
-      if (!alias) continue;
-      // Unicode word boundaries: Telugu (and other scripts) are matched by
-      // letter class, not by an ASCII-only range.
-      const re = new RegExp(
-        `(?<![\\p{L}\\p{N}])${escapeLiteral(alias)}(?![\\p{L}\\p{N}])`,
-        "gu",
-      );
-      let m: RegExpExecArray | null;
-      while ((m = re.exec(clean)) !== null) {
-        cands.push({ ing, alias, start: m.index, end: m.index + alias.length });
-      }
-    }
+  for (const m of clean.matchAll(ALIAS_TABLE.pattern)) {
+    const alias = m[0];
+    const ing = ALIAS_TABLE.byAlias.get(alias);
+    if (!ing) continue;
+    cands.push({ ing, alias, start: m.index, end: m.index + alias.length });
   }
 
-  // Longest alias first, then earliest position; drop overlapping hits.
-  cands.sort((a, b) => b.alias.length - a.alias.length || a.start - b.start);
-  const accepted: Cand[] = [];
-  for (const c of cands) {
-    if (accepted.some((a) => c.start < a.end && a.start < c.end)) continue;
-    accepted.push(c);
-  }
-  accepted.sort((a, b) => a.start - b.start);
+  // Already left-to-right and longest-at-position; just report in text order.
+  const accepted = cands;
 
   const out: ParsedMention[] = [];
   const seen = new Set<string>();

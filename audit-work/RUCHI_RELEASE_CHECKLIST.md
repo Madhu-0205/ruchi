@@ -15,7 +15,7 @@ Use this list for every release. Items marked **[local]** were run in this pass;
       New this pass: `serving-text-visible.test.ts` covers one cup factor for water, water and oil never becoming
       grocery lines, water causing no stock movement, and tracked oil 500 → 470 ml.
       The skip is `src/lib/ai/__tests__/live-inference.smoke.test.ts` (`describe.skipIf(!LIVE)`), which needs live Gemini credentials.
-- [x] **[local]** `npx next build` → exit 0, 10 static pages, shared JS 103 kB.
+- [x] **[local]** `npx next build` → exit 0, `Generating static pages (11/11)`, shared JS 103 kB.
 - [ ] **[staging]** Live inference smoke test with a real key.
 
 ## B. Functional regression (manual)

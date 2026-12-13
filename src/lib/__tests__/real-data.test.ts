@@ -120,17 +120,21 @@ beforeEach(() => {
 
 describe("real-data: savings only when defensible", () => {
   it("no comparison data (missing delivery price) → no savings, never ₹0", () => {
-    expect(defensibleSavings(35, 0)).toBeNull();
+    expect(defensibleSavings(35, 0, true)).toBeNull();
   });
 
   it("cooking costs as much or more than ordering → no savings claim", () => {
-    expect(defensibleSavings(190, 190)).toBeNull();
-    expect(defensibleSavings(210, 190)).toBeNull();
+    expect(defensibleSavings(190, 190, true)).toBeNull();
+    expect(defensibleSavings(210, 190, true)).toBeNull();
   });
 
   it("real comparison with a positive gap → the saving, always a positive number", () => {
-    expect(defensibleSavings(35, 90)).toBe(55);
-    expect(defensibleSavings(0, 90)).toBe(90);
+    expect(defensibleSavings(35, 90, true)).toBe(55);
+    expect(defensibleSavings(0, 90, true)).toBe(90);
+  });
+
+  it("a partial cost never produces a saving, however large the gap looks", () => {
+    expect(defensibleSavings(35, 190, false)).toBeNull();
   });
 
   it("aggregate savings copy reads as earned, never as a balance", () => {

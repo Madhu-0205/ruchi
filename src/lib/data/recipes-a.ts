@@ -34,7 +34,7 @@ export const RECIPES_A: Recipe[] = [
       {
         id: "s1",
         title: "Chop the vegetables",
-        text: "Finely chop ½ onion, 1 tomato, 1 green chili and a small handful of coriander. Small pieces = an omelette that folds without cracking.",
+        text: "Finely chop ½ onion, 1 tomato, 1 green chili and the 10 g coriander. Small pieces = an omelette that folds without cracking.",
         lookFor: "Everything chopped smaller than a pea — uniform, not rustic.",
         durationMin: 3,
         helpIds: ["knife-basics"],
@@ -188,6 +188,7 @@ export const RECIPES_A: Recipe[] = [
   {
     id: "paneer-bhurji",
     name: "Paneer Bhurji",
+    teluguName: "పన్నీర్ బుర్జీ",
     description: "Crumbed paneer in 12 minutes. Protein without the pan-frying anxiety.",
     cuisine: "Indian",
     diet: "veg",
@@ -286,6 +287,7 @@ export const RECIPES_A: Recipe[] = [
   {
     id: "egg-fried-rice",
     name: "Egg Fried Rice",
+    teluguName: "గుడ్డు వేయించిన అన్నం",
     description: "Yesterday's rice, tonight's dinner. 15 minutes flat.",
     cuisine: "Indo-Chinese",
     diet: "egg",
@@ -311,7 +313,7 @@ export const RECIPES_A: Recipe[] = [
       {
         id: "s1",
         title: "Cook the rice first",
-        text: "Cook 200g rice with a little less water than usual so it's firm, then spread it out to cool 5 minutes. Day-old refrigerated rice is even better.",
+        text: "Cook the 200g raw rice with 400 ml water so it stays firm, then spread it out to cool 5 minutes. Day-old refrigerated rice is even better.",
         durationMin: 15,
         lookFor: "Each grain separate — not a sticky lump.",
         helpIds: ["cook-rice"],
@@ -386,6 +388,7 @@ export const RECIPES_A: Recipe[] = [
     servings: 2,
     ingredients: [
       { ingredientId: "toor-dal", qty: 120, unit: "g", scalable: true },
+      { ingredientId: "water", qty: 600, unit: "ml", scalable: true },
       { ingredientId: "rice", qty: 200, unit: "g", scalable: true },
       { ingredientId: "tomato", qty: 1, unit: "count", scalable: true },
       { ingredientId: "onion", qty: 0.5, unit: "count", scalable: true, optional: true },
@@ -401,7 +404,7 @@ export const RECIPES_A: Recipe[] = [
       {
         id: "s1",
         title: "Wash and start the dal",
-        text: "Rinse 120g toor dal until the water runs mostly clear. Put it in a pot with the chopped tomato, ¼ tsp turmeric, ½ tsp salt and 2.5 cups water.",
+        text: "Rinse 120g toor dal until the water runs mostly clear. Put it in a pot with the chopped tomato, the ½ chopped onion (optional), ¼ tsp turmeric, ½ tsp salt and 2.5 cups water.",
         durationMin: 4,
         lookFor: "Rinsing water goes from cloudy to nearly clear.",
         helpIds: ["wash-dal"],
@@ -435,7 +438,7 @@ export const RECIPES_A: Recipe[] = [
       {
         id: "s5",
         title: "Bring it home",
-        text: "Simmer the dal 2 more minutes after the tadka. If it's thicker than you like, add hot water a splash at a time. Salt to check, plate rice, ladle dal over.",
+        text: "Simmer the dal 2 more minutes after the tadka. If it's thicker than you like, stir in hot water 1 tbsp at a time. Taste for salt, plate the rice, ladle the dal over.",
         durationMin: 3,
         lookFor: "Dal flows slowly off the spoon — like thick soup, not paste, not water.",
         helpIds: ["fix-watery"],
@@ -477,6 +480,7 @@ export const RECIPES_A: Recipe[] = [
     servings: 2,
     ingredients: [
       { ingredientId: "rice", qty: 200, unit: "g", scalable: true },
+      { ingredientId: "water", qty: 480, unit: "ml", scalable: true },
       { ingredientId: "tomato", qty: 3, unit: "count", scalable: true },
       { ingredientId: "onion", qty: 1, unit: "count", scalable: true },
       { ingredientId: "green-chili", qty: 1, unit: "count", scalable: true },
@@ -658,6 +662,7 @@ export const RECIPES_A: Recipe[] = [
     servings: 2,
     ingredients: [
       { ingredientId: "rava", qty: 150, unit: "g", scalable: true },
+      { ingredientId: "water", qty: 720, unit: "ml", scalable: true },
       { ingredientId: "onion", qty: 1, unit: "count", scalable: true },
       { ingredientId: "tomato", qty: 1, unit: "count", scalable: true, optional: true },
       { ingredientId: "carrot", qty: 1, unit: "count", scalable: true },
@@ -692,7 +697,7 @@ export const RECIPES_A: Recipe[] = [
       {
         id: "s3",
         title: "Boil the water",
-        text: "Add 3 cups water (1:2 rava to water plus a little extra for the vegetables) and 1 tsp salt. Bring to a rolling boil.",
+        text: "Add 3 cups water (1:2 rava to water, plus the 1 extra tbsp (15 ml) for the vegetables) and 1 tsp salt. Bring to a rolling boil.",
         heat: "high",
         durationMin: 3,
         lookFor: "Big, fast bubbles across the whole surface — not small ones at the edge.",
@@ -740,6 +745,7 @@ export const RECIPES_A: Recipe[] = [
   {
     id: "poha",
     name: "Kanda Poha",
+    teluguName: "పోహా",
     description: "Flattened rice, peanuts, lemon. Ready before your tea cools.",
     cuisine: "Maharashtrian",
     diet: "veg",
@@ -828,6 +834,7 @@ export const RECIPES_A: Recipe[] = [
   {
     id: "veg-pulao",
     name: "Vegetable Pulao",
+    teluguName: "కూరగాయల పులావ్",
     description: "One pot, whole spices, Friday-night feel on a Tuesday.",
     cuisine: "Indian",
     diet: "veg",
@@ -838,6 +845,7 @@ export const RECIPES_A: Recipe[] = [
     servings: 2,
     ingredients: [
       { ingredientId: "rice", qty: 200, unit: "g", scalable: true },
+      { ingredientId: "water", qty: 420, unit: "ml", scalable: true },
       { ingredientId: "onion", qty: 1, unit: "count", scalable: true },
       { ingredientId: "carrot", qty: 1, unit: "count", scalable: true },
       { ingredientId: "peas", qty: 60, unit: "g", scalable: true },
@@ -926,6 +934,7 @@ export const RECIPES_A: Recipe[] = [
   {
     id: "paneer-curry",
     name: "Everyday Paneer Curry",
+    teluguName: "పన్నీర్ కర్రీ",
     description: "The paneer gravy that doesn't need a special occasion. Or 15 ingredients.",
     cuisine: "Indian",
     diet: "veg",
@@ -1020,6 +1029,7 @@ export const RECIPES_A: Recipe[] = [
   {
     id: "oats-veg-bowl",
     name: "Masala Oats Bowl",
+    teluguName: "మసాలా ఓట్స్ బౌల్",
     description: "Savoury oats with vegetables. 12 minutes, quietly impressive.",
     cuisine: "Indian",
     diet: "veg",
@@ -1030,6 +1040,7 @@ export const RECIPES_A: Recipe[] = [
     servings: 2,
     ingredients: [
       { ingredientId: "oats", qty: 100, unit: "g", scalable: true },
+      { ingredientId: "water", qty: 360, unit: "ml", scalable: true },
       { ingredientId: "onion", qty: 0.5, unit: "count", scalable: true },
       { ingredientId: "tomato", qty: 1, unit: "count", scalable: true },
       { ingredientId: "carrot", qty: 1, unit: "count", scalable: true, optional: true },

@@ -7,8 +7,21 @@
 
 import { RECIPES } from "@/lib/data/recipes";
 import { findIngredient, isAssumedPantry } from "@/lib/data/ingredients";
-import type { Intent, Recipe, SubstitutionRule } from "@/lib/types";
-import { computeCostPerServing, computeNutrition } from "./nutrition";
+import type {
+  AllergyPreferenceStatus,
+  Intent,
+  NutrientAvailability,
+  NutritionWithAvailability,
+  Recipe,
+  SubstitutionRule,
+} from "@/lib/types";
+import {
+  computeCostPerServing,
+  computeNutrition,
+  isNutrientAvailable,
+  nutrientForRanking,
+} from "./nutrition";
+import { evaluateRecipe } from "@/lib/food/recommendation-policy";
 
 export interface MatchFilters {
   hasIds: string[]; // ingredient ids the user has
@@ -17,6 +30,14 @@ export interface MatchFilters {
   budgetMax: number; // 0 = no limit
   servings: number;
   diet: "vegetarian" | "eggetarian" | "non-vegetarian";
+  /** Selected allergen ids. Omitted/empty = no allergy restriction. */
+  allergies?: string[];
+  /**
+   * Required confirmation state. An omitted value is treated as
+   * `needs_review` at runtime (fail closed), so a caller cannot widen
+   * eligibility by forgetting it.
+   */
+  allergyStatus: AllergyPreferenceStatus;
 }
 
 export interface MatchScore {
@@ -27,7 +48,11 @@ export interface MatchScore {
   /** Missing ids that the recipe's substitution table can cover. */
   substitutable: string[];
   reasons: string[]; // human-readable why-lines
+  /** Numeric facade: 0 when protein is unavailable. Read the availability. */
   protein: number;
+  /** Explicit availability of `protein`; `unavailable` means the 0 is a
+   *  ranking placeholder and must never be shown as a measurement. */
+  proteinAvailability: NutrientAvailability;
   /**
    * Ingredient-grounded match category. CAN_COOK_NOW = every core
    * ingredient owned (optional/pantry items never block). ONE_OR_FEW_AWAY =
@@ -69,13 +94,16 @@ export function matchRecipes(f: MatchFilters): MatchScore[] {
   const has = new Set(f.hasIds);
   const intents = new Set(f.intents);
   const scores: MatchScore[] = [];
+  // One policy call decides diet, allergens and the review state. Missing
+  // status fails closed rather than becoming "no allergies".
+  const prefs = {
+    diet: f.diet,
+    allergies: f.allergies ?? [],
+    allergyStatus: (f.allergyStatus ?? "needs_review") as AllergyPreferenceStatus,
+  };
 
   for (const r of RECIPES) {
-    // Diet gate. "vegetarian" is strict — egg dishes are non-veg in the
-    // binary product policy (see dietTypeOf), so a veg-only context never
-    // recommends them. "eggetarian" adds egg back (veg + egg, no meat).
-    if (f.diet === "vegetarian" && r.diet !== "veg") continue;
-    if (f.diet === "eggetarian" && r.diet === "nonveg") continue;
+    if (!evaluateRecipe(r, prefs).allowed) continue;
 
     // Time & budget are PERSONALIZATION RANKERS, not hard gates (spec:
     // "lower-cost compatible meals can rank higher among similarly matched
@@ -156,8 +184,13 @@ export function matchRecipes(f: MatchFilters): MatchScore[] {
     if (substitutable.length > 0) score += 4 * substitutable.length; // swap-aware bonus
     // Protein matters — up to +8 pts, and it breaks ties (high-protein
     // users should never see an 11g omelette above a 35g bhurji).
-    const protein = computeNutrition(r, f.servings).protein;
-    score += Math.min(8, (protein / 50) * 8);
+    // Downstream policy: an unavailable protein value earns no protein points
+    // and never outranks a genuinely known figure. It is never treated as a
+    // real measurement of 0 either.
+    const nutrition = computeNutrition(r, f.servings);
+    const proteinAvailable = isNutrientAvailable(nutrition.availability, "protein");
+    const protein = proteinAvailable ? nutrition.protein : 0;
+    score += proteinScoreContribution(nutrition);
 
     // Category: full coverage with no swaps → CAN_COOK_NOW. Full coverage
     // only via the recipe's own validated swaps → ADAPTABLE. Anything still
@@ -189,6 +222,7 @@ export function matchRecipes(f: MatchFilters): MatchScore[] {
       substitutable,
       reasons,
       protein,
+      proteinAvailability: nutrition.availability.protein,
       category,
       coreMatched: coreHave.length,
       coreTotal: core.length,
@@ -212,7 +246,10 @@ export interface Recommendation {
   /** Structured “why this one” lines for the card, e.g. "Uses 5 ingredients you have". */
   why: string[];
   usesCount: number;
+  /** Numeric facade: 0 when protein is unavailable. Read the availability. */
   protein: number;
+  /** Explicit availability of `protein` — never infer it from the number. */
+  proteinAvailability: NutrientAvailability;
   costPerServing: number;
   minutes: number;
   difficulty: "easy" | "medium";
@@ -242,10 +279,29 @@ function findIngredientName(id: string): string {
   return findIngredient(id)?.name ?? id;
 }
 
+/**
+ * Protein facade for consumers that only receive a Recommendation/MatchScore.
+ * The number stays backwards compatible; the availability travels with it so a
+ * fallback 0 can never be mistaken for a measured value.
+ */
+export function proteinFacade(nutrition: NutritionWithAvailability) {
+  return {
+    protein: nutrientForRanking(nutrition, "protein"),
+    proteinAvailability: nutrition.availability.protein,
+  };
+}
+
+/** Protein points for matching: unavailable protein earns none. */
+export function proteinScoreContribution(nutrition: NutritionWithAvailability): number {
+  if (!isNutrientAvailable(nutrition.availability, "protein")) return 0;
+  return Math.min(8, (nutrition.protein / 50) * 8);
+}
+
 /** Build the “Why this one?” checklist for a match. */
 export function whyThis(m: MatchScore, f: MatchFilters): string[] {
   const why: string[] = [];
   const n = computeNutrition(m.recipe, f.servings);
+  const proteinAvailable = isNutrientAvailable(n.availability, "protein");
   const cost = computeCostPerServing(m.recipe, f.servings);
   // Same core definition as matching: non-optional, assumed-pantry excluded.
   const coreCount = m.recipe.ingredients.filter(
@@ -257,8 +313,8 @@ export function whyThis(m: MatchScore, f: MatchFilters): string[] {
       ? `Uses all ${coreCount} ingredients you have`
       : `Uses ${coreCount - m.missingCount} of ${coreCount} ingredients you already have`,
   );
-  if (n.protein >= 30) why.push(`${n.protein}g protein — seriously filling`);
-  else if (n.protein >= 20) why.push(`${n.protein}g protein`);
+  if (proteinAvailable && n.protein >= 30) why.push(`${n.protein}g protein — seriously filling`);
+  else if (proteinAvailable && n.protein >= 20) why.push(`${n.protein}g protein`);
   if (m.recipe.timeMin <= 15) why.push(`${m.recipe.timeMin} minutes, faster than delivery`);
   else why.push(`${m.recipe.timeMin} minutes`);
   if (cost <= 100) why.push(`₹${cost} per serving — under ₹100`);
@@ -305,7 +361,7 @@ export function nearRecipes(f: MatchFilters, limit = 4): Recommendation[] {
           : `You're missing ${m.missing.length} ingredients`,
       why: whyThis(m, f),
       usesCount: coreIds.length - m.missing.length,
-      protein: computeNutrition(m.recipe, f.servings).protein,
+      ...proteinFacade(computeNutrition(m.recipe, f.servings)),
       costPerServing: computeCostPerServing(m.recipe, f.servings),
       minutes: m.recipe.timeMin,
       difficulty: m.recipe.difficulty,
@@ -404,7 +460,7 @@ export function recommend(f: MatchFilters, aiPicks?: { recipeId: string; matchRe
         RECOMMENDATION_LIMIT,
       ),
       usesCount,
-      protein: computeNutrition(m.recipe, f.servings).protein,
+      ...proteinFacade(computeNutrition(m.recipe, f.servings)),
       costPerServing: computeCostPerServing(m.recipe, f.servings),
       minutes: m.recipe.timeMin,
       difficulty: m.recipe.difficulty,

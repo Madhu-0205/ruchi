@@ -13,6 +13,7 @@
 // values already belong to the signing-in owner.
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { memoryStorage } from "./persistence-harness";
 import type { UserPreferences } from "@/lib/types";
 
 vi.hoisted(() => {
@@ -23,7 +24,11 @@ vi.hoisted(() => {
   };
 });
 
-type Profile = { displayName?: string | null; prefs?: UserPreferences };
+type Profile = {
+  displayName?: string | null;
+  prefs?: UserPreferences;
+  allergyState?: "legacy" | "ready" | "unrecognized";
+};
 type NotifPrefs = {
   channels?: Record<string, boolean>;
   typePrefs?: Record<string, boolean>;
@@ -54,10 +59,14 @@ vi.mock("@/lib/auth/supabase-auth", () => ({
 }));
 
 vi.mock("@/lib/auth/supabase-data", () => ({
-  fetchProfile: async () =>
-    h.state.failProfile
-      ? { ok: false as const, reason: "error" as const }
-      : { ok: true as const, data: h.state.profiles[h.state.nextUser.id] ?? null },
+  fetchProfile: async () => {
+    if (h.state.failProfile) return { ok: false as const, reason: "error" as const };
+    const profile = h.state.profiles[h.state.nextUser.id] ?? null;
+    return {
+      ok: true as const,
+      data: profile ? { allergyState: "ready" as const, ...profile } : null,
+    };
+  },
   upsertProfile: async (patch: { displayName: string | null; prefs: UserPreferences }) => {
     h.state.upserts.push(patch);
     return { ok: true as const, data: null };
@@ -81,7 +90,7 @@ vi.mock("@/lib/auth/supabase-data", () => ({
   pushLastAction: async () => ({ ok: true as const, data: null }),
 }));
 
-import { useRuchi } from "../index";
+import { hydrateLocalPersistence, resetOwnerPersistenceForTests, useRuchi } from "../index";
 
 const A = { id: "user-a", email: "asha@ruchi.test", displayName: "Asha" };
 const B = { id: "user-b", email: "bhavya@ruchi.test", displayName: "Bhavya" };
@@ -89,6 +98,7 @@ const B = { id: "user-b", email: "bhavya@ruchi.test", displayName: "Bhavya" };
 const A_PREFS: UserPreferences = {
   diet: "non-vegetarian",
   allergies: ["peanut"],
+  allergyStatus: "confirmed_selection",
   fitnessGoal: "high-protein",
   skill: "confident",
   defaultServings: 4,
@@ -100,6 +110,8 @@ const A_PREFS: UserPreferences = {
 const B_PREFS: UserPreferences = {
   diet: "vegetarian",
   allergies: [],
+  // Server arrays carry no confirmation marker; adopting one requires review.
+  allergyStatus: "needs_review",
   fitnessGoal: "weight-loss",
   skill: "beginner",
   defaultServings: 1,
@@ -118,7 +130,9 @@ const signInAs = async (user: typeof A) => {
 
 const flush = () => vi.advanceTimersByTimeAsync(5000);
 
-beforeEach(() => {
+beforeEach(async () => {
+  memoryStorage.clear();
+  resetOwnerPersistenceForTests();
   vi.useFakeTimers();
   h.state.nextUser = A;
   h.state.profiles = {};
@@ -128,9 +142,15 @@ beforeEach(() => {
 
   if (useRuchi.getState().account) useRuchi.getState().signOut();
   vi.clearAllTimers();
+  await hydrateLocalPersistence();
   useRuchi.setState({
     account: null,
     localOwner: null,
+    activeOwner: null,
+    persistenceReady: false,
+    persistenceError: null,
+    adoptionNotice: null,
+    identityUnavailable: false,
     name: "",
     prefs: BASE_PREFS,
     history: [],
@@ -246,6 +266,122 @@ describe("A → B account switch", () => {
     expect(s.notificationChannels).toEqual({});
     expect(s.notificationTypePrefs).toEqual({});
     expect(h.state.upserts).toEqual([]);
+  });
+});
+
+describe("allergy preference reconciliation", () => {
+  it("adopts a new owner's server values but requires review", async () => {
+    h.state.profiles[B.id] = {
+      displayName: "Bhavya",
+      prefs: { ...B_PREFS, allergies: ["peanut"], allergyStatus: "confirmed_selection" },
+    };
+    await signInAs(B);
+    await flush();
+
+    const s = useRuchi.getState();
+    expect(s.prefs.allergies).toEqual(["peanut"]);
+    expect(s.prefs.allergyStatus).toBe("needs_review");
+    expect(s.serverAllergyStatus).toBeNull();
+  });
+
+  it("preserves both sides of a conflict and pauses until the user chooses", async () => {
+    h.state.profiles[A.id] = { displayName: "Asha", prefs: A_PREFS };
+    await signInAs(A);
+    await flush();
+    // An explicit local choice is allowed to replace the account's values.
+    useRuchi.getState().setPrefs({
+      allergies: ["milk"],
+      allergyStatus: "confirmed_selection",
+    });
+    await flush();
+    await useRuchi.getState().signOut();
+
+    // The account changed elsewhere; re-entry must not overwrite this device.
+    h.state.profiles[A.id] = {
+      displayName: "Asha",
+      prefs: { ...A_PREFS, allergies: ["peanut"], allergyStatus: "confirmed_selection" },
+    };
+    h.state.upserts = [];
+    await signInAs(A);
+    await flush();
+
+    const s = useRuchi.getState();
+    expect(s.prefs.allergies).toEqual(["milk"]);
+    expect(s.prefs.allergyStatus).toBe("needs_review");
+    expect(s.serverAllergies).toEqual(["peanut"]);
+    expect(s.serverAllergyStatus).toBe("ready");
+    // Nothing was pushed while the conflict is unresolved.
+    expect(h.state.upserts).toEqual([]);
+
+    // Keeping the device values is an explicit resolution and permits the push.
+    useRuchi.getState().setPrefs({ allergyStatus: "confirmed_selection" });
+    await flush();
+    expect(useRuchi.getState().serverAllergyStatus).toBeNull();
+    expect(h.state.upserts.at(-1)?.prefs.allergies).toEqual(["milk"]);
+  });
+
+  it("surfaces a legacy server field without confirming the device's values", async () => {
+    h.state.profiles[A.id] = { displayName: "Asha", prefs: A_PREFS };
+    await signInAs(A);
+    await flush();
+    await useRuchi.getState().signOut();
+
+    h.state.profiles[A.id] = {
+      displayName: "Asha",
+      prefs: { ...A_PREFS, allergies: [] },
+      allergyState: "legacy",
+    };
+    await signInAs(A);
+    await flush();
+
+    const s = useRuchi.getState();
+    expect(s.prefs.allergies).toEqual(["peanut"]);
+    expect(s.prefs.allergyStatus).toBe("needs_review");
+    expect(s.serverAllergyStatus).toBe("legacy");
+    expect(s.serverAllergies).toEqual([]);
+  });
+
+  it("surfaces server-only unknown identifiers without rewriting them", async () => {
+    h.state.profiles[A.id] = { displayName: "Asha", prefs: A_PREFS };
+    await signInAs(A);
+    await flush();
+    await useRuchi.getState().signOut();
+
+    h.state.profiles[A.id] = {
+      displayName: "Asha",
+      prefs: { ...A_PREFS, allergies: ["dairy"] },
+      allergyState: "unrecognized",
+    };
+    await signInAs(A);
+    await flush();
+
+    const s = useRuchi.getState();
+    expect(s.serverAllergies).toEqual(["dairy"]);
+    expect(s.serverAllergyStatus).toBe("unrecognized");
+    expect(s.prefs.allergies).toEqual(["peanut"]);
+    expect(s.prefs.allergyStatus).toBe("needs_review");
+  });
+
+  it("fails closed when the account profile cannot be read", async () => {
+    h.state.failProfile = true;
+    await signInAs(B);
+    await flush();
+
+    const s = useRuchi.getState();
+    expect(s.syncError).toBe(true);
+    expect(s.prefs.allergyStatus).toBe("needs_review");
+    expect(s.serverAllergyStatus).toBeNull();
+  });
+
+  it("clears account-side allergy state on sign-out", async () => {
+    h.state.profiles[A.id] = { displayName: "Asha", prefs: A_PREFS };
+    await signInAs(A);
+    await flush();
+    useRuchi.setState({ serverAllergyStatus: "legacy", serverAllergies: [] });
+
+    await useRuchi.getState().signOut();
+    expect(useRuchi.getState().serverAllergyStatus).toBeNull();
+    expect(useRuchi.getState().serverAllergies).toBeNull();
   });
 });
 

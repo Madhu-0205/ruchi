@@ -52,10 +52,13 @@ const STAGES = ["What goes in", "Prepped", "On the heat", "Plated"] as const;
 export function RecipeStory({
   recipe,
   protein,
+  proteinAvailable,
   costPerServing,
 }: {
   recipe: Recipe;
   protein: number;
+  /** Required: availability comes from the `Nutrition` object, never inferred. */
+  proteinAvailable: boolean;
   costPerServing: number;
 }) {
   const reduce = useReducedMotion();
@@ -80,7 +83,7 @@ export function RecipeStory({
     "Everything the dish needs, laid out on the counter.",
     `${recipe.steps.length} steps · ${recipe.timeMin} minutes, start to plate.`,
     firstStep ? firstStep.title : "Into the pan.",
-    `${protein}g protein · ₹${costPerServing} a serving.`,
+    proteinAvailable ? `${protein}g protein · ₹${costPerServing} a serving.` : `Protein unknown · ₹${costPerServing} a serving.`,
   ];
 
   // ── The scene ─────────────────────────────────────────────

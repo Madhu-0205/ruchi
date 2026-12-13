@@ -4,8 +4,14 @@
 // "I have eggs, 3 tomatoes, some paneer and rice" → catalog ids.
 // Powers the text fallback when vision is unavailable, and the
 // free-text "add" field. Deterministic, no AI required.
+//
+// IDENTITY LIVES IN ONE PLACE: this module tokenises free text and decides
+// which spans are ingredient names, but the final canonical decision is
+// delegated to `resolveCanonicalTerm` (src/lib/food/canonical-food.ts). It
+// must never grow a second alias table of its own.
 
-import { INGREDIENTS } from "@/lib/data/ingredients";
+import { INGREDIENTS, findIngredient, normalizeCanonicalTerm } from "@/lib/data/ingredients";
+import { resolveCanonicalTerm } from "@/lib/food/canonical-food";
 import type { Ingredient } from "@/lib/types";
 
 export interface ParsedMention {
@@ -14,43 +20,49 @@ export interface ParsedMention {
   estimatedQty?: string; // "3", "some", "~200 g" when a quantity word adjoined
 }
 
-// Alias matching with overlap masking makes stop-word lists unnecessary:
-// filler words simply never match a catalog alias.
+// One normaliser for the whole application (NFC, lowercase, punctuation as
+// separator, whitespace collapsed). Digits are preserved for quantities.
+const normalize = normalizeCanonicalTerm;
 
-function normalize(s: string): string {
-  // digits preserved: quantities ("4 eggs") are read from the raw text
-  return s.toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
-}
-
-/**
- * Resolve ONE raw ingredient name to its canonical catalog id — the single
- * alias/plural normalizer for the whole app (vision results, manual text,
- * and any future input path all land here). Returns undefined for unknown
- * names; callers decide how to surface them (uncertain rows, etc.).
- */
+/** Resolve ONE raw ingredient name to its canonical catalog id. */
 export function resolveIngredientId(name: string): string | undefined {
   return matchToken(name)?.id;
 }
 
-/** Match a raw token span to a catalog ingredient by name/aliases. */
+function ingredientFor(term: string): Ingredient | undefined {
+  const resolution = resolveCanonicalTerm(term);
+  return resolution.outcome === "resolved"
+    ? findIngredient(resolution.food.ingredientId)
+    : undefined;
+}
+
+/**
+ * English singular forms of a term. This is the ONLY non-exact step allowed,
+ * it is deterministic, and an ambiguous result is never guessed.
+ */
+function pluralVariants(term: string): string[] {
+  const variants: string[] = [];
+  if (term.endsWith("es")) variants.push(term.slice(0, -2));
+  if (term.endsWith("s")) variants.push(term.slice(0, -1));
+  return variants;
+}
+
+/** Match a raw token span through the authoritative canonical resolver. */
 function matchToken(span: string): Ingredient | undefined {
   const s = normalize(span);
   if (!s) return undefined;
-  // exact id/name/alias
-  for (const ing of INGREDIENTS) {
-    if (ing.id === s || ing.name.toLowerCase() === s) return ing;
-  }
-  for (const ing of INGREDIENTS) {
-    if (ing.aliases.some((a) => a.toLowerCase() === s)) return ing;
-  }
-  // singular/plural tolerance ("eggs"→egg, "tomatoes"→tomato, "potatoes"→potato)
-  const sing = s.endsWith("s") ? s.slice(0, -1) : s;
-  const singEs = s.endsWith("es") ? s.slice(0, -2) : s;
-  for (const ing of INGREDIENTS) {
-    const pool = [ing.name, ...ing.aliases].map((x) => x.toLowerCase());
-    if (pool.some((p) => p === sing || p === singEs || p === `${sing}es`)) return ing;
+  const exact = ingredientFor(s);
+  if (exact) return exact;
+  for (const variant of pluralVariants(s)) {
+    const resolved = ingredientFor(variant);
+    if (resolved) return resolved;
   }
   return undefined;
+}
+
+/** Escape a normalised alias for a Unicode-aware literal regex. */
+function escapeLiteral(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
 /**
@@ -76,14 +88,19 @@ export function parseIngredientText(text: string): ParsedMention[] {
     const names = new Set([ing.name, ing.id, ...ing.aliases].map((n) => normalize(n)));
     // simple English plurals so "tomatoes"/"eggs"/"onions" match their alias
     for (const a of [...names]) {
-      if (a.endsWith("s")) continue;
+      if (!a || a.endsWith("s")) continue;
       names.add(`${a}s`);
       if (/(s|x|z|ch|sh)$/.test(a)) names.add(`${a}es`);
       if (/o$/.test(a)) names.add(`${a}es`); // tomatoes, potatoes
     }
     for (const alias of names) {
       if (!alias) continue;
-      const re = new RegExp(`(?<![a-z])${alias.replace(/[^a-z ]/g, "")}(?![a-z])`, "g");
+      // Unicode word boundaries: Telugu (and other scripts) are matched by
+      // letter class, not by an ASCII-only range.
+      const re = new RegExp(
+        `(?<![\\p{L}\\p{N}])${escapeLiteral(alias)}(?![\\p{L}\\p{N}])`,
+        "gu",
+      );
       let m: RegExpExecArray | null;
       while ((m = re.exec(clean)) !== null) {
         cands.push({ ing, alias, start: m.index, end: m.index + alias.length });
@@ -110,8 +127,6 @@ export function parseIngredientText(text: string): ParsedMention[] {
     const before = clean.slice(Math.max(0, c.start - 18), c.start).trim();
     const numMatch =
       before.match(/(\d+)\s+(?:cloves?|pieces?|slices?)\s*$/) ?? before.match(/(\d+)\s*$/);
-    // filler articles allowed between quantity word and ingredient:
-    // "half a lemon", "some of the paneer"
     const vagueMatch = before.match(/\b(some|few|lots|plenty|half)\b(?:\s+(?:of|a|an|the)\s*)*$/);
     let estimatedQty: string | undefined;
     if (numMatch?.[1]) estimatedQty = numMatch[1];

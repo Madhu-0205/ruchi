@@ -212,11 +212,20 @@ export function completionStreakLine(streakDays: number): string | null {
 }
 
 /**
- * Savings render ONLY when the comparison is defensible: both numbers are
- * real, the delivery price exists, and cooking genuinely costs less.
- * Returns null (→ render nothing, never ₹0) otherwise.
+ * Savings render ONLY when the comparison is defensible: the cost covers every
+ * ingredient, the delivery price exists, and cooking genuinely costs less.
+ * Returns null (→ render nothing, never ₹0, never a partial-cost saving).
+ *
+ * `costComplete` is required so no caller can quietly compare a partial cost —
+ * one that excludes ingredients we could not measure — against a full delivery
+ * price and call the difference "saved".
  */
-export function defensibleSavings(cost: number, deliveryCost: number): number | null {
+export function defensibleSavings(
+  cost: number,
+  deliveryCost: number,
+  costComplete: boolean,
+): number | null {
+  if (!costComplete) return null;
   if (!(deliveryCost > 0) || !(cost >= 0)) return null;
   const saved = deliveryCost - cost;
   return saved > 0 ? saved : null;

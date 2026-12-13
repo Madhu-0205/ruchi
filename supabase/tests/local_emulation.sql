@@ -48,3 +48,10 @@ as $$
     then 'authenticated' else 'anon'
   end;
 $$;
+
+-- Supabase grants these to signed-in callers; SECURITY INVOKER functions
+-- that read auth.uid() would otherwise fail with "permission denied for
+-- schema auth" under the emulation.
+grant usage on schema auth to authenticated, anon;
+grant execute on function auth.uid() to authenticated;
+grant execute on function auth.role() to authenticated, anon;

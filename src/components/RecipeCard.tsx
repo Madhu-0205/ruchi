@@ -4,6 +4,11 @@ import { ArrowUpRight, Clock } from "lucide-react";
 import { Card } from "@/components/ui";
 import { FoodVisual } from "@/components/FoodVisual";
 import { canMakeFor } from "@/lib/personality";
+import {
+  partialEstimateNotice,
+  proteinDisplay,
+  type PartialEvidenceSummary,
+} from "@/lib/food/partial-data";
 import type { Recipe } from "@/lib/types";
 
 // ─────────────────────────────────────────────────────────────
@@ -39,11 +44,21 @@ export function RecipeCard({
   why = [],
   notNeeded = [],
   size = "md",
-  layout = "auto",
   deliveryCompareCost,
+  nutritionGap = null,
+  proteinAvailable,
+  caloriesAvailable,
 }: {
   recipe: Recipe;
   protein: number;
+  /**
+   * Required: the caller must pass the nutrient's availability from the
+   * `Nutrition` object. There is no "assume available" default, because a
+   * legacy object's 0 may be a fallback rather than a measurement.
+   */
+  proteinAvailable: boolean;
+  /** Required, same contract as `proteinAvailable`. */
+  caloriesAvailable: boolean;
   /** kcal per serving — shown when provided (recommendation cards). */
   calories?: number;
   costPerServing: number;
@@ -68,62 +83,62 @@ export function RecipeCard({
   /** Delivered-meal comparison cost — only when the catalog has a defensible
    * basis (recipe.deliveryCompare). Adds "You can make this for ~₹X". */
   deliveryCompareCost?: number;
-  /** "vertical" forces the stacked layout even on wide viewports —
-   * needed inside narrow rail/grid containers where the viewport-keyed
-   * row layout would cramp the text column. */
-  layout?: "auto" | "vertical";
+  /**
+   * What could not be measured, with the resolver's own reason. Null when the
+   * estimate is complete. The card names the real missing input instead of
+   * assuming a piece weight.
+   */
+  nutritionGap?: PartialEvidenceSummary | null;
 }) {
   const lg = size === "lg";
-  const vertical = layout === "vertical" || lg;
-  // Row layout keys off lg: (not sm:) — the wide 6xl container only exists
-  // at lg+; below that cards live in the 448px column and must stay vertical.
+  const proteinClaim = proteinDisplay(proteinAvailable, protein, nutritionGap);
+  // The card is always a vertical composition. Shelf and cookbook grids are
+  // 3–4 columns, so a side-by-side image at desktop widths left ~90px for the
+  // title and collapsed the stats. Whatever the container, the food sits above
+  // the copy and the copy gets the full card width.
   return (
     <Card onClick={onClick} className="group flex h-full flex-col overflow-hidden">
-      <div className={
-        vertical
-          ? "flex flex-1 flex-col"
-          : "flex flex-1 flex-col lg:flex-row"
-      }>
+      <div className="flex flex-1 flex-col">
         {/* Visual — food first, always */}
-        <div className={`relative shrink-0 ${vertical ? "" : "lg:w-44"}`}>
+        <div className="relative shrink-0">
           <FoodVisual
             recipe={recipe}
             zoom
+            showLabel
             emojiClassName={lg ? "text-7xl" : "text-5xl lg:text-6xl"}
-            className={`w-full ${
-              vertical
-                ? lg
-                  ? "aspect-[16/9]"
-                  : "aspect-[4/3]"
-                : "aspect-[4/3] lg:h-full lg:aspect-auto lg:min-h-[9rem]"
-            }`}
+            sizes="(max-width: 640px) 100vw, (max-width: 1280px) 45vw, 320px"
+            className="w-full aspect-[4/3]"
           />
-          {/* Intent badges — top-left, glass over the gradient */}
-          {tags.length > 0 && (
-            <div className="absolute left-3 top-3 flex max-w-[75%] flex-wrap gap-1.5">
-              {tags.slice(0, 2).map((t) => (
-                <span
-                  key={t}
-                  className="glass-dark rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-cream"
-                >
-                  {TAG_LABELS[t] ?? t}
-                </span>
-              ))}
-            </div>
-          )}
-          {/* Time — top-right, part of the "how long" glance */}
-          <span className="glass-dark absolute right-3 top-3 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold text-cream">
-            <Clock size={11} aria-hidden />
-            {recipe.timeMin} min
-          </span>
+          {/* Badges and time share one row, so a second intent label can
+              never run underneath the time pill and be clipped. */}
+          <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
+            {tags.length > 0 ? (
+              <div className="flex min-w-0 flex-wrap gap-1.5">
+                {tags.slice(0, 2).map((t) => (
+                  <span
+                    key={t}
+                    className="glass-dark rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-cream"
+                  >
+                    {TAG_LABELS[t] ?? t}
+                  </span>
+                ))}
+              </div>
+            ) : (
+              <span />
+            )}
+            <span className="glass-dark inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold text-cream">
+              <Clock size={11} aria-hidden />
+              {recipe.timeMin} min
+            </span>
+          </div>
         </div>
 
         {/* Body */}
         <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-5">
           <div className="flex items-start justify-between gap-3">
             <h3
-              className={`font-display font-semibold leading-snug tracking-tight text-ink transition-colors duration-200 group-hover:text-flame-deep ${
-                lg ? "text-[21px]" : "text-[17px]"
+              className={`min-w-0 break-words font-display font-semibold leading-snug tracking-tight text-ink transition-colors duration-200 group-hover:text-flame-deep ${
+                lg ? "min-h-[2.5em] text-[21px]" : "min-h-[2.6em] text-[17px]"
               }`}
             >
               {recipe.name}
@@ -135,6 +150,12 @@ export function RecipeCard({
             />
           </div>
 
+          {recipe.teluguName && (
+            <p className="mt-0.5 font-display text-[13px] italic leading-snug text-muted">
+              {recipe.teluguName}
+            </p>
+          )}
+
           {reason && <p className="mt-1 line-clamp-1 text-[13px] text-muted">{reason}</p>}
 
           {/* Cost as value — shown only when a defensible comparison exists. */}
@@ -144,14 +165,35 @@ export function RecipeCard({
 
           {/* Decision stats — the three numbers that close the deal */}
           <div className="mt-3.5 grid grid-cols-3 divide-x divide-line rounded-2xl bg-cream/70 py-2.5">
-            <Stat value={`${protein}g`} label="Protein" tone="text-sage" />
+            {/* A partial estimate is shown as approximate ("~14"), the same
+                vocabulary the featured hero uses, so an undercount never
+                reads as a measured total. */}
+            {proteinClaim.available ? (
+              <Stat value={proteinClaim.value} label={proteinClaim.label} tone="text-sage" />
+            ) : (
+              <div className="flex flex-col items-center justify-center px-1">
+                <span className="text-center text-[11px] font-semibold leading-tight text-muted">
+                  {proteinClaim.label}
+                </span>
+              </div>
+            )}
             {calories !== undefined ? (
-              <Stat value={`${calories}`} label="Kcal" />
+              <Stat
+                value={caloriesAvailable ? `${nutritionGap ? "~" : ""}${calories}` : "—"}
+                label="Kcal"
+              />
             ) : (
               <Stat value={recipe.difficulty === "easy" ? "Easy" : "Medium"} label="Level" />
             )}
-            <Stat value={`₹${costPerServing}`} label="Est." />
+            <Stat value={costPerServing > 0 ? `₹${costPerServing}` : "—"} label="Est." />
           </div>
+
+          {nutritionGap && (
+            <p className="mt-2 text-[11px] font-medium leading-relaxed text-muted">
+              Protein and kcal cover only the measured ingredients.{" "}
+              {partialEstimateNotice(nutritionGap, { maxNames: 2 })}
+            </p>
+          )}
 
           {canCookNow && coreMatched !== undefined && coreTotal !== undefined && (
             <p className="mt-2.5 inline-flex items-center gap-1.5 self-start text-[12px] font-semibold text-sage">
@@ -201,7 +243,7 @@ export function RecipeCard({
                 }}
                 onKeyDown={(e) => e.stopPropagation()}
                 aria-label={`Cook ${recipe.name} now`}
-                className="mt-3.5 w-full rounded-2xl bg-flame px-4 py-3 text-[14px] font-bold text-white shadow-cta transition-all duration-200 hover:bg-flame-deep active:scale-[0.99]"
+                className="mt-3.5 w-full rounded-2xl bg-flame-cta px-4 py-3 text-[14px] font-bold text-white shadow-cta transition-all duration-200 hover:bg-flame-deep active:scale-[0.99]"
               >
                 Cook this <span aria-hidden>→</span>
               </button>
@@ -217,7 +259,7 @@ export function RecipeCard({
 function Stat({ value, label, tone = "text-ink" }: { value: string; label: string; tone?: string }) {
   return (
     <div className="flex flex-col items-center px-1">
-      <span className={`text-[15px] font-bold leading-none tracking-tight ${tone}`}>{value}</span>
+      <span className={`tabular-nums text-[15px] font-bold leading-none tracking-tight ${tone}`}>{value}</span>
       <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-muted">
         {label}
       </span>

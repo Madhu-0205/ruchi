@@ -18,12 +18,21 @@
 
 import { getSupabase } from "./supabase";
 import { currentSessionAccessToken } from "./supabase-auth";
+import { isClerkEnabled } from "./clerk-config";
 
 export type AccountDeletionResult =
   | { ok: true }
-  | { ok: false; reason: "unconfigured" | "network" | "failed" };
+  | { ok: false; reason: "unconfigured" | "unavailable" | "network" | "failed" };
 
 export async function deleteOwnAccount(): Promise<AccountDeletionResult> {
+  // Phase 3.1: with Clerk owning identity there is no Supabase session to
+  // authorize the destructive call, and the Clerk-side deletion belongs to
+  // Phase 3.2. Report that honestly instead of attempting a request that can
+  // only 401 (and never report success for a deletion that did not happen).
+  if (isClerkEnabled()) {
+    return { ok: false, reason: "unavailable" };
+  }
+
   const supabase = getSupabase();
   if (!supabase) {
     return { ok: false, reason: "unconfigured" };

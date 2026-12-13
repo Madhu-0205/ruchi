@@ -11,6 +11,7 @@
 //    (user-scoped, never from localStorage).
 
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { memoryStorage } from "./persistence-harness";
 import type { MealHistoryEntry } from "@/lib/types";
 
 // Persist middleware needs localStorage; the node env has none.
@@ -66,7 +67,11 @@ vi.mock("@/lib/auth/supabase-data", () => ({
   markNotificationEngaged: async () => ({ ok: true as const, data: null }),
 }));
 
-import { setSessionTokenForTests, useRuchi } from "../index";
+import {
+  resetOwnerPersistenceForTests,
+  setSessionTokenForTests,
+  useRuchi,
+} from "../index";
 
 const meal = {
   recipeId: "paneer-egg-bhurji",
@@ -82,7 +87,9 @@ const signIn = async () => {
   await useRuchi.getState().signIn("a@b.c", "pw");
 };
 
-beforeEach(() => {
+beforeEach(async () => {
+  memoryStorage.clear();
+  resetOwnerPersistenceForTests();
   setSessionTokenForTests(null);
   h.state.signInResult = { status: "signed-in", user: { id: "u1", email: "a@b.c", displayName: "A" } };
   h.state.remoteMeals = [];

@@ -10,6 +10,7 @@ export const RECIPES_F: Recipe[] = [
   {
     id: "rava-idli",
     name: "Rava Idli",
+    teluguName: "రవ్వ ఇడ్లీ",
     description: "No-ferment semolina idlis. Instant gratification.",
     cuisine: "South Indian",
     diet: "veg",
@@ -38,9 +39,18 @@ export const RECIPES_F: Recipe[] = [
         helpIds: ["why-roast-rava"],
       },
       {
+        id: "temper",
+        title: "Temper the ghee",
+        text: "Heat 1 tbsp ghee in a small pan on medium. Add ½ tsp mustard seeds; when they pop, add the 6 curry leaves and turn off the heat.",
+        heat: "medium",
+        durationMin: 1,
+        lookFor: "Popped mustard seeds and glossy, dark green curry leaves.",
+        helpIds: ["tempering-tadka"],
+      },
+      {
         id: "s2",
         title: "Batter",
-        text: "Cool 2 minutes, mix in 150 g curd, ½ tsp salt, grated carrot and just enough water (about ½ cup) for a thick idli batter. Rest 10 minutes.",
+        text: "Cool 2 minutes, mix in 150 g curd, ½ tsp salt, grated carrot, the tempered ghee with its seeds and leaves, and just enough water (about ½ cup) for a thick idli batter. Rest 10 minutes.",
         durationMin: 12,
         lookFor: "Thick batter that drops, not pours.",
         helpIds: ["no-lumps"],
@@ -55,7 +65,7 @@ export const RECIPES_F: Recipe[] = [
         helpIds: ["is-it-cooked"],
       },
     ],
-    nutritionPerServing: { calories: 354, protein: 10, carbs: 52, fat: 11, fiber: 3.8 },
+    nutritionPerServing: { calories: 351, protein: 10, carbs: 52, fat: 11, fiber: 3.6 },
     tags: ["healthy", "quick", "budget"],
     proteinSource: "dairy",
     equipment: ["stove", "pot"],
@@ -77,6 +87,7 @@ export const RECIPES_F: Recipe[] = [
   {
     id: "gobi-paratha",
     name: "Gobi Paratha",
+    teluguName: "గోబీ పరాఠా",
     description: "Cauliflower-stuffed flatbread. Winter breakfast royalty.",
     cuisine: "Indian",
     diet: "veg",
@@ -142,6 +153,7 @@ export const RECIPES_F: Recipe[] = [
   {
     id: "oat-omelette",
     name: "Oat Omelette",
+    teluguName: "ఓట్స్ ఆమ్లెట్",
     description: "Eggs bulking on oats. The gym breakfast that isn't sad.",
     cuisine: "Continental",
     diet: "egg",
@@ -207,6 +219,7 @@ export const RECIPES_F: Recipe[] = [
   {
     id: "bread-upma",
     name: "Bread Upma",
+    teluguName: "బ్రెడ్ ఉప్మా",
     description: "Stale bread's redemption arc. Spiced, crunchy-edged, 15 minutes.",
     cuisine: "Indian",
     diet: "veg",
@@ -255,7 +268,7 @@ export const RECIPES_F: Recipe[] = [
         helpIds: ["toss-vs-stir"],
       },
     ],
-    nutritionPerServing: { calories: 215, protein: 4, carbs: 16, fat: 16, fiber: 4.1 },
+    nutritionPerServing: { calories: 498, protein: 13, carbs: 69, fat: 19, fiber: 6.8 },
     tags: ["quick", "budget"],
     proteinSource: "dairy",
     equipment: ["stove", "kadai"],
@@ -274,6 +287,7 @@ export const RECIPES_F: Recipe[] = [
   {
     id: "paneer-butter-masala",
     name: "Paneer Butter Masala (Quick)",
+    teluguName: "పన్నీర్ బటర్ మసాలా",
     description: "The order-in classic, home version, 25 minutes.",
     cuisine: "Indian",
     diet: "veg",
@@ -349,6 +363,7 @@ export const RECIPES_F: Recipe[] = [
   {
     id: "paneer-tikka-pan",
     name: "Paneer Tikka (Pan)",
+    teluguName: "తవా పనీర్ టిక్కా",
     description: "Curd-marinated paneer, charred in a pan. No tandoor, no problem.",
     cuisine: "Indian",
     diet: "veg",
@@ -417,6 +432,7 @@ export const RECIPES_F: Recipe[] = [
   {
     id: "aloo-gobi",
     name: "Aloo Gobi",
+    teluguName: "ఆలూ గోబీ",
     description: "Potato and cauliflower, dry-tossed in spice. Zero water added.",
     cuisine: "Indian",
     diet: "veg",
@@ -487,6 +503,7 @@ export const RECIPES_F: Recipe[] = [
   {
     id: "bhindi-masala",
     name: "Bhindi Masala",
+    teluguName: "బెండకాయ మసాలా",
     description: "Crisp okra, no sliminess, done right.",
     cuisine: "Indian",
     diet: "veg",
@@ -553,6 +570,7 @@ export const RECIPES_F: Recipe[] = [
   {
     id: "cabbage-poriyal",
     name: "Cabbage Poriyal",
+    teluguName: "క్యాబేజీ పోరియల్",
     description: "South Indian dry stir-fry with coconut. Quietly excellent.",
     cuisine: "South Indian",
     diet: "veg",
@@ -599,7 +617,7 @@ export const RECIPES_F: Recipe[] = [
         lookFor: "White coconut flecks throughout.",
       },
     ],
-    nutritionPerServing: { calories: 246, protein: 4, carbs: 15, fat: 20, fiber: 7 },
+    nutritionPerServing: { calories: 243, protein: 4, carbs: 15, fat: 20, fiber: 6.8 },
     tags: ["healthy", "quick", "budget"],
     proteinSource: "legume",
     equipment: ["stove", "kadai"],
@@ -621,6 +639,7 @@ export const RECIPES_F: Recipe[] = [
   {
     id: "dal-palak",
     name: "Dal Palak",
+    teluguName: "పప్పు పాలకూర",
     description: "Spinach folded into dal. Iron meets protein, 30 minutes.",
     cuisine: "Indian",
     diet: "veg",
@@ -631,6 +650,7 @@ export const RECIPES_F: Recipe[] = [
     servings: 2,
     ingredients: [
       { ingredientId: "toor-dal", qty: 100, unit: "g", scalable: true },
+      { ingredientId: "water", qty: 480, unit: "ml", scalable: true },
       { ingredientId: "spinach", qty: 150, unit: "g", scalable: true },
       { ingredientId: "onion", qty: 0.5, unit: "count", scalable: true, optional: true },
       { ingredientId: "garlic", qty: 3, unit: "clove", scalable: true },
@@ -653,7 +673,7 @@ export const RECIPES_F: Recipe[] = [
       {
         id: "s2",
         title: "Garlic-gold spinach",
-        text: "Heat 1 tbsp ghee, fry 3 sliced garlic cloves until pale gold, add ½ chopped onion (if using) and 150 g chopped spinach. Wilt 2 minutes on medium.",
+        text: "Heat 1 tbsp ghee, fry ½ tsp cumin and 3 sliced garlic cloves until pale gold, add ½ chopped onion (if using) and 150 g chopped spinach. Wilt 2 minutes on medium.",
         heat: "medium",
         durationMin: 5,
         lookFor: "Spinach collapsed and dark green, garlic gold.",
@@ -702,6 +722,7 @@ export const RECIPES_F: Recipe[] = [
     servings: 2,
     ingredients: [
       { ingredientId: "toor-dal", qty: 100, unit: "g", scalable: true },
+      { ingredientId: "water", qty: 480, unit: "ml", scalable: true },
       { ingredientId: "tomato", qty: 3, unit: "count", scalable: true },
       { ingredientId: "onion", qty: 0.5, unit: "count", scalable: true, optional: true },
       { ingredientId: "tamarind", qty: 1, unit: "tsp", scalable: false },
@@ -741,7 +762,7 @@ export const RECIPES_F: Recipe[] = [
         helpIds: ["tempering-tadka"],
       },
     ],
-    nutritionPerServing: { calories: 296, protein: 13, carbs: 43, fat: 9, fiber: 10.4 },
+    nutritionPerServing: { calories: 293, protein: 13, carbs: 42, fat: 9, fiber: 10.3 },
     tags: ["budget", "comfort"],
     proteinSource: "legume",
     equipment: ["stove", "pressure_cooker", "pot"],
@@ -774,6 +795,7 @@ export const RECIPES_F: Recipe[] = [
     servings: 2,
     ingredients: [
       { ingredientId: "tomato", qty: 3, unit: "count", scalable: true },
+      { ingredientId: "water", qty: 600, unit: "ml", scalable: true },
       { ingredientId: "tamarind", qty: 2, unit: "tbsp", scalable: true },
       { ingredientId: "toor-dal", qty: 30, unit: "g", scalable: true },
       { ingredientId: "black-pepper", qty: 0.5, unit: "tsp", scalable: false },
@@ -796,7 +818,7 @@ export const RECIPES_F: Recipe[] = [
       {
         id: "s2",
         title: "Spice and dal water",
-        text: "Crush ½ tsp pepper with ½ tsp cumin coarsely. Add to the pot with 30 g cooked dal (or its water) and 3 crushed garlic cloves. Simmer 5 minutes — never a hard boil, or it turns flat.",
+        text: "Crush ½ tsp pepper with ½ tsp cumin coarsely. Add to the pot with the 30 g cooked toor dal (or its cooking water) and 3 crushed garlic cloves. Simmer 5 minutes — never a hard boil, or it turns flat.",
         heat: "low",
         durationMin: 6,
         lookFor: "Froth starting to form at the edges — the rasam 'rising' moment.",
@@ -811,7 +833,7 @@ export const RECIPES_F: Recipe[] = [
         helpIds: ["tempering-tadka"],
       },
     ],
-    nutritionPerServing: { calories: 140, protein: 6, carbs: 29, fat: 1, fiber: 5.6 },
+    nutritionPerServing: { calories: 136, protein: 6, carbs: 28, fat: 1, fiber: 5.3 },
     tags: ["healthy", "quick", "budget"],
     proteinSource: "legume",
     equipment: ["stove", "pot"],
@@ -837,6 +859,7 @@ export const RECIPES_F: Recipe[] = [
   {
     id: "pav-bhaji",
     name: "Pav Bhaji (Bread Bhaji)",
+    teluguName: "పావ్ భాజీ",
     description: "The street legend, made with regular bread when pav's not around.",
     cuisine: "Indian",
     diet: "veg",
@@ -885,7 +908,7 @@ export const RECIPES_F: Recipe[] = [
         lookFor: "Bread gold and butter-soaked at the edges.",
       },
     ],
-    nutritionPerServing: { calories: 456, protein: 11, carbs: 65, fat: 20, fiber: 13.2 },
+    nutritionPerServing: { calories: 671, protein: 18, carbs: 105, fat: 22, fiber: 15.4 },
     tags: ["comfort"],
     proteinSource: "dairy",
     equipment: ["stove", "kadai"],
@@ -907,6 +930,7 @@ export const RECIPES_F: Recipe[] = [
   {
     id: "peanut-chaat",
     name: "Peanut Chaat",
+    teluguName: "వేరుశనగ చాట్",
     description: "Boiled peanuts, onion, lemon, chaat masala. 10-minute protein snack.",
     cuisine: "Indian",
     diet: "veg",
@@ -969,6 +993,7 @@ export const RECIPES_F: Recipe[] = [
   {
     id: "gobi-65",
     name: "Gobi 65 (Pan)",
+    teluguName: "గోబీ 65",
     description: "Batter-fried cauliflower with curry leaves. The veg starter that wins.",
     cuisine: "Indo-Chinese",
     diet: "veg",
@@ -1001,7 +1026,7 @@ export const RECIPES_F: Recipe[] = [
       {
         id: "s2",
         title: "Shallow-fry",
-        text: "Dip 300 g blanched florets in batter. Shallow-fry in ~100 ml oil on medium-high, turning, until deep gold and crisp — about 4 minutes per batch. Drain.",
+        text: "Dip the 300 g blanched cauliflower florets in batter. Shallow-fry in ~100 ml oil on medium-high, turning, until deep gold and crisp — about 4 minutes per batch. Drain.",
         heat: "medium-high",
         durationMin: 12,
         lookFor: "Deep golden, audibly crisp crust.",
@@ -1011,14 +1036,14 @@ export const RECIPES_F: Recipe[] = [
       {
         id: "s3",
         title: "Curry-leaf finish",
-        text: "Drain most oil. Crisp 10 curry leaves 20 seconds, toss the florets back with 1 tbsp soy sauce and ½ lemon's juice.",
+        text: "Drain most oil. Crisp 10 curry leaves 20 seconds, toss the cauliflower florets back with 1 tbsp soy sauce and ½ lemon's juice.",
         heat: "high",
         durationMin: 3,
         lookFor: "Glossy florets, crackled curry leaves on top.",
         helpIds: ["toss-vs-stir"],
       },
     ],
-    nutritionPerServing: { calories: 673, protein: 8, carbs: 49, fat: 51, fiber: 4.7 },
+    nutritionPerServing: { calories: 668, protein: 7, carbs: 48, fat: 51, fiber: 4.4 },
     tags: ["budget", "comfort", "spicy"],
     proteinSource: "soy",
     equipment: ["stove", "kadai"],
@@ -1040,6 +1065,7 @@ export const RECIPES_F: Recipe[] = [
   {
     id: "chicken-65-pan",
     name: "Chicken 65 (Pan)",
+    teluguName: "చికెన్ 65",
     description: "Madras-style fiery fried chicken, home-pan edition.",
     cuisine: "South Indian",
     diet: "nonveg",
@@ -1088,7 +1114,7 @@ export const RECIPES_F: Recipe[] = [
         lookFor: "Crackled leaves clinging to glossy chicken.",
       },
     ],
-    nutritionPerServing: { calories: 833, protein: 50, carbs: 29, fat: 57, fiber: 2.2 },
+    nutritionPerServing: { calories: 827, protein: 50, carbs: 27, fat: 57, fiber: 1.9 },
     tags: ["high-protein", "spicy"],
     proteinSource: "chicken",
     equipment: ["stove", "kadai"],
@@ -1110,6 +1136,7 @@ export const RECIPES_F: Recipe[] = [
   {
     id: "pepper-chicken-soup",
     name: "Pepper Chicken Soup",
+    teluguName: "మిరియాల చికెన్ సూప్",
     description: "Clear, peppery, restorative. The 25-minute hug in a bowl.",
     cuisine: "South Indian",
     diet: "nonveg",
@@ -1120,6 +1147,7 @@ export const RECIPES_F: Recipe[] = [
     servings: 2,
     ingredients: [
       { ingredientId: "chicken-breast", qty: 150, unit: "g", scalable: true },
+      { ingredientId: "water", qty: 720, unit: "ml", scalable: true },
       { ingredientId: "black-pepper", qty: 1, unit: "tsp", scalable: false },
       { ingredientId: "garlic", qty: 4, unit: "clove", scalable: true },
       { ingredientId: "ginger", qty: 1, unit: "tsp", scalable: false },
@@ -1176,6 +1204,7 @@ export const RECIPES_F: Recipe[] = [
   {
     id: "soya-fry",
     name: "Soya Chunks Fry",
+    teluguName: "సోయా వేపుడు",
     description: "Dry, spiced, chewy protein. The cheapest muscle food there is.",
     cuisine: "Indian",
     diet: "veg",
@@ -1246,6 +1275,7 @@ export const RECIPES_F: Recipe[] = [
   {
     id: "quick-chicken-biryani",
     name: "Quick Chicken Biryani",
+    teluguName: "చికెన్ బిర్యానీ",
     description: "Pressure-cooker biryani. Sunday project compressed to 45 minutes.",
     cuisine: "Indian",
     diet: "nonveg",
@@ -1319,6 +1349,7 @@ export const RECIPES_F: Recipe[] = [
   {
     id: "veg-biryani-pot",
     name: "Vegetable Biryani (One Pot)",
+    teluguName: "కూరగాయల బిర్యానీ",
     description: "Garden vegetables, saffron-less but soulful, one pot.",
     cuisine: "Indian",
     diet: "veg",
@@ -1392,6 +1423,7 @@ export const RECIPES_F: Recipe[] = [
   {
     id: "egg-dosa",
     name: "Egg Dosa",
+    teluguName: "గుడ్డు దోస",
     description: "An egg cracked straight onto a cooking dosa. Street genius.",
     cuisine: "South Indian",
     diet: "egg",
@@ -1458,6 +1490,7 @@ export const RECIPES_F: Recipe[] = [
   {
     id: "curd-oats-bowl",
     name: "Curd Oats Bowl",
+    teluguName: "పెరుగు ఓట్స్ బౌల్",
     description: "No-cook breakfast bowl. Filling, cooling, zero pans.",
     cuisine: "Continental",
     diet: "veg",
@@ -1523,6 +1556,7 @@ export const RECIPES_F: Recipe[] = [
   {
     id: "egg-fried-noodles",
     name: "Egg Fried Noodles",
+    teluguName: "గుడ్డు నూడుల్స్",
     description: "Indo-Chinese noodles, one wok, full street flavour.",
     cuisine: "Indo-Chinese",
     diet: "egg",
@@ -1569,7 +1603,7 @@ export const RECIPES_F: Recipe[] = [
         helpIds: ["toss-vs-stir"],
       },
     ],
-    nutritionPerServing: { calories: 686, protein: 18, carbs: 68, fat: 38, fiber: 2.1 },
+    nutritionPerServing: { calories: 691, protein: 18, carbs: 69, fat: 38, fiber: 2.4 },
     tags: ["quick"],
     proteinSource: "egg",
     equipment: ["stove", "kadai"],
@@ -1591,6 +1625,7 @@ export const RECIPES_F: Recipe[] = [
   {
     id: "aloo-sandwich",
     name: "Bombay Aloo Sandwich",
+    teluguName: "బంగాళదుంప శాండ్‌విచ్",
     description: "Spiced potato masala, buttered bread, toasted crisp. Street tiffin.",
     cuisine: "Indian",
     diet: "veg",
@@ -1621,7 +1656,7 @@ export const RECIPES_F: Recipe[] = [
       {
         id: "s2",
         title: "Build",
-        text: "Butter all slices. Spread chutney (if using), pile the potato mash thick, close the sandwiches.",
+        text: "Butter all 6 bread slices. Spread the green chutney (if using), pile the potato mash thick, close the sandwiches.",
         durationMin: 4,
         lookFor: "Generous filling reaching the edges.",
       },
@@ -1634,7 +1669,7 @@ export const RECIPES_F: Recipe[] = [
         lookFor: "Deep gold crust, warm spiced middle.",
       },
     ],
-    nutritionPerServing: { calories: 244, protein: 4, carbs: 29, fat: 13, fiber: 3.7 },
+    nutritionPerServing: { calories: 458, protein: 11, carbs: 69, fat: 16, fiber: 5.9 },
     tags: ["quick", "budget"],
     proteinSource: "dairy",
     equipment: ["stove", "pan"],

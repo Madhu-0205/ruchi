@@ -114,14 +114,62 @@ export type BudgetPerMeal = 50 | 100 | 150 | 200;
 
 export type TimeRange = 10 | 15 | 30 | 45;
 
-export type People = 1 | 2 | 3 | 4;
+export type People = 1 | 2 | 3 | 4 | 6;
+
+export type NutritionConfidence = "verified" | "calculated" | "estimated";
+
+/**
+ * Availability of ONE nutrient's numeric value. This is deliberately separate
+ * from the number itself: a genuine `0` and a missing value both read as `0`
+ * in the numeric field, so the number must never be used as the signal.
+ *
+ * - `known`       — numeric value backed by verified provenance
+ * - `estimated`   — numeric value derived from estimate-grade data (0 allowed)
+ * - `unavailable` — no usable data; render `—`, never `0`
+ */
+export type NutrientAvailability = "known" | "estimated" | "unavailable";
+
+/** Per-nutrient availability. Independent per field, never a single flag. */
+export interface NutritionAvailability {
+  calories: NutrientAvailability;
+  protein: NutrientAvailability;
+  carbs: NutrientAvailability;
+  fat: NutrientAvailability;
+  fiber: NutrientAvailability;
+}
 
 export interface Nutrition {
-  calories: number; // kcal, per serving
-  protein: number; // g, per serving
+  calories: number; // kcal, per serving — read `availability` first
+  protein: number; // g, per serving — read `availability` first
   carbs: number; // g
   fat: number; // g
-  fiber?: number; // g, only when reliable
+  fiber?: number; // g, omitted when no line carries a fibre datum
+  /** False when at least one ingredient could not be resolved to grams. */
+  complete?: boolean;
+  /** Ingredient ids whose quantity could not be converted safely. */
+  unresolved?: string[];
+  confidence?: NutritionConfidence;
+  /**
+   * Per-nutrient availability. Optional for backwards compatibility with
+   * persisted snapshots and declared recipe values; when absent, callers must
+   * fall back to `complete`/`confidence` and must not assume a real zero.
+   */
+  availability?: NutritionAvailability;
+}
+
+/**
+ * Nutrition whose per-nutrient availability is explicit. Everything the
+ * nutrition engine produces has this shape; a plain `Nutrition` may come from
+ * legacy data and must pass through `normalizeNutrition()` before display.
+ */
+export type NutritionWithAvailability = Nutrition & {
+  availability: NutritionAvailability;
+};
+
+export interface PieceMass {
+  grams: number;
+  source: string;
+  confidence: "verified" | "estimated";
 }
 
 export interface Ingredient {
@@ -131,7 +179,22 @@ export interface Ingredient {
   category: IngredientCategory;
   // Reference nutrition per 100 g/ml (count items normalized by avg piece weight)
   nutritionPer100: { kcal: number; protein: number; carbs: number; fat: number; fiber?: number };
-  avgPieceG?: number; // for count-based items
+  /** Legacy average piece weight. Prefer `pieceMass` when provenance exists. */
+  avgPieceG?: number;
+  /** Verified/estimated mass of one countable item, with provenance. */
+  pieceMass?: PieceMass;
+  /**
+   * Ingredient-specific density, needed to turn a volume (ml/tsp/tbsp) into a
+   * mass. Absent means volume→mass is unresolved — there is no universal
+   * "1 tsp = 5 g". Only present when the figure has a source.
+   */
+  density?: { gramsPerMl: number; source: string; confidence: "verified" | "estimated" };
+  /**
+   * Present only when this food's composition is not established. Consumers
+   * must treat its nutrition and cost as unresolved — the numeric fields are
+   * placeholders and must never be shown as values.
+   */
+  dataStatus?: "unavailable";
   costPer100: number; // ₹ per 100g/ml, Indian metro pricing
   tags: ("high-protein" | "expires-fast" | "pantry-stable")[];
 }
@@ -169,11 +232,24 @@ export interface Recipe {
   diet: DietTag;
   category: RecipeCategory; // meal slot (breakfast/lunch/dinner/snack/drink)
   heroEmoji: string; // no external images in MVP
-  timeMin: number; // total, includes prep
+  timeMin: number; // total, includes prep, cooking and resting time
+  /** Estimated preparation time before heat is applied. */
+  prepMin?: number;
+  /** Estimated time on the heat. */
+  cookMin?: number;
+  /** Resting, marinating or standing time that is not active cooking. */
+  restMin?: number;
+  /** How the recipe was validated. Most catalog entries are estimates. */
+  testStatus?: "estimated" | "tested";
   difficulty: "easy" | "medium";
   servings: number; // baseline the ingredient quantities are written for (always 2)
   ingredients: RecipeIngredient[];
   steps: RecipeStep[];
+  /**
+   * Declared catalog metadata, NOT a measurement and NOT availability-bearing.
+   * Never display it directly; use `computeNutrition()` (or normalise it through
+   * `normalizeNutrition()` with `origin: "declared"`) for any user-facing value.
+   */
   nutritionPerServing: Nutrition;
   tags: Intent[]; // which intents this recipe satisfies
   proteinSource?: ProteinSource;
@@ -187,6 +263,21 @@ export interface Recipe {
    * pack + tastemaker IS the dish). Deterministic: pure ranking bonus.
    */
   confidenceHints?: string[];
+  /** Source video URL for adapted recipes. */
+  sourceUrl?: string;
+  videoUrl?: string;
+  sourceVideoUrl?: string;
+  /** Original creator credit for adapted recipes. */
+  sourceCreator?: string;
+  creatorCredit?: string;
+  creator?: string;
+  /** RUCHI adaptation note for the two-serving version. */
+  adaptationNote?: string;
+  adaptation?: string;
+  /** Collection id, e.g. "livezy-one-pan" (internal id, stable). */
+  collectionId?: string;
+  /** Chapter label within a collection. */
+  chapter?: string;
 }
 
 export interface SubstitutionRule {
@@ -197,9 +288,25 @@ export interface SubstitutionRule {
   unit?: Unit;
 }
 
+/**
+ * Explicit local state for allergy preferences. Persisted users without a
+ * marker are `needs_review`; an empty array alone never implies confirmed.
+ */
+export type AllergyPreferenceStatus =
+  | "needs_review"
+  | "confirmed_none"
+  | "confirmed_selection"
+  | "unrecognized";
+
 export interface UserPreferences {
   diet: DietPreference;
   allergies: string[];
+  /**
+   * Required: every producer must state whether the user confirmed their
+   * allergies. An absent marker used to mean "confirmed", which let an
+   * unreviewed preference set pass the safety policy.
+   */
+  allergyStatus: AllergyPreferenceStatus;
   fitnessGoal: FitnessGoal;
   skill: SkillLevel;
   defaultServings: People;
@@ -277,6 +384,8 @@ export interface AnalyticsEvent {
   ts: number;
 }
 
+
+
 // ── Session/history ─────────────────────────────────────────
 export interface MealHistoryEntry {
   id: string;
@@ -288,11 +397,62 @@ export interface MealHistoryEntry {
   calories: number;
   cost: number;
   deliveryCompareCost: number;
+  /**
+   * Whether the stored protein/kcal totals covered every ingredient. Absent on
+   * rows written before this marker existed — unknown, never "complete".
+   */
+  nutritionComplete?: boolean;
+  /**
+   * Whether the stored cost covered every ingredient. Absent means unknown: a
+   * saving derived from such a row must not be presented as complete.
+   */
+  costComplete?: boolean;
 }
-
 export interface WeeklyProgress {
   meals: number;
   saved: number;
   protein: number;
   streak: number;
+}
+
+// ── Canonical food identity (Phase 1B.1) ─────────────────────
+export interface CanonicalFood {
+  /** Existing ingredient id this canonical food wraps. */
+  ingredientId: string;
+  /** Display name for the canonical food, English. */
+  displayName: string;
+  /** Primary search name, normalized for alias matching. */
+  normalizedName: string;
+  category: IngredientCategory;
+  /** Status for future catalog maintenance; active during Phase 1B.1. */
+  status: CanonicalFoodStatus;
+  /** Supported alternative names. May be empty for a canonical-only food. */
+  aliases: Alias[];
+}
+
+export type CanonicalFoodStatus = "active";
+export interface Alias {
+  /** Alias text, stored verbatim. */
+  text: string;
+  /** Normalized alias text used for matching. */
+  normalized: string;
+  /** Whether this alias is a Telugu regional name. */
+  telugu?: true;
+  /** Optional language/script metadata for future localization concerns. */
+  language?: string;
+  /** Optional region metadata. Absent means not regionally scoped. */
+  region?: string;
+}
+
+/** Canonical resolution outcome. */
+export type CanonicalResolution =
+  | { outcome: "resolved"; food: CanonicalFood; matchedAlias?: string }
+  | { outcome: "ambiguous"; candidates: CanonicalFood[]; matchedAlias?: string }
+  | { outcome: "not_found" }
+  | { outcome: "invalid_input" };
+
+/** Alias registration used by identity-map builders. */
+export interface AliasRegistration {
+  ingredientId: string;
+  alias: string;
 }

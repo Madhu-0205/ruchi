@@ -34,6 +34,7 @@ import {
   generateOpportunities,
   type ServerSignals,
 } from "@/lib/notifications/opportunities";
+import { inspectAllergySelection } from "@/lib/food/allergens";
 import {
   evaluateOpportunity,
   pickWinner,
@@ -59,6 +60,25 @@ export function istDayStartIso(now: number): string {
 }
 
 /** The cron's own clock decides the meal window — never a guessed habit. */
+export type PreferenceFailureReason =
+  | "missing_profile"
+  | "db_error"
+  | "network_error"
+  | "malformed";
+
+/**
+ * Explicit result of a preference read. "unavailable" is NOT an empty
+ * preference set: personalized notifications must be suppressed rather than
+ * evaluated against a guess.
+ */
+export type PreferenceRead<T> =
+  | { status: "ok"; value: T }
+  /** Profile exists but the field predates this preference; needs review. */
+  | { status: "legacy" }
+  /** Server has an allergy array but no explicit confirmation marker. */
+  | { status: "needs_review" }
+  | { status: "unavailable"; reason: PreferenceFailureReason };
+
 export function mealWindowLabelOf(now: number): ServerSignals["mealWindowLabel"] {
   const h = istHourOf(now);
   if (h >= 6 && h < 10) return "breakfast";
@@ -168,14 +188,82 @@ export async function fetchHistory(
 export async function fetchDiet(
   supabase: SupabaseClient,
   userId: string,
-): Promise<ServerSignals["diet"]> {
-  const { data } = await supabase
-    .from("profiles")
-    .select("diet_preference")
-    .eq("id", userId)
-    .maybeSingle();
-  const diet = (data as { diet_preference?: string } | null)?.diet_preference;
-  return diet === "vegetarian" || diet === "non-vegetarian" ? diet : "eggetarian";
+): Promise<PreferenceRead<NonNullable<ServerSignals["diet"]>>> {
+  try {
+    const { data, error } = await supabase
+      .from("profiles")
+      .select("diet_preference")
+      .eq("id", userId)
+      .maybeSingle();
+    if (error) return { status: "unavailable", reason: "db_error" };
+    if (!data) return { status: "unavailable", reason: "missing_profile" };
+    const diet = (data as { diet_preference?: unknown }).diet_preference;
+    // Legacy rows predate the preference field; eggetarian is the historic
+    // neutral default and still respects the no-meat gate.
+    if (diet === undefined || diet === null) return { status: "ok", value: "eggetarian" };
+    if (diet === "vegetarian" || diet === "non-vegetarian" || diet === "eggetarian") {
+      return { status: "ok", value: diet };
+    }
+    return { status: "unavailable", reason: "malformed" };
+  } catch {
+    return { status: "unavailable", reason: "network_error" };
+  }
+}
+
+/**
+ * The user's selected allergens, from the profile extras the app writes.
+ *
+ * A successful array read is NOT proof that the user reviewed their allergy
+ * preferences. The server only returns `ok` with an explicit confirmation
+ * marker that matches the array shape; legacy/marker-less rows return
+ * `needs_review`, and the notification pipeline suppresses personalized
+ * food notifications for any non-`ok` read.
+ */
+export async function fetchAllergies(
+  supabase: SupabaseClient,
+  userId: string,
+): Promise<PreferenceRead<string[]>> {
+  try {
+    const { data, error } = await supabase
+      .from("profiles")
+      .select("extras")
+      .eq("id", userId)
+      .maybeSingle();
+    if (error) return { status: "unavailable", reason: "db_error" };
+    // A missing profile is a retrieval failure, not "no allergies".
+    if (!data) return { status: "unavailable", reason: "missing_profile" };
+
+    const extras = (data as { extras?: unknown }).extras;
+    // No extras object: the profile predates allergy preferences. This is
+    // NOT an explicit empty list — it needs the user's review.
+    if (extras === undefined || extras === null) return { status: "legacy" };
+    if (typeof extras !== "object" || Array.isArray(extras)) {
+      return { status: "unavailable", reason: "malformed" };
+    }
+
+    const raw = (extras as { allergies?: unknown }).allergies;
+    // Missing field: legacy, not a confirmed empty selection.
+    if (raw === undefined || raw === null) return { status: "legacy" };
+    if (!Array.isArray(raw)) return { status: "unavailable", reason: "malformed" };
+    if (!raw.every((value) => typeof value === "string")) {
+      return { status: "unavailable", reason: "malformed" };
+    }
+
+    // The local confirmation marker is synchronized into the existing JSON
+    // extras object (no schema change). Without a matching marker the server
+    // cannot distinguish "no allergies" from "never reviewed".
+    const marker = (extras as { allergyStatus?: unknown }).allergyStatus;
+    if (marker === "confirmed_none" && raw.length === 0) {
+      return { status: "ok", value: raw as string[] };
+    }
+    if (marker === "confirmed_selection" && raw.length > 0) {
+      return { status: "ok", value: raw as string[] };
+    }
+    return { status: "needs_review" };
+  } catch {
+    // supabase-js rejects on network failure; never let that become "no allergies".
+    return { status: "unavailable", reason: "network_error" };
+  }
 }
 
 /**
@@ -253,10 +341,34 @@ export async function processUser(
   adapter: typeof webPushAdapter = webPushAdapter,
 ): Promise<UserOutcome> {
   const userId = row.user_id;
-  const [history, diet] = await Promise.all([
+  const [history, dietRead, allergiesRead] = await Promise.all([
     fetchHistory(supabase, userId),
     fetchDiet(supabase, userId),
+    fetchAllergies(supabase, userId),
   ]);
+
+  // A failed preference read means we cannot prove a personalized recipe is
+  // safe. Signals carry the failure explicitly; generateOpportunities then
+  // returns no candidates instead of guessing.
+  const preferenceFailure =
+    dietRead.status === "unavailable"
+      ? dietRead.reason
+      : allergiesRead.status === "unavailable"
+        ? allergiesRead.reason
+        : null;
+  const allergyInspection =
+    allergiesRead.status === "ok"
+      ? inspectAllergySelection(allergiesRead.value)
+      : null;
+  const preferences: ServerSignals["preferences"] = preferenceFailure
+    ? { status: "unavailable", reason: preferenceFailure }
+    : dietRead.status === "legacy" || allergiesRead.status === "legacy"
+      ? { status: "legacy" }
+      : allergiesRead.status === "needs_review"
+        ? { status: "needs_review" }
+        : allergyInspection?.status === "unrecognized"
+          ? { status: "unrecognized", unknownIds: allergyInspection.unknown }
+          : { status: "ok" };
 
   // ── Real signals only. The kitchen mirror + last action are the
   //    client-recorded REAL moments (scan confirm / recipe view);
@@ -276,7 +388,9 @@ export async function processUser(
     weekKey: weekKeyOf(now),
     lastAction: toLastAction(row.last_action),
     kitchen,
-    diet,
+    diet: dietRead.status === "ok" ? dietRead.value : undefined,
+    allergies: allergiesRead.status === "ok" ? allergiesRead.value : undefined,
+    preferences,
     mealWindowLabel: mealWindowLabelOf(now),
   };
 

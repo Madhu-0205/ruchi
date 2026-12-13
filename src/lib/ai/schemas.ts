@@ -86,6 +86,24 @@ const assistantReplySchema = z.object({
 
 export type AssistantReplyPayload = z.infer<typeof assistantReplySchema>;
 
+/**
+ * Ask RUCHI reply. `followUps` is a convenience for the sheet's next chips —
+ * it is bounded and optional, and never used as content on its own.
+ */
+const askReplySchema = z.object({
+  answer: z.string().trim().min(1).max(600),
+  tone: z.enum(["reassure", "instruct", "rescue"]).default("instruct"),
+  // Over-long lists are normalised (first three) rather than rejected: a
+  // good answer must not be thrown away over one extra suggestion.
+  followUps: z
+    .array(z.string().trim().min(1).max(60))
+    .max(10)
+    .transform((a) => a.slice(0, 3))
+    .default([]),
+});
+
+export type AskReplyPayload = z.infer<typeof askReplySchema>;
+
 // Exported parse helpers — single enforcement point for "don't trust AI".
 
 export function parseVisionAnalysis(raw: string): VisionAnalysisPayload | null {
@@ -100,5 +118,18 @@ export function parseRecommendationPicks(raw: string): RecommendationPicksPayloa
 
 export function parseAssistantReply(raw: string): AssistantReplyPayload | null {
   const parsed = jsonObject.pipe(assistantReplySchema).safeParse(raw);
+  return parsed.success ? parsed.data : null;
+}
+
+/**
+ * Parse an Ask RUCHI reply from either raw model text or an already-decoded
+ * JSON value (the client receives the latter). Both paths use the SAME
+ * schema, so the server and the browser cannot drift.
+ */
+export function parseAskReply(raw: unknown): AskReplyPayload | null {
+  const parsed =
+    typeof raw === "string"
+      ? jsonObject.pipe(askReplySchema).safeParse(raw)
+      : askReplySchema.safeParse(raw);
   return parsed.success ? parsed.data : null;
 }

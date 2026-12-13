@@ -57,6 +57,7 @@ function signals(over: Partial<ServerSignals> = {}): ServerSignals {
     now: NOW,
     history: [],
     weekKey: "test-week",
+    preferences: { status: "ok" },
     ...over,
   };
 }

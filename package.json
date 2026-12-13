@@ -14,6 +14,10 @@
     "test:watch": "vitest",
     "verify:db": "bash supabase/tests/verify-local.sh",
     "verify:ledger": "bash supabase/tests/verify-0006.sh",
+    "verify:stats": "bash supabase/tests/verify-0007.sh",
+    "verify:household": "bash supabase/tests/verify-0009.sh",
+    "verify:household-sync": "bash supabase/tests/verify-0010.sh",
+    "verify:household-concurrent": "bash supabase/tests/verify-0011.sh",
     "verify:e2e": "node supabase/tests/e2e-sim.mjs",
     "verify:notify": "tsx supabase/tests/e2e-notifications.mts"
   },
@@ -21,6 +25,7 @@
     "@capacitor/android": "^8.5.2",
     "@capacitor/cli": "^8.5.2",
     "@capacitor/core": "^8.5.2",
+    "@clerk/nextjs": "^7.9.25",
     "@google/genai": "^2.24.0",
     "@supabase/supabase-js": "^2.116.0",
     "framer-motion": "^12.23.0",

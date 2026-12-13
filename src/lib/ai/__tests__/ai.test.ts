@@ -164,6 +164,7 @@ describe("recommend() with AI picks", () => {
     budgetMax: 100,
     servings: 2,
     diet: "eggetarian" as const,
+    allergyStatus: "confirmed_none" as const,
   };
 
   it("deterministic ranking unchanged without AI picks", () => {

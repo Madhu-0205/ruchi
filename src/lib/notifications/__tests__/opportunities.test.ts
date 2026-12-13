@@ -29,6 +29,7 @@ function signals(over: Partial<ServerSignals> = {}): ServerSignals {
     now: NOW,
     history: [],
     weekKey: "1727846400000",
+    preferences: { status: "ok" },
     ...(over ?? {}),
   };
 }
@@ -37,7 +38,12 @@ function signals(over: Partial<ServerSignals> = {}): ServerSignals {
 describe("bestRecipeFor", () => {
   it("picks a real recipe from real ingredients", () => {
     // Paneer Egg Bhurji's core set: egg, paneer, onion, tomato (onion is core).
-    const id = bestRecipeFor(["egg", "paneer", "tomato", "onion"]);
+    const id = bestRecipeFor(
+      ["egg", "paneer", "tomato", "onion"],
+      undefined,
+      [],
+      "confirmed_none",
+    );
     expect(id).toBeTruthy();
     const r = id ? RECIPES.find((x) => x.id === id) : undefined;
     expect(r).toBeTruthy();

@@ -8,6 +8,7 @@ export const RECIPES_B: Recipe[] = [
   {
     id: "paneer-egg-bhurji",
     name: "Paneer Egg Bhurji",
+    teluguName: "పన్నీర్ గుడ్డు బుర్జీ",
     description: "Two proteins, one pan, 15 minutes. Your kitchen is basically asking for it.",
     cuisine: "Indian",
     diet: "egg",
@@ -112,6 +113,7 @@ export const RECIPES_B: Recipe[] = [
   {
     id: "chicken-stir-fry",
     name: "Chicken Stir Fry",
+    teluguName: "చికెన్ వేయించినది",
     description: "High heat, fast pan, 25g protein. Better than the gym-bro takeaway.",
     cuisine: "Indo-Chinese",
     diet: "nonveg",
@@ -195,6 +197,7 @@ export const RECIPES_B: Recipe[] = [
   {
     id: "chicken-fried-rice",
     name: "Chicken Fried Rice",
+    teluguName: "చికెన్ వేయించిన అన్నం",
     description: "Restaurant energy, home economics. 25 minutes.",
     cuisine: "Indo-Chinese",
     diet: "nonveg",
@@ -288,6 +291,7 @@ export const RECIPES_B: Recipe[] = [
   {
     id: "quick-chicken-curry",
     name: "Weeknight Chicken Curry",
+    teluguName: "చికెన్ కర్రీ",
     description: "A real curry in 30 minutes. No long marinade, no long story.",
     cuisine: "Indian",
     diet: "nonveg",
@@ -384,6 +388,7 @@ export const RECIPES_B: Recipe[] = [
   {
     id: "chicken-pulao",
     name: "Chicken Pulao",
+    teluguName: "చికెన్ పులావ్",
     description: "One pot. Rice, chicken, steam. Sunday without the Sunday effort.",
     cuisine: "Indian",
     diet: "nonveg",
@@ -394,6 +399,7 @@ export const RECIPES_B: Recipe[] = [
     servings: 2,
     ingredients: [
       { ingredientId: "rice", qty: 200, unit: "g", scalable: true },
+      { ingredientId: "water", qty: 456, unit: "ml", scalable: true },
       { ingredientId: "chicken-breast", qty: 350, unit: "g", scalable: true },
       { ingredientId: "onion", qty: 1, unit: "count", scalable: true },
       { ingredientId: "ginger-garlic", qty: 1.5, unit: "tbsp", scalable: false },
@@ -480,6 +486,7 @@ export const RECIPES_B: Recipe[] = [
   {
     id: "soya-chunks-curry",
     name: "Soya Chunks Curry",
+    teluguName: "సోయా చంక్స్ కర్రీ",
     description: "52g protein per 100g. The budget bodybuilder's best friend.",
     cuisine: "Indian",
     diet: "veg",
@@ -490,6 +497,7 @@ export const RECIPES_B: Recipe[] = [
     servings: 2,
     ingredients: [
       { ingredientId: "soya-chunks", qty: 100, unit: "g", scalable: true },
+      { ingredientId: "water", qty: 720, unit: "ml", scalable: true },
       { ingredientId: "onion", qty: 1, unit: "count", scalable: true },
       { ingredientId: "tomato", qty: 2, unit: "count", scalable: true },
       { ingredientId: "ginger-garlic", qty: 1, unit: "tbsp", scalable: false },
@@ -568,6 +576,7 @@ export const RECIPES_B: Recipe[] = [
   {
     id: "moong-khichdi",
     name: "Moong Dal Khichdi",
+    teluguName: "పెసరపప్పు కిచిడీ",
     description: "One pot, two ingredients, infinite comfort. Sick-day food that's actually good.",
     cuisine: "Indian",
     diet: "veg",
@@ -578,6 +587,7 @@ export const RECIPES_B: Recipe[] = [
     servings: 2,
     ingredients: [
       { ingredientId: "rice", qty: 150, unit: "g", scalable: true },
+      { ingredientId: "water", qty: 960, unit: "ml", scalable: true },
       { ingredientId: "moong-dal", qty: 100, unit: "g", scalable: true },
       { ingredientId: "turmeric", qty: 0.25, unit: "tsp", scalable: false },
       { ingredientId: "cumin", qty: 0.5, unit: "tsp", scalable: false },
@@ -625,7 +635,7 @@ export const RECIPES_B: Recipe[] = [
       {
         id: "s5",
         title: "Rest, then eat",
-        text: "Rest 5 minutes covered. Loosen with a splash of hot water if it thickened too much. Eat with pickle or papad.",
+        text: "Rest 5 minutes covered. Loosen with hot water 2 tbsp at a time if it thickened too much. Eat with pickle or papad.",
         durationMin: 5,
         lookFor: "Creamy, flowing softly off the spoon.",
       },
@@ -655,6 +665,7 @@ export const RECIPES_B: Recipe[] = [
   {
     id: "egg-curry",
     name: "Egg Curry",
+    teluguName: "గుడ్డు కర్రీ",
     description: "Boiled eggs in a proper masala gravy. 30 minutes to dinner.",
     cuisine: "Indian",
     diet: "egg",
@@ -665,6 +676,7 @@ export const RECIPES_B: Recipe[] = [
     servings: 2,
     ingredients: [
       { ingredientId: "egg", qty: 4, unit: "count", scalable: true },
+      { ingredientId: "water", qty: 240, unit: "ml", scalable: true },
       { ingredientId: "onion", qty: 1, unit: "count", scalable: true },
       { ingredientId: "tomato", qty: 2, unit: "count", scalable: true },
       { ingredientId: "ginger-garlic", qty: 1, unit: "tbsp", scalable: false },
@@ -736,6 +748,7 @@ export const RECIPES_B: Recipe[] = [
   {
     id: "egg-rice",
     name: "Egg Rice",
+    teluguName: "గుడ్డు అన్నం",
     description: "Leftover rice + 2 eggs = a real dinner in 10 minutes.",
     cuisine: "South Indian",
     diet: "egg",
@@ -778,7 +791,7 @@ export const RECIPES_B: Recipe[] = [
       {
         id: "s3",
         title: "Onion, then rice",
-        text: "Add ½ chopped onion, cook 2 minutes. Add 200g cooked rice, ¼ tsp turmeric, ¾ tsp salt. Toss on medium-high 2 minutes until hot through.",
+        text: "Add ½ chopped onion, cook 2 minutes. Add the cooked rice — the 200 g raw rice from the list, cooked and cooled, about 500 g cooked — with ¼ tsp turmeric and ¾ tsp salt. Toss on medium-high 2 minutes until hot through.",
         heat: "medium-high",
         durationMin: 4,
         lookFor: "Every grain coated yellow, steam rising from the pan.",
@@ -798,6 +811,7 @@ export const RECIPES_B: Recipe[] = [
     beginnerTips: [
       "Cold rice from the fridge separates best — fresh hot rice turns mushy.",
       "Cooked rice lasts 1 day in the fridge. Beyond that, fried rice has opinions.",
+      "No leftover rice? Cook the 200 g raw rice first with slightly less water, then spread it on a plate to cool for 5 minutes.",
     ],
     substitutions: [
       {
@@ -806,7 +820,7 @@ export const RECIPES_B: Recipe[] = [
       },
       {
         missingId: "rice",
-        message: "Cook 150g rice fresh with slightly less water and spread to cool 5 minutes.",
+        message: "Cook the 200 g raw rice fresh with slightly less water and spread to cool 5 minutes.",
         useId: "rice",
       },
     ],
@@ -815,6 +829,7 @@ export const RECIPES_B: Recipe[] = [
   {
     id: "masala-egg-sandwich",
     name: "Masala Egg Sandwich",
+    teluguName: "మసాలా గుడ్డు శాండ్‌విచ్",
     description: "Bread, eggs, a hot pan. Breakfast or a 3pm rescue mission.",
     cuisine: "Indian",
     diet: "egg",
@@ -867,7 +882,7 @@ export const RECIPES_B: Recipe[] = [
         lookFor: "Steam escaping when you cut — warm egg, crisp bread.",
       },
     ],
-    nutritionPerServing: { calories: 256, protein: 10, carbs: 5, fat: 22, fiber: 0.7 },
+    nutritionPerServing: { calories: 400, protein: 15, carbs: 32, fat: 24, fiber: 2.2 },
     tags: ["quick", "budget"],
     proteinSource: "egg",
     equipment: ["stove", "pan"],
@@ -892,6 +907,7 @@ export const RECIPES_B: Recipe[] = [
   {
     id: "palak-paneer",
     name: "Palak Paneer",
+    teluguName: "పాలక్ పన్నీర్",
     description: "Spinach, paneer, twenty-five minutes. Green that eats like comfort food.",
     cuisine: "North Indian",
     diet: "veg",
@@ -973,6 +989,7 @@ export const RECIPES_B: Recipe[] = [
   {
     id: "paneer-paratha",
     name: "Paneer Paratha",
+    teluguName: "పన్నీర్ పరాఠా",
     description: "Stuffed, golden, unreasonably satisfying. Weekend morning energy.",
     cuisine: "Indian",
     diet: "veg",
@@ -994,7 +1011,7 @@ export const RECIPES_B: Recipe[] = [
       {
         id: "s1",
         title: "Soft dough",
-        text: "Mix 200g atta with ¼ tsp salt and ~120ml water, a little at a time. Knead 5 minutes to a soft, slightly sticky dough. Rest 15 minutes covered — this makes rolling easy.",
+        text: "Mix 200g atta with ¼ tsp salt and ~120ml water, 2 tbsp at a time. Knead 5 minutes to a soft, slightly sticky dough. Rest 15 minutes covered — this makes rolling easy.",
         durationMin: 15,
         lookFor: "Dough springs back when poked, no dry cracks.",
         helpIds: ["knead-dough"],

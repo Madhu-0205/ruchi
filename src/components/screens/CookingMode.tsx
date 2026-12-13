@@ -1,25 +1,43 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { pickAndNote } from "@/lib/content";
-import { ArrowLeft,
+import {
+  ArrowLeft,
   CircleHelp,
   Flame,
+  Mic,
   Pause,
   Play,
   Timer,
+  Volume2,
+  VolumeX,
   X,
 } from "lucide-react";
 import { useScreen } from "@/lib/store/screens";
 import { useRuchi, computeStreak } from "@/lib/store";
+import { useHousehold } from "@/lib/store/household";
+import { scaledQuantity } from "@/lib/engine/units";
+import { groceryUnitFor } from "@/lib/household/grocery";
 import { getRecipe } from "@/lib/data/recipes";
+import { evaluateCooking } from "@/lib/food/recommendation-policy";
 import { findIngredient } from "@/lib/data/ingredients";
 import { getHelp } from "@/lib/data/help";
 import { getAssistantService, aiConfigured } from "@/lib/ai";
 import { track } from "@/lib/engine/analytics";
-import { computeCost, computeNutrition } from "@/lib/engine/nutrition";
-import { scaleStepText } from "@/lib/engine/units";
+import {
+  computeCookedMealTotals,
+  computeCostBreakdown,
+  computeNutritionBreakdown,
+} from "@/lib/engine/nutrition";
+import { partialEstimateNotice, recipePartialEvidence } from "@/lib/food/partial-data";
+import { createCompletionGuard, exitOutcome } from "@/lib/engine/cooking-session";
+import {
+  initialCookingStep,
+  nextCookingStep,
+  previousCookingStep,
+} from "@/lib/engine/cooking-navigation";
 import { GENERIC_QUESTIONS, fallbackAnswer } from "@/lib/engine/help-fallback";
 import {
   minutesToDinner,
@@ -36,28 +54,67 @@ import {
 import { RingProgress } from "@/components/ui";
 import { Celebration } from "@/components/motion";
 import { FoodVisual } from "@/components/FoodVisual";
+import { StepInstruction } from "@/components/cooking/StepInstruction";
 import { stepTransition, EASE } from "@/lib/motion";
 import type { AiHelpAnswer } from "@/lib/data/schemas";
 import type { Recipe, RecipeStep } from "@/lib/types";
+import {
+  clearStoredTimer,
+  readStoredTimer,
+  restoredTimer,
+  writeStoredTimer,
+  type RestoredTimer,
+} from "@/lib/cooking/timer";
 
-function useCountdown(minutes?: number) {
+/** Module-level so the render purity rule sees a call, not a clock read. */
+function currentStreak(): number {
+  return computeStreak(useRuchi.getState().history, Date.now());
+}
+
+function useCountdown(minutes?: number, persistKey?: string) {
   const total = (minutes ?? 0) * 60;
-  // remaining initialized from the step length
-  const [remaining, setRemaining] = useState<number | null>(
-    () => (minutes ? minutes * 60 : null),
+  // A reload restores BOTH pieces of state: the seconds left and whether the
+  // timer was running. A running timer is recomputed from its stored deadline
+  // (not the stored seconds), so the time the tab was closed counts. A paused
+  // timer restores its remainder and stays paused.
+  const [restored] = useState<RestoredTimer>(() =>
+    restoredTimer(readStoredTimer(persistKey), minutes, Date.now()),
   );
-  const [running, setRunning] = useState(false);
+  const [remaining, setRemaining] = useState<number | null>(restored.remaining);
+  const [running, setRunning] = useState(restored.running);
 
-  // Step change → fresh timer. The hook lives across steps (it sits in the
-  // parent, so nothing remounts when the step advances) — without this sync
-  // the next step would inherit the PREVIOUS step's remaining time and lie
-  // about its own. React's adjust-state-when-props-change pattern.
-  const [prevMinutes, setPrevMinutes] = useState(minutes);
-  if (prevMinutes !== minutes) {
-    setPrevMinutes(minutes);
-    setRemaining(minutes ? minutes * 60 : null);
-    setRunning(false);
-  }
+  // Step change → fresh timer, unless this exact step left a timer behind
+  // before a reload. The hook lives across steps (it sits in the parent, so
+  // nothing remounts when the step advances) — without this sync the next
+  // step would inherit the PREVIOUS step's remaining time and lie about its
+  // own. The first render has no recipe yet, so the restore must happen here
+  // (when the persist key arrives), not only in the state initialiser. We
+  // perform it inside a single effect to keep the render phase purely
+  // synchronous and free of impure calls like `Date.now()`.
+  const restoredKey = useRef(persistKey);
+  useEffect(() => {
+    if (restoredKey.current === persistKey) return;
+    restoredKey.current = persistKey;
+    // The hook lives across steps, so a new step must read its own stored
+    // timer. This is the one intentional state sync per step.
+    const next = restoredTimer(readStoredTimer(persistKey), minutes, Date.now());
+    setRemaining(next.remaining);
+    setRunning(next.running);
+  }, [persistKey, minutes]);
+
+  // Persist the timer for this step so a refresh (or a backgrounded tab that
+  // iOS reloads) restores the remaining time instead of restarting the step.
+  useEffect(() => {
+    if (!persistKey) return;
+    if (remaining === null || remaining <= 0) {
+      clearStoredTimer(persistKey);
+      return;
+    }
+    writeStoredTimer(persistKey, {
+      remaining,
+      endsAt: running ? Date.now() + remaining * 1000 : null,
+    });
+  }, [persistKey, remaining, running]);
 
   useEffect(() => {
     if (!running) return;
@@ -92,35 +149,98 @@ function useCountdown(minutes?: number) {
 
 export default function CookingMode() {
   const recipeId = useScreen((s) => s.recipeId);
+  const routeServings = useScreen((s) => s.servings);
+  const routeOptionalIds = useScreen((s) => s.optionalIds);
   const screenBack = useScreen((s) => s.back);
   const go = useScreen((s) => s.go);
+  const prefs = useRuchi((s) => s.prefs);
 
   // Exiting mid-recipe is a REAL paused session — the context engine may
   // offer a genuine "Resume cooking" later. Completed or step-0 exits
   // clear/park nothing (nothing meaningfully started).
-  const back = () => {
-    const clear = useRuchi.getState().clearPausedCooking;
-    if (recipe && stepIndex > 0 && stepIndex < (recipe.steps?.length ?? 0)) {
-      useRuchi.getState().pauseCookingSession(recipe.id, stepIndex, recipe.steps.length);
+  const back = (confirmedStop = false) => {
+    if (!recipe) {
+      screenBack();
+      return;
+    }
+    // Exiting is never completion: preserve resumable progress, record
+    // nothing. A confirmed Stop discards the saved cook instead.
+    const outcome = exitOutcome(stepIndex, recipe.steps?.length ?? 0, confirmedStop);
+    if (outcome.discard) {
+      useRuchi.getState().clearPausedCooking();
+    } else if (outcome.pause) {
+      useRuchi.getState().pauseCookingSession(recipe.id, stepIndex, recipe.steps.length, servings);
     } else {
-      clear();
+      useRuchi.getState().clearPausedCooking();
     }
     screenBack();
   };
 
   const [stepIndex, setStepIndex] = useState(0);
+  // Early "stop" is a deliberate, confirmed exit — never a completion.
+  const [stopOpen, setStopOpen] = useState(false);
   // One idempotency token per cooking session, minted at mount — every
   // completion write (however many clicks) reuses it; the server
   // deduplicates. Consumed server-side once recorded.
   useEffect(() => {
-    useRuchi.getState().beginCookingSession();
+    const currentId = useScreen.getState().recipeId;
+    const currentRecipe = currentId ? getRecipe(currentId) : undefined;
+    // A direct/deep-link entry must not mint a cooking session for a dish
+    // whose allergy compatibility has not been established.
+    if (
+      currentRecipe &&
+      evaluateCooking(currentRecipe, useRuchi.getState().prefs).allowed
+    ) {
+      useRuchi.getState().beginCookingSession();
+    }
   }, []);
   const [completed, setCompleted] = useState(false);
-  const [celebrated, setCelebrated] = useState(false);
+  const [readAloud, setReadAloud] = useState(false);
+  const [listening, setListening] = useState(false);
+  const [voiceNote, setVoiceNote] = useState<string | null>(null);
+  const sessionToken = useRuchi((s) => s.cookingSessionToken);
+
+  // Keep the screen awake while a step is on screen. The API is optional and
+  // permission may be refused — that is silently fine, never blocking.
+  useEffect(() => {
+    type Sentinel = { release: () => Promise<void> };
+    let sentinel: Sentinel | undefined;
+    const request = async () => {
+      try {
+        const nav = navigator as Navigator & {
+          wakeLock?: { request: (kind: "screen") => Promise<Sentinel> };
+        };
+        if (document.visibilityState === "visible" && nav.wakeLock) {
+          sentinel = await nav.wakeLock.request("screen");
+        }
+      } catch {
+        sentinel = undefined;
+      }
+    };
+    void request();
+    const onVisible = () => {
+      if (document.visibilityState === "visible") void request();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisible);
+      void sentinel?.release().catch(() => undefined);
+    };
+  }, []);
+
+  // Synchronous one-shot guard (not React state): rapid same-tick activations
+  // must not both pass the check before a re-render commits.
+  const completionGuardRef = useRef(createCompletionGuard());
   const [helpOpen, setHelpOpen] = useState(false);
   const [helpBusy, setHelpBusy] = useState(false);
   const [aiHelp, setAiHelp] = useState<AiHelpAnswer | null>(null);
-  const [servings, setServings] = useState(1);
+  // The portion chosen on the recipe detail screen is the portion cooked and
+  // logged. Direct-to-cook entry points fall back to the saved preference,
+  // never a silent single serving.
+  const [servings, setServings] = useState(() => {
+    const requested = routeServings ?? useRuchi.getState().prefs.defaultServings ?? 1;
+    return [1, 2, 3, 4, 6].includes(requested) ? requested : 1;
+  });
   const [streakAtDone, setStreakAtDone] = useState(0);
   // The real ordinal of THIS cook — server count when synced, else the
   // local record count. Both are real completion records; never fabricated.
@@ -139,6 +259,20 @@ export default function CookingMode() {
   const steps = recipe?.steps ?? [];
   const step: RecipeStep | undefined = steps[stepIndex];
 
+  // Optional read-aloud. Telugu text gets a Telugu voice when the device has
+  // one; otherwise the instruction is still spoken with the closest voice.
+  useEffect(() => {
+    if (!readAloud || !step || typeof window === "undefined" || !("speechSynthesis" in window)) {
+      return;
+    }
+    const utterance = new SpeechSynthesisUtterance(`${step.title}. ${step.text} ${step.lookFor}`);
+    utterance.lang = /[\u0C00-\u0C7F]/.test(step.text) ? "te-IN" : "en-IN";
+    utterance.rate = 0.96;
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(utterance);
+    return () => window.speechSynthesis.cancel();
+  }, [readAloud, step]);
+
   // Arriving with a paused session for THIS recipe resumes at the saved step;
   // anything else drops the stale pause. Done during render against the
   // *initial* step index (0) — React's adjust-state-when-props-change
@@ -147,15 +281,35 @@ export default function CookingMode() {
   if (recipe && prevResume !== recipe.id) {
     setPrevResume(recipe.id);
     const paused = useRuchi.getState().pausedCooking;
-    if (paused && paused.recipeId === recipe.id) {
-      setStepIndex(Math.min(paused.stepIndex, steps.length - 1));
-    } else if (paused) {
+    setStepIndex(initialCookingStep(recipe.id, paused, steps.length));
+    if (
+      paused &&
+      paused.recipeId === recipe.id &&
+      typeof paused.servings === "number" &&
+      [1, 2, 3, 4, 6].includes(paused.servings) &&
+      routeServings == null
+    ) {
+      setServings(paused.servings);
+    }
+    if (paused && paused.recipeId !== recipe.id) {
       useRuchi.getState().clearPausedCooking();
     }
   }
 
-  // Per-step timer; resets when the step changes
-  const countdown = useCountdown(step?.durationMin);
+  // Per-step timer; resets when the step changes and survives a reload.
+  const countdown = useCountdown(
+    step?.durationMin,
+    recipe && step ? `${recipe.id}:${stepIndex}` : undefined,
+  );
+
+  // A cook is resumable from the moment it moves past the first step, not
+  // only when the user taps Exit. A refresh, an app kill or an incoming call
+  // therefore keeps the step (and, above, the timer) instead of sending the
+  // cook back to Home with nothing to return to.
+  useEffect(() => {
+    if (!recipe || completed || stepIndex <= 0) return;
+    useRuchi.getState().pauseCookingSession(recipe.id, stepIndex, steps.length, servings);
+  }, [recipe, completed, stepIndex, steps.length, servings]);
 
   // Rough time-to-dinner from this step on — the personality line's number.
   const minutesLeft = steps
@@ -166,15 +320,29 @@ export default function CookingMode() {
   // feedback and the Restart control. Resets naturally on step change.
   const timerDone = countdown.remaining === 0 && countdown.total > 0;
 
-  // Steps are written for 2 servings; scale quantity mentions for 1/3/4.
-  const factor = servings / 2;
-  const scaledText = step ? scaleStepText(step.text, factor) : "";
-
   useEffect(() => {
     if (recipe && stepIndex === 0) track("cooking_started", { recipeId: recipe.id });
   }, [recipe, stepIndex]);
 
-  const nutrition = recipe ? computeNutrition(recipe, 1) : null;
+  const optionalIds =
+    routeOptionalIds ??
+    recipe?.ingredients.filter((ri) => ri.optional).map((ri) => ri.ingredientId) ??
+    [];
+  const nutritionBreakdown = recipe
+    ? computeNutritionBreakdown(recipe, servings, { includedOptionalIds: optionalIds })
+    : null;
+  const nutrition = nutritionBreakdown?.perServing ?? null;
+  // Cost keeps its own completeness: unresolved lines have no price, so the
+  // total is a floor and cannot support a precise saving claim.
+  const costBreakdown = recipe
+    ? computeCostBreakdown(recipe, servings, { includedOptionalIds: optionalIds })
+    : null;
+  const totalCost = costBreakdown?.total ?? 0;
+  const costComplete = costBreakdown?.complete === true;
+  const partialNotice = partialEstimateNotice(
+    recipe ? recipePartialEvidence(recipe, servings, { includedOptionalIds: optionalIds }) : null,
+    { maxNames: 3 },
+  );
 
   // Build a grounded, per-step "I don't have this" answer: named ingredient
   // rules from the recipe's substitution table first, then the curated
@@ -227,33 +395,51 @@ export default function CookingMode() {
 
   // Complete cook: log history + celebrate once
   const finishCook = () => {
-    if (!recipe || celebrated) return;
-    setCelebrated(true);
+    if (!recipe || !completionGuardRef.current.claim()) return;
     useRuchi.getState().clearPausedCooking(); // session genuinely completed
-    const n = computeNutrition(recipe, 1);
-    const cost = computeCost(recipe, 1);
+    const breakdown = computeNutritionBreakdown(recipe, servings, {
+      includedOptionalIds: optionalIds,
+    });
+    const n = breakdown.perServing;
+    const cooked = computeCookedMealTotals(recipe, servings, {
+      includedOptionalIds: optionalIds,
+    });
+    const costTotals = computeCostBreakdown(recipe, servings, {
+      includedOptionalIds: optionalIds,
+    });
     useRuchi.getState().logCookedMeal({
       recipeId: recipe.id,
       recipeName: recipe.name,
-      servings: 1,
-      proteinG: n.protein,
-      calories: n.calories,
-      cost,
-      deliveryCompareCost: recipe.deliveryCompare.cost,
+      servings: cooked.servings,
+      // History stores the whole cooked batch; the completion screen shows
+      // the per-serving values from the same calculation.
+      proteinG: cooked.proteinG,
+      calories: cooked.calories,
+      cost: cooked.cost,
+      deliveryCompareCost: cooked.deliveryCompareCost,
+      // Persisted completeness: a stored total is partial or it is not, and
+      // every downstream reader can tell which without recomputing.
+      nutritionComplete: breakdown.complete,
+      costComplete: costTotals.complete,
     });
-    setStreakAtDone(
-      computeStreak(useRuchi.getState().history, Date.now()),
-    );
+    setStreakAtDone(currentStreak());
     const s = useRuchi.getState();
     setMealNumber(
       s.cloudStats?.mealsCooked != null ? s.cloudStats.mealsCooked + 1 : s.history.length,
     );
     track("delivery_saved_metric", { recipeId: recipe.id });
+    const claimedSaving = defensibleSavings(
+      cooked.cost,
+      recipe.deliveryCompare.cost,
+      costTotals.complete,
+    );
     track("meal_completed", {
       recipeId: recipe.id,
       protein: n.protein,
-      cost,
-      saved: Math.max(0, recipe.deliveryCompare.cost - cost),
+      cost: cooked.cost,
+      // No `saved` property at all when the cost is partial or the comparison
+      // is not defensible — never a partial-cost saving in the analytics.
+      ...(claimedSaving !== null ? { saved: claimedSaving } : {}),
     });
     // Rotating completion voice: the engine picks deterministically for
     // this session and cools the line down for later completions. Falls
@@ -274,28 +460,73 @@ export default function CookingMode() {
 
   if (!recipe) return null;
 
+  const cooking = evaluateCooking(recipe, prefs);
+  if (!cooking.allowed) {
+    return (
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink px-5 text-cream">
+        <div className="w-full max-w-md rounded-[2rem] border border-cream/15 bg-cream/5 p-6 text-center">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cream/60">
+            Before you cook
+          </p>
+          <h1 className="mt-3 font-display text-[28px] font-semibold leading-tight">
+            Let&apos;s confirm your allergies first.
+          </h1>
+          <p className="mt-3 text-[14px] leading-relaxed text-cream/75">
+            {cooking.reason}
+          </p>
+          <div className="mt-6 flex flex-col gap-2.5">
+            <button
+              type="button"
+              onClick={() => go("profile")}
+              className="rounded-2xl bg-flame-cta px-5 py-3.5 text-[15px] font-bold text-white"
+            >
+              Review allergy preferences
+            </button>
+            <button
+              type="button"
+              onClick={() => back()}
+              className="rounded-2xl border border-cream/20 px-5 py-3 text-[14px] font-semibold text-cream/80"
+            >
+              Back to the recipe
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (completed) {
     return (
       <CompletionView
         recipe={recipe}
         recipeName={recipe.name}
         mealNumber={mealNumber}
-        protein={nutrition?.protein ?? 0}
-        calories={nutrition?.calories ?? 0}
-        cost={computeCost(recipe, 1)}
+        protein={
+          nutrition && nutrition.availability?.protein !== "unavailable" ? nutrition.protein : null
+        }
+        calories={
+          nutrition && nutrition.availability?.calories !== "unavailable"
+            ? nutrition.calories
+            : null
+        }
+        partialNotice={partialNotice}
+        cost={totalCost}
+        costComplete={costComplete}
         deliveryCost={recipe.deliveryCompare.cost}
         streakDays={streakAtDone}
         echo={echoLine}
+        pantrySlot={
+          <PantryConfirm recipe={recipe} servings={servings} token={sessionToken} />
+        }
         onHome={() => {
           go("home");
           setCompleted(false);
           setStepIndex(0);
-          setCelebrated(false);
         }}
         onAgain={() => {
+          completionGuardRef.current.reset(); // a new cook may be recorded
           setCompleted(false);
           setStepIndex(0);
-          setCelebrated(false);
         }}
       />
     );
@@ -303,23 +534,113 @@ export default function CookingMode() {
 
   const isLast = stepIndex === steps.length - 1;
 
+  const advanceStep = () => {
+    track("cooking_step_completed", { recipeId: recipe.id, step: stepIndex + 1 });
+    if (isLast) {
+      finishCook();
+    } else {
+      const next = nextCookingStep(stepIndex, steps.length);
+      setStepIndex(next);
+      setCheer(milestoneLine(next, steps.length) ?? stepCheer(next));
+    }
+  };
+
+  const goBackStep = () => {
+    setCheer(null);
+    setStepIndex((i) => previousCookingStep(i, steps.length));
+  };
+
+  const repeatStep = () => {
+    if (!step || typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    const utterance = new SpeechSynthesisUtterance(`${step.title}. ${step.text} ${step.lookFor}`);
+    utterance.lang = /[\u0C00-\u0C7F]/.test(step.text) ? "te-IN" : "en-IN";
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(utterance);
+  };
+
+  const handleVoice = (transcript: string) => {
+    const t = transcript.toLowerCase();
+    if (/\b(next|continue|taruvata|tharuvatha|ahead)\b/.test(t)) {
+      advanceStep();
+      setVoiceNote("Next step.");
+    } else if (/\b(back|previous|mundu)\b/.test(t)) {
+      goBackStep();
+      setVoiceNote("Previous step.");
+    } else if (/\b(repeat|again|malli|cheppu|vinipinchu)\b/.test(t)) {
+      repeatStep();
+      setVoiceNote("Reading the step again.");
+    } else if (/\b(timer|start timer|samayam|sekuram)\b/.test(t)) {
+      countdown.start();
+      setVoiceNote("Timer started.");
+    } else if (/\b(water|neellu|how much water)\b/.test(t)) {
+      void openHelp("How much water?");
+      setVoiceNote("Answering in the help panel.");
+    } else {
+      setVoiceNote('Try "next step", "repeat", or "start timer".');
+    }
+    setTimeout(() => setVoiceNote(null), 4200);
+  };
+
+  const startVoice = () => {
+    type RecognitionLike = {
+      lang: string;
+      interimResults: boolean;
+      maxAlternatives: number;
+      onresult: (event: { results: { 0: { 0: { transcript: string } } } }) => void;
+      onerror: () => void;
+      onend: () => void;
+      start: () => void;
+    };
+    const Ctor = (
+      window as Window & {
+        SpeechRecognition?: new () => RecognitionLike;
+        webkitSpeechRecognition?: new () => RecognitionLike;
+      }
+    ).SpeechRecognition ??
+      (
+        window as Window & {
+          webkitSpeechRecognition?: new () => RecognitionLike;
+        }
+      ).webkitSpeechRecognition;
+    if (!Ctor) {
+      setVoiceNote("Voice input isn't available in this browser — use the buttons.");
+      setTimeout(() => setVoiceNote(null), 4200);
+      return;
+    }
+    const recognition = new Ctor();
+    recognition.lang = /[\u0C00-\u0C7F]/.test(step?.text ?? "") ? "te-IN" : "en-IN";
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+    recognition.onresult = (event) => {
+      handleVoice(event.results[0][0].transcript);
+    };
+    recognition.onerror = () => {
+      setListening(false);
+      setVoiceNote("I couldn't hear that — try again or use the buttons.");
+      setTimeout(() => setVoiceNote(null), 4200);
+    };
+    recognition.onend = () => setListening(false);
+    setListening(true);
+    recognition.start();
+  };
+
   return (
     <div className="fixed inset-0 z-50 flex flex-col bg-ink text-cream">
       {/* Top bar — minimal, quiet */}
-      <div className="flex items-center justify-between px-4 pt-[max(env(safe-area-inset-top),14px)] lg:px-8">
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2 px-4 pt-[max(env(safe-area-inset-top),14px)] lg:px-8">
         <button
-          onClick={back}
+          onClick={() => back()}
           className="flex items-center gap-1.5 rounded-full bg-cream/10 px-3.5 py-2 text-[13px] font-semibold text-cream/80 transition-colors hover:bg-cream/15 hover:text-cream"
         >
           <ArrowLeft size={15} /> Exit
         </button>
-        <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1.5 rounded-full bg-cream/10 p-1">
-            {[1, 2, 4].map((n) => (
+        <div className="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2">
+          <div className="flex items-center gap-1 rounded-full bg-cream/10 p-0.5 sm:gap-1.5 sm:p-1">
+            {[1, 2, 3, 4, 6].map((n) => (
               <button
                 key={n}
                 onClick={() => setServings(n)}
-                className={`flex h-11 w-11 items-center justify-center rounded-full text-[13px] font-bold transition-colors ${
+                className={`flex h-10 w-10 items-center justify-center rounded-full text-[13px] font-bold transition-colors sm:h-11 sm:w-11 ${
                   servings === n ? "bg-cream text-ink" : "text-cream/60 hover:text-cream"
                 }`}
                 aria-label={`Cooking for ${n}`}
@@ -330,14 +651,40 @@ export default function CookingMode() {
             ))}
           </div>
           <button
+            onClick={startVoice}
+            className={`rounded-full p-2 transition-colors ${
+              listening ? "bg-gold text-ink" : "bg-cream/10 text-cream/80 hover:bg-cream/15 hover:text-cream"
+            }`}
+            aria-label={listening ? "Listening for a cooking command" : "Give a voice command"}
+            aria-pressed={listening}
+          >
+            <Mic size={18} />
+          </button>
+          <button
+            onClick={() => setReadAloud((v) => !v)}
+            className={`rounded-full p-2 transition-colors ${
+              readAloud ? "bg-flame text-white" : "bg-cream/10 text-cream/80 hover:bg-cream/15 hover:text-cream"
+            }`}
+            aria-label={readAloud ? "Stop reading steps aloud" : "Read steps aloud"}
+            aria-pressed={readAloud}
+          >
+            {readAloud ? <Volume2 size={18} /> : <VolumeX size={18} />}
+          </button>
+          <button
             onClick={() => openHelp("I don't have this utensil")}
-            className="rounded-full bg-cream/10 p-2 text-cream/80 transition-colors hover:bg-cream/15 hover:text-cream"
+            className="hidden rounded-full bg-cream/10 p-2 text-cream/80 transition-colors hover:bg-cream/15 hover:text-cream sm:inline-flex"
             aria-label="Help"
           >
             <CircleHelp size={18} />
           </button>
         </div>
       </div>
+
+      {voiceNote && (
+        <p role="status" className="px-4 pt-2 text-center text-[12px] font-semibold text-gold-soft lg:px-8">
+          {voiceNote}
+        </p>
+      )}
 
       {/* Step content */}
       <div className="flex-1 overflow-y-auto px-4 pb-6 pt-7 sm:pt-9 lg:px-8">
@@ -347,7 +694,14 @@ export default function CookingMode() {
             <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-flame">
               Step {stepIndex + 1} of {steps.length}
             </p>
-            <p className="text-[12px] font-medium text-cream/50">{recipe.name}</p>
+            <p className="text-[12px] font-medium text-cream/50">
+              {recipe.name}
+              {recipe.teluguName ? (
+                <span className="mt-0.5 block font-display text-[12px] italic text-cream/40">
+                  {recipe.teluguName}
+                </span>
+              ) : null}
+            </p>
           </div>
 
           {/* Progress bar */}
@@ -382,20 +736,17 @@ export default function CookingMode() {
             </motion.p>
           )}
 
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={stepIndex}
-              {...stepTransition}
-              className="flex-1"
-            >
-              {step && (
+          {/* The step body is correctness-critical. Let React switch the
+              keyed step immediately; a waiting exit animation must never
+              leave the previous (or an empty) step on screen. */}
+          <motion.div
+            key={stepIndex}
+            {...stepTransition}
+            className="flex-1"
+          >
+              {step && recipe && (
                 <>
-                  <h1 className="font-display text-display-lg font-semibold">
-                    {step.title}
-                  </h1>
-                  <p className="mt-4 text-[17px] leading-relaxed text-cream/90 sm:text-[19px] sm:leading-relaxed">
-                    {scaledText}
-                  </p>
+                  <StepInstruction step={step} servings={servings} recipe={recipe} />
 
                   {/* Heat + duration meta */}
                   <div className="mt-5 flex flex-wrap gap-2">
@@ -464,7 +815,7 @@ export default function CookingMode() {
                           ) : (
                             <button
                               onClick={countdown.start}
-                              className="flex items-center gap-1.5 rounded-2xl bg-flame px-5 py-3 text-[14px] font-bold text-white shadow-cta transition-colors hover:bg-flame-deep"
+                              className="flex items-center gap-1.5 rounded-2xl bg-flame-cta px-5 py-3 text-[14px] font-bold text-white shadow-cta transition-colors hover:bg-flame-deep"
                             >
                               <Play size={15} /> {timerDone ? "Restart" : "Start"}
                             </button>
@@ -529,8 +880,7 @@ export default function CookingMode() {
                   )}
                 </>
               )}
-            </motion.div>
-          </AnimatePresence>
+          </motion.div>
         </div>
       </div>
 
@@ -540,38 +890,24 @@ export default function CookingMode() {
           <div className="flex gap-3">
             {stepIndex > 0 && (
               <button
-                onClick={() => {
-                setCheer(null);
-                setStepIndex((i) => Math.max(0, i - 1));
-              }}
+                onClick={goBackStep}
                 className="rounded-2xl border border-cream/15 px-5 py-3 text-[15px] font-semibold text-cream/80 transition-colors hover:bg-cream/10 hover:text-cream"
               >
                 Back
               </button>
             )}
             <button
-              onClick={() => {
-                track("cooking_step_completed", { recipeId: recipe.id, step: stepIndex + 1 });
-                if (isLast) {
-                  finishCook();
-                } else {
-                  const next = stepIndex + 1;
-                  setStepIndex(next);
-                  // Confidence moments: midpoint milestone first, else the
-                  // every-3rd-step cheer. Cleared when moving backward.
-                  setCheer(milestoneLine(next, steps.length) ?? stepCheer(next));
-                }
-              }}
-              className="flex-1 rounded-2xl bg-flame px-5 py-3 text-[15px] font-bold text-white shadow-cta transition-all hover:bg-flame-deep active:scale-[0.99]"
+              onClick={advanceStep}
+              className="flex-1 rounded-2xl bg-flame-cta px-5 py-3 text-[15px] font-bold text-white shadow-cta transition-all hover:bg-flame-deep active:scale-[0.99]"
             >
               {isLast ? "I made it 🎉" : "Next →"}
             </button>
             {!isLast && (
               <button
-                onClick={finishCook}
+                onClick={() => setStopOpen(true)}
                 className="rounded-2xl border border-cream/15 px-5 py-3 text-[15px] font-semibold text-cream/80 transition-colors hover:bg-cream/10 hover:text-cream"
               >
-                Done
+                Stop cooking
               </button>
             )}
           </div>
@@ -583,6 +919,56 @@ export default function CookingMode() {
           </button>
         </div>
       </div>
+
+      {/* Stop-cooking confirmation — an intentional exit, not a completion */}
+      <AnimatePresence>
+        {stopOpen && (
+          <motion.div
+            className="fixed inset-0 z-[60] flex items-end bg-black/50"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setStopOpen(false)}
+          >
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="stop-cooking-title"
+              className="w-full rounded-t-3xl border-t border-cream/15 bg-ink p-5 pb-[max(env(safe-area-inset-bottom),20px)] text-cream"
+              initial={{ y: "100%" }}
+              animate={{ y: 0 }}
+              exit={{ y: "100%" }}
+              transition={{ type: "spring", damping: 30, stiffness: 300 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <h3 id="stop-cooking-title" className="text-[17px] font-bold">
+                Stop cooking?
+              </h3>
+              <p className="mt-1.5 text-[14px] leading-relaxed text-cream/70">
+                This won&apos;t be marked as cooked. Your saved cook is
+                cleared, so a reload will not bring it back.
+              </p>
+              <div className="mt-5 flex gap-3">
+                <button
+                  onClick={() => setStopOpen(false)}
+                  className="flex-1 rounded-2xl border border-cream/15 px-4 py-3 text-[14px] font-semibold text-cream/85"
+                >
+                  Keep cooking
+                </button>
+                <button
+                  onClick={() => {
+                    setStopOpen(false);
+                    back(true);
+                  }}
+                  className="flex-1 rounded-2xl bg-cream px-4 py-3 text-[14px] font-bold text-ink"
+                >
+                  Stop cooking
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* "I don't have this" sheet — recipe's own substitution table only */}
       <AnimatePresence>
@@ -721,19 +1107,28 @@ function CompletionView({
   mealNumber,
   protein,
   calories,
+  partialNotice,
   cost,
+  costComplete,
   deliveryCost,
   streakDays,
   echo,
+  pantrySlot,
   onHome,
   onAgain,
 }: {
   recipe: Recipe;
+  pantrySlot?: React.ReactNode;
   recipeName: string;
   mealNumber: number;
-  protein: number;
-  calories: number;
+  /** null when the nutrient has no usable data — rendered as `—`, not 0. */
+  protein: number | null;
+  calories: number | null;
+  /** The real reason for any missing data; null when the totals are complete. */
+  partialNotice: string | null;
   cost: number;
+  /** False when the stored cost excludes ingredients with no measurement. */
+  costComplete: boolean;
   deliveryCost: number;
   streakDays: number;
   echo: string | null;
@@ -743,7 +1138,7 @@ function CompletionView({
   const reduceMotion = useReducedMotion();
   // Savings render ONLY when the comparison is defensible: a real catalog
   // delivery price that actually beats the cooked cost. Otherwise silence.
-  const saved = defensibleSavings(cost, deliveryCost);
+  const saved = defensibleSavings(cost, deliveryCost, costComplete);
   const showSavings = saved != null;
   // A zero streak says nothing at all — never "0 day streak".
   const streakLine = completionStreakLine(streakDays);
@@ -817,8 +1212,14 @@ function CompletionView({
           {recipeName}
         </motion.p>
         <motion.p {...enter(0.28)} className="mt-1 text-[14px] font-medium text-cream/55">
-          {protein}g protein · {calories} kcal
+          {protein !== null ? `${protein}g protein` : "— protein"} ·{" "}
+          {calories !== null ? `${calories} kcal` : "— kcal"}
         </motion.p>
+        {partialNotice && (
+          <motion.p {...enter(0.3)} className="mt-1 text-[12px] font-medium text-gold-soft">
+            {partialNotice}
+          </motion.p>
+        )}
 
         {/* THE HERO — the real meal number. It is a record that actually
             exists: server count when synced, else the real local count. */}
@@ -851,6 +1252,11 @@ function CompletionView({
             </span>
           </motion.p>
         )}
+        {!showSavings && !costComplete && (
+          <motion.p {...enter(0.62)} className="mt-6 text-[12px] font-medium text-cream/45">
+            Cost covers only the ingredients we can measure, so no saving is claimed.
+          </motion.p>
+        )}
 
         <motion.p
           {...enter(0.7)}
@@ -870,7 +1276,13 @@ function CompletionView({
           </motion.p>
         )}
 
-        <motion.div {...enter(0.88)} className="mt-9 w-full max-w-xs">
+        {pantrySlot && (
+          <motion.div {...enter(0.86)} className="mt-7 w-full max-w-xs">
+            {pantrySlot}
+          </motion.div>
+        )}
+
+        <motion.div {...enter(0.88)} className="mt-5 w-full max-w-xs">
           <button
             className="w-full rounded-2xl bg-cream px-5 py-4 text-[15px] font-bold text-ink transition-colors hover:bg-white active:scale-[0.99]"
             onClick={onAgain}
@@ -885,6 +1297,78 @@ function CompletionView({
           </button>
         </motion.div>
       </div>
+    </div>
+  );
+}
+
+/**
+ * Confirm the pantry deduction after cooking. Deduction is keyed to the
+ * cooking session, so tapping twice cannot subtract twice; the user can
+ * also decline without losing the completion record.
+ */
+function PantryConfirm({
+  recipe,
+  servings,
+  token,
+}: {
+  recipe: Recipe;
+  servings: number;
+  token: string | null;
+}) {
+  const recordConsumption = useHousehold((s) => s.recordConsumption);
+  const pantry = useHousehold((s) => s.pantry);
+  const [state, setState] = useState<"idle" | "done" | "skipped">("idle");
+  // Minted on first confirmation, never during render.
+  const keyRef = useRef<string | null>(null);
+
+  const tracked = recipe.ingredients
+    .filter((ri) => !ri.optional && pantry.some((p) => p.ingredientId === ri.ingredientId))
+    .map((ri) => ({
+      ingredientId: ri.ingredientId,
+      quantity: { value: scaledQuantity(ri, servings), unit: groceryUnitFor(ri.unit) },
+    }));
+
+  if (tracked.length === 0 || state === "skipped") return null;
+
+  return (
+    <div className="rounded-2xl border border-cream/15 bg-cream/8 p-3.5 text-left">
+      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-cream/50">Pantry</p>
+      {state === "done" ? (
+        <p className="mt-1 text-[13px] font-semibold text-gold-soft">
+          Pantry updated — this cook is deducted once.
+        </p>
+      ) : (
+        <>
+          <p className="mt-1 text-[12.5px] leading-relaxed text-cream/75">
+            Deduct what you used from {tracked.length} tracked ingredient
+            {tracked.length === 1 ? "" : "s"}?
+          </p>
+          <div className="mt-2 flex gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                keyRef.current ??= `cook:${token ?? "session"}:${recipe.id}:${Date.now()}`;
+                recordConsumption({
+                  key: keyRef.current,
+                  requirements: tracked,
+                  note: recipe.name,
+                });
+                setState("done");
+              }}
+              className="rounded-full bg-cream px-3 py-1.5 text-[11.5px] font-bold text-ink"
+            >
+              Update pantry
+            </button>
+            <button
+              type="button"
+              onClick={() => setState("skipped")}
+              className="rounded-full px-2 py-1.5 text-[11.5px] font-semibold text-cream/55 hover:text-cream"
+            >
+              Not now
+            </button>
+          </div>
+        </>
+      )}
     </div>
   );
 }

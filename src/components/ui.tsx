@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from "react";
-import { animate, motion, useReducedMotion } from "framer-motion";
+import type { ComponentProps, ReactNode } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 
 // ─────────────────────────────────────────────────────────────
 // RUCHI — design primitives
@@ -19,15 +19,17 @@ export function Button({
   className = "",
   children,
   ...rest
-}: ButtonHTMLAttributes<HTMLButtonElement> & {
+}: ComponentProps<"button"> & {
   variant?: BtnVariant;
   size?: "md" | "lg";
 }) {
   const variants: Record<BtnVariant, string> = {
     primary:
       "bg-ink text-cream hover:bg-ink-soft shadow-soft hover:shadow-lifted active:scale-[0.98]",
+    // flame-cta is one step deeper than the brand hue so the white label
+    // clears 4.5:1 (white on #c9562b is 4.33). Same terracotta family.
     flame:
-      "bg-flame text-white hover:bg-flame-deep shadow-cta hover:shadow-lifted active:scale-[0.98]",
+      "bg-flame-cta text-white hover:bg-flame-deep shadow-cta hover:shadow-lifted active:scale-[0.98]",
     dark: "bg-ink text-cream hover:bg-ink-soft shadow-soft active:scale-[0.98]",
     secondary:
       "bg-surface text-ink border border-line hover:border-line-strong shadow-soft hover:shadow-lifted active:scale-[0.98]",
@@ -156,8 +158,8 @@ export function Pill({
   const tones: Record<string, string> = {
     neutral: "bg-ink/[0.055] text-ink-soft",
     protein: "bg-sage-soft text-sage",
-    savings: "bg-gold-soft text-gold",
-    time: "bg-flame-soft text-flame-deep",
+    savings: "bg-gold-soft text-gold-text",
+    time: "bg-flame-soft text-flame-text",
     sage: "bg-sage-soft text-sage",
   };
   return (
@@ -183,7 +185,7 @@ export function SectionTitle({
 }) {
   const Tag = as;
   return (
-    <div className={`mb-3 flex items-center justify-between gap-3 ${className}`}>
+    <div className={`mb-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 ${className}`}>
       <Tag className="text-[12px] font-bold uppercase tracking-[0.16em] text-muted">
         {children}
       </Tag>
@@ -229,7 +231,7 @@ export function SectionHeading({
     <div className={`mb-4 flex flex-wrap items-end justify-between gap-x-6 gap-y-2 ${className}`}>
       <div className="min-w-0">
         {eyebrow && <Eyebrow className="mb-2">{eyebrow}</Eyebrow>}
-        <h2 className="font-display text-display-lg font-semibold text-ink">{title}</h2>
+        <h2 className="font-display text-display-lg font-semibold text-balance text-ink">{title}</h2>
       </div>
       {right && <div className="shrink-0 pb-1.5">{right}</div>}
     </div>
@@ -282,29 +284,13 @@ export function NumberFlow({
   suffix?: string;
   className?: string;
 }) {
-  const reduce = useReducedMotion();
-  const [display, setDisplay] = useState(value);
-  const prev = useRef(value);
-
-  useEffect(() => {
-    if (reduce || prev.current === value) {
-      prev.current = value;
-      setDisplay(value);
-      return;
-    }
-    const controls = animate(prev.current, value, {
-      duration: 0.45,
-      ease: [0.22, 1, 0.36, 1],
-      onUpdate: (v) => setDisplay(Math.round(v)),
-    });
-    prev.current = value;
-    return () => controls.stop();
-  }, [value, reduce]);
-
+  // Nutrition and cost are safety-relevant values. Render the authoritative
+  // number directly: animation frames must never own the displayed result.
+  // The tabular class keeps layout stable without internal display state.
   return (
     <span className={`tabular-nums ${className}`}>
       {prefix}
-      {display}
+      {value}
       {suffix}
     </span>
   );

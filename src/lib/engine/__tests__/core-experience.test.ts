@@ -19,6 +19,7 @@ const BASE = {
   budgetMax: 0,
   servings: 1,
   diet: "eggetarian" as const,
+  allergyStatus: "confirmed_none" as const,
 };
 
 // ── Brand → canonical family normalization ─────────────────────

@@ -25,14 +25,16 @@
 import { recommend, type Recommendation, type MatchFilters } from "@/lib/engine/match";
 import {
   evaluateAttention,
+  recipeFactsFor,
   type AttentionContext,
   type AttentionInput,
   type AttentionRecipeFacts,
 } from "@/lib/context/attention";
 import { getRecipe } from "@/lib/data/recipes";
-import { computeCostPerServing, computeNutrition } from "@/lib/engine/nutrition";
 import type { MealHistoryEntry } from "@/lib/types";
 import { discoverCategories } from "@/lib/data/taxonomy";
+import { evaluateRecipe, type PreferenceSlice } from "@/lib/food/recommendation-policy";
+import type { AllergyPreferenceStatus } from "@/lib/types";
 import { dayKeyOf } from "@/lib/datetime";
 
 // ── Opportunity type vocabulary (spec §3, one winner) ──────────
@@ -95,6 +97,22 @@ export interface OpportunityFacts {
 }
 
 // ── Server-only real data the cron can point at (v1 posture) ──
+/**
+ * Result of reading the user's stored preferences. "unavailable" is never
+ * treated as an empty/all-default preference set: no personalized recipe
+ * notification may be produced from it.
+ */
+export type PreferenceAvailability =
+  | { status: "ok" }
+  | { status: "legacy" }
+  /** Server has allergy data but no explicit confirmation marker. */
+  | { status: "needs_review" }
+  | { status: "unrecognized"; unknownIds: string[] }
+  | {
+      status: "unavailable";
+      reason: "missing_profile" | "db_error" | "network_error" | "malformed";
+    };
+
 export interface ServerSignals {
   userId: string;
   now: number;
@@ -108,8 +126,32 @@ export interface ServerSignals {
   /** Optional kitchen mirror ({ ids, updatedAt }) — real confirmed ingredients, only from clients that opt into kitchen sync. */
   kitchen?: { ids: string[]; updatedAt: number } | null;
   diet?: "vegetarian" | "eggetarian" | "non-vegetarian";
+  /** Selected allergen ids from the server profile; empty = none. */
+  allergies?: string[];
+  /** Whether the profile preference read succeeded. Required by design. */
+  preferences: PreferenceAvailability;
   /** Server-exact window used for contextual timing (cron runs 10:00/18:00 IST). */
   mealWindowLabel?: "breakfast" | "lunch" | "dinner";
+}
+
+/**
+ * The review state implied by the server preference read. A builder must
+ * never assume "ok" was reached: unknown/legacy/unavailable all fail closed.
+ */
+export function preferenceStatusOf(signals: ServerSignals): AllergyPreferenceStatus {
+  if (signals.preferences.status !== "ok") {
+    return signals.preferences.status === "unrecognized" ? "unrecognized" : "needs_review";
+  }
+  return (signals.allergies?.length ?? 0) > 0 ? "confirmed_selection" : "confirmed_none";
+}
+
+/** The one preference slice every builder is allowed to evaluate against. */
+function preferenceSliceFor(signals: ServerSignals): PreferenceSlice {
+  return {
+    diet: signals.diet ?? "non-vegetarian",
+    allergies: signals.allergies ?? [],
+    allergyStatus: preferenceStatusOf(signals),
+  };
 }
 
 // ── One-time engine reuse ─────────────────────────────────────
@@ -171,16 +213,12 @@ function buildFromEngine(signals: ServerSignals): Opportunity[] {
     budgetMax: 0,
     servings: 2,
     diet: diet ?? "non-vegetarian",
+    allergies: signals.allergies ?? [],
+    allergyStatus: preferenceStatusOf(signals),
   };
   const best: Recommendation | null =
     kitchenIds.length > 0 ? (recommend(filters)[0] ?? null) : null;
-  const facts: AttentionRecipeFacts | null = best
-    ? {
-        timeMin: best.recipe.timeMin,
-        proteinPerServing: computeNutrition(best.recipe, 1).protein,
-        costPerServing: computeCostPerServing(best.recipe, 1),
-      }
-    : null;
+  const facts: AttentionRecipeFacts | null = best ? recipeFactsFor(best.recipe) : null;
 
   const input: AttentionInput = {
     now,
@@ -205,6 +243,10 @@ function resumeOpportunity(s: ServerSignals): Opportunity | null {
   if (!ageOk || !stepReal) return null;
   const recipe = getRecipe(s.pausedSession.recipeId);
   if (!recipe) return null;
+  if (
+    !evaluateRecipe(recipe, preferenceSliceFor(s)).allowed
+  )
+    return null;
   return {
     dedupKey: `resume_cooking:${s.pausedSession.recipeId}:${dayKeyOf(s.now)}`,
     type: "resume_cooking",
@@ -241,14 +283,26 @@ function explicitFollowupOpportunity(s: ServerSignals): Opportunity | null {
   const within = (aAt: number) => s.now - aAt < 36 * 60_000; // short window to avoid churn
   if (!within(a.at)) return null;
   const recipe = a.recipeId ? getRecipe(a.recipeId) : undefined;
+  const recipeAllowed = recipe
+    ? evaluateRecipe(recipe, preferenceSliceFor(s)).allowed
+    : false;
   const dayKey = dayKeyOf(s.now);
   // Very recent scans while the kitchen is still non-empty = the
   // strongest follow-up signal (spec: "recently scanned ingredients").
   if (a.kind === "scan" && s.kitchen?.ids.length) {
-    const best = bestRecipeFor(s.kitchen.ids, s.diet ?? "non-vegetarian");
+    const best = bestRecipeFor(
+      s.kitchen.ids,
+      s.diet ?? "non-vegetarian",
+      s.allergies ?? [],
+      preferenceStatusOf(s),
+    );
     if (!best) return null; // no valid recommendation can produce it
     const r = getRecipe(best);
     if (!r) return null;
+    if (
+      !evaluateRecipe(r, preferenceSliceFor(s)).allowed
+    )
+      return null;
     return {
       dedupKey: `explicit_followup:${best}:${dayKey}`,
       type: "explicit_followup",
@@ -270,7 +324,7 @@ function explicitFollowupOpportunity(s: ServerSignals): Opportunity | null {
   }
   // Recently viewed a recipe + the user has real completions: "Still
   // thinking about <dish>?" — grounded, actionable, no invented intent.
-  if (a.kind === "view_recipe" && recipe && s.history.length > 0) {
+  if (a.kind === "view_recipe" && recipe && recipeAllowed && s.history.length > 0) {
     return {
       dedupKey: `explicit_followup:${a.recipeId}:${dayKey}`,
       type: "explicit_followup",
@@ -301,6 +355,10 @@ function cookAgainOpportunity(s: ServerSignals): Opportunity | null {
   // Real completion ledger only — a dish that left the catalog goes quiet.
   const recipe = getRecipe(last.recipeId);
   if (!recipe) return null;
+  if (
+    !evaluateRecipe(recipe, preferenceSliceFor(s)).allowed
+  )
+    return null;
   // Recently-cooked dishes get non-spammy re-rotation: cook_again only
   // fires after a full day. The immediate post-meal window is covered by
   // the policy layer's recently_cooked guard; this floor keeps "round
@@ -343,7 +401,14 @@ function contextualMealOpportunity(s: ServerSignals): Opportunity | null {
   const hasHistory = s.history.length > 0;
   if (!hasKitchen && !hasDish && !hasHistory) return null;
 
-  const best = hasKitchen ? bestRecipeFor(s.kitchen!.ids, s.diet ?? "non-vegetarian") : null;
+  const best = hasKitchen
+    ? bestRecipeFor(
+        s.kitchen!.ids,
+        s.diet ?? "non-vegetarian",
+        s.allergies ?? [],
+        preferenceStatusOf(s),
+      )
+    : null;
   const recipe = best ? getRecipe(best) : undefined;
 
   // The window's label is real info (we do not claim a habit).
@@ -395,7 +460,13 @@ function discoverOpportunity(s: ServerSignals): Opportunity | null {
   // to a fresh visitor is Welcome's job, never a notification.
   const hasUsedRuchi = s.history.length > 0 || !!s.kitchen?.ids.length || !!s.lastAction;
   if (!hasUsedRuchi) return null;
-  const categories = discoverCategories();
+  const categories = discoverCategories({
+    diet: s.diet ?? "non-vegetarian",
+    allergies: s.allergies ?? [],
+    // The same review state every other builder uses. Without it a discovery
+    // push could be built from preferences nobody confirmed.
+    allergyStatus: preferenceStatusOf(s),
+  });
   if (!categories.length) return null;
   // Deterministic rotation per user per week so the same user sees
   // the same category across the week (no unstable messaging).
@@ -452,6 +523,10 @@ function personalityOpportunity(s: ServerSignals): Opportunity | null {
 
 // ── Entry point ───────────────────────────────────────────────
 export function generateOpportunities(signals: ServerSignals): Opportunity[] {
+  // Fail closed: if the preference read failed, we cannot prove any recipe is
+  // safe for this user. Produce nothing rather than an unfiltered nudge.
+  if (signals.preferences.status !== "ok") return [];
+
   const candidates: Opportunity[] = [];
   const push = (o: Opportunity | null) => {
     if (o) candidates.push(o);
@@ -483,7 +558,12 @@ export function generateOpportunities(signals: ServerSignals): Opportunity[] {
 }
 
 /** Deterministic recipe pick for a kitchen + diet (null when nothing is eligible). */
-export function bestRecipeFor(has: string[], diet?: "vegetarian" | "eggetarian" | "non-vegetarian"): string | null {
+export function bestRecipeFor(
+  has: string[],
+  diet?: "vegetarian" | "eggetarian" | "non-vegetarian",
+  allergies: string[] = [],
+  allergyStatus: AllergyPreferenceStatus = "needs_review",
+): string | null {
   if (has.length === 0) return null;
   const f: MatchFilters = {
     hasIds: has,
@@ -492,6 +572,8 @@ export function bestRecipeFor(has: string[], diet?: "vegetarian" | "eggetarian" 
     budgetMax: 0,
     servings: 2,
     diet: diet ?? "non-vegetarian",
+    allergies,
+    allergyStatus,
   };
   const recs = recommend(f);
   return recs.length ? recs[0]!.recipe.id : null;

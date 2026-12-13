@@ -34,6 +34,12 @@ yarn-error.log*
 # Supabase CLI local state
 supabase/.temp/
 
+# Local review screenshots and PDFs (kept local)
+/review/
+
+# Local dev scratch (log, pid, sample payloads)
+/tmp/
+
 # Misnamed env file (kept local; contents migrated to .env.local)
 ruchi.env.local
 .vercel

@@ -79,9 +79,10 @@ describe("formatQuantity", () => {
     expect(formatQuantity(count("onion", 1), 1, onion)).toBe("½ medium");
   });
 
-  it("does not scale non-scalable quantities beyond the cap", () => {
+  it("scales non-scalable quantities down below two servings and caps growth above two", () => {
     const oil: RecipeIngredient = { ingredientId: "oil", qty: 1.5, unit: "tbsp", scalable: false };
-    expect(formatQuantity(oil, 1)).toBe("1½ tbsp");
+    expect(formatQuantity(oil, 1)).toBe("¾ tbsp");
+    expect(formatQuantity(oil, 2)).toBe("1½ tbsp");
     expect(formatQuantity(oil, 4)).toBe("2¼ tbsp"); // capped 1.5× growth
   });
 
@@ -93,20 +94,41 @@ describe("formatQuantity", () => {
 });
 
 describe("quantityForGrams", () => {
-  it("converts every unit through grams", () => {
-    expect(quantityForGrams(count("egg", 4), 2, egg)).toBeCloseTo(220); // 4 × 55g
-    expect(quantityForGrams(count("egg", 4), 1, egg)).toBeCloseTo(110);
+  it("converts mass and countable units through grams", () => {
+    // The catalog piece mass for the id is authoritative (one source of truth),
+    // even when a caller passes a differently weighted ingredient object.
+    expect(quantityForGrams(count("egg", 4), 2, egg)!).toBeCloseTo(200); // 4 × 50 g
+    expect(quantityForGrams(count("egg", 4), 1, egg)!).toBeCloseTo(100);
     const g: RecipeIngredient = { ingredientId: "paneer", qty: 200, unit: "g", scalable: true };
-    expect(quantityForGrams(g, 2, paneer)).toBeCloseTo(200);
-    const tbsp: RecipeIngredient = { ingredientId: "oil", qty: 1.5, unit: "tbsp", scalable: false };
-    expect(quantityForGrams(tbsp, 2, paneer)).toBeCloseTo(22.5); // 1.5 × 15g
-    const tsp: RecipeIngredient = { ingredientId: "salt", qty: 0.25, unit: "tsp", scalable: false };
-    expect(quantityForGrams(tsp, 2, paneer)).toBeCloseTo(1.25);
+    expect(quantityForGrams(g, 2, paneer)!).toBeCloseTo(200);
   });
 
-  it("keeps non-scalable quantities constant across servings", () => {
+  it("never invents a gram weight for a spoon of an ingredient without density", () => {
+    // A teaspoon is 5 ml and a tablespoon 15 ml. Oil is not 15 g/tbsp without
+    // its density, so the line stays unresolved (M0-C).
+    const tbsp: RecipeIngredient = { ingredientId: "oil", qty: 1.5, unit: "tbsp", scalable: false };
+    expect(quantityForGrams(tbsp, 2, paneer)).toBeNull();
+    const tsp: RecipeIngredient = { ingredientId: "salt", qty: 0.25, unit: "tsp", scalable: false };
+    expect(quantityForGrams(tsp, 2, paneer)).toBeNull();
+  });
+
+  it("uses an explicit density when the catalog has one (water)", () => {
+    const water = { ...paneer, id: "water", name: "Water" };
+    const tbsp: RecipeIngredient = { ingredientId: "water", qty: 1.5, unit: "tbsp", scalable: false };
+    // SI definition: 1 ml water = 1 g, so 1.5 tbsp = 22.5 ml = 22.5 g.
+    expect(quantityForGrams(tbsp, 2, water)!).toBeCloseTo(22.5);
+    const ml: RecipeIngredient = { ingredientId: "water", qty: 250, unit: "ml", scalable: true };
+    expect(quantityForGrams(ml, 2, water)!).toBeCloseTo(250);
+  });
+
+  it("keeps spoon formatting independent of the unresolved mass", () => {
     const salt: RecipeIngredient = { ingredientId: "salt", qty: 0.75, unit: "tsp", scalable: false };
-    expect(quantityForGrams(salt, 1, paneer)).toBe(quantityForGrams(salt, 4, paneer));
+    expect(formatQuantity(salt, 1)).toBe("½ tsp");
+    expect(formatQuantity(salt, 4)).toBe("1¼ tsp");
+  });
+
+  it("never turns an unknown count item into one gram", () => {
+    expect(quantityForGrams(count("brinjal", 1), 2, paneer)).toBeNull();
   });
 });
 

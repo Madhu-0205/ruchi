@@ -1,70 +1,102 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { Camera, Search, Sparkles, X, Shuffle } from "lucide-react";
-import { Card, Chip, EmptyState, SectionHeading, SectionTitle, ShimmerSweep } from "@/components/ui";
-import { TextSwap, SpringButton, Reveal } from "@/components/motion";
-import { heroReveal } from "@/lib/motion";
-import { buildContentContext, pickAndNote, ingredientQuip, findMyMealRevealLine } from "@/lib/content";
-import { RuchiLogo } from "@/components/RuchiLogo";
-import { FoodVisual } from "@/components/FoodVisual";
+// ─────────────────────────────────────────────────────────────
+// RUCHI — Home
+// ─────────────────────────────────────────────────────────────
+// The home screen is a kitchen table, not a dashboard:
+//
+//   greeting + one sentence input + scan
+//   the rotating thali (the decision)
+//   then only the shelves this household actually has data for:
+//   continue cooking, today's plan, cook-with-what-you-have,
+//   ready in 15, under ₹100, high protein, expiring, budget,
+//   recently cooked, saved.
+//
+// Every shelf is derived from real state. Empty state is a first-run
+// invitation, never a wall of placeholder cards.
+
+import { useMemo, useState } from "react";
+import Image from "next/image";
+import {
+  ArrowRight,
+  Camera,
+  CalendarDays,
+  ChefHat,
+  Clock,
+  IndianRupee,
+  Leaf,
+  Play,
+  Search,
+  Sparkles,
+  Timer,
+  TrendingUp,
+  Wallet,
+} from "lucide-react";
+import { Card, EmptyState, SectionHeading, SectionTitle } from "@/components/ui";
 import { RecipeCard } from "@/components/RecipeCard";
+import { ThaliHero } from "@/components/ThaliHero";
+import { RuchiLogo } from "@/components/RuchiLogo";
 import { useRuchi } from "@/lib/store";
 import { useScreen } from "@/lib/store/screens";
+import { useHousehold, localDateKey } from "@/lib/store/household";
+import { useAsk } from "@/lib/store/ask";
+import { RECIPES, getRecipe } from "@/lib/data/recipes";
 import { INGREDIENTS, searchIngredients } from "@/lib/data/ingredients";
-import { RECIPES } from "@/lib/data/recipes";
-import { recommend, matchRecipes, nearRecipes, chooseForMe } from "@/lib/engine/match";
-import { getRecommendationService, aiConfigured } from "@/lib/ai";
-import {
-  homeHeadline,
-  homeSubLine,
-  homeEmptySignatureVariant,
-  returnVisitLine,
-  keptInPocket,
-  FEATURED_CTA_HINT,
-  RECENTLY_COOKED_HEADING,
-  COOK_AGAIN_LABEL,
-  kitchenGoodLine,
-  intentWhisper,
-  proteinPatternLine,
-  LET_RUCHI_CHOOSE_LABEL,
-  LET_RUCHI_CHOOSE_SUB,
-} from "@/lib/personality";
-import { track } from "@/lib/engine/analytics";
-import {
-  evaluateAttention,
-  isSuppressed,
-  type AttentionContext,
-  type AttentionRecipeFacts,
-} from "@/lib/context/attention";
+import { FOOD_IMAGES } from "@/lib/data/food-images";
+import { recommend } from "@/lib/engine/match";
 import { computeCostPerServing, computeNutrition } from "@/lib/engine/nutrition";
-import { activeGoals, decideScanGoalTransfer } from "@/lib/store/scan-goals";
-import type { Intent, People, Recipe } from "@/lib/types";
+import { recipePartialEvidence, type PartialEvidenceSummary } from "@/lib/food/partial-data";
+import {
+  browseCatalog,
+  filterForUser,
+  isGeneralCatalogBrowsing,
+} from "@/lib/food/recommendation-policy";
+import { decideScanGoalTransfer } from "@/lib/store/scan-goals";
+import { expiryCopy, expiryStatus } from "@/lib/household/pantry";
+import { formatINR } from "@/lib/household/units";
+import { MEAL_SLOTS, type MealSlot } from "@/lib/store/household";
+import type { Intent, Recipe } from "@/lib/types";
 
 const INTENTS: { id: Intent; label: string }[] = [
-  { id: "high-protein", label: "💪 High Protein" },
-  { id: "healthy", label: "🥗 Healthy" },
-  { id: "quick", label: "⚡ Under 15 min" },
-  { id: "budget", label: "💰 Budget" },
-  { id: "indian", label: "🍛 Indian" },
-  { id: "comfort", label: "😋 Comfort Food" },
+  { id: "high-protein", label: "High protein" },
+  { id: "quick", label: "Under 15 min" },
+  { id: "budget", label: "Budget" },
+  { id: "healthy", label: "Healthy" },
 ];
 
-const TIMES = [10, 15, 30, 45] as const;
-const BUDGETS = [50, 100, 150, 200] as const;
-const PEOPLE: People[] = [1, 2, 3, 4];
-
-const SUGGESTED = [
-  "egg", "paneer", "tomato", "onion", "rice", "bread", "potato", "curd", "capsicum", "toor-dal",
+const ASK_EXAMPLES = [
+  "What can I cook with eggs and rice?",
+  "Plan a week of vegetarian dinners under ₹2,000",
+  "ఇంట్లో ఉన్న వాటితో ఏం చేయగలను?",
 ];
 
-/** Captured once per module load — stable across renders (no clock churn). */
-const NOW_MS = Date.now();
+type CardFacts = {
+  protein: number;
+  proteinAvailable: boolean;
+  calories: number;
+  caloriesAvailable: boolean;
+  cost: number;
+  gap: PartialEvidenceSummary | null;
+};
 
-// Horizontal rail on mobile → 4-col editorial grid on desktop.
-// Module-level so the component identity is stable across renders
-// (react-hooks/static-components: components created during render reset).
+const factsCache = new Map<string, CardFacts>();
+function factsFor(recipe: Recipe): CardFacts {
+  let facts = factsCache.get(recipe.id);
+  if (!facts) {
+    const n = computeNutrition(recipe, 1);
+    facts = {
+      protein: n.protein,
+      proteinAvailable: n.availability?.protein !== "unavailable",
+      calories: n.calories,
+      caloriesAvailable: n.availability?.calories !== "unavailable",
+      cost: computeCostPerServing(recipe, 1),
+      gap: n.complete === false ? recipePartialEvidence(recipe, 1) : null,
+    };
+    factsCache.set(recipe.id, facts);
+  }
+  return facts;
+}
+
 function Rail({ children }: { children: React.ReactNode }) {
   return (
     <div className="rail no-scrollbar -mx-4 flex gap-4 overflow-x-auto px-4 pb-2 lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0">
@@ -74,7 +106,7 @@ function Rail({ children }: { children: React.ReactNode }) {
 }
 
 function RailItem({ children }: { children: React.ReactNode }) {
-  return <div className="w-[240px] shrink-0 sm:w-[260px] lg:w-auto">{children}</div>;
+  return <div className="w-[248px] shrink-0 sm:w-[268px] lg:w-auto">{children}</div>;
 }
 
 export default function HomeScreen() {
@@ -82,42 +114,36 @@ export default function HomeScreen() {
   const addItem = useRuchi((s) => s.addItem);
   const removeItem = useRuchi((s) => s.removeItem);
   const prefs = useRuchi((s) => s.prefs);
+  const name = useRuchi((s) => s.name);
   const history = useRuchi((s) => s.history);
   const recentCooked = useRuchi((s) => s.recentCooked);
-  const cloudStats = useRuchi((s) => s.cloudStats);
+  const paused = useRuchi((s) => s.pausedCooking);
   const go = useScreen((s) => s.go);
+  const openAsk = useAsk((s) => s.openAsk);
 
-  // Derived (stable) — never map inside the selector, it breaks snapshots.
-  const inventoryIds = useMemo(() => inventory.map((i) => i.ingredientId), [inventory]);
+  const pantry = useHousehold((s) => s.pantry);
+  const mealPlans = useHousehold((s) => s.mealPlans);
+  const expenses = useHousehold((s) => s.expenses);
+  const savedRecipes = useHousehold((s) => s.savedRecipes);
+  const householdPrefs = useHousehold((s) => s.prefs);
 
+  const [askText, setAskText] = useState("");
   const [query, setQuery] = useState("");
   const [intents, setIntents] = useState<Intent[]>(["high-protein"]);
 
-  // Empty-kitchen signature line — the product's own sentence, shown once
-  // in the dedicated Scan card, not competing with the hero statement.
-  const emptySignatureLine = homeEmptySignatureVariant(history.length);
+  const today = localDateKey();
+  const now = useMemo(() => new Date(), []);
+  const hour = now.getHours();
+  const greeting =
+    hour < 11 ? "Good morning" : hour < 16 ? "Good afternoon" : hour < 21 ? "Good evening" : "Late-night kitchen";
+  const firstName = name.trim().split(/\s+/)[0] || null;
 
-  // ── Scan → home goal transfer ────────────────────────────────
-  // The scan screen publishes the goal chips it confirmed as a revisioned
-  // transfer in the store; home is the single consumer. `intents` above
-  // stays the ONE source of recommendation goals — a transfer only replaces
-  // the selection, so filters, `recommend()`, the AI re-rank and the chips
-  // row can never disagree. Because a revision is consumable exactly once, a
-  // re-mount cannot resurrect an old scan, and a newer publication always
-  // beats a stale consumer.
+  // ── scan → home goal transfer (preserved exactly once) ─────
   const pendingScanGoals = useRuchi((s) => s.pendingScanGoals);
   const scanGoalsRevision = useRuchi((s) => s.pendingScanGoalsRevision);
   const scanGoalsConsumed = useRuchi((s) => s.pendingScanGoalsConsumed);
   const consumePendingScanGoals = useRuchi((s) => s.consumePendingScanGoals);
-  /** Highest publication revision THIS mount has applied. */
   const [appliedScanRevision, setAppliedScanRevision] = useState(0);
-
-  // The decision itself is pure and lives in `store/scan-goals`; here it is
-  // only turned into state. Adjust-state-during-render — the same pattern as
-  // `prevFilters` below — so the first paint after a scan already recommends
-  // the scanned goals instead of flashing Home's defaults. Applying a
-  // revision is exactly-once, so re-renders, Strict Mode's second pass and
-  // stale closures all converge on the same selection.
   const scanGoalDecision = decideScanGoalTransfer(
     { goals: pendingScanGoals, revision: scanGoalsRevision, consumed: scanGoalsConsumed },
     appliedScanRevision,
@@ -125,513 +151,494 @@ export default function HomeScreen() {
   if (scanGoalDecision.apply) {
     setAppliedScanRevision(scanGoalDecision.revision);
     setIntents(scanGoalDecision.goals);
+    consumePendingScanGoals(scanGoalDecision.revision);
   }
 
-  // The goals this render recommends with: the transfer's when one applies,
-  // otherwise Home's own selection. Computed outside the memo so that the
-  // memo keeps a STABLE identity between renders (the AI re-rank effect
-  // depends on `filters`) — the decision itself is a fresh object each pass.
-  const goalIntents = activeGoals(scanGoalDecision, intents);
-
-  // Consume the payload once its goals are already on screen: it is a
-  // hand-off, not the source of truth, so clearing it must not change what
-  // this visit recommends. This is a store write, so it lives in an effect,
-  // never in render. It is idempotent and revision-guarded — a duplicate
-  // run, or one that lost a race with a newer publication, is rejected
-  // without disturbing that newer transfer.
-  useEffect(() => {
-    if (scanGoalsRevision > 0 && !scanGoalsConsumed) {
-      consumePendingScanGoals(scanGoalsRevision);
-    }
-  }, [scanGoalsRevision, scanGoalsConsumed, consumePendingScanGoals]);
-
-  const [timeMax, setTimeMax] = useState<number>(30);
-  const [budget, setBudget] = useState<number>(prefs.budget);
-  const [people, setPeople] = useState<People>(prefs.defaultServings);
-  const [showSearch, setShowSearch] = useState(false);
-  // Find My Meal is an explicit action (Phase 5/23): the deterministic list is
-  // always computed (never a blank UI), but the results section only reveals
-  // once the user presses the CTA — changing chips afterwards never fires a
-  // request on its own.
-  const [findMyMealUsed, setFindMyMealUsed] = useState(false);
-
-  const results = useMemo(() => searchIngredients(query), [query]);
-
-  const filters = useMemo(
-    () => ({
-      hasIds: inventoryIds,
-      intents: goalIntents,
-      timeMax,
-      budgetMax: budget,
-      servings: people,
-      diet: prefs.diet,
-    }),
-    [inventoryIds, goalIntents, timeMax, budget, people, prefs.diet],
+  const inventoryIds = useMemo(() => inventory.map((i) => i.ingredientId), [inventory]);
+  const availableIds = useMemo(
+    () => new Set([...inventoryIds, ...pantry.filter((p) => p.quantity === null || p.quantity > 0).map((p) => p.ingredientId)]),
+    [inventoryIds, pantry],
   );
 
-  // Deterministic engine first — instant recommendations, never a blank UI.
-  const recs = useMemo(() => recommend(filters), [filters]);
-  // "Almost there" — 1–2 ingredients away, ALWAYS a separate labeled
-  // section. Never mixed into primary results (strict eligibility gate in
-  // recommend()).
-  const nearRecs = useMemo(() => nearRecipes(filters, 4), [filters]);
+  const safePool = useMemo(() => {
+    if (isGeneralCatalogBrowsing(prefs)) return browseCatalog(RECIPES, prefs);
+    return filterForUser(RECIPES, prefs).allowed;
+  }, [prefs]);
 
-  // AI-refined list (falls back to the deterministic one until/unless AI lands).
-  const [aiRecs, setAiRecs] = useState<ReturnType<typeof recommend> | null>(null);
-
-  // Stale-AI-order reset: when filters change, the previous AI ordering no
-  // longer applies — drop it during render (React's adjust-state-when-props-
-  // change pattern) instead of a setState-in-effect.
-  const [prevFilters, setPrevFilters] = useState(filters);
-  if (prevFilters !== filters) {
-    setPrevFilters(filters);
-    setAiRecs(null);
-  }
-
-  // AI re-rank: refines order + copy over the SAME candidate set (null → deterministic).
-  // Anything the AI returns is validated recipeIds; the engine re-renders
-  // instantly if it fails. Never blocks or blocks-out the list.
-  useEffect(() => {
-    let cancelled = false;
-    const run = async () => {
-      try {
-        if (!aiConfigured()) return; // deterministic list is final
-        const picks = await getRecommendationService().rankRecommendations({
-          availableIngredientIds: filters.hasIds,
-          intents: filters.intents,
-          timeMaxMin: filters.timeMax,
-          budgetMaxInr: filters.budgetMax,
-          servings: filters.servings,
-          diet: filters.diet,
-          skill: prefs.skill,
-          candidates: matchRecipes(filters)
-            .slice(0, 12)
-            .map((m) => ({ recipeId: m.recipe.id, score: m.score })),
-        });
-        if (!cancelled && picks && picks.length > 0) {
-          setAiRecs(recommend(filters, picks));
-        }
-      } catch {
-        // deterministic recs stay on screen — no-op
-      }
-    };
-    void run();
-    return () => {
-      cancelled = true;
-    };
-  }, [filters, recs, prefs.skill]);
-  const shown = aiRecs ?? recs;
-
-  const has = (id: string) => inventoryIds.includes(id);
-  // Occasional ingredient voice: every ~3rd chip tap gets a one-word-to-
-  // one-line quip (deterministic rotation, per-ingredient cooldown). A
-  // ref clears it with the next interaction — a poster, not a ticker.
-  const [quip, setQuip] = useState<string | null>(null);
-  const tapCount = useRef(0);
-  const [revealLine, setRevealLine] = useState<string | null>(null);
-  const revealCount = useRef(0);
-  const toggle = (id: string) => {
-    tapCount.current += 1;
-    const q = ingredientQuip(id, tapCount.current);
-    if (q) {
-      setQuip(q);
-      track("content_shown", { surface: "ingredient_chip", item_id: id, pool: `ingredient:${id}` });
-    }
-    if (has(id)) {
-      removeItem(id);
-    } else {
-      addItem(id);
-    }
-  };
-
-  const hasInventory = inventoryIds.length > 0;
-  const isEmptyKitchen = inventoryIds.length === 0;
-
-  // Find My Meal is the one primary action. It reveals the results section
-  // and scrolls to it; the deterministic list itself was already computed
-  // (instant), so the press never waits on anything. Funnel events fire
-  // here — click + loaded pair marks the top of the core funnel.
-  const findMyMeal = () => {
-    track("find_my_meal_clicked", { kitchen: inventoryIds.length, intents: intents.join(",") });
-    track("recommendations_loaded", { count: recs.length });
-    // Anticipation line for the reveal — real kitchen size selects the
-    // energy (full vs sparse), rotation keeps repeat uses fresh.
-    revealCount.current += 1;
-    setRevealLine(findMyMealRevealLine(inventoryIds.length, revealCount.current));
-    track("content_shown", { surface: "find_my_meal_reveal" });
-    setFindMyMealUsed(true);
-    requestAnimationFrame(() => {
-      document
-        .getElementById("ruchi-results")
-        ?.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-  };
-
-  // "Let RUCHI Choose" — the engine's single best pick, straight into
-  // cooking mode. No comparing, no second-guessing. Strict eligibility
-  // holds: chooseForMe returns null rather than a near-miss.
-  const ruchiChooses = () => {
-    const best = chooseForMe(filters);
-    track("ruchi_choose_clicked", { found: !!best });
-    if (best) go("cooking", { recipeId: best.recipe.id });
-  };
-
-  // Behavior-based personalization (evidence-gated): acknowledges a real
-  // protein pattern once 2+ cooked meals support it. Null → silent.
-  const proteinNudge = useMemo(
-    () => proteinPatternLine(history.map((h) => ({
-      recipeId: h.recipeId,
-      recipeName: h.recipeName,
-      proteinG: h.proteinG,
-      cost: h.cost,
-      deliveryCompareCost: h.deliveryCompareCost,
-    }))),
-    [history],
-  );
-
-  // ── Personality hero (rotation engine) ──────────────────────
-  // When the context engine is silent, a rotating greeting carries the
-  // hero and a contextual pool line supports it — first-time users get
-  // first-time lines, recent cooks get cook-again continuity, other
-  // returners get returning lines. Session memory + cooldowns keep
-  // repeat opens fresh without randomness; the pick is pinned per mount
-  // so the whole visit reads one consistent line.
-  const personalityHero = useMemo(() => {
-    const cctx = buildContentContext({
-      hour: new Date(NOW_MS).getHours(),
-      historyLength: history.length,
-      lastCookedAt: history[0]?.cookedAt,
-      now: NOW_MS,
-    });
-    const greeting = pickAndNote("greetings", cctx);
-    const support = cctx.isFirstTime
-      ? pickAndNote("firstTime", cctx)
-      : cctx.cookedRecently
-        ? pickAndNote("cookAgain", cctx)
-        : pickAndNote("returning", cctx);
-    // Rotation-quality analytics: which pools surfaced, for correlating
-    // content against real cooking completions later.
-    if (greeting) track("content_shown", { surface: "home_hero_greeting", item_id: greeting.item.id, pool: greeting.pool });
-    if (support) track("content_shown", { surface: `home_hero_${support.pool}`, item_id: support.item.id, pool: support.pool });
-    return {
-      headline: greeting?.item.text ?? null,
-      support: support?.item.text ?? null,
-    };
-    // Session-pinned: computed once per mount — never reshuffles mid-visit.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  // ── Featured meal: the user's real top pick, or null when nothing is eligible ──
-  const featured = shown[0] ?? null;
-
-  // ── Editorial sections from the real catalog (deterministic, no AI) ──
-  // Two supporting sections only — Home's job is the decision, not browsing
-  // (spec §9: no card soup). The deeper shelves live in Discover's taxonomy
-  // (High Protein, Budget Friendly, etc.), so Home keeps one curated grid
-  // and one quick rail; drinks surface in Discover's Drinks shelf.
-  const editorial = useMemo(() => {
-    const food = RECIPES.filter((r) => r.category !== "drink");
-    const protein = (r: (typeof RECIPES)[number]) => computeNutrition(r, 1).protein;
-    return {
-      good: [...food].sort((a, b) => protein(b) - protein(a)).slice(0, 6),
-      quick: [...food].sort((a, b) => a.timeMin - b.timeMin).slice(0, 8),
-    };
-  }, []);
-
-  // ── Voice: deterministic, context-aware ─────────────────────
-  const attention = useRuchi((s) => s.attention);
-  const pausedCooking = useRuchi((s) => s.pausedCooking);
-  const markAttentionShown = useRuchi((s) => s.markAttentionShown);
-  const dismissAttention = useRuchi((s) => s.dismissAttention);
-
-  // Featured-meal facts for the context engine (existing utilities, no extra
-  // engine runs — `shown[0]` was already computed above).
-  const featuredFacts: AttentionRecipeFacts | null = useMemo(() => {
-    if (!featured) return null;
-    return {
-      timeMin: featured.recipe.timeMin,
-      proteinPerServing: computeNutrition(featured.recipe, 1).protein,
-      costPerServing: computeCostPerServing(featured.recipe, 1),
-    };
-  }, [featured]);
-
-  // ONE re-attention opportunity per visit — computed in render (pure),
-  // shown only after mount so the "shown" event fires exactly once per
-  // real visit (never during SSR/hydration).
-  const rawContext = useMemo(
+  const recommendations = useMemo(
     () =>
-      evaluateAttention(
-        {
-          now: NOW_MS,
-          inventoryIds,
-          diet: prefs.diet,
-          history,
-          pausedSession: pausedCooking,
-          lastShown: attention.lastShown,
-        },
-        featured,
-        featuredFacts,
-      ),
-    // NOW_MS is module scope (stable) — intentionally not a dependency.
-    [inventoryIds, prefs.diet, history, pausedCooking, attention.lastShown, featured, featuredFacts],
+      inventory.length >= 2
+        ? recommend({
+            hasIds: [...availableIds],
+            intents,
+            timeMax: 0,
+            budgetMax: 0,
+            servings: prefs.defaultServings,
+            diet: prefs.diet,
+            allergies: prefs.allergies,
+            allergyStatus: prefs.allergyStatus,
+          }).slice(0, 4)
+        : [],
+    [availableIds, inventory.length, intents, prefs],
   );
 
-  // Suppression is decided against the state AS OF page load — the
-  // "shown" effect below updates the store, and the live state must never
-  // mute a context on the same visit it was shown (show-then-vanish bug).
-  const [attentionAtLoad] = useState(attention);
-
-  // Suppression check (pure). "Shown" tracking fires in the effect below,
-  // once per context per real visit — never during render or SSR.
-  const context: AttentionContext = useMemo((): AttentionContext => {
-    if (rawContext.type === "none") return rawContext;
-    if (isSuppressed(rawContext, attentionAtLoad, NOW_MS)) {
-      return { ...rawContext, type: "none" };
-    }
-    return rawContext;
-    // attentionAtLoad is a mount-time snapshot by design (see above).
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [rawContext]);
-
-  // Register the impression exactly once per context change.
-  useEffect(() => {
-    if (context.type === "none") return;
-    track("re_attention_shown", {
-      context_type: context.type,
-      surface: "home",
-      recipe_id: context.recipeId ?? "",
-    });
-    markAttentionShown(context.type, context.recipeId);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [context.type, context.recipeId]);
-
-  // The context drives the hero when it has a real headline; the premium
-  // defaults (homeHeadline) carry first-visit/empty states.
-  const headline =
-    context.type !== "none" && context.headline
-      ? context.headline.replace(/\./g, ".\n").replace(/\n\n/g, "\n")
-      : personalityHero.headline ?? homeHeadline(inventoryIds.length, history.length);
-  const supportLine = context.type !== "none" && context.supportingText
-    ? context.supportingText
-    : personalityHero.support ??
-      returnVisitLine(inventoryIds.length, history.length) ??
-      homeSubLine(inventoryIds.length);
-  const hasRealStats = !!cloudStats && cloudStats.mealsCooked > 0;
-
-  // Context CTA — one tap from observation to cooking.
-  const contextAction = () => {
-    track("re_attention_clicked", {
-      context_type: context.type,
-      surface: "home",
-      recipe_id: context.recipeId ?? "",
-    });
-    if (context.recipeId) {
-      track("re_attention_recipe_selected", { context_type: context.type, recipe_id: context.recipeId });
-    }
-    if (context.action === "resume" && context.recipeId) {
-      go("cooking", { recipeId: context.recipeId });
-    } else if (context.action === "cook_again" && context.recipeId) {
-      go("cooking", { recipeId: context.recipeId });
-    } else if (context.action === "cook" && context.recipeId) {
-      go("cooking", { recipeId: context.recipeId });
-    } else {
-      setFindMyMealUsed(true);
-      requestAnimationFrame(() => {
-        document.getElementById("ruchi-results")?.scrollIntoView({ behavior: "smooth", block: "start" });
-      });
-    }
+  // Variety: one recipe appears in only one shelf, in this priority order.
+  const used = new Set<string>();
+  const take = (pool: Recipe[], count: number) => {
+    const picked = pool.filter((r) => !used.has(r.id)).slice(0, count);
+    for (const r of picked) used.add(r.id);
+    return picked;
   };
+
+  for (const rec of recommendations) used.add(rec.recipe.id);
+
+  const quick = useMemo(
+    () =>
+      [...safePool]
+        .filter((r) => r.timeMin <= 15)
+        .sort((a, b) => factsFor(b).protein - factsFor(a).protein || a.timeMin - b.timeMin),
+    [safePool],
+  );
+  const budget = useMemo(
+    () =>
+      [...safePool]
+        // A ₹0 estimate means the catalog had no price for at least one line,
+        // not that the dish is free. It does not belong on a budget shelf.
+        .filter((r) => factsFor(r).cost > 0 && factsFor(r).cost <= 100)
+        .sort((a, b) => factsFor(a).cost - factsFor(b).cost),
+    [safePool],
+  );
+  const protein = useMemo(
+    () => [...safePool].filter((r) => factsFor(r).protein >= 18).sort((a, b) => factsFor(b).protein - factsFor(a).protein),
+    [safePool],
+  );
+  const popular = useMemo(() => [...safePool].sort((a, b) => a.timeMin - b.timeMin), [safePool]);
+
+  const quickPicks = take(quick, 4);
+  const budgetPicks = take(budget, 4);
+  const proteinPicks = take(protein, 4);
+  const recommendedPicks = take(popular, 4);
+  const onePanPicks = take(
+    RECIPES.filter((r) => r.collectionId === "livezy-one-pan" || r.id.startsWith("livezy-")),
+    4,
+  );
+
+  const savedPool = savedRecipes.flatMap((id) => {
+    const recipe = getRecipe(id);
+    return recipe ? [recipe] : [];
+  });
+  const recentlyCooked = (recentCooked.length > 0 ? recentCooked : history).slice(0, 5);
+
+  const todayPlan = mealPlans
+    .filter((p) => p.date === today)
+    .sort((a, b) => MEAL_SLOTS.indexOf(a.slot as MealSlot) - MEAL_SLOTS.indexOf(b.slot as MealSlot));
+
+  const expiring = pantry
+    .filter((p) => ["soon", "today", "expired"].includes(expiryStatus(p.expiryDate, now.getTime())))
+    .slice(0, 4);
+
+  const monthStart = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+  const spentThisMonth = expenses
+    .filter((e) => e.at >= monthStart)
+    .reduce((sum, e) => sum + e.amountPaise, 0);
+  const monthlyBudget = householdPrefs.monthlyBudgetPaise;
+  const remainingBudget = monthlyBudget - spentThisMonth;
+
+  const pausedRecipe = paused ? getRecipe(paused.recipeId) : undefined;
+  const firstRun = history.length === 0 && recentCooked.length === 0 && inventory.length === 0;
+
+  const ingredientResults = query.trim() ? searchIngredients(query.trim()).slice(0, 8) : [];
 
   return (
-    <div className="pt-8 lg:pt-14">
-      {/* ── Hero: statement + featured meal ───────────────────── */}
-      <section className="lg:grid lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16">
-        <header>
-          <div className="flex items-center gap-2.5 lg:hidden">
-            <RuchiLogo size={28} priority />
-            <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-flame">
-              రుచి · RUCHI
+    <div className="pb-4">
+      {/* ── Masthead ───────────────────────────────────────── */}
+      <header className="pt-7 lg:pt-12">
+        <div className="min-w-0">
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-surface shadow-soft">
+                <RuchiLogo size={28} priority />
+              </span>
+              <p className="kicker">
+                {greeting}
+                {firstName ? `, ${firstName}` : ""}
+              </p>
+            </div>
+            <h1 className="mt-4 max-w-xl font-display text-[clamp(1.85rem,4.4vw,3.4rem)] font-semibold leading-[1.03] tracking-tight text-ink">
+              {firstRun ? (
+                <>
+                  Show RUCHI what
+                  <br className="hidden sm:block" /> you have.{" "}
+                  <span className="accent-italic text-flame-deep">Let&apos;s cook.</span>
+                </>
+              ) : (
+                <>
+                  What&apos;s for dinner,
+                  <br className="hidden sm:block" />{" "}
+                  <span className="accent-italic text-flame-deep">really?</span>
+                </>
+              )}
+            </h1>
+            <p className="lede mt-3 max-w-md">
+              {firstRun
+                ? "Add three things from your kitchen. RUCHI turns them into dinner with exact quantities — no scrolling, no guesswork."
+                : "Your kitchen, your budget, your evening. Turn the thali or tell RUCHI what you feel like."}
             </p>
-          </div>
-          {/* text-balance keeps the statement from leaving a single orphan
-              word on the last rendered line (per-line spans inherit it). */}
-          <h1 className="mt-4 text-balance font-display text-display-hero font-semibold lg:mt-0">
-            {/* Context changes swap in with a subtle exit→enter — never a hard replace. */}
-            <TextSwap textKey={headline}>
-              {headline.split("\n").map((line, i) => (
-                <span key={i} className="block">
-                  {i === 0 ? (
-                    line
-                  ) : (
-                    <span className="accent-italic text-flame">{line}</span>
-                  )}
-                </span>
-              ))}
-            </TextSwap>
-          </h1>
-          <p className="mt-5 max-w-md text-[16px] leading-relaxed text-muted lg:text-[17px]">
-            {supportLine}
-          </p>
-          {/* The context's one action — quiet, next to its own evidence line. */}
-          {context.type !== "none" && (
-            <div className="mt-5 flex flex-wrap items-center gap-3">
+        </div>
+      </header>
+
+      {/* ── Desktop composition: decision left, table right ── */}
+      <div className="mt-7 grid gap-8 lg:mt-10 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:items-start lg:gap-10">
+        <div className="min-w-0">
+          {/* One sentence, one field */}
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              openAsk(askText.trim() || undefined);
+              setAskText("");
+            }}
+            className="relative"
+          >
+            <label htmlFor="home-ask" className="sr-only">
+              Ask RUCHI what to cook
+            </label>
+            <Sparkles
+              size={18}
+              aria-hidden
+              className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-flame"
+            />
+            <input
+              id="home-ask"
+              value={askText}
+              onChange={(e) => setAskText(e.target.value)}
+              placeholder="Ask RUCHI — dinner"
+              className="w-full rounded-2xl border border-line bg-surface py-4 pl-12 pr-16 text-[16px] text-ink shadow-soft outline-none transition-colors placeholder:text-muted/70 focus:border-ink/35 sm:text-[15px]"
+            />
+            <button
+              type="submit"
+              aria-label="Ask RUCHI"
+              className="absolute right-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-xl bg-ink text-cream transition-transform active:scale-95"
+            >
+              <ArrowRight size={18} aria-hidden />
+            </button>
+          </form>
+
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {ASK_EXAMPLES.map((example) => (
               <button
-                onClick={contextAction}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-ink px-6 py-3 text-[15px] font-semibold text-cream shadow-soft transition-all duration-200 hover:bg-ink-soft active:scale-[0.98]"
-              >
-                {context.action === "resume" ? "Resume cooking →" : null}
-                {context.action === "cook_again" ? "Cook again →" : null}
-                {context.action === "cook" ? "Cook this →" : null}
-                {context.action === "find_meal" ? "See what you can make →" : null}
-              </button>
-              <button
+                key={example}
+                type="button"
                 onClick={() => {
-                  track("re_attention_dismissed", { context_type: context.type, surface: "home" });
-                  dismissAttention();
+                  openAsk(example);
                 }}
-                className="inline-flex min-h-[44px] items-center px-3 text-[14px] font-medium text-muted transition-colors hover:text-ink"
+                className="rounded-full border border-line bg-cream/60 px-3 py-1.5 text-[11.5px] font-medium text-muted transition-colors hover:border-line-strong hover:text-ink"
               >
-                Not now
+                {example}
+              </button>
+            ))}
+          </div>
+
+          {/* Ingredient input + scan — the original USP, still first */}
+          <div className="mt-5 rounded-3xl border border-line bg-surface p-4 shadow-soft sm:p-5">
+            <div className="flex items-center justify-between gap-3">
+              <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-muted">
+                In your kitchen
+              </p>
+              <button
+                type="button"
+                onClick={() => go("scan")}
+                className="inline-flex items-center gap-1.5 rounded-full bg-flame-cta px-3 py-2 text-[12px] font-bold text-white shadow-cta transition-colors hover:bg-flame-deep"
+              >
+                <Camera size={14} aria-hidden />
+                Scan
               </button>
             </div>
-          )}
-          {hasRealStats && (
-            <p className="mt-3 text-[15px] font-medium text-ink-soft">
-              {keptInPocket(cloudStats.totalSaved)}
-              {cloudStats.mealsCooked > 1 ? ` ${cloudStats.mealsCooked} meals down.` : ""}
-            </p>
-          )}
 
-          {/* Quiet confidence — the product's posture, no fabricated claims */}
-          <p className="mt-6 hidden items-center gap-2 text-[13px] text-muted sm:flex">
-            <Sparkles size={14} className="text-flame" />
-            Your kitchen, understood. Dinner, decided.
-          </p>
-        </header>
+            <div className="relative mt-3">
+              <Search size={16} aria-hidden className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />
+              <input
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Add an ingredient"
+                aria-label="Add an ingredient"
+                className="w-full rounded-2xl border border-line bg-cream/50 py-3 pl-10 pr-3 text-[14px] outline-none placeholder:text-muted/70 focus:border-ink/35"
+              />
+            </div>
 
-        {/* Featured meal — the decision, already made for them */}
-        {featured ? (
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-12 lg:mt-0"
+            {query.trim() ? (
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {ingredientResults.map((ing) => {
+                  const present = inventory.some((i) => i.ingredientId === ing.id);
+                  return (
+                    <button
+                      key={ing.id}
+                      type="button"
+                      aria-pressed={present}
+                      onClick={() => {
+                        if (present) removeItem(ing.id);
+                        else addItem(ing.id);
+                        setQuery("");
+                      }}
+                      className={`min-h-[44px] sm:min-h-[40px] rounded-full px-3 py-1.5 text-[12.5px] font-semibold transition-colors ${
+                        present
+                          ? "bg-sage-soft text-sage"
+                          : "border border-line bg-surface text-ink hover:border-line-strong"
+                      }`}
+                    >
+                      {present ? "✓ " : "+ "}
+                      {ing.name}
+                    </button>
+                  );
+                })}
+                {ingredientResults.length === 0 && (
+                  <p className="text-[12.5px] text-muted">Nothing found — try another spelling.</p>
+                )}
+              </div>
+            ) : (
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {inventory.slice(0, 8).map((item) => {
+                  const name = INGREDIENTS.find((i) => i.id === item.ingredientId)?.name ?? item.ingredientId;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => removeItem(item.ingredientId)}
+                      aria-label={`Remove ${name}`}
+                      className="inline-flex min-h-[44px] sm:min-h-[36px] items-center gap-1.5 rounded-full bg-sage-soft px-3 py-1.5 text-[12px] font-semibold text-sage transition-colors hover:bg-sage/15"
+                    >
+                      {name}
+                      <span aria-hidden className="text-sage/50">×</span>
+                    </button>
+                  );
+                })}
+                {inventory.length === 0 && (
+                  <p className="text-[12.5px] leading-relaxed text-muted">
+                    Add what you actually have — eggs, rice, that one onion. Three is enough.
+                  </p>
+                )}
+                {inventory.length > 8 && (
+                  <button
+                    type="button"
+                    onClick={() => go("kitchen")}
+                    className="rounded-full px-2 py-1.5 text-[12px] font-semibold text-flame-text underline underline-offset-2"
+                  >
+                    +{inventory.length - 8} more
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* Mood chips */}
+          <div className="mt-4 flex flex-wrap gap-1.5" aria-label="Cooking mood">
+            {INTENTS.map((intent) => {
+              const active = intents.includes(intent.id);
+              return (
+                <button
+                  key={intent.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() =>
+                    setIntents((current) =>
+                      current.includes(intent.id)
+                        ? current.filter((i) => i !== intent.id)
+                        : [...current, intent.id],
+                    )
+                  }
+                  className={`min-h-[44px] sm:min-h-[40px] rounded-full px-3.5 py-1.5 text-[12.5px] font-semibold transition-colors ${
+                    active
+                      ? "bg-ink text-cream shadow-soft"
+                      : "border border-line bg-surface text-ink hover:border-line-strong"
+                  }`}
+                >
+                  {intent.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => go("builder")}
+            className="mt-3 inline-flex min-h-[44px] sm:min-h-[40px] items-center gap-1.5 text-[12.5px] font-semibold text-ink underline decoration-line-strong underline-offset-4 hover:text-flame-deep"
           >
-            <FeaturedMeal
-              recipe={featured.recipe}
-              protein={computeNutrition(featured.recipe, people).protein}
-              costPerServing={computeCostPerServing(featured.recipe, people)}
-              matchedLine={
-                featured.coreMatched != null
-                  ? `You already have ${featured.coreMatched}/${featured.coreTotal} ingredients.`
-                  : featured.reason ?? null
-              }
-              onCook={() => {
-                track("meal_selected", { recipeId: featured.recipe.id, via: "featured-cook" });
-                if (context.recipeId === featured.recipe.id) {
-                  track("re_attention_cooking_started", {
-                    context_type: context.type,
-                    recipe_id: featured.recipe.id,
-                  });
-                }
-                go("cooking", { recipeId: featured.recipe.id });
-              }}
-              onDetails={() => {
-                track("meal_selected", { recipeId: featured.recipe.id, via: "featured-details" });
-                go("meal", { recipeId: featured.recipe.id });
-              }}
-            />
-          </motion.div>
+            <Leaf size={13} aria-hidden /> Build your own thali
+          </button>
+
+          {firstRun && (
+            <ol className="mt-5 grid gap-2">
+              {[
+                { n: "01", title: "Add three ingredients", body: "Type them or scan the fridge.", icon: <Leaf size={15} /> },
+                { n: "02", title: "Turn the thali", body: "Pick a dish that fits tonight.", icon: <ChefHat size={15} /> },
+                { n: "03", title: "Cook with exact quantities", body: "One step at a time, timer included.", icon: <Timer size={15} /> },
+              ].map((step) => (
+                <li key={step.n} className="flex items-start gap-3 rounded-2xl border border-line/70 bg-surface/60 px-3.5 py-3">
+                  <span className="menu-num text-[18px] font-semibold text-flame">{step.n}</span>
+                  <span className="mt-0.5 text-muted">{step.icon}</span>
+                  <span className="min-w-0">
+                    <span className="block text-[13.5px] font-semibold text-ink">{step.title}</span>
+                    <span className="block text-[12px] leading-relaxed text-muted">{step.body}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          )}
+
+          {paused && pausedRecipe && (
+            <Card className="mt-5 overflow-hidden">
+              <div className="flex items-center gap-3 p-4">
+                <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-2xl">
+                  {FOOD_IMAGES[pausedRecipe.id] ? (
+                    <Image
+                      src={FOOD_IMAGES[pausedRecipe.id]!.src}
+                      alt=""
+                      fill
+                      sizes="56px"
+                      className="object-cover"
+                    />
+                  ) : (
+                    <span className="flex h-full w-full items-center justify-center bg-cream-deep text-2xl" aria-hidden>
+                      {pausedRecipe.heroEmoji}
+                    </span>
+                  )}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-flame-text">
+                    Continue cooking
+                  </p>
+                  <p className="truncate font-display text-[17px] font-semibold">{pausedRecipe.name}</p>
+                  <p className="text-[12px] text-muted">
+                    Step {paused.stepIndex + 1} of {paused.stepCount}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => go("cooking", { recipeId: paused.recipeId })}
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[13px] font-bold text-cream"
+                >
+                  <Play size={14} aria-hidden />
+                  Resume
+                </button>
+              </div>
+            </Card>
+          )}
+        </div>
+
+        {/* The signature table */}
+        <div className="lg:sticky lg:top-24">
+          <ThaliHero />
+        </div>
+      </div>
+
+      <hr className="hairline my-10 lg:my-14" />
+
+      {/* ── Today's plan ───────────────────────────────────── */}
+      <section className="mb-10">
+        <SectionHeading
+          eyebrow="The day, settled"
+          title="Today's meals"
+          right={
+            <button
+              type="button"
+              onClick={() => go("planner")}
+              className="inline-flex min-h-[44px] sm:min-h-[40px] items-center gap-1.5 text-[12.5px] font-semibold text-ink underline decoration-line-strong underline-offset-4 hover:text-flame-deep"
+            >
+              <CalendarDays size={14} aria-hidden />
+              {todayPlan.length > 0 ? "Open planner" : "Plan the week"}
+            </button>
+          }
+        />
+        {todayPlan.length > 0 ? (
+          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+            {MEAL_SLOTS.map((slot) => {
+              const entry = todayPlan.find((p) => p.slot === slot);
+              return (
+                <div
+                  key={slot}
+                  className={`rounded-2xl border px-3.5 py-3 ${
+                    entry ? "border-line bg-surface shadow-soft" : "border-dashed border-line bg-cream/40"
+                  }`}
+                >
+                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-muted">{slot}</p>
+                  {entry ? (
+                    <>
+                      <p className="mt-1 truncate text-[14px] font-semibold text-ink">{entry.label}</p>
+                      <p className="text-[11.5px] text-muted">
+                        {entry.kind === "outside"
+                          ? "Eating out"
+                          : entry.kind === "leftover"
+                            ? "Leftovers"
+                            : `${entry.servings} ${entry.servings === 1 ? "serving" : "servings"}`}
+                      </p>
+                    </>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => go("planner")}
+                      className="mt-1 text-[12px] font-semibold text-flame-text underline underline-offset-2"
+                    >
+                      + Add
+                    </button>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         ) : (
-          <HeroVisual onScan={() => go("scan")} className="mt-12 lg:mt-0" />
+          <div className="flex flex-col gap-3 rounded-3xl border border-line bg-surface p-5 shadow-soft sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="font-display text-[18px] font-semibold">Nothing planned for today.</p>
+              <p className="mt-0.5 text-[13px] text-muted">
+                Ask for a week that fits your budget — RUCHI will price every meal.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => go("planner")}
+              className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-flame-cta px-5 py-2.5 text-[13.5px] font-bold text-white shadow-cta"
+            >
+              <Sparkles size={15} aria-hidden />
+              Plan my week
+            </button>
+          </div>
         )}
       </section>
 
-      {/* ── Real cooking stats — the re-attention strip (server data only).
-          A metric renders only when a real value exists: no 0-streak,
-          no ₹0 saved, ever. ── */}
-      {hasRealStats && (
-        <div className="mt-12 border-y border-line py-6">
-          <div className="flex items-center justify-around gap-6 text-center sm:justify-start sm:gap-14 sm:text-left">
-            <div>
-              <p className="font-display text-[30px] font-semibold leading-none">
-                {cloudStats.mealsCooked}
-              </p>
-              <p className="mt-1.5 text-[11px] font-medium uppercase tracking-wide text-muted">
-                meals cooked
-              </p>
-            </div>
-            {cloudStats.currentStreak >= 1 && (
-              <div>
-                <p className="font-display text-[30px] font-semibold leading-none text-flame-deep">
-                  🔥 {cloudStats.currentStreak} day{cloudStats.currentStreak === 1 ? "" : "s"}
-                </p>
-                <p className="mt-1.5 text-[11px] font-medium uppercase tracking-wide text-muted">
-                  cooking streak
-                </p>
-              </div>
-            )}
-            {cloudStats.totalSaved > 0 && (
-              <div>
-                <p className="font-display text-[30px] font-semibold leading-none text-gold">
-                  ₹{cloudStats.totalSaved.toLocaleString("en-IN")}
-                </p>
-                <p className="mt-1.5 text-[11px] font-medium uppercase tracking-wide text-muted">
-                  estimated saved
-                </p>
-              </div>
-            )}
-          </div>
-          <p className="mt-4 text-[11.5px] text-muted">
-            Counted from meals you actually finished, synced from your account.
-          </p>
-        </div>
-      )}
-
-      {/* ── Recently cooked — real completions only, one tap to repeat ── */}
-      {recentCooked.length > 0 && (
-        <section className="mt-14" aria-label={RECENTLY_COOKED_HEADING}>
+      {/* ── Cook with what you have ────────────────────────── */}
+      {recommendations.length > 0 && (
+        <section className="mb-10">
           <SectionHeading
             eyebrow="From your kitchen"
-            title={RECENTLY_COOKED_HEADING}
+            title="Cook with what you have"
             right={
-              <button
-                onClick={() => go("profile")}
-                className="text-[13px] font-semibold text-flame transition-colors hover:text-flame-deep"
-              >
-                All cooks →
-              </button>
+              <span className="text-[12px] font-medium text-muted">
+                {recommendations.length} ready now
+              </span>
             }
           />
           <Rail>
-            {recentCooked.slice(0, 8).map((h) => {
-              const r = RECIPES.find((x) => x.id === h.recipeId);
+            {recommendations.map((rec) => {
+              const f = factsFor(rec.recipe);
               return (
-                <RailItem key={h.id}>
-                  <div className="flex items-center gap-3 rounded-3xl border border-line bg-surface p-3.5 shadow-soft">
-                    {r ? (
-                      <FoodVisual recipe={r} emojiClassName="text-3xl" className="h-14 w-14 shrink-0 rounded-2xl" />
-                    ) : (
-                      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-cream-deep text-2xl">🍽️</div>
-                    )}
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-[14.5px] font-semibold">{r?.name ?? h.recipeName}</p>
-                      <p className="mt-0.5 text-[12px] text-muted">
-                        {r ? `${r.timeMin} min` : ""}{r && h.cost ? " · " : ""}₹{h.cost}
-                      </p>
-                    </div>
-                    <button
-                      onClick={() => {
-                        track("meal_selected", { recipeId: h.recipeId, via: "cook-again" });
-                        go("cooking", { recipeId: h.recipeId });
-                      }}
-                      disabled={!r}
-                      className="shrink-0 rounded-full bg-flame-soft px-3.5 py-2 text-[12.5px] font-bold text-flame-deep transition-colors hover:bg-flame hover:text-white disabled:pointer-events-none disabled:opacity-40"
-                      aria-label={`Cook ${r?.name ?? h.recipeName} again`}
-                    >
-                      {COOK_AGAIN_LABEL}
-                    </button>
-                  </div>
+                <RailItem key={rec.recipe.id}>
+                  <RecipeCard
+                    recipe={rec.recipe}
+                    protein={rec.protein}
+                    proteinAvailable={rec.proteinAvailability !== "unavailable"}
+                    calories={f.calories}
+                    caloriesAvailable={f.caloriesAvailable}
+                    costPerServing={rec.costPerServing}
+                    nutritionGap={f.gap}
+                    missingCount={rec.missing.length}
+                    canCookNow={rec.missing.length === 0}
+                    coreMatched={rec.coreMatched}
+                    coreTotal={rec.coreTotal}
+                    reason={rec.reason}
+                    why={rec.why}
+                    notNeeded={rec.notNeeded}
+                    tags={rec.recipe.tags.slice(0, 2)}
+                    onClick={() => go("meal", { recipeId: rec.recipe.id })}
+                    onCook={() => go("cooking", { recipeId: rec.recipe.id, servings: prefs.defaultServings })}
+                  />
                 </RailItem>
               );
             })}
@@ -639,727 +646,284 @@ export default function HomeScreen() {
         </section>
       )}
 
-      {/* ── What's in your kitchen? ──────────────────────── */}
-      <section className="mt-14">
-        <SectionTitle
-          right={
-            <span className="flex items-center gap-3">
-              {hasInventory && (
-                <button
-                  onClick={() => useRuchi.getState().clearKitchen()}
-                  className="-my-2 py-2 text-[13px] font-medium text-muted transition-colors hover:text-ink"
-                >
-                  Clear
-                </button>
-              )}
-              <button
-                onClick={() => setShowSearch((v) => !v)}
-                className="-my-2 py-2 text-[13px] font-semibold text-flame transition-colors hover:text-flame-deep"
-              >
-                {showSearch ? "Done" : "Search all"}
-              </button>
-            </span>
-          }
-        >
-          What&apos;s in your kitchen?
-        </SectionTitle>
-        {hasInventory && (
-          <p className="-mt-1 mb-3 text-[14.5px] font-medium text-ink-soft">
-            {kitchenGoodLine(inventoryIds.length)}
-          </p>
-        )}
-        {quip && (
-          <p className="mb-3 text-[13.5px] font-medium text-flame" role="status">
-            {quip}
-          </p>
-        )}
+      {/* ── One-Pan Kitchen collection ───────────────────── */}
+      {onePanPicks.length > 0 && (
+        <Shelf
+          eyebrow="Less mess. More flavour."
+          title="One-Pan Kitchen"
+          icon={<ChefHat size={14} aria-hidden />}
+          recipes={onePanPicks}
+          go={go}
+          note="Everyday meals with simple ingredients, minimal cookware and clear instructions. Find all ten in Discover → Shelves → One-Pan Kitchen, or read the printable cookbook at /cookbook."
+        />
+      )}
 
-        <AnimatePresence initial={false}>
-          {showSearch && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              className="overflow-hidden"
-            >
-              <div className="relative mb-3">
-                <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />
-                <input
-                  autoFocus
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Try “paneer”, “anda”, “biyyam”…"
-                  aria-label="Search ingredients"
-                  className="w-full rounded-2xl border border-line bg-surface py-3 pl-10 pr-10 text-[15px] outline-none transition-colors placeholder:text-muted/60 focus:border-ink/40"
-                />
-                {query && (
-                  <button
-                    onClick={() => setQuery("")}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted"
-                    aria-label="Clear search"
-                  >
-                    <X size={16} />
-                  </button>
-                )}
+      {/* ── Shelf: ready in 15 ────────────────────────────── */}
+      {quickPicks.length > 0 && (
+        <Shelf
+          eyebrow="Short evening"
+          title="Ready in 15 minutes"
+          icon={<Clock size={14} aria-hidden />}
+          recipes={quickPicks}
+          go={go}
+        />
+      )}
+
+      {/* ── Shelf: under ₹100 ─────────────────────────────── */}
+      {budgetPicks.length > 0 && (
+        <Shelf
+          eyebrow="Everyday money"
+          title="Meals under ₹100"
+          icon={<IndianRupee size={14} aria-hidden />}
+          recipes={budgetPicks}
+          go={go}
+          note="Estimated ingredient cost per serving."
+        />
+      )}
+
+      {/* ── Shelf: high protein ───────────────────────────── */}
+      {proteinPicks.length > 0 && (
+        <Shelf
+          eyebrow="Protein first"
+          title="High-protein plates"
+          icon={<TrendingUp size={14} aria-hidden />}
+          recipes={proteinPicks}
+          go={go}
+        />
+      )}
+
+      {/* ── Expiring + budget ─────────────────────────────── */}
+      <div className="mb-10 grid gap-4 lg:grid-cols-2">
+        {expiring.length > 0 && (
+          <section className="rounded-3xl border border-line bg-surface p-5 shadow-soft">
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <p className="kicker">Use these first</p>
+                <h2 className="mt-1 font-display text-[21px] font-semibold">Nearing expiry</h2>
               </div>
-              {query && (
-                <div className="mb-4 flex flex-wrap gap-2">
-                  {results.length === 0 && (
-                    <p className="text-sm text-muted">No match — try Telugu/Hindi spelling too.</p>
-                  )}
-                  {results.slice(0, 12).map((i) => (
-                    <Chip key={i.id} selected={has(i.id)} onClick={() => toggle(i.id)}>
-                      {has(i.id) ? "✓ " : "+ "}
-                      {i.name}
-                    </Chip>
-                  ))}
-                </div>
-              )}
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        <div className="flex flex-wrap gap-2">
-          {SUGGESTED.map((id) => {
-            const ing = INGREDIENTS.find((i) => i.id === id);
-            if (!ing) return null;
-            return (
-              <Chip key={id} selected={has(id)} onClick={() => toggle(id)}>
-                {has(id) ? "✓ " : "+ "}
-                {ing.name}
-              </Chip>
-            );
-          })}
-        </div>
-
-        {/* Selected tray — only items added via search, not the quick chips */}
-        {inventory.filter((item) => !SUGGESTED.includes(item.ingredientId)).length > 0 && (
-          <div className="mt-4 flex flex-wrap gap-2">
-            {inventory
-              .filter((item) => !SUGGESTED.includes(item.ingredientId))
-              .map((item) => {
-                const ing = INGREDIENTS.find((i) => i.id === item.ingredientId);
+              <button
+                type="button"
+                onClick={() => go("kitchen")}
+                className="text-[12px] font-semibold text-flame-text underline underline-offset-2"
+              >
+                Open pantry
+              </button>
+            </div>
+            <ul className="mt-3 space-y-1.5">
+              {expiring.map((item) => {
+                const status = expiryStatus(item.expiryDate, now.getTime());
                 return (
-                  <span
-                    key={item.id}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-[13px] font-semibold text-cream"
-                  >
-                    {ing?.name ?? item.ingredientId}
-                    <button
-                      onClick={() => removeItem(item.ingredientId)}
-                      aria-label={`Remove ${ing?.name ?? item.ingredientId}`}
-                    >
-                      <X size={13} className="opacity-70 hover:opacity-100" />
-                    </button>
-                  </span>
+                  <li key={item.id} className="flex items-center justify-between gap-3 text-[13px]">
+                    <span className="font-medium text-ink">{item.name}</span>
+                    <span className={status === "expired" ? "text-flame-deep" : "text-gold-text"}>
+                      {expiryCopy(status, item.expiryDate, now.getTime())}
+                    </span>
+                  </li>
                 );
               })}
-          </div>
-        )}
-
-        {/* Preferences — appear once there's something to cook with */}
-        {hasInventory && (
-          <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3 }}
-            className="mt-8 space-y-6"
-          >
-            <div>
-              <p className="mb-2 text-[15px] font-semibold">What are you looking for?</p>
-              <div className="flex flex-wrap gap-2">
-                {INTENTS.map((it) => (
-                  <Chip
-                    key={it.id}
-                    selected={intents.includes(it.id)}
-                    onClick={() =>
-                      setIntents((cur) =>
-                        cur.includes(it.id) ? cur.filter((x) => x !== it.id) : [...cur, it.id],
-                      )
-                    }
-                  >
-                    {it.label}
-                  </Chip>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <p className="mb-2 text-[15px] font-semibold">How much time do you have?</p>
-              <div className="flex flex-wrap gap-2">
-                {TIMES.map((t) => (
-                  <Chip key={t} selected={timeMax === t} onClick={() => setTimeMax(t)}>
-                    {t === 45 ? "No rush" : `${t} min`}
-                  </Chip>
-                ))}
-              </div>
-            </div>
-
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <p className="mb-2 text-[15px] font-semibold">Budget</p>
-                <div className="flex flex-wrap gap-2">
-                  {BUDGETS.map((b) => (
-                    <Chip key={b} selected={budget === b} onClick={() => setBudget(b)}>
-                      ₹{b === 200 ? "200+" : b}
-                    </Chip>
-                  ))}
-                </div>
-              </div>
-              <div>
-                <p className="mb-2 text-[15px] font-semibold">People</p>
-                <div className="flex flex-wrap gap-2">
-                  {PEOPLE.map((p) => (
-                    <Chip key={p} selected={people === p} onClick={() => setPeople(p)}>
-                      {p === 4 ? "4+" : p}
-                    </Chip>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* The one primary action — everything above is optional. */}
-            <div className="rounded-3xl border border-line bg-surface p-5 shadow-soft">
-              <button
-                onClick={findMyMeal}
-                className="relative inline-flex w-full items-center justify-center gap-2.5 overflow-hidden rounded-2xl bg-flame px-8 py-4 text-[16px] font-bold text-white shadow-cta transition-all duration-200 hover:bg-flame-deep active:scale-[0.98]"
-              >
-                <ShimmerSweep />
-                <Sparkles size={18} strokeWidth={2.2} />
-                <span className="relative">Find My Meal ✨</span>
-              </button>
-              <p className="mt-3 text-center text-[13.5px] font-medium text-muted">
-                {proteinNudge ?? intentWhisper(intents)}
-              </p>
-            </div>
-
-            {/* Fast lane for the hungry: one tap, decided, cooking. */}
-            <button
-              onClick={ruchiChooses}
-              disabled={!hasInventory}
-              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-2xl border border-line-strong bg-surface px-6 py-3 text-[15px] font-semibold text-ink shadow-soft transition-all duration-200 hover:border-ink/25 hover:shadow-lifted active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40"
-            >
-              <Shuffle size={16} className="text-flame" aria-hidden />
-              {LET_RUCHI_CHOOSE_LABEL}
-            </button>
-            <p className="mt-1.5 text-center text-[12.5px] text-muted">{LET_RUCHI_CHOOSE_SUB}</p>
-          </motion.div>
-        )}
-      </section>
-
-      {/* ── Results — ONE dominant answer, then quiet alternatives (spec §16) ── */}
-      {hasInventory && findMyMealUsed && (
-        <section className="mt-14 scroll-mt-24" id="ruchi-results" aria-live="polite">
-          <SectionHeading
-            eyebrow="From your kitchen"
-            title={shown.length > 0 ? "Your best match" : "Nothing obvious yet"}
-          />
-          {revealLine && (
-            <p className="mb-4 text-[14px] font-medium text-muted" role="status">
-              {revealLine}
-            </p>
-          )}
-
-          {shown.length === 0 || !shown[0] ? (
-            <EmptyState
-              icon={<Sparkles size={20} />}
-              title="Nothing obvious yet."
-              body="Try adding one more ingredient — RUCHI only shows meals you can actually cook right now."
-            />
-          ) : (
-            <>
-              {/* The decision, made: the top pick dominates the viewport. */}
-              {(() => {
-                const best = shown[0]!;
-                return (
-                  <FeaturedMeal
-                    recipe={best.recipe}
-                    protein={computeNutrition(best.recipe, people).protein}
-                    costPerServing={computeCostPerServing(best.recipe, people)}
-                    matchedLine={
-                      best.coreMatched != null
-                        ? best.category === "CAN_COOK_NOW"
-                          ? "You already have everything essential."
-                          : `You have ${best.coreMatched}/${best.coreTotal} essential ingredients.`
-                        : best.reason
-                    }
-                    onCook={() => {
-                      track("meal_selected", { recipeId: best.recipe.id, via: "result-cook" });
-                      go("cooking", { recipeId: best.recipe.id });
-                    }}
-                    onDetails={() => {
-                      track("meal_selected", { recipeId: best.recipe.id, via: "result-details" });
-                      go("meal", { recipeId: best.recipe.id });
-                    }}
-                  />
-                );
-              })()}
-
-              {/* Other good options — max 2, quiet rows, no competing CTAs. */}
-              {shown.length > 1 && (
-                <div className="mt-8">
-                  <SectionTitle>Other good options</SectionTitle>
-                  <div className="space-y-2.5">
-                    {shown.slice(1, 3).map((rec) => {
-                      const r = rec.recipe;
-                      const n = computeNutrition(r, people);
-                      const cost = computeCostPerServing(r, people);
-                      return (
-                        <button
-                          key={r.id}
-                          type="button"
-                          onClick={() => {
-                            track("meal_selected", { recipeId: r.id, via: "alternative" });
-                            go("meal", { recipeId: r.id });
-                          }}
-                          className="flex w-full items-center gap-4 rounded-2xl border border-line bg-surface px-4 py-3.5 text-left shadow-soft transition-all duration-200 hover:border-line-strong hover:shadow-lifted"
-                        >
-                          <FoodVisual
-                            recipe={r}
-                            emojiClassName="text-2xl"
-                            className="h-12 w-12 shrink-0 rounded-xl"
-                          />
-                          <span className="min-w-0 flex-1">
-                            <span className="block truncate text-[15px] font-semibold text-ink">{r.name}</span>
-                            <span className="mt-0.5 block text-[12.5px] text-muted">
-                              {rec.minutes} min · {n.protein}g protein · ₹{cost}
-                              {rec.category !== "CAN_COOK_NOW" && rec.missing.length > 0
-                                ? ` · ${rec.missing.length} missing`
-                                : ""}
-                            </span>
-                          </span>
-                          <span aria-hidden className="shrink-0 text-muted">→</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-            </>
-          )}
-
-          {/* ── Almost there — clearly labeled, NEVER mixed into primary ── */}
-          {nearRecs.length > 0 && (
-            <section className="mt-10" aria-label="Almost there">
-              <SectionHeading
-                eyebrow="Almost there"
-                title="One or two ingredients away"
-                right={
-                  <span className="text-[12px] font-medium text-muted">
-                    Missing something? Tap to add.
-                  </span>
-                }
-              />
-              <div className="mt-4 space-y-3">
-                {nearRecs.map((rec) => {
-                  const r = rec.recipe;
-                  const n = computeNutrition(r, people);
-                  const cost = computeCostPerServing(r, people);
-                  return (
-                    <Card key={r.id} className="p-4">
-                      <button
-                        type="button"
-                        onClick={() => go("meal", { recipeId: r.id })}
-                        className="flex w-full items-start justify-between gap-3 text-left"
-                      >
-                        <div className="min-w-0">
-                          <p className="font-semibold text-ink">{r.name}</p>
-                          <p className="mt-0.5 text-[12.5px] text-muted">
-                            {rec.minutes} min · {n.protein}g protein · ₹{cost}
-                          </p>
-                        </div>
-                        <span className="shrink-0 text-[12px] font-semibold text-flame">
-                          {rec.reason}
-                        </span>
-                      </button>
-                      {/* Missing core items — tap to add; validated swap shown
-                          when the recipe's own table declares one. */}
-                      <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-                        <span className="text-[12px] text-muted">Missing:</span>
-                        {rec.missing.map((id) => {
-                          const name = INGREDIENTS.find((i) => i.id === id)?.name ?? id;
-                          const swapName = (() => {
-                            const rule = r.substitutions.find(
-                              (s) => s.missingId === id && s.useId,
-                            );
-                            return rule?.useId
-                              ? INGREDIENTS.find((i) => i.id === rule.useId)?.name ?? null
-                              : null;
-                          })();
-                          return (
-                            <Chip key={id} onClick={() => addItem(id)}>
-                              + {name}
-                              {swapName && (
-                                <span className="font-normal text-muted">
-                                  {" "}· or {swapName.toLowerCase()}
-                                </span>
-                              )}
-                            </Chip>
-                          );
-                        })}
-                      </div>
-                    </Card>
-                  );
-                })}
-              </div>
-            </section>
-          )}
-        </section>
-      )}
-
-      {/* ── Empty-kitchen welcome (inviting, not broken) ────────── */}
-      {isEmptyKitchen && (
-        <section className="mt-16">
-          <Card className="warm-glow overflow-hidden p-7 sm:p-9">
-            <p className="font-display text-display-md font-semibold leading-snug">
-              Nothing in the kitchen yet. Good — let&apos;s fix that.
-            </p>
-            <ul className="mt-4 space-y-2.5 text-[15px] leading-relaxed text-ink-soft">
-              <li className="flex gap-2.5">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-flame" aria-hidden />
-                Tap what&apos;s in your kitchen. No quantities needed.
-              </li>
-              <li className="flex gap-2.5">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-flame" aria-hidden />
-                RUCHI picks 3–4 dishes you can actually make.
-              </li>
-              <li className="flex gap-2.5">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-flame" aria-hidden />
-                Exact quantities, beginner steps, protein and cost — no guessing.
-              </li>
             </ul>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <button
-                onClick={() => go("scan")}
-                className="relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-2xl bg-flame px-8 py-4 text-[16px] font-bold text-white shadow-cta transition-all duration-200 hover:bg-flame-deep active:scale-[0.98]"
-              >
-                <ShimmerSweep />
-                <Camera size={18} strokeWidth={2.2} />
-                <span className="relative">Scan ingredients</span>
-              </button>
-              <span className="hidden items-center text-[13px] text-muted sm:flex">
-                or tap an ingredient below
-              </span>
+          </section>
+        )}
+
+        <section className="rounded-3xl border border-line bg-surface p-5 shadow-soft">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <p className="kicker">This month</p>
+              <h2 className="mt-1 font-display text-[21px] font-semibold">Grocery budget</h2>
             </div>
-          </Card>
-        </section>
-      )}
-
-      {/* ── Signature scan offer — the product's leading empty-kitchen action ── */}
-      {isEmptyKitchen && (
-        <SignatureScanOffer onScan={() => {
-          track("scan_from_home", { via: "signature-offer" });
-          go("scan");
-        }}
-          emptySignatureLine={emptySignatureLine}
-        />
-      )}
-
-      {/* ── Cook something good — editorial rows ─────────── */}
-      <Reveal>
-      <section className="mt-16">
-        <SectionHeading
-          eyebrow="The kitchen, decided"
-          title="Cook something good"
-          right={
-            <button
-              onClick={() => go("discover")}
-              className="text-[13px] font-semibold text-flame transition-colors hover:text-flame-deep"
-            >
-              All recipes →
-            </button>
-          }
-        />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {editorial.good.slice(0, 6).map((r) => (
-            <RecipeCard
-              key={r.id}
-              recipe={r}
-              protein={computeNutrition(r, 1).protein}
-              calories={computeNutrition(r, 1).calories}
-              costPerServing={computeCostPerServing(r, 1)}
-              missingCount={0}
-              canCookNow={false}
-              size="lg"
-              onClick={() => go("meal", { recipeId: r.id })}
+            <Wallet size={18} aria-hidden className="text-gold" />
+          </div>
+          <p className="mt-3 font-display text-[26px] font-semibold tabular-nums">
+            {formatINR(Math.max(0, remainingBudget))}{" "}
+            <span className="font-sans text-[12px] font-medium text-muted">left</span>
+          </p>
+          <div className="mt-2 h-2 overflow-hidden rounded-full bg-cream-deep" aria-hidden>
+            <div
+              className={`h-full rounded-full ${remainingBudget < 0 ? "bg-flame" : "bg-sage"}`}
+              style={{
+                width: `${monthlyBudget > 0 ? Math.min(100, (spentThisMonth / monthlyBudget) * 100) : 0}%`,
+              }}
             />
-          ))}
-        </div>
-      </section>
-      </Reveal>
-
-      {/* ── Quick meals ──────────────────────────────────── */}
-      <section className="mt-16">
-        <SectionHeading
-          eyebrow="Faster than delivery"
-          title="Quick meals"
-          right={
+          </div>
+          <p className="mt-2 text-[12px] text-muted">
+            {formatINR(spentThisMonth)} confirmed of {formatINR(monthlyBudget)}
+            {remainingBudget < 0 ? ` — ${formatINR(-remainingBudget)} over` : ""}
+          </p>
+          <div className="mt-3 flex gap-2">
             <button
-              onClick={() => go("discover")}
-              className="text-[13px] font-semibold text-flame transition-colors hover:text-flame-deep"
+              type="button"
+              onClick={() => go("grocery")}
+              className="inline-flex min-h-[44px] sm:min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-line bg-cream/60 px-3 text-[12.5px] font-semibold hover:border-line-strong"
             >
-              Browse →
+              Grocery calculator
             </button>
-          }
-        />
-        <Rail>
-          {editorial.quick.map((r) => (
-            <RailItem key={r.id}>
-              <RecipeCard
-                recipe={r}
-                layout="vertical"
-                protein={computeNutrition(r, 1).protein}
-                calories={computeNutrition(r, 1).calories}
-                costPerServing={computeCostPerServing(r, 1)}
-                missingCount={0}
-                canCookNow={false}
-                onClick={() => go("meal", { recipeId: r.id })}
-              />
-            </RailItem>
-          ))}
-        </Rail>
-      </section>
+          </div>
+        </section>
+      </div>
 
-      {/* ── Final CTA ────────────────────────────────────── */}
-      <section className="mt-20">
-        <div className="relative overflow-hidden rounded-[2rem] bg-ink px-6 py-12 text-center text-cream sm:px-10 sm:py-16">
-          <div
-            aria-hidden
-            className="absolute inset-0"
-            style={{
-              background:
-                "radial-gradient(560px 260px at 20% -10%, rgb(201 86 43 / 0.24), transparent 60%), radial-gradient(480px 240px at 85% 110%, rgb(53 69 45 / 0.16), transparent 60%)",
-            }}
-          />
-          <p className="relative font-display text-display-lg font-semibold leading-tight">
-            Your kitchen already has<br />
-            <span className="accent-italic text-flame">tonight&apos;s dinner.</span>
-          </p>
-          <p className="relative mx-auto mt-3.5 max-w-sm text-[15px] leading-relaxed text-cream/70">
-            One photo, three picks, one pan. That&apos;s the whole product.
-          </p>
-          <button
-            onClick={() => go("scan")}
-            className="relative mt-7 inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-2xl bg-flame px-8 py-4 text-[16px] font-bold text-white shadow-cta transition-all duration-200 hover:bg-flame-deep active:scale-[0.98]"
-          >
-            <ShimmerSweep />
-            <Camera size={18} strokeWidth={2.2} />
-            <span className="relative">Scan ingredients</span>
-          </button>
-        </div>
-      </section>
+      {/* ── Shelf: recommended ────────────────────────────── */}
+      {recommendedPicks.length > 0 && (
+        <Shelf
+          eyebrow="A good place to start"
+          title="Recommended for you"
+          icon={<Sparkles size={14} aria-hidden />}
+          recipes={recommendedPicks}
+          go={go}
+        />
+      )}
+
+      {/* ── Recently cooked + saved ───────────────────────── */}
+      <div className="grid gap-8 lg:grid-cols-2">
+        {recentlyCooked.length > 0 && (
+          <section>
+            <SectionTitle>Recently cooked</SectionTitle>
+            <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
+              {recentlyCooked.map((entry) => {
+                const recipe = getRecipe(entry.recipeId);
+                if (!recipe) return null;
+                return (
+                  <li key={`${entry.recipeId}-${entry.cookedAt}`}>
+                    <button
+                      type="button"
+                      onClick={() => go("meal", { recipeId: recipe.id })}
+                      className="flex w-full min-h-[56px] items-center justify-between gap-3 px-4 py-2.5 text-left transition-colors hover:bg-cream/60"
+                    >
+                      <span className="min-w-0">
+                        <span className="block truncate text-[13.5px] font-semibold">{entry.recipeName}</span>
+                        <span className="block text-[11.5px] text-muted">
+                          {new Date(entry.cookedAt).toLocaleDateString("en-IN", {
+                            day: "numeric",
+                            month: "short",
+                          })}{" "}
+                          · {entry.servings} {entry.servings === 1 ? "serving" : "servings"}
+                        </span>
+                      </span>
+                      <ArrowRight size={14} aria-hidden className="shrink-0 text-muted" />
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
+
+        <section>
+          <SectionTitle right={
+            <button
+              type="button"
+              onClick={() => go("discover")}
+              className="text-[12px] font-medium text-muted hover:text-ink"
+            >
+              Browse cookbook
+            </button>
+          }>
+            Saved recipes
+          </SectionTitle>
+          {savedPool.length > 0 ? (
+            <ul className="grid gap-2 sm:grid-cols-2">
+              {savedPool.slice(0, 4).map((recipe) => (
+                <li key={recipe.id}>
+                  <button
+                    type="button"
+                    onClick={() => go("meal", { recipeId: recipe.id })}
+                    className="flex w-full items-center gap-2.5 rounded-2xl border border-line bg-surface p-2 text-left transition-all hover:border-line-strong hover:shadow-soft"
+                  >
+                    <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-xl bg-cream-deep">
+                      {FOOD_IMAGES[recipe.id] ? (
+                        <Image src={FOOD_IMAGES[recipe.id]!.src} alt="" fill sizes="44px" className="object-cover" />
+                      ) : (
+                        <span className="flex h-full w-full items-center justify-center text-lg" aria-hidden>
+                          {recipe.heroEmoji}
+                        </span>
+                      )}
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block truncate text-[13px] font-semibold">{recipe.name}</span>
+                      <span className="block text-[11px] text-muted">{recipe.timeMin} min</span>
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <EmptyState
+              icon={<ChefHat size={20} />}
+              title="Nothing saved yet."
+              body="Tap Save on any dish — the thali, a recipe or a plan — and it lives here."
+              action={
+                <button
+                  type="button"
+                  onClick={() => go("discover")}
+                  className="inline-flex min-h-[44px] sm:min-h-[42px] items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[13px] font-semibold text-cream"
+                >
+                  Open the cookbook
+                </button>
+              }
+            />
+          )}
+        </section>
+      </div>
+
+      <p className="mt-10 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-muted">
+        <span>Nutrition and cost are estimates, not medical or financial advice.</span>
+        <span aria-hidden>·</span>
+        <span>Allergy preferences are enforced in recommendations.</span>
+      </p>
     </div>
   );
 }
 
-// ── FeaturedMeal — the decision, already made ───────────────
-// The user's real top engine pick, presented as the product's answer:
-// dominant visual, minimal stats, ONE primary CTA + quiet details link.
-
-function FeaturedMeal({
-  recipe,
-  protein,
-  costPerServing,
-  matchedLine,
-  onCook,
-  onDetails,
+function Shelf({
+  eyebrow,
+  title,
+  icon,
+  recipes,
+  go,
+  note,
 }: {
-  recipe: Recipe;
-  protein: number;
-  costPerServing: number;
-  matchedLine: string | null;
-  onCook: () => void;
-  onDetails: () => void;
+  eyebrow: string;
+  title: string;
+  icon: React.ReactNode;
+  recipes: Recipe[];
+  go: (screen: "meal" | "discover", opts?: { recipeId?: string }) => void;
+  note?: string;
 }) {
   return (
-    <div aria-label={`Featured meal: ${recipe.name}`}>
-      <div className="relative rounded-[2rem] border border-line bg-surface p-5 shadow-lifted sm:p-7">
-        {/* Reveal hierarchy: image settles first, text follows, CTA springs last. */}
-        <motion.div {...heroReveal.image}>
-          <FoodVisual
-            recipe={recipe}
-            zoom
-            emojiClassName="text-7xl sm:text-8xl"
-            className="aspect-[16/10] w-full rounded-2xl"
-          />
-        </motion.div>
-        <motion.div {...heroReveal.title} className="mt-5 flex items-start justify-between gap-4">
-          <div className="min-w-0">
-            <p className="font-display text-[24px] font-semibold leading-snug">{recipe.name}</p>
-          </div>
-        </motion.div>
-        <motion.div {...heroReveal.meta}>
-          <p className="mt-1.5 text-[13.5px] font-medium text-muted">
-            {recipe.timeMin} min
-            <span aria-hidden className="mx-1.5 text-line-strong">·</span>
-            {protein}g protein
-            <span aria-hidden className="mx-1.5 text-line-strong">·</span>
-            ~₹{costPerServing}
-          </p>
-          {matchedLine && (
-            <p className="mt-1 text-[13.5px] font-medium text-sage">{matchedLine}</p>
-          )}
-        </motion.div>
-        <motion.div
-          {...heroReveal.cta}
-          className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:items-center"
-        >
-          <SpringButton className="flex-1">
-            <button
-              onClick={onCook}
-              className="relative inline-flex w-full items-center justify-center gap-2.5 overflow-hidden rounded-2xl bg-flame px-8 py-4 text-[16px] font-bold text-white shadow-cta transition-colors duration-200 hover:bg-flame-deep"
-            >
-              <ShimmerSweep />
-              <span className="relative">Cook this →</span>
-            </button>
-          </SpringButton>
-          <button
-            onClick={onDetails}
-            className="inline-flex items-center justify-center gap-2 rounded-2xl border border-line-strong bg-surface px-6 py-4 text-[15px] font-semibold text-ink transition-all duration-200 hover:border-ink/25 active:scale-[0.98]"
-          >
-            View details
-          </button>
-        </motion.div>
-        <p className="mt-3 text-center text-[12.5px] text-muted">{FEATURED_CTA_HINT}</p>
-      </div>
-    </div>
-  );
-}
-
-// ── Hero visual (empty kitchen) ─────────────────────────────
-// The product demo as composition: ingredient chips cascade into a
-// floating meal card with real engine numbers. Purely presentational.
-
-const DEMO_INGREDIENTS = ["egg", "paneer", "tomato", "onion"] as const;
-/** Pinned demo dish — the hero's worked example (id exists in the catalog). */
-const DEMO_RECIPE_ID = "paneer-egg-bhurji";
-
-function SignatureScanOffer({ onScan, emptySignatureLine }: { onScan: () => void; emptySignatureLine: string }) {
-  return (
-    <section className="mt-16">
-      <div className="mx-auto max-w-2xl">
-        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-flame">
-          Scan, or just start tapping
-        </p>            <h2 className="mt-3 font-display text-display-lg font-semibold leading-snug text-balance">
-              Show RUCHI what&apos;s in your kitchen
-              <span className="accent-italic text-flame">
-                and we&apos;ll decide together.
-              </span>
-            </h2>
-        <p className="mt-4 max-w-lg text-[16px] leading-relaxed text-muted">
-          One photo, the camera reading your ingredients. RUCHI turns that
-          into 3–4 meals you can actually make — exact quantities, beginner
-          steps, protein and cost, no guessing.
-        </p>
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <button
-            onClick={onScan}
-            className="relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-2xl bg-flame px-8 py-4 text-[16px] font-bold text-white shadow-cta transition-all duration-200 hover:bg-flame-deep active:scale-[0.98]"
-          >
-            <ShimmerSweep />
-            <Camera size={18} strokeWidth={2.2} />
-            <span className="relative">Scan ingredients</span>
-          </button>
-          <span className="hidden sm:flex items-center text-[13px] text-muted">
-            {emptySignatureLine}
+    <section className="mb-10">
+      <SectionHeading
+        eyebrow={eyebrow}
+        title={title}
+        right={
+          <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-muted">
+            {icon}
+            {recipes.length} picks
           </span>
-        </div>
-        <p className="mt-4 max-w-sm text-[13.5px] leading-relaxed text-muted">
-          Don&apos;t have a photo handy? Tap what&apos;s in your kitchen below —
-          the same promise, one tap at a time.
-        </p>
+        }
+      />
+      {note && (
+        <p className="mb-3 -mt-2 max-w-2xl text-[12px] leading-relaxed text-muted">{note}</p>
+      )}
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {recipes.map((recipe) => {
+          const f = factsFor(recipe);
+          return (
+            <RecipeCard
+              key={recipe.id}
+              recipe={recipe}
+              protein={f.protein}
+              proteinAvailable={f.proteinAvailable}
+              calories={f.calories}
+              caloriesAvailable={f.caloriesAvailable}
+              costPerServing={f.cost}
+              nutritionGap={f.gap}
+              missingCount={0}
+              canCookNow={false}
+              tags={recipe.tags.slice(0, 2)}
+              onClick={() => go("meal", { recipeId: recipe.id })}
+            />
+          );
+        })}
       </div>
     </section>
-  );
-}
-
-function HeroVisual({ onScan, className = "" }: { onScan: () => void; className?: string }) {
-  const demo = INGREDIENTS.filter((i) => (DEMO_INGREDIENTS as readonly string[]).includes(i.id));
-  const topRec = useMemo(() => {
-    const recs = recommend({
-      hasIds: [...DEMO_INGREDIENTS],
-      intents: ["high-protein"],
-      timeMax: 0,
-      budgetMax: 0,
-      servings: 1,
-      diet: "eggetarian",
-    });
-    return recs.find((rec) => rec.recipe.id === DEMO_RECIPE_ID) ?? recs[0];
-  }, []);
-
-  if (!topRec) return null;
-  const r = topRec.recipe;
-  const n = computeNutrition(r, 1);
-  const cost = computeCostPerServing(r, 1);
-
-  return (
-    <div aria-hidden className={`relative ${className}`}>
-      <div className="relative rounded-[2rem] border border-line bg-surface p-5 shadow-lifted sm:p-7">
-        {/* Ingredient row */}
-        <div className="flex flex-wrap items-center gap-2">
-          {demo.map((ing, i) => (
-            <motion.span
-              key={ing.id}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.15 + i * 0.08, duration: 0.35 }}
-              className="rounded-full border border-line bg-cream px-3.5 py-2 text-[13px] font-semibold text-ink-soft"
-            >
-              {ing.name}
-            </motion.span>
-          ))}
-        </div>
-
-        {/* Arrow */}
-        <div className="my-5 flex items-center gap-3">
-          <span className="h-px flex-1 bg-line" />
-          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-flame-soft text-[13px] font-bold text-flame-deep">
-            ↓
-          </span>
-          <span className="h-px flex-1 bg-line" />
-        </div>
-
-        {/* Meal card */}
-        <motion.button
-          onClick={onScan}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.45, duration: 0.4 }}
-          className="group block w-full text-left"
-        >
-          <FoodVisual recipe={r} zoom emojiClassName="text-6xl" className="aspect-[16/9] w-full rounded-2xl" />
-          <div className="mt-4 flex items-start justify-between gap-3">
-            <div>
-              <p className="font-display text-[21px] font-semibold leading-snug transition-colors duration-200 group-hover:text-flame-deep">
-                {r.name}
-              </p>
-              <p className="mt-1.5 text-[13px] font-medium text-muted">
-                {r.timeMin} min
-                <span aria-hidden className="mx-1.5 text-line-strong">·</span>
-                {n.protein}g protein
-                <span aria-hidden className="mx-1.5 text-line-strong">·</span>
-                High protein
-              </p>
-            </div>
-            <span className="font-display text-[24px] font-semibold text-ink">₹{cost}</span>
-          </div>
-        </motion.button>
-      </div>
-
-      {/* Floating accent chip — the product promise */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1, y: [0, -6, 0] }}
-        transition={{
-          opacity: { delay: 0.8, duration: 0.3 },
-          scale: { delay: 0.8, duration: 0.3 },
-          y: { duration: 3.2, repeat: Infinity, ease: "easeInOut", delay: 1.2 },
-        }}
-        className="absolute -top-4 right-4 rounded-full border border-line bg-surface px-3.5 py-2 text-[12px] font-semibold text-ink shadow-lifted sm:-right-3"
-      >
-        <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-sage align-middle" aria-hidden />
-        Cook tonight
-      </motion.div>
-    </div>
   );
 }

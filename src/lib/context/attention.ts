@@ -24,8 +24,17 @@
 
 import type { Recommendation } from "@/lib/engine/match";
 import { getRecipe } from "@/lib/data/recipes";
-import { computeCostPerServing, computeNutrition } from "@/lib/engine/nutrition";
-import type { DietPreference, MealHistoryEntry, SkillLevel } from "@/lib/types";
+import {
+  computeCostPerServing,
+  computeNutrition,
+  nutrientForRanking,
+} from "@/lib/engine/nutrition";
+import type {
+  DietPreference,
+  MealHistoryEntry,
+  Recipe,
+  SkillLevel,
+} from "@/lib/types";
 
 // ── Types ────────────────────────────────────────────────────
 
@@ -81,6 +90,20 @@ export interface AttentionRecipeFacts {
   costPerServing: number;
 }
 
+/**
+ * Facts used by attention and notification copy. Protein is gated by
+ * availability: unavailable earns 0, which can never satisfy `PROTEIN_MIN_G`,
+ * so no "0 g protein" claim can reach the user.
+ */
+export function recipeFactsFor(recipe: Recipe): AttentionRecipeFacts {
+  const nutrition = computeNutrition(recipe, 1);
+  return {
+    timeMin: recipe.timeMin,
+    proteinPerServing: nutrientForRanking(nutrition, "protein"),
+    costPerServing: computeCostPerServing(recipe, 1),
+  };
+}
+
 // ── Tunables ─────────────────────────────────────────────────
 
 const DAY = 86_400_000;
@@ -98,7 +121,7 @@ const QUICK_MAX_MIN = 20;
 /** Budget win ceiling — well under a typical delivery order. */
 const BUDGET_MAX_INR = 60;
 /** Protein signal threshold (per serving) for protein_fit. */
-const PROTEIN_MIN_G = 25;
+export const PROTEIN_MIN_G = 25;
 
 export const DEFAULT_MEAL_WINDOWS = {
   breakfast: [6, 10] as [number, number],
@@ -222,11 +245,7 @@ function buildRepeat(i: AttentionInput): AttentionContext | null {
   // left the catalog, the context goes quiet rather than faking numbers.
   const r = getRecipe(last.recipeId);
   if (!r) return null;
-  const f: AttentionRecipeFacts = {
-    timeMin: r.timeMin,
-    proteinPerServing: computeNutrition(r, 1).protein,
-    costPerServing: computeCostPerServing(r, 1),
-  };
+  const f: AttentionRecipeFacts = recipeFactsFor(r);
   const c = COPY.repeat_success;
   const pickIdx = i.history.length;
   return {

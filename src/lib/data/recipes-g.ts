@@ -13,6 +13,7 @@ export const RECIPES_G: Recipe[] = [
   {
     id: "rava-dosa",
     name: "Rava Dosa",
+    teluguName: "రవ్వ దోస",
     description: "Lacy instant semolina dosa. No soaking, no fermenting, all crunch.",
     cuisine: "South Indian",
     diet: "veg",
@@ -40,7 +41,7 @@ export const RECIPES_G: Recipe[] = [
       {
         id: "s1",
         title: "Thin batter",
-        text: "Mix 60 g rava, 40 g rice flour, 30 g maida, 50 g curd, chopped onion, chili, ginger, cumin, pepper and 2½ cups water into a very thin, pourable batter. It should look like thin buttermilk — this thinness makes the lace.",
+        text: "Mix 60 g rava, 40 g rice flour, 30 g maida, 50 g curd, chopped onion, chili, ginger, cumin, pepper, the chopped curry leaves and coriander leaves (optional) and ¾ tsp salt with 2½ cups water into a very thin, pourable batter. It should look like thin buttermilk — this thinness makes the lace.",
         durationMin: 8,
         lookFor: "No lumps; batter runs off the spoon in seconds.",
         helpIds: ["no-lumps"],
@@ -71,7 +72,7 @@ export const RECIPES_G: Recipe[] = [
         helpIds: ["is-it-cooked"],
       },
     ],
-    nutritionPerServing: { calories: 427, protein: 8, carbs: 59, fat: 17, fiber: 2.9 },
+    nutritionPerServing: { calories: 424, protein: 8, carbs: 59, fat: 17, fiber: 2.8 },
     tags: ["budget", "comfort"],
     proteinSource: "dairy",
     equipment: ["stove", "pan"],
@@ -97,6 +98,7 @@ export const RECIPES_G: Recipe[] = [
   {
     id: "set-dosa",
     name: "Set Dosa",
+    teluguName: "సెట్ దోస",
     description: "Soft, spongy mini dosas — the ones that come in threes.",
     cuisine: "South Indian",
     diet: "veg",
@@ -117,7 +119,7 @@ export const RECIPES_G: Recipe[] = [
       {
         id: "s1",
         title: "Loosen the batter",
-        text: "Mix readymade idli-dosa batter with the rava and a splash of water until it is thicker than dosa batter but pourable — thick enough to spread only slightly on its own.",
+        text: "Mix the 300 g readymade idli-dosa batter with the 20 g rava, the finely chopped onion, the chopped coriander leaves, ¼ tsp salt and up to 2 tbsp water until it is thicker than dosa batter but pourable — thick enough to spread only slightly on its own.",
         durationMin: 5,
         lookFor: "Drops heavily off the spoon, spreads a little, then stops.",
         helpIds: ["no-lumps"],
@@ -160,6 +162,7 @@ export const RECIPES_G: Recipe[] = [
   {
     id: "pesarattu",
     name: "Pesarattu",
+    teluguName: "పెసరట్టు",
     description: "Andhra's green-moong crepe. Protein-packed, no fermenting needed.",
     cuisine: "South Indian",
     diet: "veg",
@@ -229,6 +232,7 @@ export const RECIPES_G: Recipe[] = [
   {
     id: "ven-pongal",
     name: "Ven Pongal",
+    teluguName: "వెన్ పొంగల్",
     description: "Ghee-laced rice-dal comfort, cracked pepper doing all the talking.",
     cuisine: "South Indian",
     diet: "veg",
@@ -239,6 +243,7 @@ export const RECIPES_G: Recipe[] = [
     servings: 2,
     ingredients: [
       { ingredientId: "rice", qty: 150, unit: "g", scalable: true },
+      { ingredientId: "water", qty: 960, unit: "ml", scalable: true },
       { ingredientId: "moong-dal", qty: 60, unit: "g", scalable: true },
       { ingredientId: "ghee", qty: 2, unit: "tbsp", scalable: true },
       { ingredientId: "cashew", qty: 15, unit: "g", scalable: true },
@@ -276,7 +281,7 @@ export const RECIPES_G: Recipe[] = [
         lookFor: "Glossy, flowing porridge that settles into a ripple.",
       },
     ],
-    nutritionPerServing: { calories: 568, protein: 15, carbs: 85, fat: 20, fiber: 6.8 },
+    nutritionPerServing: { calories: 564, protein: 15, carbs: 84, fat: 20, fiber: 6.5 },
     tags: ["budget", "comfort"],
     proteinSource: "legume",
     equipment: ["stove", "pot", "pan"],
@@ -302,6 +307,7 @@ export const RECIPES_G: Recipe[] = [
   {
     id: "medu-vada",
     name: "Medu Vada",
+    teluguName: "మెదు వడ",
     description: "Crisp golden rings, fluffy inside. The doughnut that went savory.",
     cuisine: "South Indian",
     diet: "veg",
@@ -357,7 +363,7 @@ export const RECIPES_G: Recipe[] = [
         helpIds: ["medium-flame"],
       },
     ],
-    nutritionPerServing: { calories: 819, protein: 26, carbs: 67, fat: 52, fiber: 19.4 },
+    nutritionPerServing: { calories: 815, protein: 26, carbs: 67, fat: 52, fiber: 19.2 },
     tags: ["high-protein", "budget", "comfort"],
     proteinSource: "legume",
     equipment: ["stove", "pot", "pan"],
@@ -379,6 +385,7 @@ export const RECIPES_G: Recipe[] = [
   {
     id: "onion-uttapam",
     name: "Onion Uttapam",
+    teluguName: "ఉల్లిపాయ ఊతప్పం",
     description: "Thick fermented pancake with a confetti topping. Dosa's soft cousin.",
     cuisine: "South Indian",
     diet: "veg",
@@ -399,7 +406,7 @@ export const RECIPES_G: Recipe[] = [
       {
         id: "s1",
         title: "Prep topping",
-        text: "Finely chop onions, chili and coriander. Mix batter thick-pourable with a splash of water if it's tight.",
+        text: "Finely chop onions, chili and coriander. Mix the batter thick-pourable, adding up to 2 tbsp water if it is tight.",
         durationMin: 5,
         lookFor: "Batter falls in a heavy ribbon, spreads only slightly.",
       },
@@ -441,6 +448,7 @@ export const RECIPES_G: Recipe[] = [
   {
     id: "appam",
     name: "Appam",
+    teluguName: "అప్పం",
     description: "Kerala lacy rice pancakes with soft coconut-milk hearts.",
     cuisine: "Kerala",
     diet: "veg",
@@ -451,6 +459,7 @@ export const RECIPES_G: Recipe[] = [
     servings: 2,
     ingredients: [
       { ingredientId: "rice-flour", qty: 150, unit: "g", scalable: true },
+      { ingredientId: "water", qty: 240, unit: "ml", scalable: true },
       { ingredientId: "coconut-milk", qty: 200, unit: "ml", scalable: true },
       { ingredientId: "sugar", qty: 1, unit: "tsp", scalable: false },
       { ingredientId: "baking-soda", qty: 0.25, unit: "tsp", scalable: false },
@@ -505,6 +514,7 @@ export const RECIPES_G: Recipe[] = [
   {
     id: "veg-paniyaram",
     name: "Vegetable Paniyaram",
+    teluguName: "కూరగాయల పనియారం",
     description: "Leftover batter's glow-up: crisp balls with a soft, veggie-studded heart.",
     cuisine: "South Indian",
     diet: "veg",
@@ -536,7 +546,7 @@ export const RECIPES_G: Recipe[] = [
       {
         id: "s2",
         title: "Fold into batter",
-        text: "Fold the cooled veg into the batter. It should be thick — dropping consistency.",
+        text: "Fold the cooled veg and ¼ tsp salt into the batter. It should be thick — dropping consistency.",
         durationMin: 2,
         lookFor: "Veg evenly spread, batter still holds shape.",
       },
@@ -550,7 +560,7 @@ export const RECIPES_G: Recipe[] = [
         helpIds: ["utensil-missing", "is-it-cooked"],
       },
     ],
-    nutritionPerServing: { calories: 408, protein: 8, carbs: 54, fat: 17, fiber: 4.8 },
+    nutritionPerServing: { calories: 405, protein: 8, carbs: 53, fat: 17, fiber: 4.6 },
     tags: ["budget"],
     proteinSource: "legume",
     equipment: ["stove", "pan"],
@@ -572,6 +582,7 @@ export const RECIPES_G: Recipe[] = [
   {
     id: "idiyappam",
     name: "Idiyappam",
+    teluguName: "ఇడియప్పం",
     description: "String hoppers — steamed rice-flour nests, feather-light and kind.",
     cuisine: "South Indian",
     diet: "veg",
@@ -633,6 +644,7 @@ export const RECIPES_G: Recipe[] = [
   {
     id: "shahi-paneer",
     name: "Shahi Paneer",
+    teluguName: "షాహీ పన్నీర్",
     description: "Silky cashew-cream gravy — the royal one on the menu.",
     cuisine: "North Indian",
     diet: "veg",
@@ -643,6 +655,7 @@ export const RECIPES_G: Recipe[] = [
     servings: 2,
     ingredients: [
       { ingredientId: "paneer", qty: 200, unit: "g", scalable: true },
+      { ingredientId: "water", qty: 240, unit: "ml", scalable: true },
       { ingredientId: "onion", qty: 1, unit: "count", scalable: true },
       { ingredientId: "tomato", qty: 2, unit: "count", scalable: true },
       { ingredientId: "cashew", qty: 20, unit: "g", scalable: true },
@@ -658,7 +671,7 @@ export const RECIPES_G: Recipe[] = [
       {
         id: "s1",
         title: "Soften the base",
-        text: "Simmer chopped onion, tomato and 20 g cashews in 1 cup water for 10 minutes until the onion loses its edge. Blend smooth with a splash of the cooking water.",
+        text: "Simmer chopped onion, tomato and 20 g cashews in 1 cup water for 10 minutes until the onion loses its edge. Blend smooth with 2 tbsp of the measured cooking water.",
         heat: "medium",
         durationMin: 12,
         lookFor: "Onion translucent and collapsing; raw smell gone.",
@@ -712,6 +725,7 @@ export const RECIPES_G: Recipe[] = [
   {
     id: "matar-paneer",
     name: "Matar Paneer",
+    teluguName: "మటర్ పన్నీర్",
     description: "The home-style paneer curry that actually appears on weeknights.",
     cuisine: "North Indian",
     diet: "veg",
@@ -746,7 +760,7 @@ export const RECIPES_G: Recipe[] = [
       {
         id: "s2",
         title: "Masala",
-        text: "Add ginger-garlic, tomato, and all the dry spices with a splash of water. Cook 6–8 minutes until the masala thickens and oil beads at the edges.",
+        text: "Add ginger-garlic, tomato and all the dry spices — ½ tsp turmeric, ½ tsp chili powder, 1 tsp coriander powder and ¾ tsp salt — with 2 tbsp water. Cook 6–8 minutes until the masala thickens and oil beads at the edges.",
         heat: "medium",
         durationMin: 9,
         lookFor: "Masala gathers into a glossy mass that follows the spatula.",
@@ -791,6 +805,7 @@ export const RECIPES_G: Recipe[] = [
   {
     id: "dal-makhani",
     name: "Dal Makhani",
+    teluguName: "దాల్ మఖానీ",
     description: "Black dal simmered with butter and cream. Sunday effort, restaurant payoff.",
     cuisine: "North Indian",
     diet: "veg",
@@ -801,6 +816,7 @@ export const RECIPES_G: Recipe[] = [
     servings: 2,
     ingredients: [
       { ingredientId: "urad-dal", qty: 150, unit: "g", scalable: true },
+      { ingredientId: "water", qty: 720, unit: "ml", scalable: true },
       { ingredientId: "rajma", qty: 30, unit: "g", scalable: true, optional: true },
       { ingredientId: "tomato", qty: 2, unit: "count", scalable: true },
       { ingredientId: "ginger-garlic", qty: 10, unit: "g", scalable: true },
@@ -874,6 +890,7 @@ export const RECIPES_G: Recipe[] = [
   {
     id: "aloo-jeera",
     name: "Aloo Jeera",
+    teluguName: "ఆలూ జీరా",
     description: "Cumin-flecked potato fry. The roti side that never fails anyone.",
     cuisine: "North Indian",
     diet: "veg",
@@ -949,6 +966,7 @@ export const RECIPES_G: Recipe[] = [
   {
     id: "baingan-bharta",
     name: "Baingan Bharta",
+    teluguName: "వంకాయ భర్తా",
     description: "Fire-roasted eggplant mash. Smoke first, curry second.",
     cuisine: "North Indian",
     diet: "veg",
@@ -974,7 +992,7 @@ export const RECIPES_G: Recipe[] = [
       {
         id: "s1",
         title: "Roast the brinjal",
-        text: "Prick a large brinjal all over with a fork, rub with a little oil, and roast directly over a medium flame (or 200°C oven, 25 min), turning every 3–4 minutes, until the skin chars and the flesh collapses.",
+        text: "Prick a large brinjal all over with a fork, rub with 1 tsp of the measured oil, and roast directly over a medium flame (or 200°C oven, 25 min), turning every 3–4 minutes, until the skin chars and the flesh collapses.",
         heat: "medium",
         durationMin: 18,
         lookFor: "Skin blackened and wrinkled; brinjal feels flat and slack when pressed.",
@@ -991,7 +1009,7 @@ export const RECIPES_G: Recipe[] = [
       {
         id: "s3",
         title: "Masala",
-        text: "Fry cumin in oil 20 seconds, then onion till gold, ginger-garlic 1 minute, tomato and dry spices till the masala gathers and oils out — 8 minutes.",
+        text: "Fry cumin in oil 20 seconds, then onion till gold, ginger-garlic 1 minute, tomato and 1 tsp chili powder, 1 tsp coriander powder and ¼ tsp garam masala till the masala gathers and oils out — 8 minutes.",
         heat: "medium",
         durationMin: 10,
         lookFor: "Tomato broken down completely; oil at the edges.",
@@ -1000,7 +1018,7 @@ export const RECIPES_G: Recipe[] = [
       {
         id: "s4",
         title: "Marry them",
-        text: "Add the mashed brinjal, salt, cook 6–7 minutes on medium, stirring often, until it stops looking wet and smells like one dish instead of two.",
+        text: "Add the mashed brinjal with the chopped coriander leaves (optional) and ¾ tsp salt, cook 6–7 minutes on medium, stirring often, until it stops looking wet and smells like one dish instead of two.",
         heat: "medium",
         durationMin: 7,
         lookFor: "Thick, cohesive mash; oil just beginning to gloss it.",
@@ -1026,6 +1044,7 @@ export const RECIPES_G: Recipe[] = [
   {
     id: "malai-kofta",
     name: "Malai Kofta",
+    teluguName: "మలై కోఫ్టా",
     description: "Soft paneer-potato dumplings in pale cashew gravy. Occasion food.",
     cuisine: "North Indian",
     diet: "veg",
@@ -1036,6 +1055,7 @@ export const RECIPES_G: Recipe[] = [
     servings: 2,
     ingredients: [
       { ingredientId: "paneer", qty: 150, unit: "g", scalable: true },
+      { ingredientId: "water", qty: 240, unit: "ml", scalable: true },
       { ingredientId: "potato", qty: 2, unit: "count", scalable: true },
       { ingredientId: "corn-flour", qty: 2, unit: "tbsp", scalable: true },
       { ingredientId: "cashew", qty: 20, unit: "g", scalable: true },
@@ -1071,7 +1091,7 @@ export const RECIPES_G: Recipe[] = [
       {
         id: "s3",
         title: "Cashew gravy",
-        text: "Simmer onion, tomato and cashews in 1 cup water for 10 minutes, blend smooth. Cook the purée with butter or oil, ginger-garlic, spices and sugar 6–7 minutes until glossy.",
+        text: "Simmer onion, tomato and cashews in 1 cup water for 10 minutes, blend smooth. Cook the purée with butter or oil, ginger-garlic, ½ tsp chili powder, the remaining ¼ tsp garam masala and ½ tsp sugar 6–7 minutes until glossy.",
         heat: "medium",
         durationMin: 16,
         lookFor: "Pale golden gravy, thick enough to coat the back of a spoon.",
@@ -1116,6 +1136,7 @@ export const RECIPES_G: Recipe[] = [
   {
     id: "dum-aloo",
     name: "Dum Aloo",
+    teluguName: "దమ్ ఆలూ",
     description: "Golden potatoes in whipped-curd gravy. Kashmir's weeknight gift.",
     cuisine: "North Indian",
     diet: "veg",
@@ -1149,7 +1170,7 @@ export const RECIPES_G: Recipe[] = [
       {
         id: "s2",
         title: "Masala base",
-        text: "In the same oil, fry onion till gold, add ginger-garlic, tomato, chili powder, turmeric. Cook 6 minutes until the tomato collapses and oil shows.",
+        text: "In the same oil, fry onion till gold, add ginger-garlic, tomato, chili powder, turmeric and ¾ tsp salt. Cook 6 minutes until the tomato collapses and oil shows.",
         heat: "medium",
         durationMin: 8,
         lookFor: "Masala shiny and gathered, no raw tomato smell.",
@@ -1193,6 +1214,7 @@ export const RECIPES_G: Recipe[] = [
   {
     id: "veg-kolhapuri",
     name: "Veg Kolhapuri",
+    teluguName: "కూరగాయల కోల్హాపురీ",
     description: "Fiery mixed-veg curry from Maharashtra's spiciest kitchen.",
     cuisine: "Maharashtrian",
     diet: "veg",
@@ -1228,7 +1250,7 @@ export const RECIPES_G: Recipe[] = [
       {
         id: "s2",
         title: "Kolhapuri masala",
-        text: "Fry onion deep gold, add ginger-garlic, then tomato, chili powder, coriander powder, garam masala and the dry-roasted poppy seeds. Cook 8 minutes to a dark, thick, glossy masala.",
+        text: "Fry onion deep gold, add ginger-garlic, then tomato, chili powder, coriander powder, garam masala, ¾ tsp salt and the dry-roasted poppy seeds. Cook 8 minutes to a dark, thick, glossy masala.",
         heat: "medium",
         durationMin: 10,
         lookFor: "Masala dark brick-red, oil separating clearly.",
@@ -1266,6 +1288,7 @@ export const RECIPES_G: Recipe[] = [
   {
     id: "kadhi-pakora",
     name: "Kadhi Pakora",
+    teluguName: "కడీ పకోడా",
     description: "Besan dumplings floating in tangy curd gravy. Grandmother weather food.",
     cuisine: "North Indian",
     diet: "veg",
@@ -1276,6 +1299,7 @@ export const RECIPES_G: Recipe[] = [
     servings: 2,
     ingredients: [
       { ingredientId: "curd", qty: 300, unit: "g", scalable: true },
+      { ingredientId: "water", qty: 720, unit: "ml", scalable: true },
       { ingredientId: "besan", qty: 80, unit: "g", scalable: true },
       { ingredientId: "onion", qty: 1, unit: "count", scalable: true },
       { ingredientId: "turmeric", qty: 1, unit: "tsp", scalable: false },
@@ -1293,7 +1317,7 @@ export const RECIPES_G: Recipe[] = [
       {
         id: "s1",
         title: "Fry small pakoras",
-        text: "Mix 30 g besan, sliced onion, chili powder, salt and a splash of water into a thick batter. Drop spoonfuls into medium-hot oil; fry till deep gold, 3–4 minutes. Small pakoras soak less oil and sink best.",
+        text: "Mix 30 g besan, sliced onion, chili powder, salt and 2 tbsp water into a thick batter. Drop spoonfuls into medium-hot oil; fry till deep gold, 3–4 minutes. Small pakoras soak less oil and sink best.",
         heat: "medium",
         durationMin: 12,
         lookFor: "Deep gold, hollow-sounding when tapped; oil bubbling steadily not furiously.",
@@ -1327,7 +1351,7 @@ export const RECIPES_G: Recipe[] = [
         helpIds: ["tempering-tadka"],
       },
     ],
-    nutritionPerServing: { calories: 734, protein: 16, carbs: 40, fat: 58, fiber: 5.6 },
+    nutritionPerServing: { calories: 731, protein: 16, carbs: 39, fat: 58, fiber: 5.4 },
     tags: ["budget", "comfort"],
     proteinSource: "dairy",
     equipment: ["stove", "pot", "pan"],

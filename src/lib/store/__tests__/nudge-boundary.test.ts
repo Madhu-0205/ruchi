@@ -10,6 +10,7 @@
 //   • sign-out keeps leftovers (existing semantics); deletion wipes them.
 
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { memoryStorage, readStoredEnvelope } from "./persistence-harness";
 import type { MealHistoryEntry, NudgeEvent } from "@/lib/types";
 
 // Persist middleware needs localStorage; the node env has none.
@@ -58,7 +59,7 @@ vi.mock("@/lib/auth/supabase-data", () => ({
   markNotificationEngaged: async () => ({ ok: true, data: null }),
 }));
 
-import { useRuchi } from "../index";
+import { hydrateLocalPersistence, resetOwnerPersistenceForTests, useRuchi } from "../index";
 
 const nudge = (kind: NudgeEvent["kind"], at: number): NudgeEvent => ({
   id: `n-${kind}-${at}`,
@@ -77,7 +78,9 @@ const signInAs = async (user: { id: string; email: string; displayName: string }
   await useRuchi.getState().signIn(user.email, "pw");
 };
 
-beforeEach(() => {
+beforeEach(async () => {
+  memoryStorage.clear();
+  resetOwnerPersistenceForTests();
   h.state.nextUser = { id: "u1", email: "a@b.c", displayName: "A" };
   useRuchi.setState({
     name: "",
@@ -92,7 +95,15 @@ beforeEach(() => {
     pendingScanGoals: [],
     pendingScanGoalsRevision: 0,
     pendingScanGoalsConsumed: false,
+    activeOwner: null,
+    persistenceReady: false,
+    persistenceError: null,
+    adoptionNotice: null,
+    identityUnavailable: false,
   });
+  // Boot the device kitchen so pre-sign-in nudge state is a real persisted
+  // partition the sign-in transition can actually see.
+  await hydrateLocalPersistence();
 });
 
 describe("nudge ownership boundary", () => {
@@ -129,16 +140,32 @@ describe("nudge ownership boundary", () => {
     expect(s.lastNudges).toEqual({});
   });
 
-  it("sign-out keeps leftovers, but deletion wipes nudge state", async () => {
+  it("deletion wipes the owner's nudge state and nothing else", async () => {
     await signInAs({ id: "u1", email: "a@b.c", displayName: "A" });
     useRuchi.setState({ nudges, lastNudges: { ...lastNudges } });
-
-    useRuchi.getState().signOut();
-    expect(useRuchi.getState().nudges).toHaveLength(1);
-    expect(useRuchi.getState().lastNudges.expiry).toBe(1_000);
 
     useRuchi.getState().resetAfterAccountDeletion();
     expect(useRuchi.getState().nudges).toEqual([]);
     expect(useRuchi.getState().lastNudges).toEqual({});
+
+    // Gone from disk too, and the device's own kitchen was not touched.
+    const envelope = readStoredEnvelope()!;
+    expect(envelope.partitions["user:u1"]).toBeUndefined();
+    expect(envelope.activeOwner).toBe("local:unowned");
+  });
+
+  it("sign-out leaves the owner's nudges frozen in their partition", async () => {
+    await signInAs({ id: "u1", email: "a@b.c", displayName: "A" });
+    useRuchi.setState({ nudges, lastNudges: { ...lastNudges } });
+
+    useRuchi.getState().signOut();
+    await vi.waitFor(() => expect(useRuchi.getState().persistenceReady).toBe(true));
+
+    // Freeze, not relabel: the signed-out session gets the device kitchen, and
+    // the owner's nudges stay exactly where they were.
+    expect(useRuchi.getState().nudges).toEqual([]);
+    const frozen = readStoredEnvelope()!.partitions["user:u1"]!;
+    expect((frozen.nudges as unknown[]).length).toBe(1);
+    expect((frozen.lastNudges as Record<string, number>).expiry).toBe(1_000);
   });
 });

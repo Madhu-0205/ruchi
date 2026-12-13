@@ -192,7 +192,7 @@ export const RECIPES_C: Recipe[] = [
       {
         id: "s2",
         title: "Make the potato masala",
-        text: "Heat 1 tbsp oil, pop ½ tsp mustard seeds, add 8 curry leaves, 1 sliced onion and 1 green chili. Cook 4 minutes until soft, add ¼ tsp turmeric, the mashed potatoes, ½ tsp salt and a splash of water. Mix well.",
+        text: "Heat 1 tbsp oil, pop ½ tsp mustard seeds, add 8 curry leaves, 1 sliced onion and 1 green chili. Cook 4 minutes until soft, add ¼ tsp turmeric, the mashed potatoes, ½ tsp salt and 1 tbsp water. Mix well.",
         heat: "medium",
         durationMin: 8,
         lookFor: "Onions gone translucent; masala holds together when pressed.",
@@ -216,7 +216,7 @@ export const RECIPES_C: Recipe[] = [
         helpIds: ["is-it-cooked"],
       },
     ],
-    nutritionPerServing: { calories: 564, protein: 11, carbs: 74, fat: 25, fiber: 6.7 },
+    nutritionPerServing: { calories: 560, protein: 11, carbs: 73, fat: 25, fiber: 6.5 },
     tags: ["budget", "comfort"],
     proteinSource: "legume",
     equipment: ["stove", "pan"],
@@ -383,6 +383,7 @@ export const RECIPES_C: Recipe[] = [
   {
     id: "french-toast",
     name: "French Toast",
+    teluguName: "ఫ్రెంచ్ టోస్ట్",
     description: "Sweet cinnamon-egg bread, fried golden. Dessert disguised as breakfast.",
     cuisine: "Continental",
     diet: "egg",
@@ -424,7 +425,7 @@ export const RECIPES_C: Recipe[] = [
         helpIds: ["is-it-cooked"],
       },
     ],
-    nutritionPerServing: { calories: 184, protein: 8, carbs: 11, fat: 13, fiber: 0.1 },
+    nutritionPerServing: { calories: 327, protein: 13, carbs: 37, fat: 14, fiber: 1.5 },
     tags: ["quick", "budget"],
     proteinSource: "egg",
     equipment: ["stove", "pan"],
@@ -453,6 +454,7 @@ export const RECIPES_C: Recipe[] = [
   {
     id: "bread-omelette",
     name: "Bread Omelette",
+    teluguName: "బ్రెడ్ ఆమ్లెట్",
     description: "Street-cart breakfast: egg fried around a slice of soft bread.",
     cuisine: "Indian",
     diet: "egg",
@@ -497,7 +499,7 @@ export const RECIPES_C: Recipe[] = [
         helpIds: ["why-rubbery-eggs"],
       },
     ],
-    nutritionPerServing: { calories: 208, protein: 11, carbs: 5, fat: 16, fiber: 0.6 },
+    nutritionPerServing: { calories: 279, protein: 13, carbs: 18, fat: 17, fiber: 1.3 },
     tags: ["quick", "budget"],
     proteinSource: "egg",
     equipment: ["stove", "pan"],
@@ -629,7 +631,7 @@ export const RECIPES_C: Recipe[] = [
         helpIds: ["toss-vs-stir"],
       },
     ],
-    nutritionPerServing: { calories: 636, protein: 13, carbs: 104, fat: 20, fiber: 4.2 },
+    nutritionPerServing: { calories: 632, protein: 13, carbs: 103, fat: 20, fiber: 3.9 },
     tags: ["quick", "budget"],
     proteinSource: "legume",
     equipment: ["stove", "kadai"],
@@ -658,6 +660,7 @@ export const RECIPES_C: Recipe[] = [
   {
     id: "jeera-rice",
     name: "Jeera Rice",
+    teluguName: "జీరా అన్నం",
     description: "Cumin-scented rice. The side dish that eats like a main.",
     cuisine: "Indian",
     diet: "veg",
@@ -668,6 +671,7 @@ export const RECIPES_C: Recipe[] = [
     servings: 2,
     ingredients: [
       { ingredientId: "rice", qty: 200, unit: "g", scalable: true },
+      { ingredientId: "water", qty: 360, unit: "ml", scalable: true },
       { ingredientId: "cumin", qty: 1, unit: "tsp", scalable: false },
       { ingredientId: "ghee", qty: 1, unit: "tbsp", scalable: false },
       { ingredientId: "salt", qty: 0.75, unit: "tsp", scalable: false },
@@ -733,6 +737,7 @@ export const RECIPES_C: Recipe[] = [
     servings: 2,
     ingredients: [
       { ingredientId: "toor-dal", qty: 100, unit: "g", scalable: true },
+      { ingredientId: "water", qty: 480, unit: "ml", scalable: true },
       { ingredientId: "tomato", qty: 1, unit: "count", scalable: true },
       { ingredientId: "turmeric", qty: 0.25, unit: "tsp", scalable: false },
       { ingredientId: "ghee", qty: 1, unit: "tbsp", scalable: false },
@@ -801,6 +806,7 @@ export const RECIPES_C: Recipe[] = [
   {
     id: "dal-fry",
     name: "Dal Fry",
+    teluguName: "పప్పు వేయించినది",
     description: "Onion-tomato dal, everything cooked together in one pot.",
     cuisine: "Indian",
     diet: "veg",
@@ -811,6 +817,7 @@ export const RECIPES_C: Recipe[] = [
     servings: 2,
     ingredients: [
       { ingredientId: "toor-dal", qty: 100, unit: "g", scalable: true },
+      { ingredientId: "water", qty: 480, unit: "ml", scalable: true },
       { ingredientId: "onion", qty: 1, unit: "count", scalable: true },
       { ingredientId: "tomato", qty: 2, unit: "count", scalable: true },
       { ingredientId: "cumin", qty: 0.5, unit: "tsp", scalable: false },
@@ -843,7 +850,7 @@ export const RECIPES_C: Recipe[] = [
       {
         id: "s3",
         title: "Dal joins the pot",
-        text: "Add the washed dal, ¾ tsp salt and 2 cups water. Pressure-cook 4 whistles (or simmer covered 30 minutes), then whisk and simmer 5 more minutes on low.",
+        text: "Add the washed 100 g toor dal, ¾ tsp salt and 2 cups water. Pressure-cook 4 whistles (or simmer covered 30 minutes), then whisk and simmer 5 more minutes on low.",
         heat: "low",
         durationMin: 18,
         lookFor: "Dal fully soft, curry flows thickly off the spoon.",
@@ -884,6 +891,7 @@ export const RECIPES_C: Recipe[] = [
     servings: 2,
     ingredients: [
       { ingredientId: "toor-dal", qty: 80, unit: "g", scalable: true },
+      { ingredientId: "water", qty: 480, unit: "ml", scalable: true },
       { ingredientId: "rice", qty: 150, unit: "g", scalable: true },
       { ingredientId: "tamarind", qty: 2, unit: "tbsp", scalable: true },
       { ingredientId: "onion", qty: 1, unit: "count", scalable: true },
@@ -901,7 +909,7 @@ export const RECIPES_C: Recipe[] = [
       {
         id: "s1",
         title: "Cook dal and rice separately",
-        text: "Pressure-cook 80 g dal with ¼ tsp turmeric (4 whistles). Cook 150 g rice however you like. Keep both warm.",
+        text: "Pressure-cook 80 g toor dal with ¼ tsp turmeric (4 whistles). Cook the 150 g raw rice with 300 ml water until the grains are separate (about 500 g cooked). Keep both warm.",
         durationMin: 18,
         lookFor: "Dal smooth and soft; rice grains separate.",
         safety: "Let the pressure settle fully before opening — nudge the weight; no steam, no hiss, then open with the lid tilted away from you. Steam scalds badly.",
@@ -910,7 +918,7 @@ export const RECIPES_C: Recipe[] = [
       {
         id: "s2",
         title: "Build the sambar",
-        text: "Heat 2 tbsp oil, pop ½ tsp mustard seeds, add 8 curry leaves, 1 chopped onion and the vegetables. Cook 5 minutes. Add 1 chopped tomato, 1.5 tsp sambar powder, 2 tbsp tamarind paste, 1 tsp salt and 2 cups water. Simmer 12 minutes.",
+        text: "Heat 2 tbsp oil, pop ½ tsp mustard seeds, add 8 curry leaves, 1 chopped onion, the chopped carrot and potato. Cook 5 minutes. Add 1 chopped tomato, 1.5 tsp sambar powder, 2 tbsp tamarind paste, 1 tsp salt and 2 cups water. Simmer 12 minutes.",
         heat: "medium",
         durationMin: 17,
         lookFor: "Vegetables tender; the raw tamarind smell has mellowed.",
@@ -926,7 +934,7 @@ export const RECIPES_C: Recipe[] = [
         helpIds: ["why-watery-curry"],
       },
     ],
-    nutritionPerServing: { calories: 687, protein: 18, carbs: 119, fat: 17, fiber: 12.4 },
+    nutritionPerServing: { calories: 683, protein: 18, carbs: 118, fat: 17, fiber: 12.2 },
     tags: ["budget", "comfort"],
     proteinSource: "legume",
     equipment: ["stove", "pressure_cooker", "pot"],

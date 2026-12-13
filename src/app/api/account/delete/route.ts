@@ -90,6 +90,19 @@ export async function POST(req: Request): Promise<NextResponse> {
     return NextResponse.json({ error: "Sign in to continue." }, { status: auth.status });
   }
 
+  // ── Phase 3.1 boundary ─────────────────────────────────────
+  // A Clerk session has no Supabase Auth user to delete, and the Clerk user
+  // must be removed through Clerk — that is Phase 3.2 work, together with the
+  // Neon account row. Refuse explicitly (501) rather than deleting the wrong
+  // thing or reporting a success that did not happen. The client surfaces
+  // this as "not available yet", never as a failure to try again.
+  if (auth.user.provider === "clerk") {
+    return NextResponse.json(
+      { ok: false, code: "not-available" },
+      { status: 501, headers: { "Cache-Control": "no-store" } },
+    );
+  }
+
   // The only authorized caller deletes their own account. The userId comes
   // from the verified session, not from any client-controlled parameter.
   const result = await deleteAuthAccount(auth.user.id);

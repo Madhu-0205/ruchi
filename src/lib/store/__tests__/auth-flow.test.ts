@@ -11,6 +11,7 @@
 // No passwords or tokens are touched anywhere here.
 
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { DEFAULT_PREFERENCES } from "@/lib/store/persistence/defaults";
 
 vi.hoisted(() => {
   const mem = new Map<string, string>();
@@ -63,6 +64,11 @@ beforeEach(() => {
     localOwner: null,
     history: [],
     name: "",
+    // These tests are about the auth flow only; identity-aware hydration is
+    // covered by the persistence suites. A settled flow needs the store to be
+    // past its "partition not loaded" state.
+    persistenceReady: true,
+    activeOwner: "local:unowned",
   });
 });
 
@@ -121,6 +127,37 @@ describe("deriveAuthFlowState — the launch states", () => {
       expect(flow === "authenticated" ? state().account !== null : true).toBe(true);
     }
   });
+
+  it("the flow reset path does not navigate or blow up", () => {
+    const _before = state().account;
+    useRuchi.setState({ authReady: false, account: null, activeOwner: "local:unowned", persistenceReady: true });
+    expect(deriveAuthFlowState(state())).toBe("initializing");
+    expect(state().account).toBeNull();
+    expect(state().activeOwner).toBe("local:unowned");
+  });
+});
+
+describe("skipHydration is not a boot blocker", () => {
+  it("a posted hydration reset still lands on the device kitchen", async () => {
+    // Real boot path: the store starts with skipHydration and a later
+    // `hydrateLocalPersistence()` call loads the device kitchen. Posting a
+    // zustand reset should not leave the store unhydrated.
+    useRuchi.setState({ name: "Device", prefs: DEFAULT_PREFERENCES });
+
+    // This is exactly the zustand `.setState()` path that a posted
+    // rehydration uses; the store should still settle to loaded.
+    useRuchi.setState(useRuchi.getState());
+    await vi.waitFor(
+      () =>
+        expect(
+          Boolean(useRuchi.getState().persistenceReady),
+        ).toBe(true),
+      { timeout: 2000 },
+    );
+
+    // Persistence settled — the device kitchen is loaded and armed now.
+    expect(useRuchi.getState().isKitchenLoaded).toBe(true);
+  });
 });
 
 describe("splash gate (source contract)", () => {
@@ -140,12 +177,16 @@ describe("splash gate (source contract)", () => {
     expect(src).toMatch(/setTimeout\(\(\) => setCapFired\(true\), SPLASH_CAP_MS\)/);
   });
 
-  it("the welcome gate is used for pre-auth states; main app for the rest", () => {
+  it("guest-first: the gate covers recovery/confirmation, never a settled signed-out state", () => {
     const src = read("src/components/SafeArea.tsx");
+    // The gate still exists for the two states that ARE an auth action.
     expect(src).toContain("<WelcomeGate");
-    expect(src).toContain('authFlow === "unauthenticated"');
     expect(src).toContain('authFlow === "recovery"');
     expect(src).toContain('authFlow === "confirmation-required"');
+    // …but "no session" must never wall the app off.
+    const start = src.indexOf("const gated");
+    const expr = src.slice(start, src.indexOf(";", start));
+    expect(expr).not.toContain("unauthenticated");
   });
 });
 

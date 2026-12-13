@@ -7,6 +7,21 @@
 
 import type { Ingredient } from "@/lib/types";
 
+/** Normalize a food name or search term for deterministic canonical alias
+ * matching. This is intentionally limited: NFC normalization, lowercasing,
+ * and whitespace collapse. It does NOT stem, transliterate, or strip
+ * meaningful characters, and it does NOT perform fuzzy matching.
+ */
+export function normalizeCanonicalTerm(text: string): string {
+  const n = text.normalize("NFC").toLowerCase();
+  // Punctuation (hyphens, commas, slashes) is a separator, never identity:
+  // "green-chili", "green chili," and "Green Chilli" must reach the same
+  // term. Letters, digits AND combining marks of ANY script are preserved:
+  // Telugu vowel signs are marks (Mn), so dropping them would turn
+  // "పన్నీర్" into a different word. Nothing script-specific is dropped.
+  return n.replace(/[^\p{L}\p{N}\p{M}]+/gu, " ").trim();
+}
+
 export const INGREDIENTS: Ingredient[] = [
   // ── Proteins ──────────────────────────────────────────────
   {
@@ -16,6 +31,11 @@ export const INGREDIENTS: Ingredient[] = [
     category: "protein",
     nutritionPer100: { kcal: 155, protein: 13, carbs: 1.1, fat: 11 },
     avgPieceG: 50,
+    pieceMass: {
+      grams: 50,
+      source: "USDA FoodData Central, large egg, edible portion",
+      confidence: "verified",
+    },
     costPer100: 12, // ~₹6 per egg
     tags: ["high-protein", "expires-fast"],
   },
@@ -182,7 +202,7 @@ export const INGREDIENTS: Ingredient[] = [
   {
     id: "green-chili",
     name: "Green chili",
-    aliases: ["green chili", "green chilli", "mirchi", "hari mirch", "pachi mirapa"],
+    aliases: ["green chili", "green chilli", "mirchi", "hari mirch", "pachi mirapa", "pachimirchi", "pachi mirchi"],
     category: "vegetable",
     nutritionPer100: { kcal: 40, protein: 1.9, carbs: 8.8, fat: 0.4, fiber: 1.5 },
     avgPieceG: 5,
@@ -231,6 +251,11 @@ export const INGREDIENTS: Ingredient[] = [
     aliases: ["spring onion", "green onion", "scallion", "ulli kada"],
     category: "vegetable",
     nutritionPer100: { kcal: 32, protein: 1.8, carbs: 7.3, fat: 0.2, fiber: 2.6 },
+    pieceMass: {
+      grams: 15,
+      source: "USDA FoodData Central, scallion, medium (4-1/8 in long)",
+      confidence: "verified",
+    },
     costPer100: 8,
     tags: ["expires-fast"],
   },
@@ -256,7 +281,7 @@ export const INGREDIENTS: Ingredient[] = [
   {
     id: "curry-leaves",
     name: "Curry leaves",
-    aliases: ["curry leaves", "kadi patta", "karvepaku", "curry leaf"],
+    aliases: ["curry leaves", "kadi patta", "karvepaku", "karivepaku", "karivepaaku", "curry leaf"],
     category: "vegetable",
     nutritionPer100: { kcal: 100, protein: 6, carbs: 18, fat: 1, fiber: 6 },
     costPer100: 15,
@@ -293,12 +318,26 @@ export const INGREDIENTS: Ingredient[] = [
   {
     id: "cucumber",
     name: "Cucumber",
-    aliases: ["cucumber", "keera", "kheera", "dosakaya"],
+    aliases: ["cucumber", "keera", "kheera"],
     category: "vegetable",
     nutritionPer100: { kcal: 15, protein: 0.7, carbs: 3.6, fat: 0.1, fiber: 0.5 },
     avgPieceG: 300,
     costPer100: 4,
     tags: ["expires-fast"],
+  },
+  {
+    // Distinct Andhra food: dosakaya (దోసకాయ) is its own vegetable, not the
+    // salad cucumber and not bottle gourd. Composition is NOT yet established,
+    // so no nutrition or price is claimed — `dataStatus` keeps every consumer
+    // honest until a sourced record exists.
+    id: "dosakaya",
+    name: "Dosakaya (yellow cucumber)",
+    aliases: ["dosakaya", "dosakai", "దోసకాయ", "yellow cucumber"],
+    category: "vegetable",
+    nutritionPer100: { kcal: 0, protein: 0, carbs: 0, fat: 0 },
+    costPer100: 0,
+    tags: [],
+    dataStatus: "unavailable",
   },
   {
     id: "sweet-corn",
@@ -335,6 +374,11 @@ export const INGREDIENTS: Ingredient[] = [
     aliases: ["bread", "pav", "loaf", "toast", "sandwich bread", "milk bread", "bun", "buns"],
     category: "grain",
     nutritionPer100: { kcal: 265, protein: 9, carbs: 49, fat: 3.2, fiber: 2.7 },
+    pieceMass: {
+      grams: 28,
+      source: "USDA FoodData Central, commercially prepared bread, one slice",
+      confidence: "verified",
+    },
     costPer100: 8,
     tags: ["expires-fast"],
   },
@@ -678,6 +722,8 @@ export const INGREDIENTS: Ingredient[] = [
     aliases: ["water", "neellu"],
     category: "pantry",
     nutritionPer100: { kcal: 0, protein: 0, carbs: 0, fat: 0 },
+    // Definitional, not a food measurement: 1 ml of water is 1 g (SI).
+    density: { gramsPerMl: 1, source: "SI definition: 1 ml water = 1 g", confidence: "verified" },
     costPer100: 0,
     tags: ["pantry-stable"],
   },
@@ -718,6 +764,11 @@ export const INGREDIENTS: Ingredient[] = [
     aliases: ["cheese", "cheese slices", "processed cheese", "amul cheese", "cheddar", "mozzarella"],
     category: "dairy",
     nutritionPer100: { kcal: 402, protein: 25, carbs: 1.3, fat: 33 },
+    pieceMass: {
+      grams: 28,
+      source: "USDA FoodData Central, cheddar cheese, one slice",
+      confidence: "verified",
+    },
     costPer100: 65,
     tags: ["high-protein", "expires-fast"],
   },

@@ -82,22 +82,44 @@ export interface MealRecommendationService {
 
 // ── Cooking assistant (CookingAssistantService) ─────────────
 
+/** Language of the question; the answer follows it. */
+export type AskLanguage = "en" | "te" | "te-latin";
+
+/**
+ * Everything the assistant may know. Only `question` is required: a general
+ * question from Home carries the kitchen/prefs, a question from Cooking Mode
+ * carries the step. Anything absent is simply not sent.
+ *
+ * This is a whitelist by construction — no ids, no email, no token, no meal
+ * history. `buildAskContext()` in `./assistant-context` enforces the caps.
+ */
 export interface CookingAssistantContext {
-  recipeName: string;
-  stepIndex: number;
-  stepCount: number;
-  stepTitle: string;
-  stepText: string;
+  question: string;
+  /** Detected (or explicitly chosen) language of the question. */
+  language?: AskLanguage;
+  recipeName?: string;
+  stepIndex?: number;
+  stepCount?: number;
+  stepTitle?: string;
+  stepText?: string;
   heat?: string;
   durationMin?: number;
-  lookFor: string;
-  ingredients: string[]; // display names + quantities
-  question: string;
+  lookFor?: string;
+  ingredients?: string[]; // display names + quantities
+  /** Kitchen display names (already capped by the caller). */
+  kitchen?: string[];
+  servings?: number;
+  budget?: number;
+  diet?: string;
+  allergies?: string[];
+  skill?: string;
 }
 
 export interface CookingAssistantReply {
   answer: string;
   tone: "reassure" | "instruct" | "rescue";
+  /** Short suggested follow-up questions (max 3). */
+  followUps?: string[];
 }
 
 export interface CookingAssistantService {

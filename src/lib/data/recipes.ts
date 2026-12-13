@@ -17,6 +17,7 @@ import { RECIPES_G } from "./recipes-g";
 import { RECIPES_H } from "./recipes-h";
 import { RECIPES_I } from "./recipes-i";
 import { RECIPES_J } from "./recipes-j";
+import { RECIPES_K } from "./recipes-k";
 
 function validate(recipes: Recipe[]): Recipe[] {
   return recipes.map((r, i) => {
@@ -42,6 +43,7 @@ export const RECIPES: Recipe[] = [
   ...validate(RECIPES_H),
   ...validate(RECIPES_I),
   ...validate(RECIPES_J),
+  ...validate(RECIPES_K),
 ];
 
 const byId = new Map(RECIPES.map((r) => [r.id, r]));

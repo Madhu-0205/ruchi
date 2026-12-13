@@ -18,6 +18,9 @@ export const nutritionSchema = z.object({
   carbs: z.number().min(0).max(300),
   fat: z.number().min(0).max(150),
   fiber: z.number().min(0).max(80).optional(),
+  complete: z.boolean().optional(),
+  unresolved: z.array(z.string()).optional(),
+  confidence: z.enum(["verified", "calculated", "estimated"]).optional(),
 }) satisfies z.ZodType<Nutrition>;
 
 export const ingredientSchema = z.object({
@@ -42,6 +45,21 @@ export const ingredientSchema = z.object({
     fiber: z.number().min(0).max(95).optional(),
   }),
   avgPieceG: z.number().positive().optional(),
+  density: z
+    .object({
+      gramsPerMl: z.number().positive(),
+      source: z.string().min(1),
+      confidence: z.enum(["verified", "estimated"]),
+    })
+    .optional(),
+  dataStatus: z.literal("unavailable").optional(),
+  pieceMass: z
+    .object({
+      grams: z.number().positive(),
+      source: z.string().min(1),
+      confidence: z.enum(["verified", "estimated"]),
+    })
+    .optional(),
   costPer100: z.number().min(0).max(1200),
   tags: z.array(z.enum(["high-protein", "expires-fast", "pantry-stable"])),
 }) satisfies z.ZodType<Ingredient>;
@@ -88,6 +106,10 @@ export const recipeSchema = z.object({
   category: z.enum(["breakfast", "lunch", "dinner", "snack", "drink"]),
   heroEmoji: z.string().min(1),
   timeMin: z.number().int().min(5).max(120),
+  prepMin: z.number().int().min(0).max(120).optional(),
+  cookMin: z.number().int().min(0).max(120).optional(),
+  restMin: z.number().int().min(0).max(120).optional(),
+  testStatus: z.enum(["estimated", "tested"]).optional(),
   difficulty: z.enum(["easy", "medium"]),
   servings: z.literal(2), // dataset baseline is always 2 servings
   ingredients: z.array(recipeIngredientSchema).min(2),
@@ -132,6 +154,16 @@ export const recipeSchema = z.object({
   substitutions: z.array(substitutionRuleSchema),
   deliveryCompare: z.object({ name: z.string(), cost: z.number().min(0) }),
   confidenceHints: z.array(z.string().min(1)).optional(),
+  sourceUrl: z.string().url().optional(),
+  videoUrl: z.string().url().optional(),
+  sourceVideoUrl: z.string().url().optional(),
+  sourceCreator: z.string().min(1).optional(),
+  creatorCredit: z.string().min(1).optional(),
+  creator: z.string().min(1).optional(),
+  adaptationNote: z.string().min(1).optional(),
+  adaptation: z.string().min(1).optional(),
+  collectionId: z.string().min(1).optional(),
+  chapter: z.string().min(1).optional(),
 }) satisfies z.ZodType<Recipe>;
 
 // ── AI response contracts ───────────────────────────────────

@@ -2,38 +2,112 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowLeft, ChefHat, Flame, ShoppingBag, Sparkles } from "lucide-react";
+import {
+  ArrowLeft,
+  Bookmark,
+  BookmarkCheck,
+  CalendarPlus,
+  ChefHat,
+  Flame,
+  ShoppingBag,
+  Sparkles,
+} from "lucide-react";
 import { Button, Card, MetaLine, NumberFlow, SectionTitle, ShimmerSweep, Stat } from "@/components/ui";
 import { SpringButton } from "@/components/motion";
 import { heroReveal } from "@/lib/motion";
 import { pushLastAction } from "@/lib/auth/supabase-data";
 import { FoodVisual } from "@/components/FoodVisual";
 import { RecipeStory } from "@/components/RecipeStory";
+import { MissingIngredientList } from "@/components/MissingIngredientList";
 import { useScreen } from "@/lib/store/screens";
 import { useRuchi } from "@/lib/store";
+import { useHousehold, localDateKey } from "@/lib/store/household";
+import { useAsk } from "@/lib/store/ask";
 import { getRecipe } from "@/lib/data/recipes";
 import { findIngredient, isAssumedPantry } from "@/lib/data/ingredients";
-import { computeCostPerServing, computeNutrition } from "@/lib/engine/nutrition";
-import { formatQuantity } from "@/lib/engine/units";
-import type { People } from "@/lib/types";
+import {
+  computeCostBreakdown,
+  computeNutrition,
+  isNutrientAvailable,
+} from "@/lib/engine/nutrition";
+import { defensibleSavings } from "@/lib/personality";
+import { partialEstimateNotice, recipePartialEvidence } from "@/lib/food/partial-data";
+import { formatNumber, formatQuantity, scaledQuantity, unitLabel } from "@/lib/engine/units";
+import { groceryUnitFor } from "@/lib/household/grocery";
+import { fromBase, toBase } from "@/lib/household/units";
+import { evaluateCooking } from "@/lib/food/recommendation-policy";
+import type { People, RecipeIngredient } from "@/lib/types";
 
-const PEOPLE_OPTIONS: People[] = [1, 2, 3, 4];
+const PEOPLE_OPTIONS: People[] = [1, 2, 3, 4, 6];
+
+function ActionPill({
+  icon,
+  label,
+  onClick,
+  active = false,
+}: {
+  icon: React.ReactNode;
+  label: string;
+  onClick: () => void;
+  active?: boolean;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={active}
+      className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-2xl border px-2 text-[12px] font-semibold transition-colors ${
+        active
+          ? "border-sage/30 bg-sage-soft text-sage"
+          : "border-line bg-cream/50 text-ink hover:border-line-strong"
+      }`}
+    >
+      {icon}
+      {label}
+    </button>
+  );
+}
 
 export default function MealDetailScreen() {
   const recipeId = useScreen((s) => s.recipeId);
   const back = useScreen((s) => s.back);
   const go = useScreen((s) => s.go);
   const addItem = useRuchi((s) => s.addItem);
+  const prefs = useRuchi((s) => s.prefs);
   const inventory = useRuchi((s) => s.inventory);
   const inventoryIds = useMemo(() => inventory.map((i) => i.ingredientId), [inventory]);
-
-  const [people, setPeople] = useState<People>(1);
+  const savedRecipes = useHousehold((s) => s.savedRecipes);
+  const toggleSavedRecipe = useHousehold((s) => s.toggleSavedRecipe);
+  const addMealPlanEntry = useHousehold((s) => s.addMealPlanEntry);
+  const saveGroceryList = useHousehold((s) => s.saveGroceryList);
+  const openAsk = useAsk((s) => s.openAsk);
+  const [detailFlash, setDetailFlash] = useState<string | null>(null);
 
   const recipe = recipeId ? getRecipe(recipeId) : undefined;
+  const [people, setPeople] = useState<People>(1);
+  const [selectedOptional, setSelectedOptional] = useState<Set<string>>(
+    () =>
+      new Set(
+        recipe?.ingredients.filter((ri) => ri.optional).map((ri) => ri.ingredientId) ?? [],
+      ),
+  );
+  const [optionalRecipeId, setOptionalRecipeId] = useState(recipe?.id);
 
   useEffect(() => {
     if (!recipe) back();
   }, [recipe, back]);
+
+  // A different recipe starts with all optional add-ins selected, visibly.
+  // Adjusting state during render is the documented React pattern for a
+  // prop/route change; an effect here would cascade an extra render.
+  if (recipe && optionalRecipeId !== recipe.id) {
+    setOptionalRecipeId(recipe.id);
+    setSelectedOptional(
+      new Set(
+        recipe.ingredients.filter((ri) => ri.optional).map((ri) => ri.ingredientId),
+      ),
+    );
+  }
 
   // Honest EXPLICIT_FOLLOWUP signal: the user viewed THIS dish (real id,
   // real moment — fire-and-forget, own-row scoped by RLS).
@@ -42,24 +116,44 @@ export default function MealDetailScreen() {
   }, [recipe]);
 
   const servings = people;
-  const nutrition = useMemo(
-    () => (recipe ? computeNutrition(recipe, servings) : null),
-    [recipe, servings],
+  const nutritionOptions = useMemo(
+    () => ({ includedOptionalIds: [...selectedOptional] }),
+    [selectedOptional],
   );
-  const costPerServing = recipe ? computeCostPerServing(recipe, servings) : 0;
-  const save = recipe ? Math.max(0, recipe.deliveryCompare.cost - costPerServing) : 0;
+  const nutrition = useMemo(
+    () => (recipe ? computeNutrition(recipe, servings, nutritionOptions) : null),
+    [recipe, servings, nutritionOptions],
+  );
+  // Cost carries its own completeness: an unresolved line has no price, so the
+  // total is a floor until every ingredient can be measured.
+  const costBreakdown = useMemo(
+    () => (recipe ? computeCostBreakdown(recipe, servings, nutritionOptions) : null),
+    [recipe, servings, nutritionOptions],
+  );
+  const costPerServing = costBreakdown?.perServing ?? 0;
+  const totalCost = costBreakdown?.total ?? 0;
+  const costComplete = costBreakdown?.complete === true;
+  // No saving is claimed from a partial cost: that would understate the meal.
+  const save = recipe ? defensibleSavings(totalCost, recipe.deliveryCompare.cost, costComplete) : null;
+  // The real reason a line is missing, taken from the resolver itself.
+  const partialEvidence = useMemo(
+    () => (recipe ? recipePartialEvidence(recipe, servings, nutritionOptions) : null),
+    [recipe, servings, nutritionOptions],
+  );
+  const partialNotice = partialEstimateNotice(partialEvidence, { maxNames: 4 });
 
-  const missing = useMemo(() => {
-    if (!recipe) return [];
-    return recipe.ingredients
-      .filter(
-        (ri) =>
-          !ri.optional &&
-          !isAssumedPantry(ri.ingredientId) &&
-          !inventoryIds.includes(ri.ingredientId),
-      )
-      .map((ri) => ri.ingredientId);
-  }, [recipe, inventoryIds]);
+  const startCooking = () => {
+    if (!recipe) return;
+    // Safety: never start cooking a dish we cannot confirm is safe for this
+    // user. The banner above explains why.
+    if (unsafeReason) return;
+    useRuchi.getState().setPrefs({ defaultServings: people });
+    go("cooking", {
+      recipeId: recipe.id,
+      servings: people,
+      optionalIds: [...selectedOptional],
+    });
+  };
 
   // YOU HAVE / YOU NEED / PANTRY breakdown. Cores first, owned optionals
   // alongside; pantry staples stay a footnote, never a checklist.
@@ -77,33 +171,58 @@ export default function MealDetailScreen() {
       }));
   }, [recipe, inventoryIds, servings]);
 
-  const optionalNotOwned = useMemo(() => {
+  const optionalChoices = useMemo(() => {
     if (!recipe) return [];
     return recipe.ingredients
-      .filter(
-        (ri) =>
-          ri.optional &&
-          !isAssumedPantry(ri.ingredientId) &&
-          !inventoryIds.includes(ri.ingredientId),
-      )
+      .filter((ri) => ri.optional && !isAssumedPantry(ri.ingredientId))
       .map((ri) => ({ ri, ing: findIngredient(ri.ingredientId) }));
-  }, [recipe, inventoryIds]);
+  }, [recipe]);
 
+  // Pantry staples are one footnote, but the footnote still carries the
+  // amount. Water is stored in millilitres while the steps speak in cups, so
+  // both measures are printed: a cook with a cup and a cook with a jug read
+  // the same quantity. 1 cup = 240 ml, the one factor in household/units.
   const pantryUsed = useMemo(() => {
     if (!recipe) return [];
-    return recipe.ingredients
-      .filter((ri) => isAssumedPantry(ri.ingredientId))
-      .map((ri) => findIngredient(ri.ingredientId)?.name ?? ri.ingredientId);
-  }, [recipe]);
+    const groups = new Map<string, { qty: number; unit: RecipeIngredient["unit"] }>();
+    for (const ri of recipe.ingredients) {
+      if (!isAssumedPantry(ri.ingredientId)) continue;
+      const qty = scaledQuantity(ri, servings);
+      const prev = groups.get(ri.ingredientId);
+      if (!prev) groups.set(ri.ingredientId, { qty, unit: ri.unit });
+      else if (prev.unit === ri.unit) prev.qty += qty;
+    }
+    return [...groups.entries()].map(([ingredientId, g]) => {
+      const name = findIngredient(ingredientId)?.name ?? ingredientId;
+      const value = g.unit === "tsp" || g.unit === "tbsp" ? Math.round(g.qty * 4) / 4 : g.qty;
+      const base = g.unit === "ml" ? toBase({ value: g.qty, unit: "ml" }) : null;
+      const cups = base ? fromBase(base, "cup") : null;
+      const cupValue = cups == null ? null : Math.round(cups * 100) / 100;
+      const cupText =
+        cupValue == null ? "" : ` (${cupValue} ${cupValue === 1 ? "cup" : "cups"})`;
+      return `${name} ${formatNumber(value)} ${unitLabel(g.unit, value)}${cupText}`;
+    });
+  }, [recipe, servings]);
 
   if (!recipe || !nutrition) return null;
 
-  const proteinLine =
-    nutrition.protein >= 35
-      ? `${nutrition.protein}g protein. Solid dinner. 💪`
-      : nutrition.protein >= 20
-        ? `${nutrition.protein}g protein. Good stuff.`
-        : `${nutrition.protein}g protein — pair it with dal or curd for more.`;
+  // Per-nutrient availability: an unavailable value must never be read as 0.
+  const proteinAvailable = isNutrientAvailable(nutrition.availability, "protein");
+  const caloriesAvailable = isNutrientAvailable(nutrition.availability, "calories");
+  // B0.5: recipe information is browsable while allergy preferences need
+  // review, but cooking remains blocked and no personal safety claim is made.
+  const cooking = evaluateCooking(recipe, prefs);
+  const unsafeReason = cooking.reason;
+
+  const proteinLine = !proteinAvailable
+    ? "Protein unavailable — no ingredient in this dish has a measured protein value."
+    : partialEvidence
+      ? `~${nutrition.protein}g protein from the measured ingredients only.`
+      : nutrition.protein >= 35
+        ? `${nutrition.protein}g protein. Solid dinner. 💪`
+        : nutrition.protein >= 20
+          ? `${nutrition.protein}g protein. Good stuff.`
+          : `${nutrition.protein}g protein — pair it with dal or curd for more.`;
 
   return (
     <div className="pb-8 lg:pb-16">
@@ -126,13 +245,28 @@ export default function MealDetailScreen() {
         </p>
       </div>
 
+      {unsafeReason && (
+        <div
+          role="status"
+          className="mb-5 rounded-2xl border border-gold/40 bg-gold-soft/70 px-4 py-3 text-[13px] font-medium leading-relaxed text-gold"
+        >
+          {unsafeReason}
+          {cooking.hiddenFromPersonalized
+            ? " We've hidden this dish from your recommendations."
+            : null}
+        </div>
+      )}
+
       {/* ── Editorial hero — image settles first, text follows ── */}
       <div className="lg:grid lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-14">
         <motion.div {...heroReveal.image}>
           <FoodVisual
             recipe={recipe}
+            showLabel
+            priority
             emojiClassName="text-7xl sm:text-8xl lg:text-9xl"
-            className="aspect-[4/3] w-full rounded-[2rem] sm:aspect-[16/9] lg:aspect-[4/3]"
+            sizes="(max-width: 1024px) 100vw, 640px"
+            className="aspect-[4/3] w-full rounded-[2rem]"
           />
         </motion.div>
 
@@ -146,13 +280,24 @@ export default function MealDetailScreen() {
           )}
           <p className="lede mt-4 max-w-md">{recipe.description}</p>
 
+          {(recipe.prepMin !== undefined || recipe.cookMin !== undefined || recipe.restMin !== undefined) && (
+            <p className="mt-3 text-[12.5px] font-medium text-muted">
+              {recipe.prepMin !== undefined && `Prep ${recipe.prepMin} min`}
+              {recipe.cookMin !== undefined && ` · Cook ${recipe.cookMin} min`}
+              {recipe.restMin ? ` · Rest ${recipe.restMin} min` : ""}
+              {` · Total ${recipe.timeMin} min`}
+            </p>
+          )}
+
           {/* Metadata line — typographic, not pills */}
           <MetaLine
             size="lg"
             className="mt-5"
             items={[
               `${recipe.timeMin} min`,
-              `${nutrition.protein}g protein`,
+              proteinAvailable
+                ? `${partialEvidence ? "~" : ""}${nutrition.protein}g protein`
+                : "protein unavailable",
               `₹${costPerServing} / serving`,
               recipe.diet === "veg" ? "Vegetarian" : recipe.diet === "egg" ? "Egg" : "Non-veg",
             ]}
@@ -164,10 +309,9 @@ export default function MealDetailScreen() {
                 variant="flame"
                 size="lg"
                 className="w-full sm:w-auto"
-                onClick={() => {
-                  useRuchi.getState().setPrefs({ defaultServings: people });
-                  go("cooking", { recipeId: recipe.id });
-                }}
+                onClick={startCooking}
+                disabled={!!unsafeReason}
+                aria-disabled={!!unsafeReason}
               >
                 <ShimmerSweep />
                 <ChefHat size={18} />
@@ -182,11 +326,23 @@ export default function MealDetailScreen() {
       <Card className="mt-9 p-5 lg:mt-10">
         <div className="grid grid-cols-4 gap-3">
           <Stat
-            value={<NumberFlow value={nutrition.protein} suffix="g" />}
+            value={
+              proteinAvailable ? (
+                <>
+                  {partialEvidence ? "~" : null}
+                  <NumberFlow value={nutrition.protein} suffix="g" />
+                </>
+              ) : (
+                <span className="text-[13px] font-semibold leading-tight">Unavailable</span>
+              )
+            }
             label="protein"
             tone="protein"
           />
-          <Stat value={<NumberFlow value={nutrition.calories} />} label="kcal" />
+          <Stat
+            value={caloriesAvailable ? <NumberFlow value={nutrition.calories} /> : "—"}
+            label="kcal"
+          />
           <Stat value={`${recipe.timeMin}m`} label="time" tone="time" />
           <Stat
             value={<NumberFlow value={costPerServing} prefix="₹" />}
@@ -197,6 +353,15 @@ export default function MealDetailScreen() {
         <p className="mt-4 border-t border-line pt-3.5 text-[13px] leading-relaxed text-muted">
           {proteinLine} Nutrition is an estimate, not a lab report.
         </p>
+        {partialNotice && (
+          <p
+            role="status"
+            className="mt-3 rounded-xl bg-gold-soft/70 px-3 py-2 text-[12px] font-medium leading-relaxed text-gold"
+          >
+            {partialNotice} The protein and calorie numbers cover only the
+            measured ingredients.
+          </p>
+        )}
       </Card>
 
       {/* ── Servings scaler ──────────────────────────────── */}
@@ -222,7 +387,7 @@ export default function MealDetailScreen() {
                   people === p ? "text-cream" : "text-ink"
                 }`}
               >
-                {p === 4 ? "4+" : p}
+                {p}
               </span>
             </button>
           ))}
@@ -230,10 +395,21 @@ export default function MealDetailScreen() {
         <p className="mt-2 text-[13px] text-muted">
           Quantities and nutrition update instantly. No math for you.
         </p>
+        {servings > 2 && recipe.ingredients.some((ri) => !ri.scalable) && (
+          <p className="mt-1 text-[12px] text-muted">
+            Oil and seasonings are capped at 1.5× for larger batches, so per-serving values can
+            differ slightly.
+          </p>
+        )}
       </div>
 
       {/* ── The dish, assembled (decorative retelling of the same data) ── */}
-      <RecipeStory recipe={recipe} protein={nutrition.protein} costPerServing={costPerServing} />
+      <RecipeStory
+        recipe={recipe}
+        protein={nutrition.protein}
+        proteinAvailable={proteinAvailable}
+        costPerServing={costPerServing}
+      />
 
       {/* ── Ingredients — YOU HAVE / YOU NEED / PANTRY ────────── */}
       {/* The signature cookability pattern: three quiet groups instead of
@@ -273,60 +449,60 @@ export default function MealDetailScreen() {
             </Card>
           )}
 
-          {/* YOU NEED — genuinely missing cores, honest, with add + swap */}
-          {missing.length > 0 && (
-            <Card className="border-dashed p-4 sm:p-5">
-              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-flame-deep">
-                {missing.length === 1 ? "Missing 1 ingredient" : `Missing ${missing.length} ingredients`}
+          {/* YOU NEED — missing cores with the same scaled quantities used
+              by nutrition and cost. */}
+          <MissingIngredientList
+            recipe={recipe}
+            inventoryIds={inventoryIds}
+            servings={servings}
+            onAdd={addItem}
+          />
+
+          {/* OPTIONAL — visibly included or skipped, never a silent add-in */}
+          {optionalChoices.length > 0 && (
+            <Card className="p-4 sm:p-5">
+              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted">
+                Optional — choose what you&apos;re using
               </p>
-              <ul className="mt-2.5 space-y-2">
-                {missing.map((mid) => {
-                  const sub = recipe.substitutions.find((s) => s.missingId === mid);
-                  const name = findIngredient(mid)?.name ?? mid;
-                  const swapOwned = sub?.useId ? inventoryIds.includes(sub.useId) : false;
-                  const swapName = sub?.useId ? findIngredient(sub.useId)?.name : undefined;
+              <ul className="mt-2.5 space-y-1.5">
+                {optionalChoices.map(({ ri, ing }) => {
+                  const included = selectedOptional.has(ri.ingredientId);
+                  const owned = inventoryIds.includes(ri.ingredientId);
                   return (
-                    <li key={mid} className="text-[13.5px] leading-relaxed">
-                      <span className="flex items-center justify-between gap-2">
-                        <span className="font-semibold text-ink">{name}</span>
-                        <button
-                          onClick={() => addItem(mid)}
-                          className="rounded-full bg-ink/[0.055] px-2.5 py-1 text-[11px] font-semibold text-ink transition-colors hover:bg-ink/10"
-                        >
-                          + I have it
-                        </button>
-                      </span>
-                      {swapOwned && swapName && sub ? (
-                        <span className="text-muted">
-                          You have <span className="font-semibold text-sage">{swapName.toLowerCase()}</span> — {sub.message}
+                    <li key={ri.ingredientId}>
+                      <button
+                        type="button"
+                        aria-pressed={included}
+                        onClick={() =>
+                          setSelectedOptional((prev) => {
+                            const next = new Set(prev);
+                            if (next.has(ri.ingredientId)) next.delete(ri.ingredientId);
+                            else next.add(ri.ingredientId);
+                            return next;
+                          })
+                        }
+                        className={`flex w-full items-center justify-between gap-3 rounded-xl px-2.5 py-2 text-left text-[13px] transition-colors ${
+                          included ? "bg-cream text-ink" : "text-muted hover:bg-cream/70"
+                        }`}
+                      >
+                        <span className="flex min-w-0 items-center gap-2 font-semibold">
+                          <span aria-hidden className={included ? "text-sage" : "text-muted"}>
+                            {included ? "✓" : "○"}
+                          </span>
+                          <span className="truncate">{ing?.name ?? ri.ingredientId}</span>
                         </span>
-                      ) : (
-                        sub?.message && <span className="text-muted">{sub.message}</span>
-                      )}
+                        <span className="shrink-0 text-[11px] font-medium text-muted">
+                          {included ? "Included" : "Skipped"}
+                          {owned ? " · you have it" : " · not in kitchen"}
+                        </span>
+                      </button>
                     </li>
                   );
                 })}
               </ul>
-            </Card>
-          )}
-
-          {/* OPTIONAL — nice-to-have; never a blocker (never in YOU NEED) */}
-          {optionalNotOwned.length > 0 && (
-            <Card className="p-4 sm:p-5">
-              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted">
-                Optional — nice to have
+              <p className="mt-2 text-[12px] text-muted">
+                Nutrition and cost update with your choices. Skip freely — the dish works without them.
               </p>
-              <ul className="mt-2.5 flex flex-wrap gap-1.5">
-                {optionalNotOwned.map(({ ri, ing }) => (
-                  <li
-                    key={ri.ingredientId}
-                    className="rounded-full border border-line bg-cream px-3 py-1.5 text-[12.5px] font-medium text-ink-soft"
-                  >
-                    ○ {ing?.name ?? ri.ingredientId}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-2 text-[12px] text-muted">Skip freely — the dish works without them.</p>
             </Card>
           )}
         </div>
@@ -336,6 +512,9 @@ export default function MealDetailScreen() {
           <p className="mt-3 text-[12.5px] leading-relaxed text-muted">
             <span className="font-semibold text-ink-soft">You usually have:</span>{" "}
             {pantryUsed.join(", ")} — assumed in every RUCHI recipe.
+            {pantryUsed.some((line) => /\d(\.\d+)? cups?\)/.test(line))
+              ? " Water is listed in millilitres and cups; 1 cup is 240 ml."
+              : ""}
           </p>
         )}
       </div>
@@ -348,20 +527,82 @@ export default function MealDetailScreen() {
             You almost ordered {recipe.deliveryCompare.name.toLowerCase()} for{" "}
             <span className="font-bold">₹{recipe.deliveryCompare.cost}</span>.
             <br />
-            This meal: about <span className="font-bold text-flame-deep">₹{costPerServing}</span> per
-            person.
+            {costComplete ? (
+              <>
+                This meal: about <span className="font-bold text-flame-deep">₹{costPerServing}</span>{" "}
+                per person, <span className="font-bold text-flame-deep">₹{totalCost}</span> for the
+                whole batch.
+              </>
+            ) : (
+              <>
+                This meal: at least <span className="font-bold text-flame-deep">₹{costPerServing}</span>{" "}
+                per person, at least <span className="font-bold text-flame-deep">₹{totalCost}</span>{" "}
+                for the whole batch — a few ingredients have no price on record yet.
+              </>
+            )}
           </p>
-          <div className="mt-4 flex items-center justify-between rounded-2xl bg-gold-soft px-4 py-3.5">
-            <span className="text-[14px] font-semibold text-gold">Potential saving</span>
-            <span className="font-display text-[24px] font-semibold text-gold">
-              <NumberFlow value={save} prefix="₹" />
-            </span>
-          </div>
+          {save !== null && (
+            <div className="mt-4 flex items-center justify-between rounded-2xl bg-gold-soft px-4 py-3.5">
+              <span className="text-[14px] font-semibold text-gold">Potential saving</span>
+              <span className="font-display text-[24px] font-semibold text-gold">
+                <NumberFlow value={save} prefix="₹" />
+              </span>
+            </div>
+          )}
           <p className="mt-2.5 text-[12px] text-muted">
-            Cost estimated from typical metro India ingredient prices. Estimates, not invoices.
+            {costComplete
+              ? "Saving compares the whole batch with the whole delivered order. Cost estimated from typical metro India ingredient prices. Estimates, not invoices."
+              : "No saving is claimed here: with unpriced ingredients the comparison would overstate what you save. Cost covers only what we can measure and price. Estimates, not invoices."}
           </p>
         </Card>
       </div>
+
+      {/* ── Inspiration & references — discreet, expandable ─ */}
+      {(recipe.sourceUrl || recipe.adaptationNote || recipe.sourceCreator) && (
+        <details className="group mt-9 rounded-2xl border border-line bg-surface px-4 py-3.5">
+          <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 text-[13.5px] font-semibold text-ink">
+            <span>
+              Recipe inspiration &amp; references
+              {recipe.testStatus === "estimated" && (
+                <span className="ml-2 font-medium text-muted">· estimated</span>
+              )}
+            </span>
+            <span aria-hidden className="text-[18px] leading-none text-muted transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <div className="mt-3 space-y-3 border-t border-line pt-3">
+            {recipe.sourceUrl && (
+              <a
+                href={recipe.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-2xl border border-line bg-cream/60 px-4 py-2.5 text-[13px] font-semibold text-ink hover:border-line-strong"
+              >
+                Watch recipe video ↗
+              </a>
+            )}
+            {recipe.sourceCreator && (
+              <p className="text-[13px] text-muted">
+                Original recipe credit: {recipe.sourceCreator}. This two-serving version is an adaptation by RUCHI, not an independently invented recipe.
+              </p>
+            )}
+            {recipe.adaptationNote && (
+              <div>
+                <p className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-muted">
+                  RUCHI adaptation for two
+                </p>
+                <p className="mt-1.5 text-[13.5px] leading-relaxed text-ink">
+                  {recipe.adaptationNote}
+                </p>
+              </div>
+            )}
+            <p className="text-[12px] text-muted">
+              {recipe.testStatus === "tested"
+                ? "Cooked and checked in the RUCHI test kitchen."
+                : "Estimated recipe. RUCHI has not physically cooked this exact version. Cooking times are guides, not tested results."}
+            </p>
+          </div>
+        </details>
+      )}
 
       {/* ── Before you start ─────────────────────────────── */}
       <div className="mt-9">
@@ -391,16 +632,93 @@ export default function MealDetailScreen() {
           : "Ordering is fine. Cooking this is faster than you think — and you'll learn it once."}
       </p>
 
+      {/* ── Real actions: save, plan, shop, ask ──────────── */}
+      {recipe && (
+        <div className="mt-6 rounded-3xl border border-line bg-surface p-3 shadow-soft">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            <ActionPill
+              active={savedRecipes.includes(recipe.id)}
+              onClick={() => {
+                toggleSavedRecipe(recipe.id);
+                setDetailFlash(
+                  savedRecipes.includes(recipe.id) ? "Removed from saved." : "Saved to your cookbook.",
+                );
+              }}
+              icon={savedRecipes.includes(recipe.id) ? <BookmarkCheck size={15} /> : <Bookmark size={15} />}
+              label={savedRecipes.includes(recipe.id) ? "Saved" : "Save recipe"}
+            />
+            <ActionPill
+              onClick={() => {
+                addMealPlanEntry({
+                  date: localDateKey(),
+                  slot: "dinner",
+                  kind: "recipe",
+                  recipeId: recipe.id,
+                  label: recipe.name,
+                  servings,
+                  guests: 0,
+                });
+                setDetailFlash("Added to today's dinner.");
+              }}
+              icon={<CalendarPlus size={15} />}
+              label="Add to plan"
+            />
+            <ActionPill
+              onClick={() => {
+                const missing = recipe.ingredients
+                  .filter(
+                    (ri) =>
+                      !ri.optional &&
+                      !isAssumedPantry(ri.ingredientId) &&
+                      !inventoryIds.includes(ri.ingredientId),
+                  )
+                  .map((ri) => {
+                    const ing = findIngredient(ri.ingredientId);
+                    return {
+                      id: ri.ingredientId,
+                      ingredientId: ri.ingredientId,
+                      name: ing?.name ?? ri.ingredientId,
+                      quantity: scaledQuantity(ri, servings),
+                      unit: groceryUnitFor(ri.unit),
+                    };
+                  });
+                if (missing.length === 0) {
+                  setDetailFlash("Nothing missing — you can cook this now.");
+                  return;
+                }
+                saveGroceryList({
+                  name: `Missing for ${recipe.name}`,
+                  mode: "plan",
+                  items: missing,
+                  totalPaise: null,
+                  people: servings,
+                });
+                setDetailFlash("Missing ingredients saved to a grocery list.");
+              }}
+              icon={<ShoppingBag size={15} />}
+              label="Add groceries"
+            />
+            <ActionPill
+              onClick={() => openAsk(`${recipe.name} — how do I cook it well?`)}
+              icon={<Sparkles size={15} />}
+              label="Ask RUCHI"
+            />
+          </div>
+          <p role="status" className="min-h-[16px] pt-1.5 text-center text-[11.5px] font-semibold text-sage">
+            {detailFlash ?? ""}
+          </p>
+        </div>
+      )}
+
       {/* ── Sticky Start Cooking (mobile) ────────────────── */}
-      <div className="sticky bottom-4 z-30 mt-6 lg:hidden">
+      <div className="sticky bottom-[calc(86px+env(safe-area-inset-bottom))] z-30 mt-6 -mx-4 border-t border-line bg-cream/95 px-4 pb-2 pt-3 backdrop-blur lg:hidden">
         <Button
           variant="flame"
           size="lg"
-          className="w-full py-4 shadow-cta"
-          onClick={() => {
-            useRuchi.getState().setPrefs({ defaultServings: people });
-            go("cooking", { recipeId: recipe.id });
-          }}
+          className="w-full py-4 shadow-cta disabled:bg-flame-soft disabled:text-flame-text disabled:opacity-100 disabled:shadow-none"
+          onClick={startCooking}
+          disabled={!!unsafeReason}
+          aria-disabled={!!unsafeReason}
         >
           <ShimmerSweep />
           <ChefHat size={18} />

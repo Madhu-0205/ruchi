@@ -3,7 +3,12 @@
 // tests make it fail loudly instead.
 
 import { describe, expect, it } from "vitest";
-import { computeNutrition, computeCostPerServing } from "@/lib/engine/nutrition";
+import {
+  computeCostBreakdown,
+  computeCostPerServing,
+  computeNutrition,
+  computeNutritionBreakdown,
+} from "@/lib/engine/nutrition";
 import { INGREDIENTS, findIngredient, isAssumedPantry, ASSUMED_PANTRY } from "@/lib/data/ingredients";
 import { getRecipe, RECIPES, RECIPE_COUNT } from "@/lib/data/recipes";
 import { HELP_LIBRARY } from "@/lib/data/help";
@@ -17,6 +22,12 @@ describe("ingredient catalog", () => {
   it("every ingredient has aliases (search depends on them)", () => {
     for (const ing of INGREDIENTS) {
       expect(ing.aliases.length).toBeGreaterThan(0);
+      // A food with no sourced composition (dosakaya) carries explicit
+      // placeholders, marked unavailable — never a fake positive value.
+      if (ing.dataStatus === "unavailable") {
+        expect(ing.nutritionPer100.kcal).toBe(0);
+        continue;
+      }
       // water is free, salt and baking soda have no calories — legitimate zeros
       if (ing.id !== "water") {
         expect(ing.costPer100).toBeGreaterThan(0);
@@ -124,8 +135,16 @@ describe("recipe dataset", () => {
   // The UI renders engine-computed values; a declared snapshot that drifts
   // from the engine is a lie on screen. These tests keep them locked.
 
-  it("declared nutrition matches the engine for every recipe", () => {
+  it("declared nutrition matches the engine where the engine can resolve every line", () => {
+    // M0-C: a recipe with a volume line and no density evidence is honestly
+    // partial, so the pre-M0 declared total cannot be reproduced. Those
+    // recipes are covered by the unresolved-line assertions below.
     for (const r of RECIPES) {
+      const breakdown = computeNutritionBreakdown(r, r.servings);
+      if (!breakdown.complete) {
+        expect(breakdown.unresolved.length, `${r.id} unresolved`).toBeGreaterThan(0);
+        continue;
+      }
       const n = computeNutrition(r, r.servings);
       expect(r.nutritionPerServing.calories, `${r.id} calories`).toBe(n.calories);
       expect(r.nutritionPerServing.protein, `${r.id} protein`).toBe(n.protein);
@@ -136,11 +155,15 @@ describe("recipe dataset", () => {
 
   it("tags are derived, not decorative", () => {
     for (const r of RECIPES) {
+      const breakdown = computeNutritionBreakdown(r, r.servings);
+      const costBreakdown = computeCostBreakdown(r, r.servings);
+      expect(r.tags.includes("quick"), `${r.id} quick (${r.timeMin}min)`).toBe(r.timeMin <= 20);
+      // Protein/cost tags can only be re-derived when every line resolved.
+      if (!breakdown.complete || !costBreakdown.complete) continue;
       const n = computeNutrition(r, r.servings);
       const cost = computeCostPerServing(r, r.servings);
       expect(r.tags.includes("high-protein"), `${r.id} high-protein (${n.protein}g)`).toBe(n.protein >= 20);
       expect(r.tags.includes("budget"), `${r.id} budget (₹${cost})`).toBe(cost <= 35);
-      expect(r.tags.includes("quick"), `${r.id} quick (${r.timeMin}min)`).toBe(r.timeMin <= 20);
     }
   });
 
@@ -148,11 +171,16 @@ describe("recipe dataset", () => {
     for (const r of RECIPES) {
       const n = computeNutrition(r, r.servings);
       const cost = computeCostPerServing(r, r.servings);
-      // 67 kcal masala-chaas is honest — a drink, not a meal
-      expect(n.calories, `${r.id} kcal`).toBeGreaterThanOrEqual(60);
+      const complete = computeNutritionBreakdown(r, r.servings).complete;
+      if (complete) {
+        // 67 kcal masala-chaas is honest — a drink, not a meal
+        expect(n.calories, `${r.id} kcal`).toBeGreaterThanOrEqual(60);
+        expect(n.protein, `${r.id} protein`).toBeGreaterThanOrEqual(2);
+        expect(cost, `${r.id} cost`).toBeGreaterThanOrEqual(10);
+      } else {
+        expect(n.calories, `${r.id} partial kcal`).toBeGreaterThanOrEqual(0);
+      }
       expect(n.calories, `${r.id} kcal`).toBeLessThanOrEqual(950);
-      expect(n.protein, `${r.id} protein`).toBeGreaterThanOrEqual(2);
-      expect(cost, `${r.id} cost`).toBeGreaterThanOrEqual(10);
       expect(cost, `${r.id} cost`).toBeLessThanOrEqual(220);
     }
   });

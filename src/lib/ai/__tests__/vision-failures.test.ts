@@ -78,13 +78,18 @@ describe("mapToAnalysis (post-response normalization)", () => {
     expect(analysis.modelUsed).toBeTruthy();
   });
 
+  // This is the first test to call parseIngredientText. That call scans every
+  // alias in the catalog and builds one regex per alias: 0.6-0.9 s here on an
+  // idle host, 0.02 s on later calls. Full-suite runs on a loaded host
+  // exceeded the 5 s default and failed with "Test timed out in 5000ms" and no
+  // assertion failure. The test makes no network or AI call.
   it("unmappable model names stay uncertain, never invent ids", () => {
     const analysis = mapToAnalysis(["quantum ketchup", "nebula cheese"], 0);
     for (const ing of analysis.ingredients) {
       expect(ing.catalogId).toBeDefined(); // only catalog-matched items survive
     }
     expect(analysis.uncertainItems.length).toBeGreaterThan(0);
-  });
+  }, 15_000);
 
   it("the catalog fence cannot be bypassed by the model", () => {
     const analysis = mapToAnalysis(["egg", "magic-meat", "tomato"], 0);

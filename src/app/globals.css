@@ -9,11 +9,11 @@
    ───────────────────────────────────────────────────────────── */
 @theme {
   /* Foundation — cream & ivory dominate, cocoa carries the text */
-  --color-cream: #fbf4e9; /* warm cream: page */
-  --color-cream-deep: #f4e9d8; /* recessed cream */
-  --color-surface: #fff9f1; /* soft ivory: cards */
+  --color-cream: #faf3e7; /* warm ivory: page */
+  --color-cream-deep: #f2e6d4; /* recessed cream */
+  --color-surface: #fffaf2; /* soft ivory: cards */
   --color-surface-warm: #fffdf8; /* lifted warm white */
-  --color-ink: #422719; /* warm dark brown: headings + wordmark */
+  --color-ink: #2f1d13; /* deep espresso: headings + wordmark */
   --color-ink-soft: #5c3d2a; /* body-strong brown */
   --color-muted: #7c6656; /* secondary text (4.5:1 on cream) */
   --color-line: #e8d9c8; /* subtle warm border */
@@ -23,12 +23,21 @@
   --color-flame: #c9562b; /* terracotta */
   --color-flame-deep: #a8431f;
   --color-flame-soft: #f5d4bd; /* light peach */
+  /* Text-safe brand tints. The mid-tones above are for FILLS (icons,
+     dots, discs); type smaller than 18.5px bold needs one step deeper.
+     Each value below is ≥4.5:1 on cream AND on its own soft tint. */
+  --color-flame-text: #8f3d1a; /* 6.7:1 cream · 5.3:1 flame-soft */
+  --color-flame-cta: #b2471f; /* primary button fill: white label 5.5:1 */
+  --color-gold-text: #6f4f1d; /* 6.8:1 cream · 6.3:1 gold-soft */
+  --color-olive-text: #5f612c; /* 6.0:1 cream · 5.7:1 olive-soft */
   --color-sage: #35452d; /* deep botanical green */
   --color-sage-soft: #e9eee0;
   --color-olive: #858744; /* muted olive — decorative / large text */
   --color-olive-soft: #eff0de;
   --color-gold: #8b6526; /* muted ochre for savings + reward */
   --color-gold-soft: #f5ead2;
+  --color-saffron: #d99a2b; /* reserved for the selected thali plate + reward */
+  --color-saffron-soft: #f8e6c2;
 
   /* Type */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
@@ -213,6 +222,39 @@ a {
 .accent-italic {
   font-style: italic;
   font-variation-settings: "SOFT" 60, "WONK" 1;
+}
+
+/* ── The rotating thali ───────────────────────────────────
+   One circular table. The radius/plate variables are the only numbers
+   that change between phone and desktop, so every dish keeps its place. */
+.thali-table {
+  /* Scale the ring with the table itself, not the viewport: the same
+     component sits in a narrow phone frame and a wide desktop column. */
+  container-type: inline-size;
+  --thali-radius: 31cqw;
+  --thali-plate: 15.5cqw;
+}
+
+/* ── Receipt ──────────────────────────────────────────────
+   The grocery receipt is paper: warm stock, a torn top edge and
+   monospaced figures. It sits on the page, not in a glass card. */
+.receipt-paper {
+  background: #fffdf7;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0 27px,
+    rgb(66 39 25 / 0.045) 27px 28px
+  );
+  box-shadow: 0 18px 40px -24px rgb(44 27 18 / 0.35), inset 0 0 0 1px rgb(66 39 25 / 0.08);
+}
+.receipt-paper::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: -7px;
+  height: 8px;
+  background: radial-gradient(circle at 6px 8px, transparent 5px, #fffdf7 5.5px) repeat-x;
+  background-size: 12px 8px;
 }
 
 /* Warm page texture — barely-there grain for depth, no visual noise */
@@ -470,5 +512,43 @@ a {
     transition-duration: 0.01ms !important;
     transition-delay: 0ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ── Print ───────────────────────────────────────────────
+   The fixed grain layer paints a cream block over the last printed
+   page. A page-only rule in the cookbook is too weak; this rule is
+   last in the sheet and must win. */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  html,
+  body,
+  .grain,
+  main {
+    background: white !important;
+  }
+  .grain::before {
+    display: none !important;
+    content: none !important;
+  }
+}
+
+/* ── 200% zoom on a narrow phone ─────────────────────────
+   At a 195px layout viewport the five bottom-nav items plus the scan disc
+   cannot fit with their labels. Keep every target, drop the text, and let
+   the icons share the width. The labels stay in the accessible name. */
+@media (max-width: 260px) {
+  .bottom-nav > div {
+    padding-left: 2px;
+    padding-right: 2px;
+  }
+  .bottom-nav .nav-label {
+    display: none;
+  }
+  .bottom-nav .nav-scan {
+    width: 40px;
   }
 }

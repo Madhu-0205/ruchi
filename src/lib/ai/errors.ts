@@ -52,7 +52,8 @@ export function classifyVisionResponse(
 export type ScanErrorState =
   | "network" // client could not reach the route
   | "scanner-busy" // provider capacity/quota — retrying can work
-  | "sign-in-required" // session missing/expired
+  | "sign-in-required" // signed-out caller — scanning needs an account
+  | "session-expired" // signed-in caller whose session is no longer valid
   | "vision-unavailable"; // configuration or unclassified server failure
 
 /** Map a recorded fallback reason (or a thrown failure kind) to UI state. */
@@ -75,6 +76,20 @@ export function scanErrorForFallback(reason: string | null): ScanErrorState {
 /** Whether re-running the exact same photo could succeed. */
 export function isTransientScanError(state: string | null): boolean {
   return state === "network" || state === "scanner-busy";
+}
+
+/**
+ * Session-aware mapping for a 401. The route can only say "auth required";
+ * the client knows whether the user was signed in, so it can distinguish
+ * "you need an account" from "your session expired" — two different actions.
+ */
+export function scanErrorForSession(
+  reason: string | null,
+  signedIn: boolean,
+): ScanErrorState {
+  const state = scanErrorForFallback(reason);
+  if (state === "sign-in-required" && signedIn) return "session-expired";
+  return state;
 }
 
 /**

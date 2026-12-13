@@ -13,8 +13,18 @@
 //   style      — by cooking style / budget / cuisine
 
 import { RECIPES } from "./recipes";
-import { computeCostPerServing, computeNutrition } from "@/lib/engine/nutrition";
+import {
+  computeCostPerServing,
+  computeNutrition,
+  nutrientForRanking,
+} from "@/lib/engine/nutrition";
 import type { Recipe } from "@/lib/types";
+import {
+  dietAllows,
+  evaluateRecipe,
+  isGeneralCatalogBrowsing,
+  type PreferenceSlice,
+} from "@/lib/food/recommendation-policy";
 
 export type DiscoverGroupId = "mood" | "meal" | "ingredient" | "style";
 
@@ -34,7 +44,11 @@ export interface DiscoverCategory {
 /** A category is worth a slot on screen only with a real shelf behind it. */
 export const MIN_CATEGORY_RECIPES = 5;
 
-const proteinOf = (r: Recipe) => computeNutrition(r, 1).protein;
+// Unavailable protein earns no ordering credit (fail closed), rather than being
+// read as a real 0 g ranking signal.
+export const proteinForSort = (r: Recipe) =>
+  nutrientForRanking(computeNutrition(r, 1), "protein");
+const proteinOf = proteinForSort;
 const costOf = (r: Recipe) => computeCostPerServing(r, 1);
 
 /** Core (non-optional) ingredient use — optional garnishes don't define a dish. */
@@ -216,6 +230,14 @@ export const DISCOVER_CATEGORIES: DiscoverCategory[] = [
     matches: (r) => r.diet === "veg",
     order: "protein",
   },
+  {
+    id: "livezy-one-pan",
+    label: "One-Pan Kitchen",
+    blurb: "Less mess. More flavour. Everyday meals with simple ingredients and minimal cookware.",
+    group: "style",
+    matches: (r) => r.id.startsWith("livezy-") || r.collectionId === "livezy-one-pan",
+    order: "catalog",
+  },
 ];
 
 /** A category resolved against the real catalog: deterministic shelf + count. */
@@ -246,19 +268,40 @@ function orderRecipes(recipes: Recipe[], order: RecipeOrder): Recipe[] {
  * understocked shelf is worse than no shelf (spec §19: never an empty or
  * token category). Membership and ordering are pure functions of the data.
  */
-export function discoverCategories(): ResolvedCategory[] {
+function resolveCategories(pool: readonly Recipe[]): ResolvedCategory[] {
   const resolved: ResolvedCategory[] = [];
   for (const c of DISCOVER_CATEGORIES) {
-    const recipes = orderRecipes(RECIPES.filter((r) => c.matches(r)), c.order);
+    const recipes = orderRecipes(pool.filter((r) => c.matches(r)), c.order);
     if (recipes.length < MIN_CATEGORY_RECIPES) continue;
     resolved.push({ id: c.id, label: c.label, blurb: c.blurb, group: c.group, order: c.order, recipes });
   }
   return resolved;
 }
 
+export function discoverCategories(prefs?: PreferenceSlice): ResolvedCategory[] {
+  const pool = prefs
+    ? RECIPES.filter((r) => evaluateRecipe(r, prefs).allowed)
+    : RECIPES;
+  return resolveCategories(pool);
+}
+
+/**
+ * General-browsing shelves: dietary compatibility is preserved, allergy
+ * compatibility is deliberately not asserted while review is pending.
+ */
+export function discoverBrowsingCategories(
+  prefs: PreferenceSlice,
+): ResolvedCategory[] {
+  if (!isGeneralCatalogBrowsing(prefs)) return [];
+  return resolveCategories(RECIPES.filter((r) => dietAllows(r, prefs.diet)));
+}
+
 /** One category by id (resolved) — undefined when the catalog can't stock it. */
-export function discoverCategoryById(id: string): ResolvedCategory | undefined {
-  return discoverCategories().find((c) => c.id === id);
+export function discoverCategoryById(
+  id: string,
+  prefs?: PreferenceSlice,
+): ResolvedCategory | undefined {
+  return discoverCategories(prefs).find((c) => c.id === id);
 }
 
 /** The declared-but-understocked category ids — useful for tests + audits. */

@@ -123,13 +123,13 @@ describe("brand: palette tokens", () => {
   it("the semantic tokens carry the premium botanical palette", () => {
     const css = read("src/app/globals.css");
     const tokens: Record<string, string> = {
-      "--color-cream": "#fbf4e9",
-      "--color-surface": "#fff9f1",
+      "--color-cream": "#faf3e7",
+      "--color-surface": "#fffaf2",
       "--color-flame": "#c9562b",
       "--color-flame-soft": "#f5d4bd",
       "--color-olive": "#858744",
       "--color-sage": "#35452d",
-      "--color-ink": "#422719",
+      "--color-ink": "#2f1d13",
       "--color-line": "#e8d9c8",
     };
     for (const [token, value] of Object.entries(tokens)) {

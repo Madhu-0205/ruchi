@@ -1,22 +1,30 @@
 // ─────────────────────────────────────────────────────────────
 // RUCHI — no-guest contract (production transformation)
 // ─────────────────────────────────────────────────────────────
-// Guest mode has been REMOVED from RUCHI (production transformation):
-// unauthenticated users see the welcome gate with sign-in/sign-up
-// only. These tests encode the contract from both sides:
+// Guest MODE (an explicit flag/action/persisted key) has been REMOVED from
+// RUCHI. The product is guest-first instead: a settled "no session" state
+// renders the app with the device's local data, and sign-in is optional.
+// That is a shell decision (SafeArea), not a store mode — so these tests
+// still encode the no-machinery contract:
 //
-//  1. SOURCE — the store source no longer contains any guest machinery
-//     (flag, action, persisted key, or flow state).
-//  2. BEHAVIOR — a real module rehydrate with guest-era data in
-//     localStorage must NOT revive guest mode: with no account the
-//     flow resolves "unauthenticated" → welcome gate, and any history
-//     is local-only until the user signs in.
-//  3. SIGN-OUT — always lands on the welcome gate.
+//  1. SOURCE — the store source contains no guest machinery (flag, action,
+//     persisted key, or flow state).
+//  2. BEHAVIOR — a real module rehydrate with legacy data in
+//     localStorage must NOT revive a guest mode: with no account the flow
+//     resolves "unauthenticated", and any history stays local-only until
+//     the user signs in.
+//  3. SIGN-OUT — always resolves "unauthenticated".
 // ─────────────────────────────────────────────────────────────
 
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import {
+  installMemoryStorage,
+  memoryStorage,
+  readLegacySnapshot,
+  resetMemoryStorage,
+} from "./persistence-harness";
 
 vi.mock("@/lib/engine/analytics", () => ({ track: vi.fn() }));
 
@@ -46,40 +54,28 @@ const LEGACY_GUEST_STORE = {
 };
 
 function installLegacyStorage(): void {
-  const entries = Object.entries(LEGACY_GUEST_STORE.state);
-  const storage: Record<string, string> = {
-    "ruchi.store.v1": JSON.stringify(LEGACY_GUEST_STORE),
-  };
-  // Reference entries so the shim behaves like a real Storage impl.
-  void entries;
-  vi.stubGlobal("localStorage", {
-    getItem: (k: string) => storage[k] ?? null,
-    setItem: (k: string, v: string) => {
-      storage[k] = v;
-    },
-    removeItem: (k: string) => {
-      delete storage[k];
-    },
-    clear: () => {
-      for (const k of Object.keys(storage)) delete storage[k];
-    },
-  });
+  // A device that has only ever held the pre-P1 flat snapshot. P1 must migrate
+  // it and leave the original bytes in place.
+  installMemoryStorage();
+  memoryStorage.set("ruchi.store.v1", JSON.stringify(LEGACY_GUEST_STORE));
 }
 
 async function freshImport() {
   vi.resetModules();
   const mod = await import("../index");
-  // The real boot step (as on a page load): attach the listener + settle
-  // the initial session probe so authReady flips and the flow can resolve.
+  // The real boot step (as on a page load): attach the listener + settle the
+  // initial session probe. Hydration is identity-aware now, so the settled
+  // state arrives after the probe AND the partition load.
   mod.initAuthListener();
-  await Promise.resolve();
-  await Promise.resolve();
+  await vi.waitFor(() => expect(mod.useRuchi.getState().authReady).toBe(true));
+  await vi.waitFor(() => expect(mod.useRuchi.getState().persistenceReady).toBe(true));
   return mod;
 }
 
 describe("no-guest contract", () => {
   beforeEach(() => {
     vi.unstubAllGlobals();
+    resetMemoryStorage();
     // Enough window surface for the store module's boot side effects:
     // the recovery-redirect probe reads location.search/hash, and the
     // auth listener attaches only in a browser-like environment.
@@ -99,7 +95,7 @@ describe("no-guest contract", () => {
     expect(src).not.toMatch(/guest/i);
   });
 
-  it("a legacy guest-era store does NOT revive guest mode — flow lands on the welcome gate", async () => {
+  it("a legacy store does NOT revive a guest mode — flow resolves unauthenticated", async () => {
     const { useRuchi, deriveAuthFlowState } = await freshImport();
     const s = useRuchi.getState();
     expect(s.authReady).toBe(true);
@@ -109,9 +105,19 @@ describe("no-guest contract", () => {
     expect("guestMode" in s).toBe(false);
   });
 
-  it("sign-out clears any session state and the flow always resolves unauthenticated", async () => {
+  it("migrates the legacy snapshot without deleting it, and shows its data", async () => {
+    const { useRuchi } = await freshImport();
+    const s = useRuchi.getState();
+    expect(s.history.map((m) => m.recipeId)).toEqual(["egg-maggi"]);
+    // The v1 bytes are the recovery copy: presence is the contract.
+    expect(readLegacySnapshot()?.state.localOwner).toBeNull();
+    expect(readLegacySnapshot()?.state.history).toHaveLength(1);
+  });
+
+  it("sign-out clears session state; the flow always resolves unauthenticated", async () => {
     const { useRuchi, deriveAuthFlowState } = await freshImport();
     useRuchi.getState().signOut();
+    await vi.waitFor(() => expect(useRuchi.getState().persistenceReady).toBe(true));
     const s = useRuchi.getState();
     expect(s.account).toBeNull();
     expect(deriveAuthFlowState(s)).toBe("unauthenticated");

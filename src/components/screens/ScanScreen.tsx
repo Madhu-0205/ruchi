@@ -18,6 +18,9 @@ import { Button, Card, Chip, GlassSurface, Note, SectionTitle } from "@/componen
 import { visionDebug, getLastVisionFallback } from "@/lib/ai/observability";
 import { useScreen } from "@/lib/store/screens";
 import { useRuchi } from "@/lib/store";
+import { useHousehold } from "@/lib/store/household";
+import { pantryCategoryFor } from "@/lib/household/pantry";
+import type { GroceryUnit } from "@/lib/household/units";
 import { INGREDIENTS, findIngredient } from "@/lib/data/ingredients";
 import { parseIngredientText } from "@/lib/engine/parse";
 import { track } from "@/lib/engine/analytics";
@@ -26,24 +29,23 @@ import { getVisionService, prepareImageForVision } from "@/lib/ai";
 import {
   classifyVisionError,
   isTransientScanError,
-  scanErrorForFallback,
+  scanErrorForSession,
 } from "@/lib/ai/errors";
 import { visionAnalysisToRows } from "@/lib/ai/scan";
+import {
+  changeConfirmItem,
+  confirmItem,
+  kitchenSelection,
+  type ConfirmItem,
+} from "@/lib/scan/confirm";
+import { scanPhaseAfter, type ScanPhase } from "@/lib/scan/phase";
+import { photoAccessFor, photoAccessMessage } from "@/lib/scan/photo-access";
 import type { VisionAnalysis } from "@/lib/ai";
 import { isIntentGoalChipId } from "@/lib/types";
 import type { GoalChipId } from "@/lib/types";
 
 // ── Flow states ─────────────────────────────────────────────
 // capture → analyzing → confirm → (home with recommendations)
-type Phase = "capture" | "analyzing" | "confirm" | "text";
-
-interface ConfirmItem {
-  key: string; // stable row key
-  id?: string; // catalog id when confidently matched
-  name: string;
-  quantity?: string;
-  uncertain: boolean;
-}
 
 const GOAL_CHIPS: { id: GoalChipId; label: string }[] = [
   { id: "high-protein", label: "💪 High Protein" },
@@ -77,11 +79,13 @@ export default function ScanScreen() {
   const back = useScreen((s) => s.back);
   const go = useScreen((s) => s.go);
   const addItem = useRuchi((s) => s.addItem);
+  const account = useRuchi((s) => s.account);
+  const authReady = useRuchi((s) => s.authReady);
   // Selected at the top level (never inside the handler) so the action
   // reference is stable across renders.
   const setPendingScanGoals = useRuchi((s) => s.setPendingScanGoals);
 
-  const [phase, setPhase] = useState<Phase>("capture");
+  const [phase, setPhase] = useState<ScanPhase>("capture");
   const [error, setError] = useState<string | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [items, setItems] = useState<ConfirmItem[]>([]);
@@ -91,6 +95,9 @@ export default function ScanScreen() {
   const [newItemName, setNewItemName] = useState("");
   const [editingKey, setEditingKey] = useState<string | null>(null);
   const [editValue, setEditValue] = useState("");
+  // The row whose "Yes" could not be matched to the catalog — shown inline
+  // until the user corrects or removes it.
+  const [unmappedKey, setUnmappedKey] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const cameraInputRef = useRef<HTMLInputElement>(null);
   const visionAbortRef = useRef<AbortController | null>(null);
@@ -167,8 +174,12 @@ export default function ScanScreen() {
         // Read the reason the service recorded so we never blame the photo
         // for a network/configuration problem that has nothing to do with it.
         const reason = thrownReason ?? getLastVisionFallback();
-        setError(scanErrorForFallback(reason));
-        setPhase("text");
+        // The route only says "auth required". Distinguish a guest from an
+        // expired session using the client's own signed-in state.
+        setError(
+          scanErrorForSession(reason, Boolean(useRuchi.getState().account)),
+        );
+        setPhase(scanPhaseAfter("scan-failed"));
         return;
       }
 
@@ -177,7 +188,7 @@ export default function ScanScreen() {
       const rows = visionAnalysisToRows(analysis);
       if (rows.length === 0) {
         setError("nothing-found");
-        setPhase("text");
+        setPhase(scanPhaseAfter("scan-failed"));
         return;
       }
 
@@ -217,28 +228,35 @@ export default function ScanScreen() {
     [startAnalyze],
   );
 
-  const removeFromList = (key: string) => setItems((xs) => xs.filter((x) => x.key !== key));
-  const markCertain = (key: string) =>
-    setItems((xs) => xs.map((x) => (x.key === key ? { ...x, uncertain: false } : x)));
-  // "Change" on an uncertain guess: swap it for a corrected name.
+  const removeFromList = (key: string) => {
+    setItems((xs) => xs.filter((x) => x.key !== key));
+    if (unmappedKey === key) setUnmappedKey(null);
+  };
+  // "Yes" is a real confirmation: it must map the row to a catalog id. If it
+  // cannot, the row stays unresolved and the UI says so — it is never marked
+  // confirmed and then dropped at the recommendation step.
+  const markCertain = (key: string) => {
+    const target = items.find((x) => x.key === key);
+    if (!target) return;
+    const result = confirmItem(target);
+    if (!result.ok) {
+      setUnmappedKey(key);
+      return;
+    }
+    setUnmappedKey(null);
+    setItems((xs) => xs.map((x) => (x.key === key ? result.item : x)));
+  };
+  // "Change" on an uncertain guess: swap it for a corrected catalog name.
   const changeItem = (key: string, newName: string) => {
-    const parsed = parseIngredientText(newName);
-    const first = parsed[0];
-    setItems((xs) =>
-      xs.map((x) =>
-        x.key === key
-          ? first
-            ? {
-                ...x,
-                id: first.ingredient.id,
-                name: first.ingredient.name,
-                quantity: first.estimatedQty ?? x.quantity,
-                uncertain: false,
-              }
-            : x
-          : x,
-      ),
-    );
+    const target = items.find((x) => x.key === key);
+    if (!target) return;
+    const result = changeConfirmItem(target, newName);
+    if (!result.ok) {
+      setUnmappedKey(key);
+      return;
+    }
+    setUnmappedKey(null);
+    setItems((xs) => xs.map((x) => (x.key === key ? result.item : x)));
     setEditingKey(null);
     setEditValue("");
   };
@@ -264,13 +282,35 @@ export default function ScanScreen() {
   };
 
   const confirmAndRecommend = () => {
-    // Uncertain guesses never enter the kitchen unconfirmed — they either get
-    // tapped "Yes", corrected, or removed. That's the anti-hallucination gate.
-    const ids = items.filter((x) => !x.uncertain).map((x) => x.id).filter((x): x is string => Boolean(x));
-    if (ids.length === 0) return;
-    for (const id of ids) addItem(id);
-    track("ingredient_scan_completed", { count: ids.length });
-    track("ingredients_added", { count: ids.length, via: "scan" });
+    // One authority decides what is saved: catalog-backed, explicitly
+    // confirmed rows only. Anything excluded is visible in `unresolved`, and
+    // the CTA stays disabled until the user has resolved every row.
+    const selection = kitchenSelection(items);
+    if (selection.ids.length === 0 || selection.unresolved.length > 0) return;
+    for (const id of selection.ids) addItem(id);
+    // Also land the confirmed rows in the household pantry. Quantities are
+    // whatever the user confirmed (often blank); a photo never invents a
+    // weight, so an absent quantity stays explicitly unknown.
+    for (const item of items) {
+      if (!item.id || !selection.ids.includes(item.id)) continue;
+      const raw = (item.quantity ?? "").trim().toLowerCase();
+      const numeric = Number.parseFloat(raw);
+      const unitMatch = raw.match(/(kg|g|ml|l|packet|piece|pieces|dozen)/);
+      const unit: GroceryUnit = unitMatch
+        ? unitMatch[1] === "pieces"
+          ? "piece"
+          : (unitMatch[1] as GroceryUnit)
+        : "piece";
+      useHousehold.getState().addPantryItem({
+        ingredientId: item.id,
+        name: item.name ?? item.id,
+        quantity: Number.isFinite(numeric) ? numeric : null,
+        unit,
+        category: pantryCategoryFor(item.id),
+      });
+    }
+    track("ingredient_scan_completed", { count: selection.ids.length });
+    track("ingredients_added", { count: selection.ids.length, via: "scan" });
     // Honest EXPLICIT_FOLLOWUP signal: the user JUST scanned and confirmed
     // real ingredients (fire-and-forget; own-row scoped by RLS).
     void pushLastAction({ kind: "scan", at: Date.now() });
@@ -285,7 +325,12 @@ export default function ScanScreen() {
     go("home");
   };
 
-  const confidentCount = items.filter((x) => !x.uncertain && x.id).length;
+  const selection = kitchenSelection(items);
+  const confidentCount = selection.ids.length;
+  const unresolvedCount = selection.unresolved.length;
+  // Photo scanning is account-only, but an unresolved auth probe is not the
+  // same as being signed out. One pure helper decides which state we are in.
+  const photoAccess = photoAccessFor(authReady, account);
 
   const parseText = () => {
     const parsed = parseIngredientText(textValue);
@@ -304,6 +349,15 @@ export default function ScanScreen() {
 
   const uncertainCount = items.filter((x) => x.uncertain).length;
 
+  // Photo input is account-only. Explain that BEFORE opening the camera, and
+  // keep the manual text path available without an account.
+  const requestPhoto = (target: "camera" | "upload") => {
+    // Launch only for a confirmed account. authReady=false means the session
+    // question is still open — never open the picker on an unresolved probe.
+    if (photoAccess !== "ready") return;
+    (target === "camera" ? cameraInputRef : fileInputRef).current?.click();
+  };
+
   return (
     <div className="pt-4 lg:pt-8">
       {/* Header */}
@@ -316,19 +370,21 @@ export default function ScanScreen() {
         </button>
         {previewUrl && phase === "confirm" && (
           <span className="text-[13px] font-semibold text-sage">
-            {items.length} detected{uncertainCount > 0 ? ` · ${uncertainCount} to check` : ""}
+            {confidentCount} ready{uncertainCount > 0 ? ` · ${uncertainCount} to check` : ""}
           </span>
         )}
       </div>
 
-      <AnimatePresence mode="wait">
+      {/* Phases render synchronously: a phase change must remove the previous
+          screen immediately. Gating unmount on an exit animation made the UI
+          depend on animation frames — a stalled frame could leave the old
+          phase on-screen and the next one unmounted. Entrance motion stays. */}
         {/* ── CAPTURE ─────────────────────────────────────── */}
         {phase === "capture" && (
           <motion.div
             key="capture"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
           >
             <div className="relative mb-6 overflow-hidden rounded-[2rem] bg-ink px-8 pb-12 pt-8 text-center text-cream ring-1 ring-cream/10 sm:px-10 sm:pb-14 sm:pt-10">
               {/* ambient warmth */}
@@ -373,18 +429,50 @@ export default function ScanScreen() {
                 className="relative mt-7 flex w-full max-w-xs flex-col gap-3 p-3 self-center mx-auto"
               >
                 <button
-                  onClick={() => cameraInputRef.current?.click()}
+                  onClick={() => requestPhoto("camera")}
+                  aria-disabled={photoAccess !== "ready"}
+                  aria-describedby={photoAccess !== "ready" ? "photo-access-status" : undefined}
                   className="flex w-full items-center justify-center gap-2 rounded-2xl bg-cream px-6 py-4 text-[15px] font-bold text-ink shadow-lifted transition-all hover:bg-white active:scale-[0.98]"
                 >
                   <Camera size={18} /> Scan ingredients
                 </button>
                 <button
-                  onClick={() => fileInputRef.current?.click()}
+                  onClick={() => requestPhoto("upload")}
+                  aria-disabled={photoAccess !== "ready"}
+                  aria-describedby={photoAccess !== "ready" ? "photo-access-status" : undefined}
                   className="flex w-full items-center justify-center gap-2 rounded-2xl border border-cream/25 px-6 py-3.5 text-[14px] font-semibold text-cream/90 transition-all hover:bg-cream/10 active:scale-[0.98]"
                 >
                   <ImageIcon size={17} /> Upload photo
                 </button>
               </GlassSurface>
+              {photoAccess !== "ready" && (
+                <div
+                  id="photo-access-status"
+                  role="status"
+                  aria-live="polite"
+                  className="relative mt-4 rounded-2xl border border-cream/15 bg-cream/[0.06] p-3 text-left"
+                >
+                  <p className="text-[12.5px] leading-relaxed text-cream/80">
+                    {photoAccessMessage(photoAccess)}
+                  </p>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {photoAccess === "signed-out" && (
+                      <button
+                        onClick={() => go("profile")}
+                        className="rounded-full bg-cream px-3.5 py-2 text-[12.5px] font-bold text-ink"
+                      >
+                        Sign in
+                      </button>
+                    )}
+                    <button
+                      onClick={() => setPhase(scanPhaseAfter("type-instead"))}
+                      className="rounded-full border border-cream/25 px-3.5 py-2 text-[12.5px] font-semibold text-cream/85"
+                    >
+                      Type instead
+                    </button>
+                  </div>
+                </div>
+              )}
               <p className="relative mt-5 text-[11px] text-cream/50">
                 Fit your ingredients inside the frame · one clear cluster at a time · processed instantly, never stored
               </p>
@@ -402,7 +490,7 @@ export default function ScanScreen() {
                   className="w-full resize-none rounded-2xl border border-line bg-surface px-4 py-3 pr-11 text-[14px] shadow-soft outline-none transition-colors focus:border-ink/40"
                 />
                 <button
-                  onClick={() => fileInputRef.current?.click()}
+                  onClick={() => requestPhoto("upload")}
                   disabled={!textValue.trim()}
                   aria-label="Attach a photo to your note"
                   className="absolute right-2.5 top-3 rounded-xl p-1.5 text-flame disabled:opacity-30"
@@ -417,7 +505,7 @@ export default function ScanScreen() {
 
             <button
               onClick={() => {
-                setPhase("text");
+                setPhase(scanPhaseAfter("or-type"));
                 track("recipe_help_requested", { via: "scan-text-fallback" });
               }}
               className="mx-auto flex items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-semibold text-flame transition-colors hover:text-flame-deep"
@@ -443,7 +531,6 @@ export default function ScanScreen() {
             key="analyzing"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0, scale: 0.98 }}
             className="flex flex-col items-center"
           >
             <div className="relative overflow-hidden rounded-[2rem] shadow-lifted">
@@ -493,7 +580,6 @@ export default function ScanScreen() {
             key="confirm"
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16 }}
           >
             <div className="mb-4 flex items-center gap-3.5">
               {previewUrl && (
@@ -506,13 +592,13 @@ export default function ScanScreen() {
               )}
               <div>
                 <h1 className="font-display text-display-md font-semibold">
-                  {previewUrl ? `We found ${items.length} ingredient${items.length === 1 ? "" : "s"}` : "Got it — here's what I heard"}
+                  {previewUrl ? `We found ${confidentCount} ingredient${confidentCount === 1 ? "" : "s"}` : "Got it — here's what I heard"}
                 </h1>
                 <p className="text-[13px] text-muted">
                   {uncertainCount > 0
                     ? "A couple of guesses — check them before we cook."
-                    : items.length > 0
-                      ? `${items.length} ingredient${items.length === 1 ? "" : "s"} ready. Remove anything wrong, add anything missing.`
+                    : confidentCount > 0
+                      ? `${confidentCount} ingredient${confidentCount === 1 ? "" : "s"} ready. Remove anything wrong, add anything missing.`
                       : "Remove anything wrong, add anything missing."}
                 </p>
               </div>
@@ -538,6 +624,7 @@ export default function ScanScreen() {
                   >
                     <ConfirmRow
                       it={it}
+                      unmapped={unmappedKey === it.key}
                       editingKey={editingKey}
                       editValue={editValue}
                       setEditingKey={setEditingKey}
@@ -577,6 +664,7 @@ export default function ScanScreen() {
                       >
                         <ConfirmRow
                           it={it}
+                          unmapped={unmappedKey === it.key}
                           editingKey={editingKey}
                           editValue={editValue}
                           setEditingKey={setEditingKey}
@@ -633,13 +721,15 @@ export default function ScanScreen() {
                 size="lg"
                 className="w-full shadow-cta"
                 onClick={confirmAndRecommend}
-                disabled={confidentCount === 0}
+                disabled={confidentCount === 0 || unresolvedCount > 0}
               >
                 <ScanLine size={18} /> Everything looks right →
               </Button>
-              {confidentCount === 0 && (
+              {(confidentCount === 0 || unresolvedCount > 0) && (
                 <p className="mt-2 text-center text-[12px] text-muted">
-                  Confirm or fix the guesses above first — then we cook.
+                  {unresolvedCount > 0
+                    ? "Confirm, fix, or remove every guess above — nothing is saved until you do."
+                    : "Add at least one ingredient first — then we cook."}
                 </p>
               )}
             </div>
@@ -652,7 +742,6 @@ export default function ScanScreen() {
             key="text"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
           >
             {error && (
               <div className="mb-5">
@@ -665,7 +754,9 @@ export default function ScanScreen() {
                   {error === "scanner-busy" &&
                     "The photo scanner is busy right now. Give it a few seconds and try again, or type what you have instead."}
                   {error === "sign-in-required" &&
-                    "Your session needs a refresh, so the scanner couldn't look at that photo. Sign in again, or type what you have instead."}
+                    "Scanning needs a free account. Sign in to scan that photo, or type what you have instead."}
+                  {error === "session-expired" &&
+                    "Your session expired, so the scanner couldn't use that photo. Sign in again, or type what you have instead."}
                 </Note>
                 {previewUrl && error && isTransientScanError(error) && (
                   <Button
@@ -677,6 +768,15 @@ export default function ScanScreen() {
                     }}
                   >
                     <ScanLine size={15} /> Try that photo again
+                  </Button>
+                )}
+                {(error === "sign-in-required" || error === "session-expired") && (
+                  <Button
+                    variant="secondary"
+                    className="mt-2 w-full"
+                    onClick={() => go("profile")}
+                  >
+                    Sign in
                   </Button>
                 )}
               </div>
@@ -714,9 +814,9 @@ export default function ScanScreen() {
               onClick={() => {
                 visionGenerationRef.current += 1; // orphan any in-flight chain
                 visionAbortRef.current?.abort();
-                setPreviewUrl(null); // header "N detected" chip must not outlive its phase
+                setPreviewUrl(null); // header "N ready" chip must not outlive its phase
                 setItems([]);
-                setPhase("capture");
+                setPhase(scanPhaseAfter("return-to-capture"));
                 setError(null);
               }}
               className="mx-auto mt-8 flex items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-semibold text-flame transition-colors hover:text-flame-deep"
@@ -725,8 +825,6 @@ export default function ScanScreen() {
             </button>
           </motion.div>
         )}
-      </AnimatePresence>
-
       {/* hidden inputs for camera + gallery */}
       <input
         ref={cameraInputRef}
@@ -757,6 +855,7 @@ export default function ScanScreen() {
 
 function ConfirmRow({
   it,
+  unmapped,
   editingKey,
   editValue,
   setEditingKey,
@@ -767,6 +866,7 @@ function ConfirmRow({
   editQuantity,
 }: {
   it: ConfirmItem;
+  unmapped: boolean;
   editingKey: string | null;
   editValue: string;
   setEditingKey: (k: string | null) => void;
@@ -809,6 +909,12 @@ function ConfirmRow({
             </p>
             {it.uncertain && (
               <p className="text-[12px] text-muted">I think this is {it.name}. Is that right?</p>
+            )}
+            {unmapped && (
+              <p className="text-[12px] font-semibold text-flame-deep">
+                Not in our ingredient catalog — tap Change to pick the real item,
+                or remove it.
+              </p>
             )}
           </div>
         </div>

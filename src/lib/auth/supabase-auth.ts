@@ -15,42 +15,14 @@
 
 import { getSupabase, isSupabaseConfigured } from "./supabase";
 import type { Session, User } from "@supabase/supabase-js";
+// Vocabulary and identity types are shared with the Clerk layer (Phase 3.1)
+// so the UI has one failure model and one canonical-id rule regardless of
+// which provider authenticated the person.
+import { authErrorMessage, type AuthFailure } from "./failures";
+import type { AccountUser } from "./identity";
 
-/** The identity shape the app uses — no SDK types leak past this module. */
-export interface AccountUser {
-  id: string;
-  email: string | null;
-  /** Display name: profile.display_name, falling back to the email prefix. */
-  displayName: string | null;
-}
-
-export type AuthFailure =
-  | "invalid-credentials"
-  | "email-not-confirmed"
-  | "email-taken"
-  | "weak-password"
-  | "password-reuse"
-  | "rate-limited"
-  | "network"
-  | "unconfigured"
-  | "error";
-
-const friendlyMessage: Record<AuthFailure, string> = {
-  "invalid-credentials": "That email and password don't match an account.",
-  "email-not-confirmed": "Confirm your email first — the link is in your inbox.",
-  "email-taken": "An account with this email already exists. Try signing in instead.",
-  "weak-password": "Choose a stronger password — at least 6 characters.",
-  "password-reuse": "Pick a password you haven't used before.",
-  "rate-limited": "Too many attempts just now. Wait a minute and try again.",
-  network: "Couldn't reach the account service. Check your connection.",
-  unconfigured: "Accounts aren't set up in this build yet.",
-  error: "Something went wrong. Try again in a bit.",
-};
-
-/** User-facing copy for a failure — never a raw provider/SDK error. */
-export function authErrorMessage(kind: AuthFailure): string {
-  return friendlyMessage[kind];
-}
+export type { AccountUser, AuthFailure };
+export { authErrorMessage };
 
 /** Map a supabase-js error to a stable, user-friendly failure kind. */
 function classify(error: {

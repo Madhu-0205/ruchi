@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter } from "next/font/google";
 import "./globals.css";
-import SafeArea from "@/components/SafeArea";
+import ClerkShell from "@/components/auth/ClerkShell";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -36,10 +36,13 @@ export const viewport: Viewport = {
   themeColor: "#fbf4e9",
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  // Clerk is off unless explicitly enabled (see `isClerkEnabled`). `ClerkShell`
+  // owns that boundary so it can be tested directly: with Clerk off it renders
+  // the app shell exactly as it was before Clerk existed — no provider, no
+  // bridge, no Clerk script.
   return (
     <html lang="en" className={`${inter.variable} ${fraunces.variable}`}>
       <body>
@@ -49,7 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             native removal of React-owned body children desynchronizes the
             fiber tree and crashes body-level commits (insertBefore/removeChild
             NotFoundError) during later navigation. */}
-        <SafeArea>{children}</SafeArea>
+        <ClerkShell>{children}</ClerkShell>
       </body>
     </html>
   );

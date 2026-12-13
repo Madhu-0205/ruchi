@@ -16,6 +16,7 @@
 // as B's.
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { memoryStorage } from "./persistence-harness";
 
 // Persist middleware needs localStorage; the node env has none.
 vi.hoisted(() => {
@@ -77,7 +78,7 @@ vi.mock("@/lib/auth/supabase-data", () => ({
   pushLastAction: async () => ({ ok: true as const, data: null }),
 }));
 
-import { useRuchi } from "../index";
+import { hydrateLocalPersistence, resetOwnerPersistenceForTests, useRuchi } from "../index";
 
 const A = { id: "user-a", email: "asha@ruchi.test", displayName: "Asha" };
 const B = { id: "user-b", email: "bhavya@ruchi.test", displayName: "Bhavya" };
@@ -101,7 +102,9 @@ async function arrive(user: typeof A): Promise<void> {
   await vi.advanceTimersByTimeAsync(2000);
 }
 
-beforeEach(() => {
+beforeEach(async () => {
+  memoryStorage.clear();
+  resetOwnerPersistenceForTests();
   vi.useFakeTimers();
   h.state.signInResult = null;
   h.state.profileData = null;
@@ -112,9 +115,15 @@ beforeEach(() => {
   // then restore the fresh-device baseline.
   if (useRuchi.getState().account) useRuchi.getState().signOut();
   vi.clearAllTimers();
+  await hydrateLocalPersistence();
   useRuchi.setState({
     account: null,
     localOwner: null,
+    activeOwner: null,
+    persistenceReady: false,
+    persistenceError: null,
+    adoptionNotice: null,
+    identityUnavailable: false,
     name: "",
     prefs: BASE_PREFS,
     cloudSyncAt: undefined,

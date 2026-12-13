@@ -15,6 +15,7 @@ export const RECIPES_J: Recipe[] = [
   {
     id: "maggi-masala",
     name: "Maggi Masala",
+    teluguName: "మ్యాగీ మసాలా",
     aliases: ["masala maggi", "plain maggi", "2-minute noodles", "maggi"],
     description: "The original two-minute decision. One pack, one pan, zero regret.",
     cuisine: INDIAN,
@@ -79,6 +80,7 @@ export const RECIPES_J: Recipe[] = [
   {
     id: "egg-maggi",
     name: "Egg Maggi",
+    teluguName: "గుడ్డు మ్యాగీ",
     aliases: ["maggi with egg", "anda maggi", "egg noodles masala"],
     description: "Hostel legend, done right: silky egg ribbons through masala noodles.",
     cuisine: INDIAN,
@@ -148,6 +150,7 @@ export const RECIPES_J: Recipe[] = [
   {
     id: "cheese-maggi",
     name: "Cheese Maggi",
+    teluguName: "చీజ్ మ్యాగీ",
     aliases: ["maggi with cheese", "cheese noodles"],
     description: "The upgrade that broke the internet: masala noodles under a cheese blanket.",
     cuisine: INDIAN,
@@ -192,8 +195,8 @@ export const RECIPES_J: Recipe[] = [
         lookFor: "Stretchy, saucy, steaming.",
       },
     ],
-    nutritionPerServing: { calories: 532, protein: 10, carbs: 65, fat: 25, fiber: 1.1 },
-    tags: ["quick", "comfort", "budget"],
+    nutritionPerServing: { calories: 641, protein: 17, carbs: 65, fat: 34, fiber: 1.1 },
+    tags: ["quick", "comfort"],
     equipment: ["stove", "pot"],
     beginnerTips: [
       "Cheese always goes in OFF the heat or it splits.",
@@ -215,6 +218,7 @@ export const RECIPES_J: Recipe[] = [
   {
     id: "chilli-garlic-maggi",
     name: "Chilli Garlic Maggi",
+    teluguName: "మిర్చి వెల్లుల్లి మ్యాగీ",
     aliases: ["garlic maggi", "spicy maggi", "maggi chilli garlic"],
     description: "For the brave: burnt garlic, fresh chili, the same 2 minutes.",
     cuisine: INDIAN,
@@ -282,6 +286,7 @@ export const RECIPES_J: Recipe[] = [
   {
     id: "paneer-maggi",
     name: "Paneer Maggi",
+    teluguName: "పన్నీర్ మ్యాగీ",
     aliases: ["maggi with paneer", "paneer noodles"],
     description: "Protein meets midnight: soft paneer cubes folded into masala noodles.",
     cuisine: INDIAN,
@@ -352,6 +357,7 @@ export const RECIPES_J: Recipe[] = [
   {
     id: "butter-maggi",
     name: "Butter Maggi",
+    teluguName: "బటర్ మ్యాగీ",
     aliases: ["maggi with butter", "butter noodles"],
     description: "Two-minute noodles wearing a tuxedo: butter-swirled, glossy, calm.",
     cuisine: INDIAN,
@@ -417,6 +423,7 @@ export const RECIPES_J: Recipe[] = [
   {
     id: "veggie-loaded-maggi",
     name: "Veg-Loaded Maggi",
+    teluguName: "కూరగాయల మ్యాగీ",
     aliases: ["veg maggi", "masala maggi with vegetables", "maggi with vegetables"],
     description: "Whatever vegetables are wilting in the fridge + noodles = balance.",
     cuisine: INDIAN,

@@ -31,6 +31,13 @@ ${initial}
 };
 `;
 
+// Each test starts the checker as a child Node process, which loads the
+// TypeScript compiler and parses the tree (~0.5 s of CPU). Measured cost is
+// 0.5-1.1 s per test on an idle host. Full-suite runs on a loaded host
+// exceeded the 5 s default and failed with "Test timed out in 5000ms" and no
+// assertion failure. 15 s still catches a real hang.
+const SPAWN_TIMEOUT_MS = 15_000;
+
 const CONSUMER = `import { useRuchi } from "@/lib/store";
 
 export function readCount(): number {
@@ -82,13 +89,13 @@ describe("optional RuchiState members", () => {
     );
     expect(run.output).toContain("no drift detected");
     expect(run.status).toBe(0);
-  });
+  }, SPAWN_TIMEOUT_MS);
 
   it("required members are still required", () => {
     const run = runChecker(base("  count: number;\n  syncError: boolean;", "  count: 0,"));
     expect(run.status).toBe(1);
     expect(run.output).toContain('declares "syncError" but the implementation never provides it');
-  });
+  }, SPAWN_TIMEOUT_MS);
 });
 
 describe("captured getState() reads", () => {
@@ -96,7 +103,7 @@ describe("captured getState() reads", () => {
     const run = runChecker(base("  count: number;", "  count: 0,"));
     expect(run.output).toContain("no drift detected");
     expect(run.status).toBe(0);
-  });
+  }, SPAWN_TIMEOUT_MS);
 
   it("reports an undeclared member with file and line", () => {
     const consumer = `import { useRuchi } from "@/lib/store";
@@ -110,7 +117,7 @@ export function read(): number {
     expect(run.status).toBe(1);
     expect(run.output).toContain('src/consumer.ts: reads state member "missing"');
     expect(run.output).toMatch(/src\/consumer\.ts: reads state member "missing".*line 5/);
-  });
+  }, SPAWN_TIMEOUT_MS);
 
   it("does not apply the outer classification to a shadowing parameter", () => {
     const consumer = `import { useRuchi } from "@/lib/store";
@@ -124,7 +131,7 @@ export function pick(s: { missing: number }): number {
     const run = runChecker(base("  count: number;", "  count: 0,", consumer));
     expect(run.output).toContain("no drift detected");
     expect(run.status).toBe(0);
-  });
+  }, SPAWN_TIMEOUT_MS);
 
   it("does not apply the outer classification to a shadowing inner const", () => {
     const consumer = `import { useRuchi } from "@/lib/store";
@@ -139,7 +146,7 @@ export function pick(): number {
     const run = runChecker(base("  count: number;", "  count: 0,", consumer));
     expect(run.output).toContain("no drift detected");
     expect(run.status).toBe(0);
-  });
+  }, SPAWN_TIMEOUT_MS);
 
   it("still checks the outer variable after a nested scope closes", () => {
     const consumer = `import { useRuchi } from "@/lib/store";
@@ -154,5 +161,5 @@ export function pick(): number {
     const run = runChecker(base("  count: number;", "  count: 0,", consumer));
     expect(run.status).toBe(1);
     expect(run.output).toContain('reads state member "missing"');
-  });
+  }, SPAWN_TIMEOUT_MS);
 });

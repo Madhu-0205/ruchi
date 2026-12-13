@@ -1,33 +1,68 @@
 // ─────────────────────────────────────────────────────────────
-// RUCHI — edge middleware: single-application route posture
+// RUCHI — middleware: single-application route posture + Clerk context
 // ─────────────────────────────────────────────────────────────
-// RUCHI is a single-page application: the product lives at `/` behind
-// the authentication gate. Any manually entered deep path gets a hard
-// HTTP 307 back to `/`, where the server-rendered shell decides —
-// unauthenticated visitors see only the welcome experience, signed-in
-// users land in their kitchen. No protected content is ever served at
-// a deep path, and the redirect works even for non-browser clients.
+// RUCHI is a single-page application: the product lives at `/`. Any manually
+// entered deep path gets a hard HTTP 307 back to `/`, where the shell decides
+// what to show. No protected content is ever served at a deep path, and the
+// redirect works for non-browser clients.
 //
-// API routes and static assets pass through untouched.
+// Phase 3.1 adds one responsibility: when Clerk accounts are explicitly
+// enabled, its middleware runs first so that server routes and the OAuth
+// callback have a verified session context. It does not authorize anything by itself — no `auth.protect()`
+// here, because the app is guest-first and `/` must stay public.
 //
-// `/privacy` is the one exempt deep path. It is a public policy document,
-// not part of the application shell: app stores require a privacy-policy
-// URL that loads for an anonymous visitor, so it must never be bounced to
-// the sign-in gate. `/privacy` is server-rendered and contains no user
-// data, so serving it publicly leaks nothing.
+// Exemptions (both eras):
+//   • `/api/*`        — routes verify their own caller; Clerk needs context
+//   • `/_next/*`, icons, manifest, service worker — static assets
+//   • `/privacy`      — public policy document (app-store requirement)
+//   • `/sso-callback` — where Google returns; it must reach its page
 
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
+import { clerkMiddleware } from "@clerk/nextjs/server";
+import { isClerkEnabled } from "@/lib/auth/clerk-config";
 
-export function middleware(req: NextRequest) {
+/** Paths that must resolve without the deep-path redirect. */
+const PASSTHROUGH = [
+  "/api",
+  "/_next",
+  "/favicon.ico",
+  "/sw.js",
+  "/manifest.webmanifest",
+  "/ruchi-logo",
+  "/food",
+  "/privacy",
+  "/cookbook",
+  "/sso-callback",
+] as const;
+
+function passesThrough(pathname: string): boolean {
+  if (pathname === "/") return true;
+  return PASSTHROUGH.some(
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`) || pathname.startsWith(prefix),
+  );
+}
+
+/** The product's only route posture: deep paths go home. */
+function route(req: NextRequest): NextResponse {
+  if (passesThrough(req.nextUrl.pathname)) return NextResponse.next();
   return NextResponse.redirect(new URL("/", req.url), 307);
 }
 
+// `clerkMiddleware` needs a publishable key at construction time, so it is
+// built only when accounts are enabled (key AND the explicit opt-in). Without
+// both, the app keeps the exact behaviour it had before this phase — a stray
+// development key cannot switch Clerk on by itself.
+const handler = isClerkEnabled()
+  ? clerkMiddleware((_auth, req) => route(req))
+  : route;
+
+export default handler;
+
 export const config = {
-  // Deep paths only: `.+` after the leading slash excludes the root `/`
-  // (the app itself). api, Next internals, the public assets (service
-  // worker MUST resolve unredirected at /sw.js for push scope, plus the
-  // manifest and icons) and the public privacy policy pass through.
+  // Everything except Next internals and the static files that must always be
+  // reachable. `/api` is INCLUDED so Clerk can attach request context; the
+  // handler passes it through unchanged.
   matcher: [
-    "/((?!api|_next|favicon.ico|sw.js|manifest.webmanifest|ruchi-logo|privacy).+)",
+    "/((?!_next|favicon.ico|sw.js|manifest.webmanifest|ruchi-logo).+)",
   ],
 };

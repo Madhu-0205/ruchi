@@ -1,18 +1,39 @@
 "use client";
 
 import { useDeferredValue, useMemo, useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
-import { Search, SlidersHorizontal, X } from "lucide-react";
+import { Search, SlidersHorizontal, Sparkles, X } from "lucide-react";
 import { EmptyState, SectionTitle } from "@/components/ui";
 import { Reveal } from "@/components/motion";
 import { RecipeCard } from "@/components/RecipeCard";
 import { useScreen } from "@/lib/store/screens";
 import { useRuchi } from "@/lib/store";
+import { useAsk } from "@/lib/store/ask";
+import { useHousehold } from "@/lib/store/household";
 import { getPendingCategory, peekRoutedCategory } from "@/lib/notifications/deep-link";
-import { discoverCategories, type DiscoverGroupId, type ResolvedCategory } from "@/lib/data/taxonomy";
+import {
+  discoverBrowsingCategories,
+  discoverCategories,
+  type DiscoverGroupId,
+  type ResolvedCategory,
+} from "@/lib/data/taxonomy";
 import { isAssumedPantry } from "@/lib/data/ingredients";
 import { computeCostPerServing, computeNutrition } from "@/lib/engine/nutrition";
+import {
+  recipePartialEvidence,
+  type PartialEvidenceSummary,
+} from "@/lib/food/partial-data";
 import { filterRecipes, searchRecipes, type RecipeFilters } from "@/lib/engine/search";
+import {
+  allergyExclusionNote,
+  browseCatalog,
+  filterForUser,
+  generalCatalogNotice,
+  isGeneralCatalogBrowsing,
+} from "@/lib/food/recommendation-policy";
+import { RECIPES } from "@/lib/data/recipes";
+import { ANDHRA_THALI_IMAGE } from "@/lib/data/food-images";
 import type { Recipe } from "@/lib/types";
 
 const TIME_FILTERS = [
@@ -38,12 +59,29 @@ const DIET_FILTERS = [
  * switches, filter changes and search keystrokes used to redo this work
  * for up to 163 recipes at a time).
  */
-const cardFactsMemo = new Map<string, { protein: number; calories: number; cost: number }>();
+const cardFactsMemo = new Map<
+  string,
+  {
+    protein: number;
+    calories: number;
+    cost: number;
+    gap: PartialEvidenceSummary | null;
+    proteinAvailable: boolean;
+    caloriesAvailable: boolean;
+  }
+>();
 function cardFacts(r: Recipe) {
   let f = cardFactsMemo.get(r.id);
   if (!f) {
     const n = computeNutrition(r, 1);
-    f = { protein: n.protein, calories: n.calories, cost: computeCostPerServing(r, 1) };
+    f = {
+      protein: n.protein,
+      calories: n.calories,
+      cost: computeCostPerServing(r, 1),
+      gap: n.complete === false ? recipePartialEvidence(r, 1) : null,
+      proteinAvailable: n.availability?.protein !== "unavailable",
+      caloriesAvailable: n.availability?.calories !== "unavailable",
+    };
     cardFactsMemo.set(r.id, f);
   }
   return f;
@@ -57,8 +95,39 @@ const GROUP_META: { id: DiscoverGroupId; eyebrow: string }[] = [
   { id: "style", eyebrow: "By style" },
 ];
 
+/**
+ * The cookbook's chapters. These are editorial groupings over the real
+ * catalog — a chapter with no dishes is simply not offered, so the book
+ * never promises an empty page.
+ */
+const CHAPTERS: {
+  id: string;
+  label: string;
+  blurb: string;
+  match: (r: Recipe) => boolean;
+}[] = [
+  { id: "breakfast", label: "Breakfast", blurb: "Slow mornings, ten-minute mornings — both count.", match: (r) => r.category === "breakfast" },
+  { id: "lunch", label: "Lunch", blurb: "A plate that carries you to dinner.", match: (r) => r.category === "lunch" },
+  { id: "dinner", label: "Dinner", blurb: "The meal this whole app is really about.", match: (r) => r.category === "dinner" },
+  { id: "snacks", label: "Snacks", blurb: "Small plates, chai-time things.", match: (r) => r.category === "snack" },
+  { id: "andhra", label: "Andhra specials", blurb: "Curry leaves, red chilli, a little ferocity.", match: (r) => /andhra|telugu|hyderabadi/i.test(r.cuisine) },
+  { id: "telangana", label: "Telangana specials", blurb: "Talc-like jonna rotte, deep mutton gravies.", match: (r) => /telangana|hyderabadi/i.test(r.cuisine) },
+  { id: "one-pan-kitchen", label: "One-Pan Kitchen", blurb: "Less mess. More flavour.", match: (r) => r.collectionId === "livezy-one-pan" || r.id.startsWith("livezy-") },
+  { id: "south", label: "South Indian", blurb: "Rice, lentils, coconut, fermentation.", match: (r) => /south indian|tamil|kerala|karnataka|andhra|telangana|hyderabadi/i.test(r.cuisine) },
+  { id: "north", label: "North Indian", blurb: "Wheat, dairy, slow-simmered gravies.", match: (r) => /north indian|punjabi|mughlai|awadhi|rajasthani|gujarati/i.test(r.cuisine) },
+  { id: "protein", label: "High protein", blurb: "The plates that keep you full.", match: (r) => r.tags.includes("high-protein") || /paneer|chicken|egg|dal|soya|fish/i.test(r.name) },
+  { id: "budget", label: "Budget meals", blurb: "Dinner that costs less than a delivery fee.", match: (r) => r.tags.includes("budget") },
+  { id: "quick", label: "Quick meals", blurb: "On the table before the rice finishes.", match: (r) => r.timeMin <= 20 },
+  { id: "hostel", label: "Hostel recipes", blurb: "One pan, one plate, one plug point.", match: (r) => r.timeMin <= 20 && r.difficulty === "easy" },
+  { id: "leftovers", label: "Leftover recipes", blurb: "Yesterday's rice has a second act.", match: (r) => /fried rice|pulao|paratha|upma|poha|omelette/i.test(r.name) },
+  { id: "saved", label: "Saved recipes", blurb: "The ones you kept on purpose.", match: () => false },
+];
+
 export default function DiscoverScreen() {
+  const openAsk = useAsk((s) => s.openAsk);
   const [query, setQuery] = useState("");
+  const [view, setView] = useState<"chapters" | "shelves">("chapters");
+  const [chapter, setChapter] = useState("breakfast");
   const [showFilters, setShowFilters] = useState(false);
   const [maxTime, setMaxTime] = useState(0);
   const [diet, setDiet] = useState<RecipeFilters["diet"]>("all");
@@ -72,13 +141,44 @@ export default function DiscoverScreen() {
   const [active, setActive] = useState<string>(pendingCategory ?? "quick-easy");
   const go = useScreen((s) => s.go);
   const inventory = useRuchi((s) => s.inventory);
+  const prefs = useRuchi((s) => s.prefs);
+  const savedRecipes = useHousehold((s) => s.savedRecipes);
   const inventoryIds = useMemo(() => inventory.map((i) => i.ingredientId), [inventory]);
 
-  // Resolve every category against the real catalog ONCE per mount —
-  // membership, counts and ordering are all deterministic (taxonomy.ts).
-  const categories = useMemo(() => discoverCategories(), []);
-  const activeCategory: ResolvedCategory =
-    categories.find((c) => c.id === active) ?? categories[0]!;
+  // B0.5: while review is pending, Discover is general catalog browsing —
+  // full categories and search, with no personalized safety claim. Confirmed
+  // states keep the existing policy narrowing.
+  const browsing = isGeneralCatalogBrowsing(prefs);
+  const policy = useMemo(
+    () =>
+      browsing
+        ? { allowed: browseCatalog(RECIPES, prefs), excluded: [] }
+        : filterForUser(RECIPES, {
+            diet: prefs.diet,
+            allergies: prefs.allergies,
+            allergyStatus: prefs.allergyStatus,
+          }),
+    [browsing, prefs],
+  );
+  const allowedIds = useMemo(() => new Set(policy.allowed.map((r) => r.id)), [policy]);
+  const hiddenNote = browsing ? null : allergyExclusionNote(policy.excluded);
+  const reviewNotice = generalCatalogNotice(prefs);
+
+  // Resolve every category against the real catalog — membership, counts and
+  // ordering stay deterministic (taxonomy.ts), narrowed by the policy.
+  const categories = useMemo(
+    () =>
+      browsing
+        ? discoverBrowsingCategories(prefs)
+        : discoverCategories({
+            diet: prefs.diet,
+            allergies: prefs.allergies,
+            allergyStatus: prefs.allergyStatus,
+          }),
+    [browsing, prefs],
+  );
+  const activeCategory: ResolvedCategory | undefined =
+    categories.find((c) => c.id === active) ?? categories[0];
 
   // Defer search work so typing stays instant on mid-range phones.
   const deferredQuery = useDeferredValue(query);
@@ -92,18 +192,76 @@ export default function DiscoverScreen() {
     const rich = diet === "veg" || diet === "egg" ? diet : undefined;
     const binary =
       diet === "nonveg" ? "non_veg" : dietType && dietType !== "all" ? dietType : undefined;
-    const structured = filterRecipes({ diet: rich, dietType: binary, maxTime });
+    const structured = filterRecipes({
+      diet: rich,
+      dietType: binary,
+      maxTime,
+      allergies: browsing ? undefined : prefs.allergies,
+      allergyStatus: browsing ? undefined : prefs.allergyStatus,
+    }).filter((r) => allowedIds.has(r.id));
     if (searching) {
-      // Search keeps its own ranked order, narrowed to matching recipes.
-      const ranked = searchRecipes(deferredQuery);
+      // Search keeps its own ranked order, narrowed to the same safe pool.
+      const ranked = searchRecipes(
+        deferredQuery,
+        browsing
+          ? { ...prefs, allergies: [], allergyStatus: "confirmed_none" }
+          : prefs,
+      );
       const pool = new Set(structured);
       return ranked.filter((r) => pool.has(r));
     }
     // Browsing keeps the category's curated order (protein-first on Egg,
     // cheapest-first on Budget, …) — the structured chips only narrow it.
+    if (!activeCategory) return [];
     const allowed = new Set(structured);
     return activeCategory.recipes.filter((r) => allowed.has(r));
-  }, [searching, deferredQuery, activeCategory, diet, dietType, maxTime]);
+  }, [
+    searching,
+    deferredQuery,
+    activeCategory,
+    diet,
+    dietType,
+    maxTime,
+    prefs,
+    browsing,
+    allowedIds,
+  ]);
+
+  // ── Cookbook chapters ─────────────────────────────────────
+  const chapterDef = CHAPTERS.find((c) => c.id === chapter) ?? CHAPTERS[0]!;
+  const chapterItems = useMemo(() => {
+    let pool = policy.allowed;
+    if (chapter === "saved") {
+      pool = savedRecipes.flatMap((id) => {
+        const recipe = pool.find((r) => r.id === id);
+        return recipe ? [recipe] : [];
+      });
+    } else {
+      pool = pool.filter(chapterDef.match);
+    }
+    if (maxTime > 0) pool = pool.filter((r) => r.timeMin <= maxTime);
+    if (dietType && dietType !== "all") {
+      pool = pool.filter((r) => (dietType === "veg" ? r.diet === "veg" : r.diet !== "veg"));
+    }
+    if (diet === "veg" || diet === "egg") pool = pool.filter((r) => r.diet === diet);
+    if (chapter === "protein") return [...pool].sort((a, b) => cardFacts(b).protein - cardFacts(a).protein);
+    if (chapter === "budget") return [...pool].sort((a, b) => cardFacts(a).cost - cardFacts(b).cost);
+    if (chapter === "quick" || chapter === "hostel") return [...pool].sort((a, b) => a.timeMin - b.timeMin);
+    return pool;
+  }, [policy, chapter, chapterDef, savedRecipes, maxTime, diet, dietType]);
+
+  const chapterCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const c of CHAPTERS) {
+      counts[c.id] =
+        c.id === "saved"
+          ? policy.allowed.filter((r) => savedRecipes.includes(r.id)).length
+          : policy.allowed.filter(c.match).length;
+    }
+    return counts;
+  }, [policy, savedRecipes]);
+
+  const displayed = !searching && view === "chapters" ? chapterItems : items;
 
   const filtersActive = maxTime !== 0 || (diet && diet !== "all") || (dietType && dietType !== "all");
 
@@ -112,13 +270,94 @@ export default function DiscoverScreen() {
       {/* Editorial header — kicker, display line, lede, then a hairline that
           separates the masthead from the working surface below it. */}
       <header className="mb-6 lg:mb-8">
-        <p className="kicker">The whole kitchen</p>
-        <h1 className="mt-2 font-display text-display-xl font-semibold">Discover</h1>
-        <p className="lede mt-2.5 max-w-lg">
-          Curated shelves, not a bottomless feed. That&apos;s the point.
-        </p>
+        <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_280px] lg:items-end lg:gap-8">
+          <div>
+            <p className="kicker">The whole kitchen</p>
+            <h1 className="mt-2 font-display text-display-xl font-semibold">The cookbook</h1>
+            <p className="lede mt-2.5 max-w-lg">
+              {CHAPTERS.length} chapters, one real catalog. Turn to a section instead of scrolling a feed.
+            </p>
+            <a
+              href="/cookbook"
+              className="mt-3 inline-flex min-h-[44px] items-center text-[12.5px] font-semibold text-ink underline decoration-line-strong underline-offset-4 hover:text-flame-deep"
+            >
+              Open the printable One-Pan Kitchen cookbook
+            </a>
+          </div>
+          {/* Editorial hero — the full Andhra table, with its whole rim. */}
+          <button
+            type="button"
+            onClick={() => {
+              setView("chapters");
+              setChapter("andhra");
+            }}
+            className="group mx-auto w-full overflow-hidden rounded-[1.75rem] border border-line bg-surface text-left shadow-card sm:mx-0 sm:max-w-[260px] lg:max-w-none"
+          >
+            <span className="relative block aspect-square w-full overflow-hidden">
+              <Image
+                src={ANDHRA_THALI_IMAGE.src}
+                alt={ANDHRA_THALI_IMAGE.alt}
+                fill
+                priority
+                quality={88}
+                sizes="(max-width: 640px) 100vw, 280px"
+                className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                style={{ objectPosition: ANDHRA_THALI_IMAGE.focal }}
+              />
+            </span>
+            <span className="flex items-center justify-between gap-3 px-4 py-3">
+              <span className="min-w-0">
+                <span className="block text-[9.5px] font-bold uppercase tracking-[0.18em] text-muted">
+                  The Andhra table
+                </span>
+                <span className="mt-0.5 block font-display text-[18px] font-semibold leading-tight text-ink">
+                  See the chapter
+                </span>
+              </span>
+              <span aria-hidden className="pb-0.5 text-[18px] text-ink">
+                →
+              </span>
+            </span>
+          </button>
+        </div>
         <hr className="hairline mt-6" />
+      {reviewNotice && (
+        <p
+          role="status"
+          className="mt-4 rounded-2xl border border-line bg-surface px-3.5 py-2.5 text-[12.5px] font-medium leading-relaxed text-muted"
+        >
+          {reviewNotice}
+        </p>
+      )}
+      {hiddenNote && (
+        <p
+          role="status"
+          className="mt-4 rounded-2xl border border-line bg-surface px-3.5 py-2.5 text-[12.5px] font-medium leading-relaxed text-muted"
+        >
+          {hiddenNote} Change this in Profile → Allergies.
+        </p>
+      )}
       </header>
+
+      {/* Chapters / shelves */}
+      <div className="mb-4 inline-flex rounded-full border border-line bg-surface p-1 shadow-soft">
+        {[
+          { id: "chapters" as const, label: "Chapters" },
+          { id: "shelves" as const, label: "Shelves" },
+        ].map((option) => (
+          <button
+            key={option.id}
+            type="button"
+            aria-pressed={view === option.id}
+            onClick={() => setView(option.id)}
+            className={`min-h-[44px] sm:min-h-[36px] rounded-full px-4 text-[12.5px] font-semibold transition-colors ${
+              view === option.id ? "bg-ink text-cream" : "text-muted hover:text-ink"
+            }`}
+          >
+            {option.label}
+          </button>
+        ))}
+      </div>
 
       {/* Search + filter toggle */}
       <div className="mb-5 flex items-center gap-2">
@@ -158,6 +397,18 @@ export default function DiscoverScreen() {
           <SlidersHorizontal className="h-[18px] w-[18px]" aria-hidden />
         </button>
       </div>
+
+      {/* Ask RUCHI — a labelled entry at the top of the catalogue. The long
+          Discover list would otherwise hide the end-of-page button behind
+          every recipe, which a first-time user will not scroll past. */}
+      <button
+        type="button"
+        onClick={() => openAsk()}
+        className="mb-5 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-2xl border border-line bg-surface px-4 py-2.5 text-[13.5px] font-semibold text-ink shadow-soft transition-colors hover:border-ink/30"
+      >
+        <Sparkles size={16} strokeWidth={2.2} aria-hidden />
+        Ask RUCHI what to cook
+      </button>
 
       {/* Filters */}
       {showFilters && (
@@ -204,7 +455,40 @@ export default function DiscoverScreen() {
 
       {/* Category architecture — grouped, progressive, all backed by real
           metadata (taxonomy.ts). Hidden while searching. */}
-      {!searching && (
+      {!searching && view === "chapters" && (
+        <div className="no-scrollbar -mx-4 mb-6 flex gap-2 overflow-x-auto px-4 pb-1 lg:mx-0 lg:flex-wrap lg:px-0">
+          {CHAPTERS.filter((c) => chapterCounts[c.id]! > 0).map((c) => (
+            <button
+              key={c.id}
+              type="button"
+              aria-pressed={chapter === c.id}
+              onClick={() => setChapter(c.id)}
+              className={`min-h-[44px] sm:min-h-[40px] shrink-0 rounded-full px-3.5 text-[12px] font-semibold transition-colors ${
+                chapter === c.id
+                  ? "bg-ink text-cream shadow-soft"
+                  : "border border-line bg-surface text-ink hover:border-line-strong"
+              }`}
+            >
+              {c.label}
+              <span className={`ml-1.5 ${chapter === c.id ? "text-cream/55" : "text-muted"}`}>
+                {chapterCounts[c.id]}
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
+
+      {!searching && view === "chapters" && (
+        <div key={chapter} className="mb-6 animate-fade">
+          <p className="font-display text-[22px] font-semibold text-ink">
+            {chapterDef.label}
+          </p>
+          <p className="mt-0.5 text-[13px] italic text-muted">{chapterDef.blurb}</p>
+          <hr className="hairline mt-3" />
+        </div>
+      )}
+
+      {!searching && view === "shelves" && (
         <div className="mb-8 space-y-5">
           {GROUP_META.map(({ id, eyebrow }) => {
             const groupCategories = categories.filter((c) => c.group === id);
@@ -236,20 +520,27 @@ export default function DiscoverScreen() {
               </nav>
             );
           })}
-          <p className="border-t border-line pt-4 text-[14px] text-muted">{activeCategory.blurb}</p>
+          <p className="border-t border-line pt-4 text-[14px] text-muted">
+            {activeCategory?.blurb ?? "Review your allergy preferences to see shelves."}
+          </p>
         </div>
       )}
 
       <SectionTitle
-        right={<span className="text-[12px] font-medium text-muted">{items.length} dishes</span>}
+        right={<span className="text-[12px] font-medium text-muted">{displayed.length} dishes</span>}
       >
-        {searching ? `Results for “${deferredQuery.trim()}”` : activeCategory.label}
+        {searching
+          ? `Results for “${deferredQuery.trim()}”`
+          : view === "chapters"
+            ? chapterDef.label
+            : (activeCategory?.label ?? "All recipes")}
       </SectionTitle>
 
       {/* Grid — editorial slow reveals, one-shot as cards scroll in */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {items.map((r, i) => {
-          const { protein, calories, cost } = cardFacts(r);
+        {displayed.map((r, i) => {
+          const { protein, calories, cost, gap, proteinAvailable, caloriesAvailable } =
+            cardFacts(r);
           const missingCount = r.ingredients.filter(
             (ri) =>
               !ri.optional &&
@@ -262,7 +553,10 @@ export default function DiscoverScreen() {
                 recipe={r}
                 protein={protein}
                 calories={calories}
+                proteinAvailable={proteinAvailable}
+                caloriesAvailable={caloriesAvailable}
                 costPerServing={cost}
+                nutritionGap={gap}
                 missingCount={missingCount}
                 canCookNow={missingCount === 0}
                 onClick={() => go("meal", { recipeId: r.id })}
@@ -272,15 +566,23 @@ export default function DiscoverScreen() {
         })}
       </div>
 
-      {items.length === 0 && (
+      {displayed.length === 0 && (
         <div className="mt-2">
           <EmptyState
             icon={<Search size={20} />}
-            title={searching ? `Nothing matches “${deferredQuery.trim()}”.` : "This shelf is empty right now."}
+            title={
+              searching
+                ? `Nothing matches “${deferredQuery.trim()}”.`
+                : chapter === "saved"
+                  ? "Nothing saved yet."
+                  : "This chapter is empty right now."
+            }
             body={
               searching
                 ? "Try an ingredient — “egg”, “paneer” — or a word like “quick”."
-                : "Try another category."
+                : chapter === "saved"
+                  ? "Save a dish from the thali, a recipe or a plan and it appears here."
+                  : "Try another chapter, or switch to Shelves."
             }
           />
         </div>

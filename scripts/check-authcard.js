@@ -1,0 +1,13 @@
+const fs = require('fs');
+const h = fs.readFileSync('./src/components/AuthCard.tsx', 'utf8');
+const signUpBlock = h.indexOf('const { error: createError } = await signUp.create({ transfer: true });') || (h.indexOf('signUp.create({ transfer: true })') > -1 && h.indexOf('createError') >= 0);
+console.log('signUp.create is inside verifyCode:', signUpBlock >= 0);
+const finalizeAfterSignUp = h.includes('if (signUp.status === "complete") { await finalize("sign-up"); return; }');
+console.log('signUp finalize guarded by signUp.status === "complete":', finalizeAfterSignUp);
+const devBanner = h.includes('console.warn') || h.includes('warn(') || h.includes('development keys') || h.includes('Development keys') || h.includes('development instance') || h.includes('Test mode');
+console.log('has development banner warn in AuthCard:', devBanner);
+const devBannerLines = h.split('\n').filter(l => /console\.warn/i.test(l) || /warn\(/i.test(l) || /development keys/i.test(l) || /development instance/i.test(l));
+console.log('warn lines in AuthCard:', devBannerLines.length, devBannerLines.slice(0, 3));
+console.log('--- sendCode source ---');
+const sendCodeMatch = h.match(/const sendCode = async \(e: React\.FormEvent\) => \{[\s\S]*?\};\s*\n\s*\n/);
+if (sendCodeMatch) console.log(sendCodeMatch[0]);

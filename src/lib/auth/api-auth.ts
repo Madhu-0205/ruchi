@@ -13,9 +13,21 @@
 
 import { createClient } from "@supabase/supabase-js";
 
-/** Shape the routes need: just the verified caller's id. */
+/**
+ * Shape the routes need: the verified caller's RUCHI id.
+ *
+ * Phase 3.1 note: when Clerk is the identity authority, `provider` is `clerk`
+ * and `subject` carries the Clerk user id. `id` is the resolved RUCHI UUID
+ * when one exists, and `""` when the caller has no RUCHI account yet — an
+ * empty id can never match a row, so ownership checks fail closed instead of
+ * comparing against a subject. Routes that act on ownership must therefore
+ * refuse when `id` is empty (account deletion does exactly that until 3.2).
+ */
 export interface AuthedUser {
   id: string;
+  /** Clerk user id, present only on clerk-authenticated requests. */
+  subject?: string;
+  provider?: "clerk" | "supabase";
 }
 
 function supabaseEnv(): { url: string; key: string } | null {
@@ -67,6 +79,37 @@ export type ApiAuthResult =
  * user, or a 401 the route can return verbatim. Never throws.
  */
 export async function authenticateRequest(req: Request): Promise<ApiAuthResult> {
+  // ── Clerk era (Phase 3.1+) ───────────────────────────────────
+  // When Clerk accounts are enabled it is the ONLY authentication authority: no
+  // Bearer fallback, because accepting both would mean a token minted by the
+  // provider we are retiring still opens the API. A publishable key on its own
+  // must not flip this switch — see `isClerkEnabled`.
+  const { isClerkEnabled } = await import("./clerk-config");
+  if (isClerkEnabled()) {
+    // Imported lazily so the legacy path (and its tests) never loads the
+    // Clerk server SDK.
+    const { verifyClerkSession } = await import("./server-session");
+    const session = await verifyClerkSession();
+    if (!session.ok) return { ok: false, status: 401 };
+
+    // Resolve the RUCHI UUID separately from the Clerk fact. A failed or
+    // unavailable lookup yields "" (never the subject) — see AuthedUser.
+    const { findRuchiUserIdByEmail } = await import("./ruchi-identity-lookup");
+    const client = createServiceRoleClient();
+    const lookup = client
+      ? await findRuchiUserIdByEmail(client, session.session.email)
+      : ({ status: "unavailable" } as const);
+
+    return {
+      ok: true,
+      user: {
+        id: lookup.status === "linked" ? lookup.userId : "",
+        subject: session.session.subject,
+        provider: "clerk",
+      },
+    };
+  }
+
   const env = supabaseEnv();
   if (!env) return { ok: false, status: 401 };
 
@@ -87,7 +130,7 @@ export async function authenticateRequest(req: Request): Promise<ApiAuthResult> 
     const { data, error } = await supabase.auth.getUser();
     const user = data?.user;
     if (error || !user) return { ok: false, status: 401 };
-    return { ok: true, user: { id: user.id } };
+    return { ok: true, user: { id: user.id, provider: "supabase" } };
   } catch {
     return { ok: false, status: 401 };
   }

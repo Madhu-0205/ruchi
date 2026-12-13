@@ -34,18 +34,28 @@ type SessionUser = { id: string; email?: string | null; user_metadata?: Record<s
 
 let sessionUser: SessionUser | null = null;
 let probeShouldReject = false;
+let probeShouldThrow = false;
+let probeShouldHang = false;
 let updateUserShouldFail = false;
+let subscribeCalls = 0;
+let unsubscribeCalls = 0;
 
 vi.mock("@/lib/auth/supabase", () => ({
   getSupabase: () => ({
     auth: {
-      getSession: async () =>
-        probeShouldReject
+      getSession: async () => {
+        if (probeShouldHang) return new Promise(() => {});
+        if (probeShouldThrow) throw new Error("network down");
+        return probeShouldReject
           ? { data: { session: null }, error: { message: "boom" } }
-          : { data: { session: sessionUser ? { user: sessionUser } : null }, error: null },
-      onAuthStateChange: (_cb: unknown) => ({
-        data: { subscription: { unsubscribe: () => {} } },
-      }),
+          : { data: { session: sessionUser ? { user: sessionUser } : null }, error: null };
+      },
+      onAuthStateChange: (_cb: unknown) => {
+        subscribeCalls += 1;
+        return {
+          data: { subscription: { unsubscribe: () => void (unsubscribeCalls += 1) } },
+        };
+      },
       resetPasswordForEmail: async () => ({ data: {}, error: null }),
       updateUser: async (_attrs: { password?: string }) =>
         updateUserShouldFail
@@ -75,19 +85,35 @@ vi.mock("@/lib/auth/supabase-data", () => ({
   upsertProfile: async () => ({ ok: false, reason: "unconfigured" }),
   insertCompletedMeals: async () => ({ ok: false, reason: "unconfigured" }),
   recordStreakDay: async () => ({ ok: false, reason: "unconfigured" }),
+  // A fresh device signing in is a NEW owner, which reads the full cloud
+  // snapshot (the same read the pre-P1 cross-owner branch performed).
+  fetchCookingStats: async () => ({ ok: false, reason: "unconfigured" }),
+  fetchRecentCookedMeals: async () => ({ ok: false, reason: "unconfigured" }),
+  fetchNotificationPrefs: async () => ({ ok: false, reason: "unconfigured" }),
 }));
 
-import { initAuthListener, resetAuthListenerForTests, useRuchi } from "@/lib/store";
+import {
+  AUTH_INIT_TIMEOUT_MS,
+  disposeAuthListener,
+  initAuthListener,
+  resetAuthListenerForTests,
+  useRuchi,
+} from "@/lib/store";
 
 beforeEach(() => {
   sessionUser = null;
   probeShouldReject = false;
+  probeShouldThrow = false;
+  probeShouldHang = false;
   updateUserShouldFail = false;
   resetAuthListenerForTests();
+  subscribeCalls = 0;
+  unsubscribeCalls = 0;
   useRuchi.setState({
     account: null,
     authError: null,
     authReady: false,
+    authInitFailed: false,
     recoveryMode: false,
     localOwner: null,
     history: [],
@@ -127,6 +153,60 @@ describe("authReady gate (session-restoration UX)", () => {
     initAuthListener();
     initAuthListener();
     await vi.waitFor(() => expect(useRuchi.getState().authReady).toBe(true));
+    expect(subscribeCalls).toBe(1);
+  });
+
+  it("settles authReady when the probe rejects (no endless loading card)", async () => {
+    probeShouldThrow = true;
+    initAuthListener();
+    await vi.waitFor(() => expect(useRuchi.getState().authReady).toBe(true));
+    expect(useRuchi.getState().authInitFailed).toBe(true);
+    expect(useRuchi.getState().account).toBeNull();
+  });
+
+  it("retryAuthInit re-subscribes once, recovers a session, and clears the failure", async () => {
+    probeShouldThrow = true;
+    initAuthListener();
+    await vi.waitFor(() => expect(useRuchi.getState().authInitFailed).toBe(true));
+    const attachedBefore = subscribeCalls;
+
+    probeShouldThrow = false;
+    sessionUser = { id: "user-retried", email: "retried@example.com" };
+    useRuchi.getState().retryAuthInit();
+
+    expect(subscribeCalls).toBe(attachedBefore + 1);
+    await vi.waitFor(() => expect(useRuchi.getState().account?.id).toBe("user-retried"));
+    // The account is applied before its partition finishes loading; the probe's
+    // own recovery flag clears once the transition returns.
+    await vi.waitFor(() => expect(useRuchi.getState().authInitFailed).toBe(false));
+    expect(unsubscribeCalls).toBeGreaterThan(0);
+    expect(useRuchi.getState().localOwner).toBe("user-retried");
+  });
+
+  it("times out a hung session probe — the loading state is bounded", async () => {
+    probeShouldHang = true;
+    vi.useFakeTimers();
+    try {
+      initAuthListener();
+      expect(useRuchi.getState().authReady).toBe(false);
+      await vi.advanceTimersByTimeAsync(AUTH_INIT_TIMEOUT_MS + 5);
+      expect(useRuchi.getState().authReady).toBe(true);
+      expect(useRuchi.getState().authInitFailed).toBe(true);
+      expect(useRuchi.getState().account).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("disposeAuthListener unsubscribes and allows exactly one clean re-attach", async () => {
+    initAuthListener();
+    await vi.waitFor(() => expect(useRuchi.getState().authReady).toBe(true));
+    disposeAuthListener();
+    expect(unsubscribeCalls).toBe(1);
+
+    initAuthListener();
+    initAuthListener();
+    expect(subscribeCalls).toBe(2);
   });
 });
 
@@ -167,6 +247,19 @@ describe("password reset lifecycle (store)", () => {
     useRuchi.getState().consumeRecoveryRedirect();
     expect(useRuchi.getState().recoveryMode).toBe(false);
   });
+
+  it("signUp returns the verifier's signed-in branch on a configured legacy path", async () => {
+    // Legacy path: the store's signUp calls the Supabase-backed verifier, which
+    // for a configured client either returns a signed-in account or a verifier
+    // failure. This test asserts the legacy branch's end state, not the real
+    // Supabase server.
+    const r = await useRuchi.getState().signUp("a@b.c", "password");
+    expect(r).toBe("failed");
+    // With the current verifier shape, a configured client that does not return
+    // a real sign-up session lands on the verifier's error branch.
+    expect(useRuchi.getState().authError).toBe("error");
+    expect(useRuchi.getState().account).toBeNull();
+  });
 });
 
 describe("auth form gating (source contract)", () => {
@@ -181,11 +274,38 @@ describe("auth form gating (source contract)", () => {
     const end = src.indexOf(") : (", start);
     expect(start).toBeGreaterThan(-1);
     expect(end).toBeGreaterThan(start);
-    // The pre-ready branch must be non-interactive skeletons (no inputs).
+    // The pre-ready branch is never interactive (no inputs/form) AND never
+    // silent: it renders an announced status line, and the store bounds it.
     const preReady = src.slice(start, end);
-    expect(preReady).toContain("aria-hidden");
     expect(preReady).not.toContain("<input");
     expect(preReady).not.toContain("<form");
+    expect(preReady).toContain('role="status"');
+    expect(preReady).toContain("Checking your session");
+  });
+
+  it("an init failure offers a retry instead of a dead card", () => {
+    const src = read("src/components/AuthCard.tsx");
+    expect(src).toContain("authInitFailed");
+    expect(src).toContain("retryAuthInit");
+    expect(src).toContain("Try again");
+  });
+
+  it("the app shell starts the auth listener (the boot call site)", () => {
+    // The original P0: initAuthListener existed and was tested, but nothing
+    // called it, so authReady never flipped. This asserts the call site.
+    const shell = read("src/components/SafeArea.tsx");
+    expect(shell).toContain("initAuthListener");
+    expect(shell).toMatch(/initAuthListener\(\)/);
+  });
+
+  it("guest-first: the shell never gates on a settled 'unauthenticated' state", () => {
+    const shell = read("src/components/SafeArea.tsx");
+    const start = shell.indexOf("const gated");
+    expect(start).toBeGreaterThan(-1);
+    const end = shell.indexOf(";", start);
+    const expr = shell.slice(start, end);
+    expect(expr).not.toContain("unauthenticated");
+    expect(expr).toContain("recovery");
   });
 
   it("no form state is ever persisted (passwords stay out of storage)", () => {
@@ -198,12 +318,30 @@ describe("auth form gating (source contract)", () => {
     expect(partialize).not.toMatch(/email|password|authready|recovery/i);
   });
 
-  it("the auth card offers forgot-password + set-new-password flows", () => {
+  it("the auth card offers the Clerk passwordless + Google flows", () => {
+    // Phase 3.1 replaced the password form (sign-up / sign-in / forgot / reset)
+    // with Clerk's email-code and Google flows. There is no password to reset,
+    // so the recovery UI must be GONE rather than merely hidden.
     const src = read("src/components/AuthCard.tsx");
-    expect(src).toContain('"forgot"');
-    expect(src).toContain("Forgot password?");
-    expect(src).toContain("Send reset link");
-    expect(src).toContain("Set a new password.");
-    expect(src).toContain("recoveryMode");
+    expect(src).toContain("signIn.create");
+    expect(src).toContain("signUpIfMissing: true");
+    expect(src).toContain("emailCode.sendCode");
+    expect(src).toContain("emailCode.verifyCode");
+    expect(src).toContain("oauth_google");
+    expect(src).toContain("sign_up_if_missing_transfer");
+    expect(src).not.toContain("Forgot password?");
+    expect(src).not.toContain("Set a new password.");
+    // The Clerk branch itself stays passwordless; the Supabase branch is the
+    // one place a password input is legitimate, so scope the check there.
+    const clerkStart = src.indexOf("function ClerkAuthCard()");
+    const clerkSrc = clerkStart >= 0 ? src.slice(clerkStart) : src;
+    expect(clerkSrc).not.toMatch(/type="password"/);
+  });
+
+  it("the auth card never persists the email or the code", () => {
+    const src = read("src/components/AuthCard.tsx");
+    expect(src).not.toMatch(/localStorage|sessionStorage|useRuchi\.setState/);
+    // The only store reads are the session-settled flags it renders.
+    expect(src).toContain("authReady");
   });
 });

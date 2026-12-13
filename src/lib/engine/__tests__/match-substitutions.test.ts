@@ -10,6 +10,7 @@ const BASE: MatchFilters = {
   budgetMax: 0,
   servings: 2,
   diet: "non-vegetarian",
+  allergyStatus: "confirmed_none",
 };
 
 describe("substitution-aware matching", () => {

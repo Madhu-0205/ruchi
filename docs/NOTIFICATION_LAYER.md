@@ -131,11 +131,13 @@ explicitly everywhere (the engine already requires this).
 One cron job, no infrastructure:
 
 ```jsonc
-// vercel.json (when built)
-{ "crons": [{ "path": "/api/notifications/run", "schedule": "0 10,18 * * *" }] }
+// vercel.json (actual)
+{ "crons": [{ "path": "/api/notifications/run", "schedule": "30 12 * * *" }] }
 ```
 
-Two daily runs (10:00 pre-lunch, 18:00 pre-dinner IST) — deliberately few.
+One daily run at 18:00 IST (12:30 UTC) — deliberately few. The earlier 10:00
+pre-lunch run described in older drafts is **not currently scheduled**; chang-
+ing this requires an explicit operational decision, not a docs-only edit.
 `/api/notifications/run`:
 
 1. Selects opted-in users (batched, service-role key, server-only env).

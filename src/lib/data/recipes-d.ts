@@ -11,6 +11,7 @@ export const RECIPES_D: Recipe[] = [
   {
     id: "chole-masala",
     name: "Chole Masala",
+    teluguName: "చోలే మసాలా",
     description: "Dark, spiced chickpea curry. Sunday-lunch legend.",
     cuisine: "Indian",
     diet: "veg",
@@ -92,6 +93,7 @@ export const RECIPES_D: Recipe[] = [
   {
     id: "rajma-masala",
     name: "Rajma Masala",
+    teluguName: "రాజ్మా మసాలా",
     description: "Kidney beans in thick tomato gravy. North Indian soul food.",
     cuisine: "Indian",
     diet: "veg",
@@ -162,6 +164,7 @@ export const RECIPES_D: Recipe[] = [
   {
     id: "chana-masala-quick",
     name: "Quick Chana Masala",
+    teluguName: "శనగ మసాలా",
     description: "Weeknight chickpea curry using canned or pre-boiled chana.",
     cuisine: "Indian",
     diet: "veg",
@@ -183,7 +186,7 @@ export const RECIPES_D: Recipe[] = [
       {
         id: "s1",
         title: "Start the chana",
-        text: "Use 150 g pre-boiled chana (or canned, rinsed). If boiling from dry, this is your weekend chole instead.",
+        text: "This 20-minute version starts from cooked chana: soak the 150 g dried chana overnight, then boil until soft (about 375 g cooked), or use 375 g canned chana, rinsed. Starting from dry adds the overnight soak and 30–45 minutes of boiling.",
         durationMin: 1,
         lookFor: "Chana soft enough to squash between fingers.",
       },
@@ -211,7 +214,7 @@ export const RECIPES_D: Recipe[] = [
     proteinSource: "legume",
     equipment: ["stove", "kadai"],
     beginnerTips: [
-      "Boil a big batch of chana on Sunday; this becomes a 20-minute weeknight meal.",
+      "Boil a big batch of chana on Sunday; this becomes a 20-minute weeknight meal. 100 g dried chana gives about 250 g cooked.",
       "Squeeze of lemon at the end lifts the whole thing.",
     ],
     substitutions: [
@@ -228,6 +231,7 @@ export const RECIPES_D: Recipe[] = [
   {
     id: "kadai-paneer",
     name: "Kadai Paneer",
+    teluguName: "కడాయి పన్నీర్",
     description: "Wok-seared paneer and capsicum in a punchy coriander masala.",
     cuisine: "Indian",
     diet: "veg",
@@ -326,6 +330,7 @@ export const RECIPES_D: Recipe[] = [
     servings: 2,
     ingredients: [
       { ingredientId: "potato", qty: 3, unit: "count", scalable: true },
+      { ingredientId: "water", qty: 360, unit: "ml", scalable: true },
       { ingredientId: "onion", qty: 1, unit: "count", scalable: true },
       { ingredientId: "tomato", qty: 1, unit: "count", scalable: true },
       { ingredientId: "curry-leaves", qty: 8, unit: "count", scalable: true, optional: true },
@@ -363,7 +368,7 @@ export const RECIPES_D: Recipe[] = [
         helpIds: ["why-watery-curry"],
       },
     ],
-    nutritionPerServing: { calories: 302, protein: 6, carbs: 44, fat: 12, fiber: 7.4 },
+    nutritionPerServing: { calories: 298, protein: 6, carbs: 44, fat: 12, fiber: 7.1 },
     tags: ["budget", "comfort"],
     proteinSource: "dairy",
     equipment: ["stove", "kadai"],
@@ -385,6 +390,7 @@ export const RECIPES_D: Recipe[] = [
   {
     id: "mushroom-masala",
     name: "Mushroom Masala",
+    teluguName: "పుట్టగొడుగు మసాలా",
     description: "Meaty mushrooms in a rich onion-tomato masala. Vegetarian pride.",
     cuisine: "Indian",
     diet: "veg",
@@ -455,6 +461,7 @@ export const RECIPES_D: Recipe[] = [
   {
     id: "chicken-pepper-fry",
     name: "Chicken Pepper Fry",
+    teluguName: "చికెన్ పెప్పర్ వేపుడు",
     description: "Black-pepper chicken with curry leaves. Dry, spicy, addictive.",
     cuisine: "South Indian",
     diet: "nonveg",
@@ -503,7 +510,7 @@ export const RECIPES_D: Recipe[] = [
         helpIds: ["chicken-done-temp", "is-it-cooked"],
       },
     ],
-    nutritionPerServing: { calories: 433, protein: 48, carbs: 12, fat: 21, fiber: 2.4 },
+    nutritionPerServing: { calories: 428, protein: 48, carbs: 11, fat: 21, fiber: 2.1 },
     tags: ["high-protein", "spicy"],
     proteinSource: "chicken",
     equipment: ["stove", "kadai"],
@@ -533,6 +540,7 @@ export const RECIPES_D: Recipe[] = [
     servings: 2,
     ingredients: [
       { ingredientId: "toor-dal", qty: 100, unit: "g", scalable: true },
+      { ingredientId: "water", qty: 480, unit: "ml", scalable: true },
       { ingredientId: "tamarind", qty: 2, unit: "tbsp", scalable: true },
       { ingredientId: "onion", qty: 1, unit: "count", scalable: true },
       { ingredientId: "tomato", qty: 1, unit: "count", scalable: true },
@@ -559,7 +567,7 @@ export const RECIPES_D: Recipe[] = [
       {
         id: "s2",
         title: "Vegetables in tamarind",
-        text: "Boil 2 tbsp tamarind paste in 2 cups water with the chopped vegetables, 1.5 tsp sambar powder and 1 tsp salt, 12 minutes until tender.",
+        text: "Boil 2 tbsp tamarind paste in 2 cups water with the chopped onion, tomato, carrot, potato and the 100 g okra, 1.5 tsp sambar powder and 1 tsp salt, 12 minutes until tender.",
         heat: "medium",
         durationMin: 14,
         lookFor: "Vegetables fork-tender; raw tamarind smell gone.",
@@ -574,7 +582,7 @@ export const RECIPES_D: Recipe[] = [
         helpIds: ["tempering-tadka", "why-watery-curry"],
       },
     ],
-    nutritionPerServing: { calories: 446, protein: 16, carbs: 70, fat: 13, fiber: 14.5 },
+    nutritionPerServing: { calories: 442, protein: 16, carbs: 69, fat: 13, fiber: 14.3 },
     tags: ["healthy", "budget", "comfort"],
     proteinSource: "legume",
     equipment: ["stove", "pressure_cooker", "pot"],
@@ -603,6 +611,7 @@ export const RECIPES_D: Recipe[] = [
   {
     id: "tomato-egg-curry",
     name: "Tomato Egg Curry",
+    teluguName: "టమాటా గుడ్డు కర్రీ",
     description: "Eggs poached in a bright tomato gravy. 20 minutes, one pan.",
     cuisine: "Indian",
     diet: "egg",
@@ -671,6 +680,7 @@ export const RECIPES_D: Recipe[] = [
   {
     id: "maggi-egg-upgrade",
     name: "Maggi Egg Upgrade",
+    teluguName: "మ్యాగీ గుడ్డు",
     description: "The hostel classic, engineered: eggs + vegetables + one pack.",
     cuisine: "Indian",
     diet: "egg",
@@ -740,6 +750,7 @@ export const RECIPES_D: Recipe[] = [
   {
     id: "veg-sandwich",
     name: "Veg Sandwich",
+    teluguName: "కూరగాయల శాండ్‌విచ్",
     description: "The tiffin-box standard: cucumber-tomato-onion, buttered bread.",
     cuisine: "Indian",
     diet: "veg",
@@ -782,7 +793,7 @@ export const RECIPES_D: Recipe[] = [
         lookFor: "Bread golden and crisp, cheese-soft middle.",
       },
     ],
-    nutritionPerServing: { calories: 159, protein: 2, carbs: 10, fat: 13, fiber: 1.6 },
+    nutritionPerServing: { calories: 302, protein: 7, carbs: 36, fat: 15, fiber: 3.1 },
     tags: ["quick", "budget"],
     equipment: ["stove", "pan", "none"],
     beginnerTips: [
@@ -867,6 +878,7 @@ export const RECIPES_D: Recipe[] = [
   {
     id: "sweet-corn-soup",
     name: "Sweet Corn Soup",
+    teluguName: "మొక్కజొన్న సూప్",
     description: "15-minute street-style soup. Clear, sweet, peppery.",
     cuisine: "Indo-Chinese",
     diet: "veg",
@@ -877,6 +889,7 @@ export const RECIPES_D: Recipe[] = [
     servings: 2,
     ingredients: [
       { ingredientId: "sweet-corn", qty: 150, unit: "g", scalable: true },
+      { ingredientId: "water", qty: 600, unit: "ml", scalable: true },
       { ingredientId: "onion", qty: 0.5, unit: "count", scalable: true, optional: true },
       { ingredientId: "garlic", qty: 2, unit: "clove", scalable: true, optional: true },
       { ingredientId: "soy-sauce", qty: 1, unit: "tbsp", scalable: false },
@@ -931,6 +944,7 @@ export const RECIPES_D: Recipe[] = [
   {
     id: "banana-oats-smoothie",
     name: "Banana Oats Smoothie",
+    teluguName: "అరటి ఓట్స్ స్మూతీ",
     description: "Breakfast you can drink. Protein, fibre, zero cooking.",
     cuisine: "Continental",
     diet: "veg",

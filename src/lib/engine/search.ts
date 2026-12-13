@@ -9,8 +9,20 @@
 import { RECIPES } from "@/lib/data/recipes";
 import { INGREDIENTS, findIngredient } from "@/lib/data/ingredients";
 import { dietTypeOf } from "@/lib/data/diet";
-import { computeCostPerServing, computeNutrition } from "./nutrition";
-import type { DietType, Recipe, RecipeCategory } from "@/lib/types";
+import { computeCostPerServing, computeNutrition, nutrientForRanking } from "./nutrition";
+import {
+  dietAllows,
+  isRecipeAllergenSafe,
+  type PreferenceSlice,
+} from "@/lib/food/recommendation-policy";
+import { allergyPreferenceState } from "@/lib/food/allergens";
+import type {
+  AllergyPreferenceStatus,
+  DietType,
+  NutritionWithAvailability,
+  Recipe,
+  RecipeCategory,
+} from "@/lib/types";
 
 export interface RecipeFilters {
   category?: RecipeCategory | "all";
@@ -22,6 +34,10 @@ export interface RecipeFilters {
   maxCost?: number; // 0 = any
   difficulty?: "easy" | "medium" | "all";
   intents?: string[]; // empty = any
+  /** Selected allergen ids — hard gate (Phase B0). */
+  allergies?: string[];
+  /** Explicit local confirmation state; review states fail closed. */
+  allergyStatus?: AllergyPreferenceStatus;
 }
 
 /** Apply structured filters to the catalog. */
@@ -41,6 +57,12 @@ export function filterRecipes(filters: RecipeFilters): Recipe[] {
       return false;
     if (filters.difficulty && filters.difficulty !== "all" && r.difficulty !== filters.difficulty)
       return false;
+    if (
+      filters.allergies &&
+      !isRecipeAllergenSafe(r, filters.allergies, filters.allergyStatus ?? "needs_review")
+    ) {
+      return false;
+    }
     if (filters.intents && filters.intents.length > 0) {
       const has = filters.intents.every((t) => r.tags.includes(t as Recipe["tags"][number]));
       if (!has) return false;
@@ -83,9 +105,26 @@ function ingredientIdFromQuery(q: string): string | undefined {
  *  - categories ("breakfast", "dinner", "snack", "drink")
  *  - diet ("veg", "chicken" → nonveg/egg filters via ingredients)
  */
-export function searchRecipes(query: string): Recipe[] {
+/**
+ * Protein credit for search ranking. An unavailable protein value earns 0 —
+ * it is never read as a real 0 g figure that could still satisfy a filter.
+ */
+export function proteinSearchCredit(nutrition: NutritionWithAvailability): number {
+  return nutrientForRanking(nutrition, "protein") >= 15 ? 8 : 0;
+}
+
+export function searchRecipes(query: string, prefs?: PreferenceSlice): Recipe[] {
   const q = query.trim().toLowerCase();
-  if (!q) return RECIPES;
+  if (!q) {
+    // The policy primitive derives the state, so an untrusted slice (missing
+    // or malformed marker) fails closed here too instead of being coerced.
+    const allergyState = prefs ? allergyPreferenceState(prefs) : "needs_review";
+    return prefs
+      ? RECIPES.filter(
+          (r) => dietAllows(r, prefs.diet) && isRecipeAllergenSafe(r, prefs.allergies, allergyState),
+        )
+      : RECIPES;
+  }
 
   // Extract structured intent from the phrase.
   const wantsTime = /(\d+)\s*min/.exec(q)?.[1];
@@ -132,11 +171,19 @@ export function searchRecipes(query: string): Recipe[] {
   // (never a mere boost — "veg breakfast" must never surface butter
   // chicken). "non veg" must win over the "veg" substring it contains.
   // All other intents boost within the filtered pool.
-  const pool = wantsNonVeg
+  const basePool = wantsNonVeg
     ? RECIPES.filter((r) => dietTypeOf(r) === "non_veg")
     : wantsVeg
       ? RECIPES.filter((r) => r.diet === "veg")
       : RECIPES;
+  // Preference + allergy gate is applied to every search, including an
+  // explicit "non veg" query: a hard preference always wins.
+  const pool = prefs
+    ? basePool.filter(
+        (r) =>
+          dietAllows(r, prefs.diet) && isRecipeAllergenSafe(r, prefs.allergies),
+      )
+    : basePool;
 
   return pool.map((r) => {
     let score = 0;
@@ -175,7 +222,8 @@ export function searchRecipes(query: string): Recipe[] {
     }
     if (wantsProtein) {
       if (r.tags.includes("high-protein")) score += 18;
-      else if (computeNutrition(r, 1).protein >= 15) score += 8;
+      // Unavailable protein earns no protein-search credit (fail closed).
+      else score += proteinSearchCredit(computeNutrition(r, 1));
     }
     if (wantsBreakfast && r.category === "breakfast") score += 18;
     if (wantsLunch && r.category === "lunch") score += 18;

@@ -35,6 +35,7 @@ function filters(hasNames: string[], overrides: Partial<MatchFilters> = {}): Mat
       .filter((x): x is string => Boolean(x)),
     intents: [],
     diet: "eggetarian",
+    allergyStatus: "confirmed_none",
     timeMax: 0,
     budgetMax: 0,
     servings: 2,

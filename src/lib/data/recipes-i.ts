@@ -17,6 +17,7 @@ export const RECIPES_I: Recipe[] = [
   {
     id: "dum-chicken-biryani",
     name: "Dum Chicken Biryani",
+    teluguName: "దమ్ చికెన్ బిర్యానీ",
     description:
       "The celebration classic: spiced chicken, half-cooked rice, slow steam. The dum does the work — the Quick Chicken Biryani\u2019s slower, prouder sibling.",
     cuisine: "Hyderabadi",
@@ -28,6 +29,7 @@ export const RECIPES_I: Recipe[] = [
     servings: 2,
     ingredients: [
       { ingredientId: "chicken-breast", qty: 300, unit: "g", scalable: true },
+      { ingredientId: "water", qty: 1920, unit: "ml", scalable: true },
       { ingredientId: "rice", qty: 200, unit: "g", scalable: true },
       { ingredientId: "curd", qty: 80, unit: "g", scalable: true },
       { ingredientId: "onion", qty: 2, unit: "count", scalable: true },
@@ -45,7 +47,7 @@ export const RECIPES_I: Recipe[] = [
       {
         id: "s1",
         title: "Marinate",
-        text: "Mix chicken with curd, ginger-garlic, half the garam-masala, turmeric, salt, half the fried-onion equivalent (slice the onions now), mint and coriander. Rest while you start the rice — even 20 minutes helps a lot.",
+        text: "Mix chicken with curd, ginger-garlic, half the garam-masala, turmeric, salt, half the fried-onion equivalent (slice the onions now), mint, coriander and the 2 green chilies, sliced. Rest while you start the rice — even 20 minutes helps a lot.",
         durationMin: 20,
         lookFor: "Chicken coated thickly; marinade clings, not pools.",
       },
@@ -120,6 +122,7 @@ export const RECIPES_I: Recipe[] = [
   {
     id: "chicken-tikka-masala",
     name: "Chicken Tikka Masala",
+    teluguName: "చికెన్ టిక్కా మసాలా",
     description:
       "Smoky pan-seared chicken in a creamy tomato gravy — the most ordered Indian dish in the world, tamed for one pan.",
     cuisine: "North Indian",
@@ -163,7 +166,7 @@ export const RECIPES_I: Recipe[] = [
       {
         id: "s3",
         title: "Build the gravy",
-        text: "Same pan, 1 tbsp oil. Fry chopped onion until golden (8 min), add remaining ginger-garlic for 30 seconds, then tomatoes with a splash of water. Cook covered 10 minutes until they collapse into a thick sauce.",
+        text: "Same pan, 1 tbsp oil. Fry chopped onion until golden (8 min), add remaining ginger-garlic for 30 seconds, then the tomatoes with 2 tbsp water. Cook covered 10 minutes until they collapse into a thick sauce.",
         heat: "medium",
         durationMin: 12,
         lookFor: "Onions golden; tomatoes broken down, oil beads at the edges.",
@@ -213,6 +216,7 @@ export const RECIPES_I: Recipe[] = [
   {
     id: "butter-chicken",
     name: "Butter Chicken",
+    teluguName: "బటర్ చికెన్",
     description:
       "Mild, velvety, tomato-butter gravy — the dish for people who say they don't eat spicy food.",
     cuisine: "North Indian",
@@ -299,6 +303,7 @@ export const RECIPES_I: Recipe[] = [
   {
     id: "tandoori-chicken-pan",
     name: "Tandoori-Style Pan Chicken",
+    teluguName: "తందూరీ చికెన్",
     description:
       "Yogurt-spice marinade, hard sear, tender inside — the oven/tandoor classic done on a stove.",
     cuisine: "North Indian",
@@ -323,18 +328,18 @@ export const RECIPES_I: Recipe[] = [
       {
         id: "s1",
         title: "Score and marinate",
-        text: "Score the chicken 2–3 times on each side (helps the marinade reach deep). Mix everything except oil and lemon into a thick marinade, coat the chicken well, rest 20+ minutes.",
+        text: "Score the chicken 2–3 times on each side (helps the marinade reach deep). Mix the curd, ginger-garlic, 1½ tsp garam masala, 1 tsp chili powder, ½ tsp turmeric and 1 tsp salt into a thick marinade (everything except the oil and lemon), coat the chicken well, rest 20+ minutes.",
         durationMin: 20,
         lookFor: "Thick red-orange paste clinging in the score marks.",
       },
       {
         id: "s2",
         title: "Sear on high",
-        text: "Heat oil in a heavy pan on high. Lay the chicken in one layer, don't move it for 4 minutes, then turn and sear 4 more. Cover, lower to medium, cook 8–10 minutes until done through.",
+        text: "Heat oil in a heavy pan on high. Lay the chicken in one layer, don't move it for 4 minutes, then turn and sear 4 more. Cover, lower to medium, and cook 8–10 minutes. Stop when the thickest piece reaches 74°C on a food thermometer. If you have no thermometer, cut into the centre: the flesh must be white, not pink, and the juices must run clear.",
         heat: "high",
         durationMin: 18,
         lookFor: "Deep char spots; juices run clear when the thickest part is pierced.",
-        safety: "The curd marinade spatters on high heat — use a splatter screen or stand back. Chicken must be cooked through, never pink at the bone.",
+        safety: "The curd marinade spatters on high heat — use a splatter screen or stand back. Chicken must reach 74°C in the centre before serving.",
         helpIds: ["high-flame-stirfry", "raw-chicken-safety", "chicken-done-temp"],
       },
       {
@@ -367,6 +372,7 @@ export const RECIPES_I: Recipe[] = [
   {
     id: "kadai-chicken",
     name: "Kadai Chicken",
+    teluguName: "కడాయి చికెన్",
     description:
       "Half-tomato, half-capsicum, bold coriander-pepper masala — the dhaba-style stir-fry curry.",
     cuisine: "North Indian",
@@ -402,7 +408,7 @@ export const RECIPES_I: Recipe[] = [
       {
         id: "s2",
         title: "Masala base",
-        text: "Same pan: onion until golden, then ginger-garlic 30s, then chopped tomatoes with all the ground spices. Cook 8 minutes to a thick masala — oil should separate at the edges.",
+        text: "Same pan: onion until golden, then ginger-garlic 30s, then chopped tomatoes with 2 tsp coriander powder, ½ tsp chili powder, ½ tsp garam masala and 1 tsp salt. Cook 8 minutes to a thick masala — oil should separate at the edges.",
         heat: "medium",
         durationMin: 10,
         lookFor: "Glossy masala, oil rings at the edge, tomatoes fully broken down.",
@@ -440,6 +446,7 @@ export const RECIPES_I: Recipe[] = [
   {
     id: "chicken-chettinad",
     name: "Chicken Chettinad",
+    teluguName: "చికెన్ చెట్టినాడు",
     description:
       "Fiery Tamil classic built on roasted whole spices and coconut — deeply aromatic, not just hot.",
     cuisine: "Tamil Chettinad",
@@ -468,7 +475,7 @@ export const RECIPES_I: Recipe[] = [
       {
         id: "s1",
         title: "Roast the masala",
-        text: "Dry-roast coconut, poppy seeds, pepper, cumin and coriander powder on low until the coconut turns golden and the kitchen smells toasted — 4–5 minutes, stirring constantly. Cool, then grind with a little water to a paste.",
+        text: "Dry-roast coconut, poppy seeds, pepper, cumin and coriander powder on low until the coconut turns golden and the kitchen smells toasted — 4–5 minutes, stirring constantly. Cool, then grind with 2 tbsp water to a paste.",
         heat: "low",
         durationMin: 6,
         lookFor: "Coconut golden, spices fragrant — the moment it smells nutty, stop.",
@@ -495,7 +502,7 @@ export const RECIPES_I: Recipe[] = [
         helpIds: ["raw-chicken-safety", "chicken-done-temp", "fix-watery"],
       },
     ],
-    nutritionPerServing: { calories: 626, protein: 60, carbs: 29, fat: 31, fiber: 8.5 },
+    nutritionPerServing: { calories: 622, protein: 60, carbs: 28, fat: 31, fiber: 8.3 },
     tags: ["high-protein", "spicy"],
     proteinSource: "chicken",
     equipment: ["stove", "kadai"],
@@ -524,6 +531,7 @@ export const RECIPES_I: Recipe[] = [
   {
     id: "chicken-kolhapuri",
     name: "Chicken Kolhapuri",
+    teluguName: "చికెన్ కోల్హాపురీ",
     description:
       "Maharashtra's fiery dry-style curry — coarsely ground spices, tamarind sourness, serious heat.",
     cuisine: "Maharashtrian",
@@ -559,7 +567,7 @@ export const RECIPES_I: Recipe[] = [
       {
         id: "s2",
         title: "Masala",
-        text: "Add ginger-garlic, tomatoes and all ground spices to the remaining onions. Cook 8–10 minutes until a thick, brick-red masala forms and oil separates.",
+        text: "Add ginger-garlic, tomatoes and 2 tsp coriander powder, 1½ tsp chili powder, 1 tsp garam masala and 1 tsp salt to the remaining onions. Cook 8–10 minutes until a thick, brick-red masala forms and oil separates.",
         heat: "medium",
         durationMin: 10,
         lookFor: "Brick-red, glossy, oil at the edges.",
@@ -598,6 +606,7 @@ export const RECIPES_I: Recipe[] = [
   {
     id: "andhra-chicken-curry",
     name: "Andhra Chicken Curry (Kodi Kura)",
+    teluguName: "ఆంధ్ర కోడి కూర",
     description:
       "Guntur-hot, onion-tamarind country curry — simple masala, aggressive heat, huge flavour.",
     cuisine: "Andhra",
@@ -636,7 +645,7 @@ export const RECIPES_I: Recipe[] = [
       {
         id: "s2",
         title: "Masala",
-        text: "Ginger-garlic 30s, then tomatoes with chili powder, turmeric, coriander powder. Cook 8 minutes to a soft, oily masala.",
+        text: "Ginger-garlic 30s, then tomatoes with 1½ tsp chili powder, ½ tsp turmeric, 1 tsp coriander powder and 1 tsp salt. Cook 8 minutes to a soft, oily masala.",
         heat: "medium",
         durationMin: 10,
         lookFor: "Tomatoes disintegrated; oil separating.",
@@ -645,7 +654,7 @@ export const RECIPES_I: Recipe[] = [
       {
         id: "s3",
         title: "Simmer",
-        text: "Chicken in, coat in the masala 3 minutes, add tamarind water and 1 cup hot water. Cover, simmer 18 minutes until thick. Andhra curry is fiery and medium-thick — adjust water to taste.",
+        text: "Chicken in, coat in the masala 3 minutes, add tamarind water and 1 cup hot water. Cover, simmer 18 minutes until thick. Andhra curry is fiery and medium-thick — if it thickens too far, stir in hot water 2 tbsp at a time.",
         heat: "medium",
         durationMin: 20,
         lookFor: "Red-orange gravy, chicken fully cooked, oil on top.",
@@ -653,7 +662,7 @@ export const RECIPES_I: Recipe[] = [
         helpIds: ["raw-chicken-safety", "chicken-done-temp"],
       },
     ],
-    nutritionPerServing: { calories: 586, protein: 59, carbs: 28, fat: 27, fiber: 6.8 },
+    nutritionPerServing: { calories: 582, protein: 59, carbs: 27, fat: 27, fiber: 6.6 },
     tags: ["high-protein", "spicy"],
     proteinSource: "chicken",
     equipment: ["stove", "kadai"],
@@ -675,6 +684,7 @@ export const RECIPES_I: Recipe[] = [
   {
     id: "chicken-sukka",
     name: "Chicken Sukka (Mangalorean)",
+    teluguName: "చికెన్ సుక్కా",
     description:
       "Coastal Karnataka dry chicken — roasted spices, coconut, and a glossy masala that clings.",
     cuisine: "Mangalorean",
@@ -728,7 +738,7 @@ export const RECIPES_I: Recipe[] = [
         helpIds: ["chicken-done-temp", "fix-watery"],
       },
     ],
-    nutritionPerServing: { calories: 574, protein: 58, carbs: 24, fat: 27, fiber: 7.3 },
+    nutritionPerServing: { calories: 569, protein: 58, carbs: 23, fat: 27, fiber: 7 },
     tags: ["high-protein", "spicy"],
     proteinSource: "chicken",
     equipment: ["stove", "kadai"],
@@ -754,6 +764,7 @@ export const RECIPES_I: Recipe[] = [
   {
     id: "chicken-keema",
     name: "Chicken Keema",
+    teluguName: "చికెన్ కీమా",
     description:
       "Minced chicken with peas, fast-fried with deep spice — weeknight-friendly and endlessly versatile.",
     cuisine: "North Indian",
@@ -789,7 +800,7 @@ export const RECIPES_I: Recipe[] = [
       {
         id: "s2",
         title: "Masala base",
-        text: "Fry onion golden in oil, add ginger-garlic, then tomato and ground spices. Cook 6–8 minutes to a thick base.",
+        text: "Fry onion golden in oil, add ginger-garlic, then tomato and 1 tsp coriander powder, ½ tsp turmeric, ½ tsp chili powder and 1 tsp salt. Cook 6–8 minutes to a thick base.",
         heat: "medium",
         durationMin: 9,
         lookFor: "Masala thick, oil separating.",
@@ -836,6 +847,7 @@ export const RECIPES_I: Recipe[] = [
   {
     id: "mutton-curry",
     name: "Mutton Curry (Home Style)",
+    teluguName: "మటన్ కర్రీ",
     description:
       "Slow-simmered goat/lamb in onion-tomato masala — Sunday-lunch patience, one-pot reward.",
     cuisine: "North Indian",
@@ -878,7 +890,7 @@ export const RECIPES_I: Recipe[] = [
       {
         id: "s3",
         title: "Masala + meat",
-        text: "Ginger-garlic 30s, tomatoes + spices until mushy (8 min). Curd whisked smooth goes in on low heat, stirring. Then mutton in — sear 5 minutes until edges whiten.",
+        text: "Ginger-garlic 30s, tomatoes + 2 tsp coriander powder, 1 tsp chili powder and 1 tsp garam masala until mushy (8 min). Curd whisked smooth goes in on low heat, stirring. Then mutton in — sear 5 minutes until edges whiten.",
         heat: "medium",
         durationMin: 16,
         lookFor: "Thick masala clinging to meat; curd blended without splitting.",
@@ -914,6 +926,7 @@ export const RECIPES_I: Recipe[] = [
   {
     id: "mutton-biryani",
     name: "Mutton Biryani",
+    teluguName: "మటన్ బిర్యానీ",
     description:
       "The heavyweight: marinated mutton, long-grain rice, slow dum. Worth every one of its 90 minutes.",
     cuisine: "Hyderabadi",
@@ -965,7 +978,7 @@ export const RECIPES_I: Recipe[] = [
       {
         id: "s4",
         title: "Layer + dum",
-        text: "Rice over mutton, herbs and reserved onions on top, tight lid, lowest flame 15 minutes. Rest off-heat 10 minutes sealed. Open away from face.",
+        text: "Rice over mutton, mint and reserved onions on top, tight lid, lowest flame 15 minutes. Rest off-heat 10 minutes sealed. Open away from face.",
         heat: "low",
         durationMin: 25,
         lookFor: "Fragrant steam; separate white-and-saffron grains; mutton yielding.",
@@ -991,6 +1004,7 @@ export const RECIPES_I: Recipe[] = [
   {
     id: "mutton-keema",
     name: "Mutton Keema",
+    teluguName: "మటన్ కీమా",
     description:
       "Rich minced mutton with peas — the keema that makes pav disappear and hosts nervous.",
     cuisine: "North Indian",
@@ -1026,7 +1040,7 @@ export const RECIPES_I: Recipe[] = [
       {
         id: "s2",
         title: "Deep masala",
-        text: "Ghee: onions to deep gold (12 min), ginger-garlic, tomatoes + spices cooked to an oily thick base (10 min). Mutton keema rewards a heavy masala.",
+        text: "Ghee: onions to deep gold (12 min), ginger-garlic, tomatoes + 1½ tsp coriander powder, 1 tsp chili powder, ½ tsp turmeric and 1 tsp salt, cooked to an oily thick base (10 min). Mutton keema rewards a heavy masala.",
         heat: "medium",
         durationMin: 22,
         lookFor: "Dark, glossy, oil-separated masala.",
@@ -1045,7 +1059,7 @@ export const RECIPES_I: Recipe[] = [
       {
         id: "s4",
         title: "Peas + steam",
-        text: "Peas + splash of water, cover on low 5 minutes. Uncover, dry if needed, garam-masala finish.",
+        text: "Add the peas with 2 tbsp water, cover and cook on low 5 minutes. Uncover, dry if needed, then finish with the garam masala.",
         heat: "low",
         durationMin: 5,
         lookFor: "Peas tender; keema moist but not greasy.",
@@ -1073,6 +1087,7 @@ export const RECIPES_I: Recipe[] = [
   {
     id: "mutton-rogan-josh",
     name: "Mutton Rogan Josh",
+    teluguName: "మటన్ రోగన్ జోష్",
     description:
       "Kashmiri slow-braise in perfumed red gravy — chili colour, fennel warmth, almost no heat-shout.",
     cuisine: "Kashmiri",
@@ -1107,7 +1122,7 @@ export const RECIPES_I: Recipe[] = [
       {
         id: "s2",
         title: "Whisked curd braise",
-        text: "Lower heat. Add whisked curd slowly, stirring constantly so it doesn't split. Add ginger-garlic, onion (finely chopped), all spices and 1 cup hot water. Cover and braise on low 40–50 minutes, stirring every 10.",
+        text: "Lower heat. Add whisked curd slowly, stirring constantly so it doesn't split. Add ginger-garlic, onion (finely chopped), 2 tsp chili powder, 1½ tsp coriander powder, ½ tsp black pepper, 1 tsp salt and 1 cup hot water. Cover and braise on low 40–50 minutes, stirring every 10.",
         heat: "low",
         durationMin: 50,
         lookFor: "Curds melted into a deep red gravy; mutton fork-tender; oil film on top.",
@@ -1146,6 +1161,7 @@ export const RECIPES_I: Recipe[] = [
   {
     id: "mutton-sukka",
     name: "Mutton Sukka",
+    teluguName: "మటన్ సుక్కా",
     description:
       "Mangalorean dry mutton — roasted coconut-spice masala, dark and crumbly, coastal and fierce.",
     cuisine: "Mangalorean",
@@ -1183,7 +1199,7 @@ export const RECIPES_I: Recipe[] = [
       {
         id: "s2",
         title: "Roast coconut mix",
-        text: "Dry-roast coconut, coriander powder and pepper until golden — 4 minutes. Grind coarse with a little of the cooking water.",
+        text: "Dry-roast coconut, coriander powder and pepper until golden — 4 minutes. Grind coarse with 2 tbsp of the cooking water.",
         heat: "low",
         durationMin: 5,
         lookFor: "Golden coconut, toasted aroma.",
@@ -1199,13 +1215,13 @@ export const RECIPES_I: Recipe[] = [
         helpIds: ["fix-watery"],
       },
     ],
-    nutritionPerServing: { calories: 898, protein: 54, carbs: 26, fat: 65, fiber: 8.2 },
+    nutritionPerServing: { calories: 893, protein: 54, carbs: 25, fat: 65, fiber: 7.9 },
     tags: ["high-protein", "spicy"],
     proteinSource: "mutton",
     equipment: ["stove", "pressure_cooker", "kadai"],
     beginnerTips: [
       "Sukka texture is achieved in the final dry-fry — don't rush it.",
-      "The reserved cooking water carries collagen; add a splash if it dries too far.",
+      "The reserved cooking water carries collagen; add 2 tbsp at a time if the pan dries too far.",
     ],
     substitutions: [
       {
@@ -1221,6 +1237,7 @@ export const RECIPES_I: Recipe[] = [
   {
     id: "fish-curry",
     name: "Fish Curry (Home Style)",
+    teluguName: "చేపల కర్రీ",
     description:
       "Light, tangy onion-tomato fish curry with a gravy meant for rice — the everyday fish curry.",
     cuisine: "North Indian",
@@ -1264,7 +1281,7 @@ export const RECIPES_I: Recipe[] = [
       {
         id: "s3",
         title: "Curry base",
-        text: "Same oil: mustard seeds, curry leaves, onion to gold (8 min), ginger-garlic, tomatoes + spices. Cook 8 minutes to a soft masala, add 1½ cups water + tamarind pulp, simmer 8 minutes.",
+        text: "Same oil: mustard seeds, curry leaves, onion to gold (8 min), ginger-garlic, tomatoes + 1 tsp coriander powder and ½ tsp chili powder. Cook 8 minutes to a soft masala, add 1½ cups water + tamarind pulp, simmer 8 minutes.",
         heat: "medium",
         durationMin: 16,
         lookFor: "Masala soft; gravy smooth, slightly tangy.",
@@ -1280,7 +1297,7 @@ export const RECIPES_I: Recipe[] = [
         helpIds: ["is-it-cooked", "fix-watery"],
       },
     ],
-    nutritionPerServing: { calories: 451, protein: 38, carbs: 20, fat: 25, fiber: 4.7 },
+    nutritionPerServing: { calories: 448, protein: 38, carbs: 19, fat: 25, fiber: 4.6 },
     tags: ["high-protein", "healthy"],
     proteinSource: "fish",
     equipment: ["stove", "kadai"],
@@ -1302,6 +1319,7 @@ export const RECIPES_I: Recipe[] = [
   {
     id: "fish-fry",
     name: "Fish Fry",
+    teluguName: "చేపల వేపుడు",
     description:
       "Masala-crusted shallow-fried fish — crispy outside, juicy inside, the tiffin-carrier classic.",
     cuisine: "South Indian",
@@ -1370,6 +1388,7 @@ export const RECIPES_I: Recipe[] = [
   {
     id: "kerala-fish-curry",
     name: "Kerala Fish Curry (Meen Curry)",
+    teluguName: "కేరళ చేపల కూర",
     description:
       "Coconut-milk fish curry with kokum-tamarind tang and curry-leaf perfume — coastal comfort.",
     cuisine: "Kerala",
@@ -1407,7 +1426,7 @@ export const RECIPES_I: Recipe[] = [
       {
         id: "s2",
         title: "Gravy",
-        text: "Spices + tamarind pulp + ½ cup water. Simmer 6 minutes, then coconut-milk in on LOW — stir and warm it through; coconut milk must never boil hard or it splits.",
+        text: "Add ½ tsp turmeric, 1 tsp chili powder, 1 tsp coriander powder and 1 tsp salt with the tamarind pulp and ½ cup water. Simmer 6 minutes, then coconut-milk in on LOW — stir and warm it through; coconut milk must never boil hard or it splits.",
         heat: "low",
         durationMin: 8,
         lookFor: "Pale creamy gravy, barely simmering.",
@@ -1424,7 +1443,7 @@ export const RECIPES_I: Recipe[] = [
         helpIds: ["is-it-cooked"],
       },
     ],
-    nutritionPerServing: { calories: 575, protein: 40, carbs: 22, fat: 38, fiber: 4.6 },
+    nutritionPerServing: { calories: 570, protein: 39, carbs: 21, fat: 38, fiber: 4.3 },
     tags: ["high-protein", "comfort", "healthy"],
     proteinSource: "fish",
     equipment: ["stove", "kadai"],
@@ -1446,6 +1465,7 @@ export const RECIPES_I: Recipe[] = [
   {
     id: "prawn-masala",
     name: "Prawn Masala",
+    teluguName: "రొయ్యల మసాలా",
     description:
       "Quick, spicy prawn curry in a thick onion-tomato masala — prawns cook in minutes, so the masala does the work first.",
     cuisine: "South Indian",
@@ -1481,7 +1501,7 @@ export const RECIPES_I: Recipe[] = [
       {
         id: "s2",
         title: "Masala first",
-        text: "Oil: onions to gold (8 min), ginger-garlic, tomatoes + spices. Cook 8–10 minutes to a thick, oily masala — this is the whole flavour, so don't rush it.",
+        text: "Oil: onions to gold (8 min), ginger-garlic, tomatoes + 1 tsp chili powder, 1 tsp coriander powder and ½ tsp garam masala. Cook 8–10 minutes to a thick, oily masala — this is the whole flavour, so don't rush it.",
         heat: "medium",
         durationMin: 18,
         lookFor: "Dark, thick, oil at the edges.",
@@ -1497,7 +1517,7 @@ export const RECIPES_I: Recipe[] = [
         helpIds: ["is-it-cooked"],
       },
     ],
-    nutritionPerServing: { calories: 359, protein: 39, carbs: 16, fat: 17, fiber: 5.1 },
+    nutritionPerServing: { calories: 356, protein: 39, carbs: 16, fat: 17, fiber: 4.9 },
     tags: ["high-protein"],
     proteinSource: "seafood",
     equipment: ["stove", "kadai"],
@@ -1519,6 +1539,7 @@ export const RECIPES_I: Recipe[] = [
   {
     id: "prawn-fry",
     name: "Prawn Fry",
+    teluguName: "రొయ్యల వేపుడు",
     description:
       "Dry, crisp-edged masala prawns — five minutes of actual cooking after a quick masala sizzle.",
     cuisine: "South Indian",
@@ -1566,7 +1587,7 @@ export const RECIPES_I: Recipe[] = [
         lookFor: "Curry leaves crackled crisp; everything glossy.",
       },
     ],
-    nutritionPerServing: { calories: 318, protein: 37, carbs: 8, fat: 16, fiber: 2.8 },
+    nutritionPerServing: { calories: 315, protein: 37, carbs: 8, fat: 16, fiber: 2.6 },
     tags: ["high-protein", "spicy"],
     proteinSource: "seafood",
     equipment: ["stove", "kadai"],
@@ -1588,6 +1609,7 @@ export const RECIPES_I: Recipe[] = [
   {
     id: "egg-biryani",
     name: "Egg Biryani",
+    teluguName: "గుడ్డు బిర్యానీ",
     description:
       "The biryani for the egg-lover: spiced fried eggs layered into fragrant rice, 30 minutes total.",
     cuisine: "Hyderabadi",
@@ -1631,7 +1653,7 @@ export const RECIPES_I: Recipe[] = [
       {
         id: "s3",
         title: "Masala + rice",
-        text: "Oil: onion to gold, ginger-garlic, tomato + spices to a thick masala. Add the soaked rice (20 min soak), toss gently, add 2¼ cups hot salted water. Cover, cook on low 12 minutes.",
+        text: "Oil: onion to gold, ginger-garlic, tomato + 1 tsp garam masala, ½ tsp chili powder and ½ tsp turmeric to a thick masala. Add the soaked rice (20 min soak), toss gently, add 2¼ cups hot salted water. Cover, cook on low 12 minutes.",
         heat: "low",
         durationMin: 15,
         lookFor: "Rice absorbing water in dimples; kitchen smells like biryani already.",
@@ -1669,6 +1691,7 @@ export const RECIPES_I: Recipe[] = [
   {
     id: "egg-masala",
     name: "Egg Masala",
+    teluguName: "గుడ్డు మసాలా",
     description:
       "Boiled eggs in a rich onion-tomato masala — egg curry's thicker, toastier cousin.",
     cuisine: "North Indian",
@@ -1710,7 +1733,7 @@ export const RECIPES_I: Recipe[] = [
       {
         id: "s3",
         title: "Masala",
-        text: "Onion to gold in oil (8 min), ginger-garlic 30s, tomatoes + spices cooked thick and oily (8 min).",
+        text: "Onion to gold in oil (8 min), ginger-garlic 30s, tomatoes + 1 tsp coriander powder, ½ tsp chili powder, ½ tsp turmeric and ¾ tsp salt, cooked thick and oily (8 min).",
         heat: "medium",
         durationMin: 16,
         lookFor: "Masala pulling away from the pan, oil at edges.",
@@ -1748,6 +1771,7 @@ export const RECIPES_I: Recipe[] = [
   {
     id: "egg-podi-curry",
     name: "Egg Podi Curry",
+    teluguName: "గుడ్డు పొడి కర్రీ",
     description:
       "South Indian tossed eggs in a spicy gunpowder-style coating — dry, fiery, addictive with rice.",
     cuisine: "Tamil Nadu",
@@ -1797,7 +1821,7 @@ export const RECIPES_I: Recipe[] = [
         helpIds: ["fix-bitter"],
       },
     ],
-    nutritionPerServing: { calories: 347, protein: 15, carbs: 13, fat: 28, fiber: 3.9 },
+    nutritionPerServing: { calories: 343, protein: 15, carbs: 12, fat: 27, fiber: 3.7 },
     tags: ["budget", "spicy"],
     proteinSource: "egg",
     equipment: ["stove", "kadai"],

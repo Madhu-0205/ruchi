@@ -18,10 +18,10 @@ export default function BottomNav() {
 
   return (
     <nav
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-cream/92 backdrop-blur-md"
+      className="bottom-nav fixed inset-x-0 bottom-0 z-40 border-t border-line bg-cream/92 backdrop-blur-md"
       aria-label="Primary"
     >
-      <div className="mx-auto flex max-w-md items-stretch justify-between px-4 pb-[max(env(safe-area-inset-bottom),10px)] pt-1.5">
+      <div className="mx-auto flex max-w-md items-stretch justify-between px-4 pb-[max(env(safe-area-inset-bottom),10px)] pt-1.5 sm:max-w-2xl sm:px-6">
         {TABS.slice(0, 2).map(({ id, label, Icon }) => (
           <NavTab key={id} id={id} label={label} Icon={Icon} screen={screen} go={go} reduce={reduce} />
         ))}
@@ -32,7 +32,7 @@ export default function BottomNav() {
           onClick={() => go("scan")}
           aria-label="Scan ingredients"
           aria-current={screen === "scan" ? "page" : undefined}
-          className="group relative flex w-16 shrink-0 flex-col items-center gap-0.5 py-1.5"
+          className="nav-scan group relative flex w-16 shrink-0 flex-col items-center gap-0.5 py-2.5"
         >
           <motion.span
             whileTap={reduce ? undefined : { scale: 0.92 }}
@@ -41,8 +41,9 @@ export default function BottomNav() {
             <ScanLine size={18} strokeWidth={2.2} />
           </motion.span>
           <span
-            className={`text-[10px] font-semibold uppercase tracking-wider transition-colors ${
-              screen === "scan" ? "text-ink" : "text-muted/75 group-hover:text-muted"
+            className={`nav-label text-[10px] font-semibold uppercase tracking-wider transition-colors ${
+              // No /75: at 10px that lands at 3.03:1. Full muted is 4.94:1.
+              screen === "scan" ? "text-ink" : "text-muted group-hover:text-ink"
             }`}
           >
             Scan
@@ -76,13 +77,14 @@ function NavTab({
   return (
     <button
       onClick={() => go(id as "home" | "discover" | "kitchen" | "profile")}
+      aria-label={label}
       aria-current={active ? "page" : undefined}
-      className={`relative flex flex-1 flex-col items-center gap-0.5 py-1.5 text-[10px] font-semibold uppercase tracking-wider transition-colors duration-150 ${
-        active ? "text-ink" : "text-muted/75 hover:text-muted"
+      className={`relative flex flex-1 flex-col items-center gap-0.5 py-2.5 text-[10px] font-semibold uppercase tracking-wider transition-colors duration-150 ${
+        active ? "text-ink" : "text-muted hover:text-ink"
       }`}
     >
       <Icon size={21} strokeWidth={active ? 2.4 : 1.8} />
-      {label}
+      <span className="nav-label">{label}</span>
       {active &&
         (reduce ? (
           <span className="absolute inset-x-[30%] bottom-0.5 h-0.5 rounded-full bg-flame" />

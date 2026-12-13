@@ -18,6 +18,7 @@ const STUDENT: MatchFilters = {
   budgetMax: 100,
   servings: 1,
   diet: "eggetarian",
+  allergyStatus: "confirmed_none",
 };
 
 const VEGETARIAN: MatchFilters = {
@@ -27,6 +28,7 @@ const VEGETARIAN: MatchFilters = {
   budgetMax: 0,
   servings: 2,
   diet: "vegetarian",
+  allergyStatus: "confirmed_none",
 };
 
 describe("Find My Meal — 3-pick contract", () => {
@@ -78,6 +80,7 @@ describe("chooseForMe — the deterministic single pick", () => {
       budgetMax: 0,
       servings: 1,
       diet: "non-vegetarian",
+      allergyStatus: "confirmed_none",
     });
     expect(nothing).toBeNull();
   });

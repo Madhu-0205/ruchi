@@ -1,6 +1,8 @@
 "use client";
 
 import { useId } from "react";
+import Image from "next/image";
+import { foodImageFor } from "@/lib/data/food-images";
 import type { Recipe } from "@/lib/types";
 
 // ─────────────────────────────────────────────────────────────
@@ -71,8 +73,12 @@ export function FoodVisual({
   emojiClassName = "text-6xl",
   zoom = false,
   bare = false,
+  showLabel = false,
+  priority = false,
+  sizes = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px",
 }: {
-  recipe: Pick<Recipe, "id" | "heroEmoji" | "name">;
+  recipe: Pick<Recipe, "id" | "heroEmoji" | "name"> &
+    Partial<Pick<Recipe, "timeMin" | "difficulty">>;
   className?: string;
   emojiClassName?: string;
   zoom?: boolean;
@@ -83,10 +89,58 @@ export function FoodVisual({
    * as a card inside a card.
    */
   bare?: boolean;
+  /**
+   * Text-led fallback for unphotographed dishes. Used on cards and detail
+   * heroes where the dish name can carry the frame; small avatars keep the
+   * compact glyph instead.
+   */
+  showLabel?: boolean;
+  /** Eager-load the first hero image; everything else stays lazy. */
+  priority?: boolean;
+  sizes?: string;
 }) {
   const palette = paletteFor(recipe.id);
   // Unique gradient ids — twelve cards share a page, ids must not collide.
   const uid = useId().replace(/:/g, "");
+  const photo = foodImageFor(recipe.id);
+
+  // Photographed dishes lead with the photograph. The illustrated plate stays
+  // as the honest fallback for everything without a shot.
+  if (photo) {
+    return (
+      <div
+        role="img"
+        aria-label={photo.alt}
+        className={`relative overflow-hidden ${className}`}
+        style={{ background: palette.bg }}
+      >
+        <Image
+          src={photo.src}
+          alt=""
+          fill
+          sizes={sizes}
+          quality={88}
+          priority={priority}
+          className={`object-cover ${
+            zoom
+              ? "transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+              : ""
+          }`}
+          style={{ objectPosition: photo.focal ?? "50% 50%" }}
+        />
+        {!bare && (
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 opacity-[0.22]"
+            style={{
+              backgroundImage:
+                "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E\")",
+            }}
+          />
+        )}
+      </div>
+    );
+  }
 
   return (
     <div
@@ -183,22 +237,41 @@ export function FoodVisual({
       </svg>
 
       {/* The dish itself. A single transform on hover, GPU-only. */}
-      <span
-        aria-hidden
-        className={`relative select-none leading-none ${
-          zoom
-            ? "transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.07]"
-            : ""
-        } ${emojiClassName}`}
-        style={{
-          filter: "drop-shadow(0 5px 8px rgb(66 39 25 / 0.20))",
-          // 46% of the frame's short edge — the dish reads as plated food
-          // rather than a small sticker in the middle of a big plate.
-          fontSize: "46cqmin",
-        }}
-      >
-        {recipe.heroEmoji}
-      </span>
+      {showLabel ? (
+        <span className="relative z-10 flex w-[78%] flex-col items-center text-center">
+          <span
+            className="font-display font-semibold leading-tight text-ink"
+            style={{ fontSize: "clamp(15px, 7.4cqmin, 32px)" }}
+          >
+            {recipe.name}
+          </span>
+          {recipe.timeMin !== undefined && (
+            <>
+              <span className="mt-2 h-px w-8 bg-line-strong" aria-hidden />
+              <span className="mt-1.5 text-[clamp(8px,2.6cqmin,10px)] font-semibold uppercase tracking-[0.14em] text-muted">
+                {recipe.timeMin} min · {recipe.difficulty === "easy" ? "Easy" : "Medium"}
+              </span>
+            </>
+          )}
+        </span>
+      ) : (
+        <span
+          aria-hidden
+          className={`relative select-none leading-none ${
+            zoom
+              ? "transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.07]"
+              : ""
+          } ${emojiClassName}`}
+          style={{
+            filter: "drop-shadow(0 5px 8px rgb(66 39 25 / 0.20))",
+            // 46% of the frame's short edge — the dish reads as plated food
+            // rather than a small sticker in the middle of a big plate.
+            fontSize: "46cqmin",
+          }}
+        >
+          {recipe.heroEmoji}
+        </span>
+      )}
 
       {/* Film grain — the same barely-there texture the page uses, so cards
           and full-bleed frames read as one printed surface. */}

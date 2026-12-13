@@ -17,6 +17,7 @@ const STUDENT: MatchFilters = {
   budgetMax: 100,
   servings: 1,
   diet: "eggetarian",
+  allergyStatus: "confirmed_none",
 };
 
 describe("matchRecipes — hero scenario", () => {
@@ -105,6 +106,7 @@ describe("missing-ingredient logic", () => {
       budgetMax: 0,
       servings: 2,
       diet: "non-vegetarian",
+      allergyStatus: "confirmed_none",
     });
     expect(onlyRice.find((m) => m.recipe.id === "chicken-stir-fry")).toBeUndefined();
   });

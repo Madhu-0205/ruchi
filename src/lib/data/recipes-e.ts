@@ -76,6 +76,7 @@ export const RECIPES_E: Recipe[] = [
   {
     id: "paneer-rice",
     name: "Paneer Rice",
+    teluguName: "పన్నీర్ అన్నం",
     description: "Golden paneer cubes folded through jeera rice. 20 minutes.",
     cuisine: "Indian",
     diet: "veg",
@@ -159,6 +160,7 @@ export const RECIPES_E: Recipe[] = [
   {
     id: "veg-fried-rice",
     name: "Veg Fried Rice",
+    teluguName: "కూరగాయల వేయించిన అన్నం",
     description: "High-flame rice with whatever vegetables you've got.",
     cuisine: "Indo-Chinese",
     diet: "veg",
@@ -207,7 +209,7 @@ export const RECIPES_E: Recipe[] = [
         helpIds: ["toss-vs-stir"],
       },
     ],
-    nutritionPerServing: { calories: 522, protein: 9, carbs: 87, fat: 16, fiber: 4.3 },
+    nutritionPerServing: { calories: 526, protein: 9, carbs: 88, fat: 16, fiber: 4.7 },
     tags: ["quick", "budget"],
     proteinSource: "legume",
     equipment: ["stove", "kadai"],
@@ -236,6 +238,7 @@ export const RECIPES_E: Recipe[] = [
   {
     id: "paneer-fried-rice",
     name: "Paneer Fried Rice",
+    teluguName: "పన్నీర్ వేయించిన అన్నం",
     description: "Fried rice with seared paneer — protein and comfort in one wok.",
     cuisine: "Indo-Chinese",
     diet: "veg",
@@ -304,6 +307,7 @@ export const RECIPES_E: Recipe[] = [
   {
     id: "one-pot-veg-rice",
     name: "One-Pot Vegetable Rice",
+    teluguName: "ఒక పాత్ర కూరగాయల అన్నం",
     description: "Rice, vegetables and spices cooked together. One pot, zero fuss.",
     cuisine: "Indian",
     diet: "veg",
@@ -314,6 +318,7 @@ export const RECIPES_E: Recipe[] = [
     servings: 2,
     ingredients: [
       { ingredientId: "rice", qty: 200, unit: "g", scalable: true },
+      { ingredientId: "water", qty: 600, unit: "ml", scalable: true },
       { ingredientId: "carrot", qty: 1, unit: "count", scalable: true },
       { ingredientId: "potato", qty: 1, unit: "count", scalable: true },
       { ingredientId: "peas", qty: 60, unit: "g", scalable: true },
@@ -375,6 +380,7 @@ export const RECIPES_E: Recipe[] = [
   {
     id: "mixed-veg-curry",
     name: "Mixed Vegetable Curry",
+    teluguName: "మిశ్రమ కూరగాయల కర్రీ",
     description: "Whatever vegetables you have, one spiced gravy to unite them.",
     cuisine: "Indian",
     diet: "veg",
@@ -385,6 +391,7 @@ export const RECIPES_E: Recipe[] = [
     servings: 2,
     ingredients: [
       { ingredientId: "cauliflower", qty: 150, unit: "g", scalable: true },
+      { ingredientId: "water", qty: 240, unit: "ml", scalable: true },
       { ingredientId: "carrot", qty: 1, unit: "count", scalable: true },
       { ingredientId: "potato", qty: 1, unit: "count", scalable: true },
       { ingredientId: "peas", qty: 60, unit: "g", scalable: true, optional: true },
@@ -446,6 +453,7 @@ export const RECIPES_E: Recipe[] = [
   {
     id: "chicken-rice",
     name: "Chicken Rice",
+    teluguName: "చికెన్ అన్నం",
     description: "One-pot chicken and rice, gently spiced. The Sunday shortcut.",
     cuisine: "Indian",
     diet: "nonveg",
@@ -456,6 +464,7 @@ export const RECIPES_E: Recipe[] = [
     servings: 2,
     ingredients: [
       { ingredientId: "rice", qty: 200, unit: "g", scalable: true },
+      { ingredientId: "water", qty: 600, unit: "ml", scalable: true },
       { ingredientId: "chicken-breast", qty: 250, unit: "g", scalable: true },
       { ingredientId: "onion", qty: 1, unit: "count", scalable: true },
       { ingredientId: "ginger-garlic", qty: 1, unit: "tbsp", scalable: false },
@@ -516,6 +525,7 @@ export const RECIPES_E: Recipe[] = [
   {
     id: "garlic-egg-rice",
     name: "Garlic Egg Rice",
+    teluguName: "వెల్లుల్లి గుడ్డు అన్నం",
     description: "Egg fried rice where garlic leads. Three ingredients, full flavour.",
     cuisine: "Indo-Chinese",
     diet: "egg",
@@ -560,7 +570,7 @@ export const RECIPES_E: Recipe[] = [
         helpIds: ["toss-vs-stir"],
       },
     ],
-    nutritionPerServing: { calories: 571, protein: 14, carbs: 81, fat: 21, fiber: 1.5 },
+    nutritionPerServing: { calories: 575, protein: 15, carbs: 82, fat: 21, fiber: 1.9 },
     tags: ["quick", "budget"],
     proteinSource: "egg",
     equipment: ["stove", "kadai"],
@@ -582,6 +592,7 @@ export const RECIPES_E: Recipe[] = [
   {
     id: "egg-toast",
     name: "Egg Toast",
+    teluguName: "గుడ్డు టోస్ట్",
     description: "Egg-fried bread slices. The 8-minute breakfast.",
     cuisine: "Indian",
     diet: "egg",
@@ -624,7 +635,7 @@ export const RECIPES_E: Recipe[] = [
         lookFor: "Crisp edges, soft middle, ketchup nearby.",
       },
     ],
-    nutritionPerServing: { calories: 237, protein: 10, carbs: 5, fat: 20, fiber: 0.6 },
+    nutritionPerServing: { calories: 451, protein: 18, carbs: 45, fat: 22, fiber: 2.8 },
     tags: ["quick", "budget"],
     proteinSource: "egg",
     equipment: ["stove", "pan"],
@@ -646,6 +657,7 @@ export const RECIPES_E: Recipe[] = [
   {
     id: "paneer-toast",
     name: "Paneer Toast",
+    teluguName: "పన్నీర్ టోస్ట్",
     description: "Grated paneer toasted onto bread — the 10-minute protein hit.",
     cuisine: "Indian",
     diet: "veg",
@@ -687,7 +699,7 @@ export const RECIPES_E: Recipe[] = [
         lookFor: "Crisp bread edges, paneer holding its line.",
       },
     ],
-    nutritionPerServing: { calories: 222, protein: 11, carbs: 6, fat: 17, fiber: 0.7 },
+    nutritionPerServing: { calories: 365, protein: 16, carbs: 33, fat: 19, fiber: 2.2 },
     tags: ["quick", "budget"],
     proteinSource: "paneer",
     equipment: ["stove", "pan"],
@@ -709,6 +721,7 @@ export const RECIPES_E: Recipe[] = [
   {
     id: "egg-sandwich",
     name: "Egg Sandwich",
+    teluguName: "గుడ్డు శాండ్‌విచ్",
     description: "Masala omelette between buttered bread. Street-cart breakfast.",
     cuisine: "Indian",
     diet: "egg",
@@ -750,7 +763,7 @@ export const RECIPES_E: Recipe[] = [
         lookFor: "Crisp outside, steaming inside — eat hot.",
       },
     ],
-    nutritionPerServing: { calories: 188, protein: 10, carbs: 5, fat: 14, fiber: 0.6 },
+    nutritionPerServing: { calories: 331, protein: 15, carbs: 31, fat: 16, fiber: 2.1 },
     tags: ["quick", "budget"],
     proteinSource: "egg",
     equipment: ["stove", "pan"],
@@ -772,6 +785,7 @@ export const RECIPES_E: Recipe[] = [
   {
     id: "chicken-rice-bowl",
     name: "Chicken Rice Bowl",
+    teluguName: "చికెన్ అన్నం బౌల్",
     description: "Seared chicken over rice with a soy-pepper glaze. Gym-friendly.",
     cuisine: "Indo-Chinese",
     diet: "nonveg",
@@ -825,7 +839,7 @@ export const RECIPES_E: Recipe[] = [
         lookFor: "Sauce pooling slightly into the rice — the best part.",
       },
     ],
-    nutritionPerServing: { calories: 755, protein: 55, carbs: 84, fat: 21, fiber: 2.4 },
+    nutritionPerServing: { calories: 760, protein: 56, carbs: 85, fat: 21, fiber: 2.7 },
     tags: ["high-protein"],
     proteinSource: "chicken",
     equipment: ["stove", "kadai"],
@@ -847,6 +861,7 @@ export const RECIPES_E: Recipe[] = [
   {
     id: "paneer-rice-bowl",
     name: "Paneer Rice Bowl",
+    teluguName: "పన్నీర్ అన్నం బౌల్",
     description: "Seared paneer over rice with a spicy soy glaze. Veg gym food.",
     cuisine: "Indo-Chinese",
     diet: "veg",
@@ -921,6 +936,7 @@ export const RECIPES_E: Recipe[] = [
   {
     id: "egg-paneer-wrap",
     name: "Egg Paneer Wrap",
+    teluguName: "గుడ్డు పన్నీర్ రోల్",
     description: "Omelette + paneer bhurji rolled in one. The serious breakfast.",
     cuisine: "Indian",
     diet: "egg",
@@ -987,6 +1003,7 @@ export const RECIPES_E: Recipe[] = [
   {
     id: "besan-paneer-chilla",
     name: "Besan Paneer Chilla",
+    teluguName: "శనగపిండి పన్నీర్ చిల్లా",
     description: "Besan chilla stuffed with spiced paneer. Protein squared.",
     cuisine: "Indian",
     diet: "veg",
@@ -1053,6 +1070,7 @@ export const RECIPES_E: Recipe[] = [
   {
     id: "aloo-rice",
     name: "Aloo Rice",
+    teluguName: "బంగాళదుంప అన్నం",
     description: "Crisp-fried potatoes folded into rice. The budget classic.",
     cuisine: "Indian",
     diet: "veg",
@@ -1117,6 +1135,7 @@ export const RECIPES_E: Recipe[] = [
   {
     id: "chana-rice",
     name: "Chana Rice",
+    teluguName: "శనగ అన్నం",
     description: "Chickpeas and rice in one spiced pot. Protein on a budget.",
     cuisine: "Indian",
     diet: "veg",
@@ -1127,6 +1146,7 @@ export const RECIPES_E: Recipe[] = [
     servings: 2,
     ingredients: [
       { ingredientId: "rice", qty: 200, unit: "g", scalable: true },
+      { ingredientId: "water", qty: 600, unit: "ml", scalable: true },
       { ingredientId: "chana-dried", qty: 100, unit: "g", scalable: true },
       { ingredientId: "onion", qty: 1, unit: "count", scalable: true },
       { ingredientId: "garam-masala", qty: 0.5, unit: "tsp", scalable: false },
@@ -1138,7 +1158,7 @@ export const RECIPES_E: Recipe[] = [
       {
         id: "s1",
         title: "Chana ready",
-        text: "Use 100 g boiled chana (from your Sunday batch, or canned, rinsed).",
+        text: "Soak the 100 g dried chana overnight, then boil until it squashes easily (about 250 g cooked), or use 250 g canned chana, rinsed. The 30-minute total assumes the chana is already cooked.",
         durationMin: 2,
         lookFor: "Chana soft enough to squash.",
       },
@@ -1183,6 +1203,7 @@ export const RECIPES_E: Recipe[] = [
   {
     id: "ghee-rice",
     name: "Ghee Rice (Ney Choru)",
+    teluguName: "నెయ్యి అన్నం",
     description: "Rice in ghee with whole spices. Minimal, rich, perfect.",
     cuisine: "South Indian",
     diet: "veg",
@@ -1193,6 +1214,7 @@ export const RECIPES_E: Recipe[] = [
     servings: 2,
     ingredients: [
       { ingredientId: "rice", qty: 200, unit: "g", scalable: true },
+      { ingredientId: "water", qty: 480, unit: "ml", scalable: true },
       { ingredientId: "ghee", qty: 2, unit: "tbsp", scalable: false },
       { ingredientId: "onion", qty: 0.5, unit: "count", scalable: true, optional: true },
       { ingredientId: "cashew", qty: 15, unit: "g", scalable: true, optional: true },
@@ -1248,6 +1270,7 @@ export const RECIPES_E: Recipe[] = [
   {
     id: "aloo-tikki",
     name: "Aloo Tikki",
+    teluguName: "ఆలూ టిక్కీ",
     description: "Crisp spiced potato patties. Street food's greatest export.",
     cuisine: "Indian",
     diet: "veg",
@@ -1315,6 +1338,7 @@ export const RECIPES_E: Recipe[] = [
   {
     id: "masala-corn",
     name: "Masala Corn",
+    teluguName: "మసాలా మొక్కజొన్న",
     description: "Steamed corn tossed with butter, chilli and chaat masala. 5 minutes.",
     cuisine: "Indian",
     diet: "veg",
@@ -1376,6 +1400,7 @@ export const RECIPES_E: Recipe[] = [
   {
     id: "sweet-lassi",
     name: "Sweet Lassi",
+    teluguName: "తియ్యటి లస్సీ",
     description: "Blended curd, sugar, cardamom. Summer's official drink.",
     cuisine: "Indian",
     diet: "veg",
@@ -1434,6 +1459,7 @@ export const RECIPES_E: Recipe[] = [
   {
     id: "masala-chaas",
     name: "Masala Chaas",
+    teluguName: "మసాలా ఛాస్",
     description: "Spiced buttermilk. The digestive reset after a heavy meal.",
     cuisine: "Indian",
     diet: "veg",
@@ -1493,6 +1519,7 @@ export const RECIPES_E: Recipe[] = [
   {
     id: "filter-coffee",
     name: "South Indian Filter Coffee",
+    teluguName: "ఫిల్టర్ కాఫీ",
     description: "Chicory coffee, frothed milk. The morning ritual done right.",
     cuisine: "South Indian",
     diet: "veg",
@@ -1552,6 +1579,7 @@ export const RECIPES_E: Recipe[] = [
   {
     id: "chicken-egg-rice",
     name: "Chicken Egg Rice",
+    teluguName: "చికెన్ గుడ్డు అన్నం",
     description: "Double-protein fried rice. Post-gym or post-exam, works both ways.",
     cuisine: "Indo-Chinese",
     diet: "nonveg",

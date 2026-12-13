@@ -2,7 +2,8 @@
 // RUCHI — POST /api/notifications/run  (Vercel Cron target, 2.0)
 // ─────────────────────────────────────────────────────────────
 // The ONE scheduled entry point (docs/NOTIFICATION_LAYER.md §4).
-// Two daily runs (10:00, 18:00 IST) — deliberately few.
+// One daily run at 18:00 IST (12:30 UTC) — deliberately few. This must match
+// vercel.json; a second 10:00 run is not currently scheduled.
 //
 // This route is the security + batch shell: CRON_SECRET Bearer gate,
 // service-role client, opted-in batch select. The per-user pipeline

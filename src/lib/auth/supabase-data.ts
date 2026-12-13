@@ -14,6 +14,7 @@
 
 import { getSupabase } from "./supabase";
 import { dayKeyOf } from "@/lib/datetime";
+import { inspectAllergySelection } from "@/lib/food/allergens";
 import type {
   MealHistoryEntry,
   NotificationOpportunityType,
@@ -32,7 +33,11 @@ export type DataResult<T> =
   | { ok: true; data: T }
   | { ok: false; reason: "unconfigured" | "error" };
 
-function fail<T>(reason: "unconfigured" | "error" = "error"): DataResult<T> {
+/** The failure arm of DataResult — narrow so callers with extra success
+ * fields (e.g. CompletedMealsResult) can return it unchanged. */
+export type DataFailure = { ok: false; reason: "unconfigured" | "error" };
+
+function fail(reason: "unconfigured" | "error" = "error"): DataFailure {
   return { ok: false, reason };
 }
 
@@ -41,6 +46,12 @@ function fail<T>(reason: "unconfigured" | "error" = "error"): DataResult<T> {
 export interface ProfileRow {
   displayName: string | null;
   prefs: UserPreferences | null; // null = server has no prefs yet (keep local)
+  /**
+   * Shape of the server allergy field, without inventing a confirmation that
+   * the server cannot store: legacy = field absent, unrecognized = values not
+   * in the canonical registry, ready = canonical values present.
+   */
+  allergyState: "legacy" | "ready" | "unrecognized";
   updatedAt: number;
 }
 
@@ -60,10 +71,23 @@ export async function fetchProfile(): Promise<DataResult<ProfileRow | null>> {
     cuisines?: string[];
     equipment?: string[];
   };
+  const rawAllergies = extras.allergies;
+  const allergyInspection = inspectAllergySelection(rawAllergies);
+  const allergyState: ProfileRow["allergyState"] =
+    rawAllergies === undefined
+      ? "legacy"
+      : allergyInspection.status === "unrecognized"
+        ? "unrecognized"
+        : "ready";
   const prefs: UserPreferences | null = row.diet_preference
     ? {
         diet: row.diet_preference as UserPreferences["diet"],
-        allergies: extras.allergies ?? [],
+        allergies: rawAllergies ?? [],
+        // A server row cannot prove that anyone confirmed these identifiers on
+        // this device, so the honest state is "needs review". Consumers still
+        // wrap it in `serverPrefsForReview`; the marker no longer relies on
+        // that one wrapper to stay safe.
+        allergyStatus: "needs_review",
         fitnessGoal: (row.fitness_goal ?? "none") as UserPreferences["fitnessGoal"],
         skill: (row.cooking_skill ?? "beginner") as UserPreferences["skill"],
         defaultServings: (row.default_servings ?? 1) as UserPreferences["defaultServings"],
@@ -77,6 +101,7 @@ export async function fetchProfile(): Promise<DataResult<ProfileRow | null>> {
     data: {
       displayName: (row.display_name as string) ?? null,
       prefs,
+      allergyState,
       updatedAt: new Date(row.updated_at as string).getTime(),
     },
   };
@@ -100,6 +125,9 @@ export async function upsertProfile(patch: {
     row.budget_preference = patch.prefs.budget;
     row.extras = {
       allergies: patch.prefs.allergies,
+      // Existing JSON extras, not a schema column: the server needs the
+      // explicit review state to decide whether notifications may send.
+      allergyStatus: patch.prefs.allergyStatus ?? "needs_review",
       cuisines: patch.prefs.cuisines,
       equipment: patch.prefs.equipment,
     };
@@ -164,28 +192,22 @@ export async function insertCompletedMeals(
     protein_g: Math.round(e.proteinG),
     calories: Math.round(e.calories),
     cost_inr: Math.round(e.cost),
+    // Unchanged: the row's own estimate, kept so a legacy read can still
+    // reconstruct its delivery comparison. It is NOT a claim — the aggregate
+    // only counts rows whose cost_complete is true.
     savings_inr: Math.round(Math.max(0, e.deliveryCompareCost - e.cost)),
+    // Migration 0008: state completeness when the engine knows it, and omit
+    // the key when it does not. An absent key leaves the column NULL (unknown)
+    // — it can never become `true` by accident.
+    ...(typeof e.costComplete === "boolean" ? { cost_complete: e.costComplete } : {}),
   }));
   const { error } = await supabase.from("completed_meals").insert(rows);
   return error ? fail("error") : { ok: true, data: null };
 }
 
-/**
- * Load the user's completed meals, newest first, capped like the local
- * store (200). Returns the store's MealHistoryEntry shape.
- */
-export async function fetchCompletedMeals(): Promise<DataResult<MealHistoryEntry[]>> {
-  const supabase = getSupabase();
-  if (!supabase) return fail("unconfigured");
-  const user = (await supabase.auth.getUser()).data.user;
-  if (!user) return fail("error");
-  const { data, error } = await supabase
-    .from("completed_meals")
-    .select("*")
-    .order("completed_at", { ascending: false })
-    .limit(200);
-  if (error) return fail("error");
-  const entries: MealHistoryEntry[] = (data as Record<string, unknown>[]).map((r) => ({
+/** Map a `completed_meals` or `cooking_completions` row to the store shape. */
+function mapMealRow(r: Record<string, unknown>): MealHistoryEntry {
+  return {
     id: String(r.id),
     recipeId: String(r.recipe_id),
     recipeName: String(r.recipe_name),
@@ -195,8 +217,74 @@ export async function fetchCompletedMeals(): Promise<DataResult<MealHistoryEntry
     calories: Number(r.calories ?? 0),
     cost: Number(r.cost_inr ?? 0),
     deliveryCompareCost: Number(r.cost_inr ?? 0) + Number(r.savings_inr ?? 0),
-  }));
-  return { ok: true, data: entries };
+    // A restored row that carries the marker knows its own completeness;
+    // a row without one stays unknown (the property is simply absent).
+    ...(typeof r.cost_complete === "boolean" ? { costComplete: r.cost_complete } : {}),
+  };
+}
+
+/**
+ * Result of the union read. `legacyKeys` lists the meal keys physically
+ * present in the legacy `completed_meals` table — the table every pre-0007
+ * client reads and writes, and therefore the only sound basis for deciding
+ * whether a meal still needs a legacy mirror row.
+ */
+export type CompletedMealsResult =
+  | { ok: true; data: MealHistoryEntry[]; legacyKeys: string[] }
+  | { ok: false; reason: "unconfigured" | "error" };
+
+/**
+ * Load the user's completed meals from BOTH record stores, newest first,
+ * capped like the local store (200). Returns the store's MealHistoryEntry
+ * shape, plus the legacy table's own keys.
+ *
+ * Two sources, one history: `cooking_completions` is the authoritative
+ * session log written by record_cooking_completion(); `completed_meals`
+ * holds legacy rows and local meals uploaded before that log existed.
+ * Reading only the legacy table would make a cross-device restore miss every
+ * cook made through the RPC, and would push those meals back into the legacy
+ * table on the next sync — exactly the double write that duplicates the
+ * server's statistics. One entry per (recipe, local day), with the session
+ * record winning, matches the client's own `mealKey` and migration 0007's view.
+ */
+export async function fetchCompletedMeals(): Promise<CompletedMealsResult> {
+  const supabase = getSupabase();
+  if (!supabase) return fail("unconfigured");
+  const user = (await supabase.auth.getUser()).data.user;
+  if (!user) return fail("error");
+  const [sessions, legacy] = await Promise.all([
+    supabase
+      .from("cooking_completions")
+      .select("*")
+      .order("completed_at", { ascending: false })
+      .limit(200),
+    supabase
+      .from("completed_meals")
+      .select("*")
+      .order("completed_at", { ascending: false })
+      .limit(200),
+  ]);
+  if (sessions.error || legacy.error) return fail("error");
+
+  const byMealDay = new Map<string, MealHistoryEntry>();
+  const legacyKeys = new Set<string>();
+  // Session rows are visited first, so they win over a legacy duplicate.
+  for (const row of (sessions.data ?? []) as Record<string, unknown>[]) {
+    const entry = mapMealRow(row);
+    const key = `${entry.recipeId}|${dayKeyOf(entry.cookedAt)}`;
+    if (!byMealDay.has(key)) byMealDay.set(key, entry);
+  }
+  for (const row of (legacy.data ?? []) as Record<string, unknown>[]) {
+    const entry = mapMealRow(row);
+    const key = `${entry.recipeId}|${dayKeyOf(entry.cookedAt)}`;
+    legacyKeys.add(key);
+    if (!byMealDay.has(key)) byMealDay.set(key, entry);
+  }
+
+  const entries = [...byMealDay.values()]
+    .sort((a, b) => b.cookedAt - a.cookedAt)
+    .slice(0, 200);
+  return { ok: true, data: entries, legacyKeys: [...legacyKeys] };
 }
 
 // ── Real Cooking Stats (server-authoritative) ───────────────
@@ -204,10 +292,25 @@ export async function fetchCompletedMeals(): Promise<DataResult<MealHistoryEntry
 /** The cooking_stats view row — derived on read from real records. */
 export interface CookingStatsRow {
   mealsCooked: number;
+  /**
+   * Migration 0008: VERIFIED savings only — rows whose cost was complete.
+   * Meaningless without `verifiedMeals`; read it through `savingsDisplay`.
+   */
   totalSaved: number;
   lastCompletedAt: number | null;
   currentStreak: number;
   longestStreak: number;
+  /**
+   * How many records the verified total is built from. Absent when the server
+   * response predates 0008 — that means "cannot verify", never "zero".
+   */
+  verifiedMeals?: number;
+  /**
+   * Savings preserved outside the verified total (historical rows, partial
+   * costs). Retained for data continuity only: no surface may present it as
+   * money saved.
+   */
+  unverifiedSaved?: number;
 }
 
 /**
@@ -227,6 +330,11 @@ export async function recordCookingCompletion(input: {
   calories: number;
   costInr: number;
   deliveryCompareInr: number;
+  /**
+   * Whether `costInr` covered every recipe line. Omit when unknown — the SQL
+   * parameter then defaults to NULL and the row stays unverified.
+   */
+  costComplete?: boolean;
 }): Promise<DataResult<"recorded" | "duplicate">> {
   const supabase = getSupabase();
   if (!supabase) return fail("unconfigured");
@@ -243,6 +351,12 @@ export async function recordCookingCompletion(input: {
     p_calories: Math.round(input.calories),
     p_cost_inr: Math.round(input.costInr),
     p_delivery_compare_inr: Math.round(input.deliveryCompareInr),
+    // Tri-state, never coerced: an absent key lets the SQL default (NULL)
+    // apply, so a caller that cannot state completeness records "unknown"
+    // rather than claiming a partial cost.
+    ...(typeof input.costComplete === "boolean"
+      ? { p_cost_complete: input.costComplete }
+      : {}),
   });
   if (error) return fail("error");
   const outcome = typeof data === "string" ? data : "recorded";
@@ -268,6 +382,15 @@ export async function fetchCookingStats(): Promise<DataResult<CookingStatsRow | 
     data: {
       mealsCooked: Number(row.meals_cooked ?? 0),
       totalSaved: Number(row.total_saved ?? 0),
+      // Present only when the response carries the 0008 contract. An absent
+      // key must stay undefined: `?? 0` here would turn "cannot verify" into
+      // "zero verified meals" and invite an unqualified claim.
+      ...(row.verified_meals == null
+        ? {}
+        : { verifiedMeals: Number(row.verified_meals) }),
+      ...(row.unverified_saved == null
+        ? {}
+        : { unverifiedSaved: Number(row.unverified_saved) }),
       lastCompletedAt: row.last_completed_at
         ? new Date(row.last_completed_at as string).getTime()
         : null,
@@ -295,18 +418,7 @@ export async function fetchRecentCookedMeals(
     .order("completed_at", { ascending: false })
     .limit(limit);
   if (error) return fail("error");
-  const entries: MealHistoryEntry[] = (data as Record<string, unknown>[]).map((r) => ({
-    id: String(r.id),
-    recipeId: String(r.recipe_id),
-    recipeName: String(r.recipe_name),
-    cookedAt: new Date(r.completed_at as string).getTime(),
-    servings: Number(r.servings ?? 1),
-    proteinG: Number(r.protein_g ?? 0),
-    calories: Number(r.calories ?? 0),
-    cost: Number(r.cost_inr ?? 0),
-    deliveryCompareCost:
-      Number(r.cost_inr ?? 0) + Number(r.savings_inr ?? 0),
-  }));
+  const entries = ((data ?? []) as Record<string, unknown>[]).map(mapMealRow);
   return { ok: true, data: entries };
 }
 

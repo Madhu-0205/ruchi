@@ -2,7 +2,13 @@
 // estimates must be internally consistent and scale sanely with servings.
 
 import { describe, expect, it } from "vitest";
-import { computeCost, computeCostPerServing, computeNutrition } from "@/lib/engine/nutrition";
+import {
+  computeCost,
+  computeCostBreakdown,
+  computeCostPerServing,
+  computeNutrition,
+  computeNutritionBreakdown,
+} from "@/lib/engine/nutrition";
 import { getRecipe, RECIPES } from "@/lib/data/recipes";
 
 const bhurji = getRecipe("paneer-egg-bhurji");
@@ -35,9 +41,19 @@ describe("computeNutrition", () => {
   it("never returns negative or absurd values", () => {
     for (const r of RECIPES) {
       const n = computeNutrition(r, 2);
-      expect(n.calories).toBeGreaterThan(50);
+      const breakdown = computeNutritionBreakdown(r, 2);
+      // A recipe whose volume lines are unresolved reports a genuinely
+      // partial total (M0-C) — never a fabricated one. Only complete recipes
+      // are held to the meal-range floors.
+      if (breakdown.complete) {
+        expect(n.calories, `${r.id} kcal`).toBeGreaterThan(50);
+        expect(n.protein, `${r.id} protein`).toBeGreaterThan(0);
+      } else {
+        expect(breakdown.unresolved.length, `${r.id} unresolved`).toBeGreaterThan(0);
+        expect(n.calories, `${r.id} partial kcal`).toBeGreaterThanOrEqual(0);
+        expect(n.protein, `${r.id} partial protein`).toBeGreaterThanOrEqual(0);
+      }
       expect(n.calories).toBeLessThan(2000);
-      expect(n.protein).toBeGreaterThan(0);
       expect(n.fat).toBeGreaterThanOrEqual(0);
       expect(n.carbs).toBeGreaterThanOrEqual(0);
     }
@@ -65,7 +81,9 @@ describe("computeCost", () => {
   it("keeps costs in believable rupee territory", () => {
     for (const r of RECIPES) {
       const perServing = computeCostPerServing(r, 2);
-      expect(perServing).toBeGreaterThan(10);
+      const breakdown = computeCostBreakdown(r, 2);
+      if (breakdown.complete) expect(perServing, `${r.id} cost`).toBeGreaterThan(10);
+      else expect(breakdown.unresolved.length, `${r.id} unresolved cost`).toBeGreaterThan(0);
       expect(perServing).toBeLessThan(400);
     }
   });

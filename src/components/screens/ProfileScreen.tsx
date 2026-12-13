@@ -1,30 +1,37 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { CloudUpload, Loader2, LogOut } from "lucide-react";
+import { CloudUpload, IndianRupee, Loader2, LogOut, TrendingUp, Wallet } from "lucide-react";
 import { Button, Card, NumberFlow, Pill, SectionTitle } from "@/components/ui"; // SectionHeading added where used below
 import AuthCard from "@/components/AuthCard";
-import { useRuchi, streak, weeklyProgress } from "@/lib/store";
+import { mealKey, useRuchi, weeklyProgress } from "@/lib/store";
+import { useHousehold } from "@/lib/store/household";
+import { formatINR, paiseToRupees, rupeesToPaise } from "@/lib/household/units";
 import { FoodVisual } from "@/components/FoodVisual";
 import { RECIPES } from "@/lib/data/recipes";
+import { isNutrientAvailable, normalizeNutrition } from "@/lib/engine/nutrition";
+import { savingsDisplay } from "@/lib/engine/savings-display";
 import { useScreen } from "@/lib/store/screens";
-import type { CookingStatsRow, NotificationChannel } from "@/lib/auth/supabase-data";
+import type { NotificationChannel } from "@/lib/auth/supabase-data";
 import { insertBetaFeedback, type FeedbackTopic } from "@/lib/auth/supabase-data";
 import { getSupabase } from "@/lib/auth/supabase";
-import { buildNudges, weeklySummaryLine } from "@/lib/engine/nudge";
 import {
   disableWebPush,
   enableWebPush,
   type SubscribeOutcome,
 } from "@/lib/notifications/subscribe";
 import { deleteOwnAccount } from "@/lib/auth/account";
+import {
+  ALLERGENS,
+  allergyPreferenceState,
+  inspectAllergySelection,
+} from "@/lib/food/allergens";
 import type {
   BudgetPerMeal,
   DietPreference,
   FitnessGoal,
   NotificationOpportunityType,
-  NudgeKind,
   People,
   SkillLevel,
 } from "@/lib/types";
@@ -66,6 +73,31 @@ const FEEDBACK_PLACEHOLDER: Record<FeedbackTopic, string> = {
   general: "Anything else — good or bad.",
 };
 
+/** "Today" / "Yesterday" / "5 Nov" — short enough never to wrap. */
+function cookedDateLabel(ms: number): string {
+  const d = new Date(ms);
+  const now = new Date();
+  if (d.toDateString() === now.toDateString()) return "Today";
+  const yesterday = new Date(now);
+  yesterday.setDate(now.getDate() - 1);
+  if (d.toDateString() === yesterday.toDateString()) return "Yesterday";
+  return d.toLocaleDateString(undefined, { day: "numeric", month: "short" });
+}
+
+/**
+ * Savings only when the meal's own comparison is positive AND its stored cost
+ * covered every ingredient — never invented from a partial total. A row that
+ * predates the completeness marker is unknown, so it claims nothing.
+ */
+function savedNow(h: {
+  cost: number;
+  deliveryCompareCost: number;
+  costComplete?: boolean;
+}): number {
+  if (h.costComplete !== true) return 0;
+  return Math.max(0, Math.round(h.deliveryCompareCost - h.cost));
+}
+
 export default function ProfileScreen() {
   const {
     name,
@@ -73,16 +105,25 @@ export default function ProfileScreen() {
     prefs,
     setPrefs,
     history,
-    nudges,
-    markNudgesRead,
     account,
     cloudSyncAt,
     cloudStats,
     syncError,
+    serverAllergyStatus,
+    serverAllergies,
     signOut,
     syncNow,
     resetAfterAccountDeletion,
   } = useRuchi();
+
+  const allergyState = allergyPreferenceState(prefs);
+  const unknownAllergies = inspectAllergySelection(prefs.allergies).unknown;
+  const serverAllergyLabels = (serverAllergies ?? []).map(
+    (id) => ALLERGENS.find((a) => a.id === id)?.label ?? id,
+  );
+  const localAllergyLabels = prefs.allergies.map(
+    (id) => ALLERGENS.find((a) => a.id === id)?.label ?? id,
+  );
 
   const [feedbackTopic, setFeedbackTopic] = useState<FeedbackTopic>("general");
   const [feedbackText, setFeedbackText] = useState("");
@@ -91,11 +132,21 @@ export default function ProfileScreen() {
   >("idle");
 
   const week = useMemo(() => weeklyProgress({ history }), [history]);
-  const currentStreak = useMemo(() => streak({ history }), [history]);
-  const inventory = useRuchi((s) => s.inventory);
-  const lastCookedAt = useRuchi((s) => s.lastCookedAt);
-  const lastNudges = useRuchi((s) => s.lastNudges);
-  const upsertNudges = useRuchi((s) => s.upsertNudges);
+  // Distinct meals on this device (one per recipe per day) — the same
+  // identity the week uses, so the header and the card can never disagree.
+  const deviceMeals = useMemo(
+    () => new Set(history.map((h) => mealKey(h))).size,
+    [history],
+  );
+  // Signed in: the account's own record is authoritative for all-time.
+  const totalMeals = account && cloudStats ? cloudStats.mealsCooked : deviceMeals;
+  // Same rule as Home: a rupee amount only when the server's aggregate says
+  // its records were complete. Meal counts and streaks are unaffected.
+  const savings = savingsDisplay(cloudStats);
+  const summaryLine =
+    totalMeals === 0
+      ? "Nothing marked cooked yet — your first meal will appear here."
+      : `${totalMeals} meal${totalMeals === 1 ? "" : "s"} cooked${account ? "" : " on this device"}`;
   const go = useScreen((s) => s.go);
   const router = useRouter();
 
@@ -115,32 +166,18 @@ export default function ProfileScreen() {
     }
   };
 
-  // Nudge inbox: generated once per visit; cooldowns live in buildNudges.
-  useEffect(() => {
-    const now = Date.now();
-    const inbox = buildNudges({
-      now,
-      inventoryNames: inventory.map((i) => i.ingredientId),
-      expiringSoonNames: inventory
-        .filter((i) => i.expiresAt && i.expiresAt - now < 2 * 86400000)
-        .map(() => "an item"),
-      hasCookedBefore: history.length > 0,
-      mealsThisWeek: week.meals,
-      savedThisWeek: week.saved,
-      lastCookedAt,
-      lastNudges: (lastNudges ?? {}) as Record<NudgeKind, number>,
-    });
-    if (inbox.length > 0) upsertNudges(inbox);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);  useEffect(() => {
-    const unread = nudges.filter((n) => !n.read).length;
-    if (unread > 0) markNudgesRead();
-  }, [nudges, markNudgesRead]);
-
   // Account deletion: confirmation + loading + success/failure.
+  // The sign-in form is offered, not imposed: guests see the benefits and a
+  // single entry point, and the shared auth card only on request.
+  const [authOpen, setAuthOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<"idle" | "confirm">("idle");
   const [deleteError, setDeleteError] = useState<string | null>(null);
+
+  // The trigger keeps focus so closing the dialog returns it there
+  // (keyboard users should never lose their place).
+  const deleteTriggerRef = useRef<HTMLButtonElement>(null);
+  const deleteCancelRef = useRef<HTMLButtonElement>(null);
 
   const startDeleteConfirm = () => {
     setDeleteTarget("confirm");
@@ -149,7 +186,23 @@ export default function ProfileScreen() {
   const cancelDelete = () => {
     setDeleteTarget("idle");
     setDeleteError(null);
+    deleteTriggerRef.current?.focus();
   };
+
+  // Modal behaviour: focus moves in, Escape closes, focus returns.
+  useEffect(() => {
+    if (deleteTarget !== "confirm") return;
+    deleteCancelRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !deleting) {
+        setDeleteTarget("idle");
+        setDeleteError(null);
+        deleteTriggerRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [deleteTarget, deleting]);
 
   const doDelete = async () => {
     setDeleting(true);
@@ -177,9 +230,11 @@ export default function ProfileScreen() {
       setDeleteError(
         result.reason === "unconfigured"
           ? "Accounts aren't set up in this build yet."
-          : result.reason === "network"
-            ? "Couldn't reach the account service. Check your connection."
-            : "Couldn't complete account deletion. Try again in a moment.",
+          : result.reason === "unavailable"
+            ? "Account deletion isn't available yet while sign-in is being upgraded. Nothing was deleted — your account and history are unchanged."
+            : result.reason === "network"
+              ? "Couldn't reach the account service. Check your connection."
+              : "Couldn't complete account deletion. Try again in a moment.",
       );
     } finally {
       setDeleting(false);
@@ -196,7 +251,7 @@ export default function ProfileScreen() {
   return (
     <div className="pt-8 lg:pt-14">
       <header className="mb-7 lg:mb-10">
-        <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-flame">Your RUCHI</p>
+        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-flame-text">Your RUCHI</p>
         <h1 className="mt-1.5 font-display text-display-xl font-semibold">
           {account?.displayName
             ? `Hey ${account.displayName}`
@@ -204,8 +259,18 @@ export default function ProfileScreen() {
               ? `Hey ${name}`
               : "Your profile"}
         </h1>
-        <p className="mt-2 text-[15px] text-muted">{weeklySummaryLine(week.meals)}</p>
+        <p className="mt-2 text-[15px] text-muted">{summaryLine}</p>
       </header>
+
+      <ExpensesPanel />
+
+      {/* Two columns from lg up: the record (account, stats, preferences) on
+          the left, the things you do with it (recent meals, notifications,
+          feedback) on the right. Below lg this is the same single column in
+          the same reading order — no stretched phone. */}
+      <div className="lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-10">
+      {/* Column 1 — the record: account, how you cook, what you like. */}
+      <div className="min-w-0">
 
       {/* Account — lightweight, appears where persistence becomes real */}
       <Card className="mb-6 p-5 sm:p-6">
@@ -219,46 +284,77 @@ export default function ProfileScreen() {
                 {account.email && (
                   <p className="mt-0.5 truncate text-[12px] text-muted">{account.email}</p>
                 )}
-                <p className="mt-0.5 text-[12px] text-muted">
+                <p className="mt-0.5 text-[12.5px] leading-relaxed text-muted">
                   {syncError
-                    ? "Last backup didn't finish — your meals are safe on this device and will sync again."
+                    ? "The last sync didn't finish — your meals are safe on this device and will retry."
                     : cloudSyncAt
-                      ? `Backed up · ${new Date(cloudSyncAt).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" })}`
-                      : "Signed in — your kitchen backs up automatically."}
+                      ? `Last sync ${new Date(cloudSyncAt).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" })}`
+                      : "Signed in — meals you mark cooked sync to your account."}
                 </p>
               </div>
               <Pill tone={syncError ? "time" : "sage"}>
-                {syncError ? "Retry pending" : "Backed up"}
+                {syncError ? "Retry pending" : cloudSyncAt ? "Synced" : "Signed in"}
               </Pill>
             </div>
-            <div className="mt-4 flex gap-2">
-              <Button variant="secondary" onClick={syncNow} className="flex-1">
+            {/* Wraps rather than squeezing: four actions cannot share one
+                318px row at 390px without breaking their labels. */}
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Button variant="secondary" onClick={syncNow} className="flex-1 whitespace-nowrap">
                 <CloudUpload size={15} /> Back up now
               </Button>
-              <Button variant="ghost" onClick={signOut}>
+              <Button variant="ghost" onClick={signOut} className="whitespace-nowrap">
                 <LogOut size={15} /> Sign out
               </Button>
               <Button
+                ref={deleteTriggerRef}
                 variant="ghost"
                 onClick={startDeleteConfirm}
-                className="text-flame"
+                className="whitespace-nowrap text-flame-text"
               >
                 Delete account
               </Button>
               <Button
                 variant="ghost"
                 onClick={() => router.push("/privacy")}
-                className="text-muted"
+                className="whitespace-nowrap text-muted"
               >
                 Privacy & deletion
               </Button>
             </div>
           </div>
-        ) : (
-          // Signed-out view: the shared auth card — identical to the welcome
+        ) : authOpen ? (
+          // On request only: the shared auth card — identical to the welcome
           // gate's form, so the sign-in experience never drifts between
           // the two places it appears.
-          <AuthCard />
+          <div className="w-full max-w-sm">
+            <AuthCard />
+            <button
+              type="button"
+              onClick={() => setAuthOpen(false)}
+              className="mt-4 w-full text-center text-[12.5px] font-semibold text-muted underline decoration-line underline-offset-4 transition-colors hover:text-ink"
+            >
+              Not now — keep cooking as a guest
+            </button>
+          </div>
+        ) : (
+          <div className="text-center">
+            <span aria-hidden className="text-[28px] leading-none">
+              🍲
+            </span>
+            <h2 className="mt-3 font-display text-display-md font-semibold">
+              Keep your kitchen with you
+            </h2>
+            <p className="mx-auto mt-2 max-w-[36ch] text-[13.5px] leading-relaxed text-muted">
+              An account saves the meals you mark cooked, your diet and preferences, and the
+              recipes you keep — so they follow you to another device.
+            </p>
+            <Button variant="primary" onClick={() => setAuthOpen(true)} className="mt-5 w-full">
+              Sign in or create an account
+            </Button>
+            <p className="mt-3 text-[12px] text-muted">
+              Optional — everything works without an account.
+            </p>
+          </div>
         )}
       </Card>
 
@@ -267,23 +363,25 @@ export default function ProfileScreen() {
         <div
           aria-modal="true"
           role="dialog"
+          aria-labelledby="delete-account-title"
           className="fixed inset-0 z-50 flex items-center justify-center p-6 bg-ink/70 backdrop-blur-sm"
         >
           <div className="w-full max-w-sm rounded-3xl border border-line bg-surface p-6 shadow-soft">
-            <h2 className="font-display text-display-md font-semibold">
+            <h2 id="delete-account-title" className="font-display text-display-md font-semibold">
               Delete your account?
             </h2>
             <p className="mt-2 text-[14px] leading-relaxed text-muted">
-              This permanently deletes your RUCHI account, meals, streaks, and
+              This permanently deletes your RUCHI account, the meals you synced and your
               notification preferences. This can&apos;t be undone.
             </p>
             {deleteError && (
-              <p className="mt-3 text-[13px] text-flame" role="status">
+              <p className="mt-3 text-[13px] text-flame-text" role="status">
                 {deleteError}
               </p>
             )}
             <div className="mt-5 flex gap-3">
               <Button
+                ref={deleteCancelRef}
                 variant="ghost"
                 onClick={cancelDelete}
                 disabled={deleting}
@@ -311,76 +409,27 @@ export default function ProfileScreen() {
         </div>
       )}
 
-      {/* ── Real Cooking Stats — server-authoritative identity strip ───── */}
-      {account && <CookingStatsCard stats={cloudStats} syncError={syncError} />}
-
-      {/* ── Notifications — quiet opt-in, defaults OFF ───── */}
-      {account && <NotificationOptIn />}
-
-      {/* This week */}
-      {history.length > 0 && (
-        <Card className="warm-glow p-5 sm:p-6">
-          <SectionTitle>This week</SectionTitle>
-          <div className="grid grid-cols-3 gap-3">
-            <div>
-              <p className="font-display text-[26px] font-semibold leading-none">
-                <NumberFlow value={week.meals} />
-              </p>
-              <p className="mt-1.5 text-[11px] font-medium uppercase tracking-wide text-muted">
-                meals cooked
-              </p>
-            </div>
-            {week.saved > 0 && (
-              <div>
-                <p className="font-display text-[26px] font-semibold leading-none text-gold">
-                  <NumberFlow value={week.saved} prefix="₹" />
-                </p>
-                <p className="mt-1.5 text-[11px] font-medium uppercase tracking-wide text-muted">
-                  saved (est.)
-                </p>
-              </div>
-            )}
-            <div>
-              <p className="font-display text-[26px] font-semibold leading-none text-sage">
-                <NumberFlow value={week.protein} suffix="g" />
-              </p>
-              <p className="mt-1.5 text-[11px] font-medium uppercase tracking-wide text-muted">
-                protein
-              </p>
-            </div>
-          </div>
-          {currentStreak >= 1 && (
-            <div className="mt-4 flex items-center gap-2 border-t border-line pt-3.5">
-              <Pill tone="time">🔥 {currentStreak} day streak</Pill>
-              <span className="text-[12px] text-muted">
-                {currentStreak >= 3
-                  ? "You're doing this for real."
-                  : "Cook tomorrow to grow the streak."}
-              </span>
-            </div>
-          )}
-          {week.saved > 0 && (
-            <p className="mt-2.5 text-[12px] text-muted">
-              Savings estimated from ingredient costs vs typical delivery prices. Not a bank statement.
-            </p>
-          )}
-        </Card>
-      )}
-
-      {/* Nudge inbox */}
-      {nudges.length > 0 && (
-        <div className="mt-6">
-          <SectionTitle>For you</SectionTitle>
-          <div className="space-y-2">
-            {nudges.slice(0, 3).map((n) => (
-              <Card key={n.id} className="p-4">
-                <p className="text-[14px] font-semibold">{n.title}</p>
-                <p className="mt-0.5 text-[13px] leading-relaxed text-muted">{n.body}</p>
-              </Card>
-            ))}
-          </div>
-        </div>
-      )}
+      {/* One stats surface for both states — see CookingStatsCard. */}
+      <CookingStatsCard
+        week={week}
+        allTime={
+          account && cloudStats
+            ? {
+                                  meals: cloudStats.mealsCooked,
+                // Only the verified aggregate may be shown; anything else is
+                // omitted rather than presented as ₹0.
+                saved: savings.kind === "verified" ? savings.amount : 0,
+                lastCookedAt: cloudStats.lastCompletedAt ?? null,
+              }
+            : {
+                meals: deviceMeals,
+                saved: 0,
+                lastCookedAt: history[0]?.cookedAt ?? null,
+              }
+        }
+        syncError={syncError}
+        signedIn={Boolean(account)}
+      />
 
       {/* Preferences */}
       <div className="mt-8 space-y-7">
@@ -391,13 +440,13 @@ export default function ProfileScreen() {
             onChange={(e) => setName(e.target.value)}
             placeholder="What should we call you?"
             aria-label="Your name"
-            className="w-full max-w-sm rounded-2xl border border-line bg-surface px-4 py-3 text-[15px] shadow-soft outline-none transition-colors focus:border-ink/40"
+            className="w-full max-w-sm scroll-mt-28 rounded-2xl border border-line bg-surface px-4 py-3 text-[16px] shadow-soft outline-none transition-colors focus:border-ink/40 sm:text-[15px]"
           />
         </div>
 
         <div>
           <SectionTitle>Diet</SectionTitle>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Diet">
             {DIETS.map((d) => (
               <button
                 key={d.id}
@@ -412,8 +461,187 @@ export default function ProfileScreen() {
         </div>
 
         <div>
+          <SectionTitle>Allergies</SectionTitle>
+          <p className="mb-3 max-w-md text-[13px] leading-relaxed text-muted">
+            We hide any dish that contains these — and any dish we can&apos;t confirm is safe.
+          </p>
+          <p className="mb-3 max-w-md text-[12px] leading-relaxed text-muted">
+            This is a filter, not a guarantee: recipes can contain composite
+            ingredients, traces or cross-contact we don&apos;t know about. Always
+            check labels and the ingredient list before cooking.
+          </p>
+
+          {allergyState === "needs_review" && (
+            <div
+              role="status"
+              className="mb-3 max-w-md rounded-2xl border border-line bg-surface-2/70 px-3.5 py-3 text-[12.5px] leading-relaxed text-ink"
+            >
+              <p className="font-semibold">
+                Tell us about allergies before personalized recommendations resume.
+              </p>
+              <p className="mt-1 text-muted">
+                We can&apos;t tell from an empty list whether you have no allergies
+                or simply haven&apos;t reviewed them. Select any allergies below,
+                or confirm you have none. Recipe pages and general cooking
+                guidance stay available meanwhile.
+              </p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {inspectAllergySelection(prefs.allergies).known.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setPrefs({ allergyStatus: "confirmed_selection" })}
+                    className={optionButton(false)}
+                  >
+                    Confirm selected allergies
+                  </button>
+                )}
+                {prefs.allergies.length === 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setPrefs({ allergyStatus: "confirmed_none" })}
+                    className={optionButton(false)}
+                  >
+                    I have no allergies
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+
+          {allergyState === "unrecognized" && (
+            <div
+              role="alert"
+              className="mb-3 max-w-md rounded-2xl border border-gold/40 bg-gold-soft/70 px-3.5 py-3 text-[12.5px] leading-relaxed text-gold"
+            >
+              <p className="font-semibold">
+                Some saved allergy entries aren&apos;t recognised, so personalized
+                recommendations are paused.
+              </p>
+              <p className="mt-1">
+                Remove the entries below (or select the correct allergen above),
+                then confirm the remaining selection. Nothing has been changed
+                automatically.
+              </p>
+              <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Unrecognised allergies">
+                {unknownAllergies.map((id) => (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => {
+                      const next = prefs.allergies.filter((value) => value !== id);
+                      // Removing an unknown entry must not silently confirm
+                      // whatever remains.
+                      setPrefs({ allergies: next, allergyStatus: "needs_review" });
+                    }}
+                    className={optionButton(true)}
+                    aria-label={`Remove unrecognised allergy ${id}`}
+                  >
+                    {id} ✕
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {allergyState === "confirmed_none" && (
+            <p className="mb-3 max-w-md text-[12.5px] leading-relaxed text-muted">
+              No allergies confirmed. You can add one at any time — recommendations
+              update after the change.
+            </p>
+          )}
+          {allergyState === "confirmed_selection" && (
+            <p className="mb-3 max-w-md text-[12.5px] leading-relaxed text-muted">
+              Allergy selection confirmed. Recommendations hide these and any dish
+              we can&apos;t confirm is safe.
+            </p>
+          )}
+
+          {serverAllergyStatus !== null && (
+            <div className="mb-3 max-w-md rounded-2xl border border-line bg-surface-2/70 px-3.5 py-3 text-[12.5px] leading-relaxed">
+              <p className="font-semibold">
+                {serverAllergyStatus === "legacy"
+                  ? "Your account has no saved allergy preferences yet."
+                  : serverAllergyStatus === "unrecognized"
+                    ? "Your account has allergy entries this app doesn't recognise."
+                    : "Your account has different allergy preferences."}
+              </p>
+              <p className="mt-1 text-muted">
+                {serverAllergyStatus === "legacy"
+                  ? "This device's selections are unchanged. Review and confirm them to save them to your account."
+                  : `Saved on your account: ${
+                      serverAllergyLabels.length > 0
+                        ? serverAllergyLabels.join(", ")
+                        : "none"
+                    }. On this device: ${
+                      localAllergyLabels.length > 0
+                        ? localAllergyLabels.join(", ")
+                        : "none"
+                    }. Recommendations stay paused until you choose. Nothing was changed automatically.`}
+              </p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setPrefs({
+                      allergies: serverAllergies ?? [],
+                      allergyStatus: "needs_review",
+                    })
+                  }
+                  className={optionButton(false)}
+                >
+                  Use account values
+                </button>
+                {unknownAllergies.length === 0 && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setPrefs({
+                        allergyStatus:
+                          inspectAllergySelection(prefs.allergies).known.length > 0
+                            ? "confirmed_selection"
+                            : "confirmed_none",
+                      })
+                    }
+                    className={optionButton(false)}
+                  >
+                    Keep device values
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Allergies">
+            {ALLERGENS.map((a) => {
+              const selected = prefs.allergies.includes(a.id);
+              return (
+                <button
+                  key={a.id}
+                  type="button"
+                  onClick={() => {
+                    const next = selected
+                      ? prefs.allergies.filter((id) => id !== a.id)
+                      : [...prefs.allergies, a.id];
+                    setPrefs({
+                      allergies: next,
+                      // Clearing the final recognised allergy requires the
+                      // explicit "I have no allergies" confirmation above.
+                      allergyStatus: next.length === 0 ? "needs_review" : "confirmed_selection",
+                    });
+                  }}
+                  aria-pressed={selected}
+                  className={optionButton(selected)}
+                >
+                  {a.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div>
           <SectionTitle>Cooking skill</SectionTitle>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Cooking skill">
             {SKILLS.map((s) => (
               <button
                 key={s.id}
@@ -429,7 +657,7 @@ export default function ProfileScreen() {
 
         <div>
           <SectionTitle>Fitness goal</SectionTitle>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Fitness goal">
             {GOALS.map((g) => (
               <button
                 key={g.id}
@@ -446,8 +674,8 @@ export default function ProfileScreen() {
         <div className="grid gap-6 sm:grid-cols-2">
           <div>
             <SectionTitle>Default servings</SectionTitle>
-            <div className="flex gap-2">
-              {([1, 2, 3, 4] as People[]).map((p) => (
+            <div className="flex gap-2" role="group" aria-label="Default servings">
+              {([1, 2, 3, 4, 6] as People[]).map((p) => (
                 <button
                   key={p}
                   onClick={() => setPrefs({ defaultServings: p })}
@@ -458,7 +686,7 @@ export default function ProfileScreen() {
                       : "border-line bg-surface hover:border-line-strong"
                   }`}
                 >
-                  {p === 4 ? "4+" : p}
+                  {p}
                 </button>
               ))}
             </div>
@@ -466,7 +694,7 @@ export default function ProfileScreen() {
 
           <div>
             <SectionTitle>Budget per meal</SectionTitle>
-            <div className="flex gap-2">
+            <div className="flex gap-2" role="group" aria-label="Budget per meal">
               {([50, 100, 150, 200] as BudgetPerMeal[]).map((b) => (
                 <button
                   key={b}
@@ -486,53 +714,67 @@ export default function ProfileScreen() {
         </div>
       </div>
 
+      </div>
+
+      {/* Column 2 — what you do with it: recent meals, notifications, feedback. */}
+      <div className="min-w-0">
       {/* Recent meals */}
-      <div className="mt-9">
+      <div className="mt-9 lg:mt-0">
         <SectionTitle>Recent meals</SectionTitle>
         {history.length === 0 ? (
           <Card className="p-5">
             <p className="text-[15px] font-semibold">Your first RUCHI meal will appear here.</p>
-            <p className="mt-1 text-sm text-muted">
-              The first one is the hardest. After that it&apos;s just dinner.
+            <p className="mt-1 text-[13.5px] leading-relaxed text-muted">
+              Pick something from your kitchen whenever you&apos;re ready — nothing to keep up with.
             </p>
           </Card>
         ) : (
           <div className="space-y-2">
             {history.slice(0, 8).map((h) => {
               const r = RECIPES.find((x) => x.id === h.recipeId);
+              // Persisted rows carry no availability metadata. A recorded 0
+              // cannot be told apart from a coercing fallback, so the legacy
+              // boundary marks it unavailable and the row renders `—`.
+              const proteinTracked = isNutrientAvailable(
+                normalizeNutrition({ protein: h.proteinG }, { origin: "history" })
+                  .availability,
+                "protein",
+              );
               return (
                 <Card key={h.id} className="p-4">
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-start gap-3">
                     {r ? (
-                      <FoodVisual recipe={r} emojiClassName="text-2xl" className="h-12 w-12 shrink-0 rounded-xl" />
+                      <FoodVisual recipe={r} emojiClassName="text-2xl" className="h-11 w-11 shrink-0 rounded-xl" />
                     ) : (
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-cream-deep text-xl">🍽️</div>
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cream-deep text-xl">🍽️</div>
                     )}
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-[15px] font-semibold">{r?.name ?? h.recipeName}</p>
-                      <p className="text-[12px] text-muted">
-                        {new Date(h.cookedAt).toLocaleDateString(undefined, {
-                          weekday: "short",
-                          day: "numeric",
-                          month: "short",
-                        })}{" "}
-                        · {h.servings} serving{h.servings > 1 ? "s" : ""}
+                      {/* Two lines before truncating: "Paneer Egg Bhurji"
+                          must never become "Paneer …" at 390px. */}
+                      <p className="line-clamp-2 text-[15px] font-semibold leading-snug">
+                        {r?.name ?? h.recipeName}
+                      </p>
+                      <p className="mt-0.5 text-[12.5px] text-muted">
+                        {cookedDateLabel(h.cookedAt)} · {h.servings} serving
+                        {h.servings > 1 ? "s" : ""}
+                      </p>
+                      <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[12.5px]">
+                        <span className="font-semibold text-sage">
+                          {proteinTracked ? `${h.proteinG}g protein` : "— protein"}
+                        </span>
+                        {savedNow(h) > 0 && (
+                          <span className="text-gold-text">est. ₹{savedNow(h)} saved</span>
+                        )}
                       </p>
                     </div>
-                    <div className="flex shrink-0 items-center gap-3">
-                      <div className="text-right">
-                        <p className="text-[14px] font-bold text-sage">{h.proteinG}g protein</p>
-                        <p className="text-[12px] text-gold">saved ~₹{Math.max(0, h.deliveryCompareCost - h.cost)}</p>
-                      </div>
-                      <button
-                        onClick={() => go("cooking", { recipeId: h.recipeId })}
-                        disabled={!r}
-                        className="rounded-full bg-flame-soft px-3 py-1.5 text-[12px] font-bold text-flame-deep transition-colors hover:bg-flame hover:text-white disabled:pointer-events-none disabled:opacity-40"
-                        aria-label={`Cook ${r?.name ?? h.recipeName} again`}
-                      >
-                        Cook again
-                      </button>
-                    </div>
+                    <button
+                      onClick={() => go("cooking", { recipeId: h.recipeId })}
+                      disabled={!r}
+                      className="mt-0.5 inline-flex min-h-11 shrink-0 items-center rounded-full bg-flame-soft px-3.5 text-[12.5px] font-bold text-flame-text transition-colors hover:bg-flame hover:text-white disabled:pointer-events-none disabled:opacity-40"
+                      aria-label={`Cook ${r?.name ?? h.recipeName} again`}
+                    >
+                      Cook again
+                    </button>
                   </div>
                 </Card>
               );
@@ -540,6 +782,9 @@ export default function ProfileScreen() {
           </div>
         )}
       </div>
+
+      {/* Notifications — quiet opt-in, defaults OFF */}
+      {account && <NotificationOptIn />}
 
       {/* Beta feedback (signed-in only) — minimal, append-only, no personal data */}
       {account && (
@@ -577,9 +822,9 @@ export default function ProfileScreen() {
               className="mt-3 w-full resize-none rounded-2xl border border-line bg-surface p-3.5 text-[14px] leading-relaxed shadow-soft outline-none transition-colors focus:border-ink/50"
             />
             <div className="mt-3 flex items-center justify-between gap-3">
-              <span className="text-[12px] text-muted">
+              <span className="text-[12px] text-muted" role="status" aria-live="polite">
                 {feedbackStatus === "sent"
-                  ? "Got it — thank you. 🙏"
+                  ? "Got it — thank you."
                   : feedbackStatus === "error"
                     ? "Couldn't send just now. Check your connection and try again."
                     : feedbackStatus === "unconfigured"
@@ -605,7 +850,10 @@ export default function ProfileScreen() {
         </div>
       )}
 
-      <p className="mt-10 text-center text-[12px] text-muted">
+      </div>
+      </div>
+
+      <p className="mt-12 text-center text-[12px] leading-relaxed text-muted">
         RUCHI gives estimates, not medical or financial advice.{' '}
         <button
           type="button"
@@ -662,7 +910,7 @@ function NotificationOptIn() {
   };
 
   return (
-    <Card className="mb-6 p-5 sm:p-6">
+    <Card className="mt-9 p-5 sm:p-6">
       <SectionTitle
         right={
           <span className="text-[11px] font-medium uppercase tracking-wide text-muted">optional</span>
@@ -701,7 +949,7 @@ function NotificationOptIn() {
                     setChannel(ch.id, !on);
                   }
                 }}
-                className={`relative h-8 w-14 shrink-0 rounded-full transition-colors duration-200 disabled:opacity-40 ${
+                className={`relative h-8 w-14 shrink-0 rounded-full transition-colors duration-200 disabled:opacity-40 after:absolute after:-inset-2 after:content-[''] ${
                   on ? "bg-sage" : "bg-line-strong"
                 }`}
               >
@@ -717,7 +965,7 @@ function NotificationOptIn() {
         })}
       </div>
       {pushNote && (
-        <p className="mt-3 text-[12.5px] text-flame" role="status">
+        <p className="mt-3 text-[12.5px] text-flame-text" role="status">
           {pushNote}
         </p>
       )}
@@ -783,7 +1031,7 @@ function NotificationOpportunityToggles() {
                 <p className="text-[14px] font-semibold truncate">{label}</p>
                 <p className="mt-0.5 text-[12px] text-muted">{hint}</p>
               </div>
-              <span className={`relative h-8 w-14 shrink-0 rounded-full transition-colors duration-200 ${on ? "bg-sage" : "bg-line-strong"}`}>
+              <span className={`relative h-8 w-14 shrink-0 rounded-full transition-colors duration-200 after:absolute after:-inset-2 after:content-[''] ${on ? "bg-sage" : "bg-line-strong"}`}>
                 <span aria-hidden
                   className={`absolute top-1 h-6 w-6 rounded-full bg-white shadow-soft transition-all duration-200 ${on ? "left-7" : "left-1"}`} />
               </span>
@@ -885,94 +1133,244 @@ function CheckNowRow() {
 // derived server-side. Labeled as estimates, as everywhere in RUCHI.
 
 function CookingStatsCard({
-  stats,
+  week,
+  allTime,
   syncError,
+  signedIn,
 }: {
-  stats: CookingStatsRow | null;
+  week: ReturnType<typeof weeklyProgress>;
+  allTime: { meals: number; saved: number; lastCookedAt: number | null };
   syncError: boolean;
+  signedIn: boolean;
 }) {
-  // Graceful, honest states: nothing recorded yet / sync hiccup / live data.
-  if (!stats) {
-    if (syncError) {
+  const hasWeek = week.meals > 0;
+
+  // Nothing has ever been cooked here: no card and no 0/0 — the header
+  // already says it, and a zero stat is not information.
+  if (!hasWeek && allTime.meals === 0) {
+    if (signedIn && syncError) {
       return (
         <Card className="mb-6 p-5">
           <p className="text-[14px] font-semibold">Cooking stats couldn&apos;t load just now.</p>
           <p className="mt-1 text-[13px] text-muted">
-            Your meals are safe — stats will catch up on the next sync.
+            Your meals are safe on this device — the totals will catch up on the next sync.
           </p>
         </Card>
       );
     }
-    return (
-      <Card className="mb-6 p-5">
-        <p className="text-[14px] font-semibold">No cooked meals yet.</p>
-        <p className="mt-1 text-[13px] text-muted">
-          Finish your first recipe and your real stats live here — meals, streak, savings.
-        </p>
-      </Card>
-    );
+    return null;
   }
+
+  // Only real values become columns, and the grid follows the count: no
+  // invented ₹0 and no empty third cell.
+  const metrics = [
+    {
+      key: "meals",
+      value: <NumberFlow value={week.meals} />,
+      label: "meals · 7 days",
+      tone: "",
+    },
+    week.protein > 0 && {
+      key: "protein",
+      value: <NumberFlow value={week.protein} suffix="g" />,
+      label: "protein tracked",
+      tone: "text-sage",
+    },
+    week.saved > 0 && {
+      key: "saved",
+      value: <NumberFlow value={week.saved} prefix="₹" />,
+      label: "est. saved",
+      tone: "text-gold-text",
+    },
+  ].filter(Boolean) as { key: string; value: ReactNode; label: string; tone: string }[];
 
   const fmtDate = (ms: number) =>
     new Date(ms).toLocaleDateString(undefined, { day: "numeric", month: "short" });
 
   return (
-    <Card className="warm-glow mb-6 p-5 sm:p-6">
+    <Card className="mb-6 p-5 sm:p-6">
       <SectionTitle
         right={
           <span className="text-[11px] font-medium uppercase tracking-wide text-muted">
-            from your real cooks
+            last 7 days
           </span>
         }
       >
-        Cooking stats
+        Your cooking
       </SectionTitle>
-      {/* Metrics only when a real value exists — no ₹0 saved, no 0-day streak. */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div>
-          <p className="font-display text-[26px] font-semibold leading-none">
-            {stats.mealsCooked}
-          </p>
-          <p className="mt-1.5 text-[11px] font-medium uppercase tracking-wide text-muted">
-            meals cooked
-          </p>
+
+      {hasWeek ? (
+        <div
+          className={`mt-3 grid gap-4 ${metrics.length === 2 ? "grid-cols-2" : "grid-cols-3"}`}
+        >
+          {metrics.map((m) => (
+            <div key={m.key}>
+              <p className={`font-display text-[26px] font-semibold leading-none ${m.tone}`}>
+                {m.value}
+              </p>
+              <p className="mt-1.5 text-[11px] font-medium uppercase tracking-wide text-muted">
+                {m.label}
+              </p>
+            </div>
+          ))}
         </div>
-        {stats.currentStreak >= 1 && (
-          <div>
-            <p className="font-display text-[26px] font-semibold leading-none text-flame-deep">
-              {stats.currentStreak}
-            </p>
-            <p className="mt-1.5 text-[11px] font-medium uppercase tracking-wide text-muted">
-              current streak
-            </p>
-          </div>
-        )}
-        {stats.longestStreak >= 1 && (
-          <div>
-            <p className="font-display text-[26px] font-semibold leading-none text-ink">
-              {stats.longestStreak}
-            </p>
-            <p className="mt-1.5 text-[11px] font-medium uppercase tracking-wide text-muted">
-              longest streak
-            </p>
-          </div>
-        )}
-        {stats.totalSaved > 0 && (
-          <div>
-            <p className="font-display text-[26px] font-semibold leading-none text-gold">
-              ₹{stats.totalSaved.toLocaleString("en-IN")}
-            </p>
-            <p className="mt-1.5 text-[11px] font-medium uppercase tracking-wide text-muted">
-              saved (est.)
-            </p>
-          </div>
-        )}
-      </div>
-      <p className="mt-4 border-t border-line pt-3.5 text-[12px] leading-relaxed text-muted">
-        Counted from meals you actually finished while signed in — one per cook, even if the
-        button double-fires. Savings estimated from ingredient costs vs typical delivery prices.
-        {stats.lastCompletedAt ? ` Last cook: ${fmtDate(stats.lastCompletedAt)}.` : ""}
+      ) : (
+        <p className="mt-2 text-[13.5px] text-muted">
+          Nothing marked cooked in the last 7 days.
+        </p>
+      )}
+
+      {allTime.meals > 0 && (
+        <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-line pt-3.5 text-[12.5px]">
+          <span className="font-semibold text-ink-soft">
+            {allTime.meals} meal{allTime.meals === 1 ? "" : "s"}{" "}
+            {signedIn ? "all time" : "on this device"}
+          </span>
+          {allTime.saved > 0 && (
+            <span className="text-gold-text">
+              est. ₹{allTime.saved.toLocaleString("en-IN")} saved
+            </span>
+          )}
+          {allTime.lastCookedAt && (
+            <span className="text-muted">last cook {fmtDate(allTime.lastCookedAt)}</span>
+          )}
+        </div>
+      )}
+
+      <p className="mt-3 text-[12px] leading-relaxed text-muted">
+        Counted from the meals you mark cooked — one per dish per day. Protein is what the recipe
+        provides, not a record of what you ate. Savings are estimates, not a bank statement.
+        {signedIn ? "" : " Sign in to keep these with your account."}
       </p>
     </Card>
+  );
+}
+
+function ExpensesPanel() {
+  const go = useScreen((s) => s.go);
+  const expenses = useHousehold((s) => s.expenses);
+  const budget = useHousehold((s) => s.prefs.monthlyBudgetPaise);
+  const householdSize = useHousehold((s) => s.prefs.householdSize);
+  const prices = useHousehold((s) => s.prices);
+  const setBudget = useHousehold((s) => s.setBudget);
+  const history = useRuchi((s) => s.history);
+
+  const now = new Date();
+  const monthStart = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+  const prevStart = new Date(now.getFullYear(), now.getMonth() - 1, 1).getTime();
+  const spent = expenses.filter((e) => e.at >= monthStart).reduce((s, e) => s + e.amountPaise, 0);
+  const prevSpent = expenses
+    .filter((e) => e.at >= prevStart && e.at < monthStart)
+    .reduce((s, e) => s + e.amountPaise, 0);
+  const meals = history.filter((h) => h.cookedAt >= monthStart).length;
+  const daysElapsed = now.getDate();
+  const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+  const avgDaily = daysElapsed > 0 ? Math.round(spent / daysElapsed) : 0;
+  const projected = avgDaily * daysInMonth;
+  const remaining = budget - spent;
+  const categories: { id: "groceries" | "eating-out" | "other"; label: string }[] = [
+    { id: "groceries", label: "Groceries" },
+    { id: "eating-out", label: "Eating out" },
+    { id: "other", label: "Other" },
+  ];
+  const byCategory = categories.map((c) => ({
+    ...c,
+    total: expenses
+      .filter((e) => e.at >= monthStart && e.category === c.id)
+      .reduce((s, e) => s + e.amountPaise, 0),
+  }));
+  const latestPrice = Object.values(prices).sort((a, b) => b.updatedAt - a.updatedAt)[0];
+
+  return (
+    <section className="mb-7 rounded-3xl border border-line bg-surface p-5 shadow-soft lg:mb-10">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <p className="kicker">Household money</p>
+          <h2 className="mt-1 font-display text-[22px] font-semibold">Spending this month</h2>
+        </div>
+        <button
+          type="button"
+          onClick={() => go("grocery")}
+          className="inline-flex min-h-[44px] sm:min-h-[40px] items-center gap-1.5 rounded-full border border-line px-3 text-[12px] font-semibold"
+        >
+          <Wallet size={14} aria-hidden /> Grocery calculator
+        </button>
+      </div>
+
+      <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <div>
+          <p className="text-[9.5px] font-bold uppercase tracking-[0.12em] text-muted">Budget</p>
+          <label className="mt-1 flex items-center gap-1 rounded-lg border border-line bg-cream/40 px-2 py-1 text-[15px] font-semibold">
+            <span className="text-[13px] text-muted">₹</span>
+            <input
+              inputMode="decimal"
+              defaultValue={paiseToRupees(budget)}
+              onBlur={(e) => setBudget(rupeesToPaise(Number(e.target.value) || 0))}
+              aria-label="Monthly grocery budget in rupees"
+              className="w-full bg-transparent text-[16px] font-semibold outline-none sm:text-[13px]"
+            />
+          </label>
+        </div>
+        <Metric label="Confirmed" value={formatINR(spent)} />
+        <Metric label="Remaining" value={formatINR(remaining)} tone={remaining < 0 ? "flame" : "sage"} />
+        <Metric label="Projected month" value={formatINR(projected)} />
+        <Metric label="Avg / day" value={formatINR(avgDaily)} />
+        <Metric label="Cost / meal" value={meals > 0 ? formatINR(Math.round(spent / meals)) : "—"} />
+        <Metric
+          label="Cost / person / day"
+          value={householdSize > 0 ? formatINR(Math.round(avgDaily / householdSize)) : "—"}
+        />
+        <Metric
+          label="vs last month"
+          value={prevSpent > 0 ? `${spent >= prevSpent ? "+" : "−"}${formatINR(Math.abs(spent - prevSpent))}` : "—"}
+          tone={spent > prevSpent ? "flame" : "sage"}
+        />
+      </div>
+
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        <div>
+          <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-muted">By category</p>
+          <ul className="mt-1.5 space-y-1">
+            {byCategory.map((c) => (
+              <li key={c.id} className="flex items-center justify-between gap-2 text-[12.5px]">
+                <span className="text-muted">{c.label}</span>
+                <span className="font-semibold tabular-nums">{formatINR(c.total)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="rounded-2xl bg-cream/50 p-3">
+          <p className="flex items-center gap-1.5 text-[11.5px] font-semibold text-muted">
+            <TrendingUp size={13} aria-hidden /> Price records
+          </p>
+          <p className="mt-1 text-[12px] leading-relaxed text-muted">
+            {Object.keys(prices).length > 0
+              ? `${Object.keys(prices).length} ingredient prices recorded${
+                  latestPrice
+                    ? ` · last updated ${new Date(latestPrice.updatedAt).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}`
+                    : ""
+                }.`
+              : "No prices recorded yet. The calculator keeps your entered prices — never live market rates."}
+          </p>
+        </div>
+      </div>
+      {remaining < 0 && (
+        <p className="mt-3 rounded-xl bg-flame-soft px-3 py-2 text-[12px] font-semibold text-flame-deep">
+          Over budget by {formatINR(-remaining)}. This is confirmed spending only.
+        </p>
+      )}
+    </section>
+  );
+}
+
+function Metric({ label, value, tone = "ink" }: { label: string; value: string; tone?: "ink" | "sage" | "flame" }) {
+  const color = tone === "sage" ? "text-sage" : tone === "flame" ? "text-flame-deep" : "text-ink";
+  return (
+    <div>
+      <p className="flex items-center gap-1 text-[9.5px] font-bold uppercase tracking-[0.12em] text-muted">
+        <IndianRupee size={9} aria-hidden /> {label}
+      </p>
+      <p className={`mt-0.5 text-[15px] font-semibold tabular-nums ${color}`}>{value}</p>
+    </div>
   );
 }

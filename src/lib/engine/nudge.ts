@@ -2,8 +2,13 @@
 // RUCHI — nudge engine
 // ─────────────────────────────────────────────────────────────
 // Builds contextual, non-spammy messages from real user state.
-// MVP: shown in-app (Profile / Home banner). The same payloads are what
-// a push-notification worker would consume later — see buildNudges().
+// No consumer today: the in-app suggestion panel was removed (see
+// audit-work/PROFILE_AND_BRAND_REVIEW.md), so buildNudges() is a dead surface kept alive only
+// by its own tests. If it is ever rebuilt, every message here must obey the product's money
+// rule — no rupee savings claim may be generated outside savingsDisplay()
+// (src/lib/engine/savings-display.ts). The after-cook "You saved ₹X this week" nudge that lived
+// here was removed in M0.3.1 for exactly that reason: it built a rupee claim from an
+// unverified weekly figure, bypassing the selector.
 // Rules: max 1 active nudge per kind, contextual only, never guilt.
 
 import type { NudgeEvent, NudgeKind } from "@/lib/types";
@@ -14,7 +19,6 @@ interface NudgeInput {
   expiringSoonNames: string[]; // items expiring within 2 days
   hasCookedBefore: boolean;
   mealsThisWeek: number;
-  savedThisWeek: number;
   lastCookedAt?: number;
   lastNudges: Record<NudgeKind, number>; // kind → last shown epoch ms
 }
@@ -80,16 +84,6 @@ export function buildNudges(input: NudgeInput): NudgeEvent[] {
       "habit",
       `${input.mealsThisWeek} home-cooked meals this week.`,
       "Not bad. 🔥 Keep the streak alive tonight.",
-      "/profile",
-    );
-  }
-
-  // Savings celebration after a cook.
-  if (input.hasCookedBefore && input.savedThisWeek > 0 && h >= 17 && h <= 22) {
-    push(
-      "after-cook",
-      `You saved ₹${Math.round(input.savedThisWeek)} this week.`,
-      "That's real money that didn't go to a delivery app. 👏",
       "/profile",
     );
   }

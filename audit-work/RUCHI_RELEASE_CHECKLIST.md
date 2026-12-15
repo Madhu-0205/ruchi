@@ -7,8 +7,9 @@ Use this list for every release. Items marked **[local]** were run in this pass;
 - [x] **[local]** `npx tsc --noEmit` → 0 errors.
 - [x] **[local]** `npx next lint` → 0 errors, 0 warnings.
 - [x] **[local]** `npm test` (`vitest run`) → **1629 passed, 1 skipped, 0 failed** (109 files passed, 1 skipped;
-      110 files), exit 0, in **13.00 s, 14.34 s, 15.20 s and 15.64 s** on four consecutive runs.
-      Each run used about **36.6 s** CPU. The config uses Vitest's `threads` pool, with one isolated worker per file.
+      110 files), exit 0, in **13.92 s** wall on the latest run (1629 tests).
+      The config uses Vitest's `threads` pool, with one isolated worker per file.
+      Earlier 1627-test runs took **13.00 s, 14.34 s, 15.20 s and 15.64 s**, about **36.6 s** CPU each.
       Earlier runs on a busy host had 1–3 `Test timed out in 5000ms` failures in
       `store-shape-check.test.ts` and `vision-failures.test.ts`; the cause was slow synchronous work, not a wait,
       and those tests now carry a 15 s allowance (§G.5).
@@ -233,7 +234,7 @@ headless Chrome at a 430×932 viewport, accounts `ruchi-a@test.local` and `ruchi
 ## Sign-off
 | Gate | Owner | State |
 |---|---|---|
-| Code quality (A) | — | Local green (tsc 0, lint 0, 1627 passed / 1 skipped twice in a row, build 0), staging pending |
+| Code quality (A) | — | Local green (tsc 0, lint 0, 1629 passed / 1 skipped, build 0), staging pending |
 | Functional (B) | — | Local green, including timer reload/expiry/pause in the browser |
 | Database and sync (C) | — | Local green (0009 41 PASS, 0010 15 PASS, 0011 27 PASS, engine tests 12, import tests 7); hosted two-profile run open |
 | Secrets (D) | — | Not set in this environment |

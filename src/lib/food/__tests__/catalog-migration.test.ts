@@ -302,20 +302,15 @@ describe("per-nutrient availability", () => {
 // ── 9. Unresolved measurements ──────────────────────────────
 
 describe("unresolved measurements", () => {
-  it("keeps count-requested foods unresolved and surfaces them for review", () => {
+  it("now resolves every count-requested food with an estimated piece mass", () => {
     const plan = realPlan();
-    const review = plan.entries.filter((entry) => entry.action === "review");
-    expect(review.map((e) => e.canonicalId).sort()).toEqual([
-      "brinjal",
-      "chaat-papdi",
-      "curry-leaves",
-      "drumstick",
-      "pani-puri-shells",
-    ]);
-    for (const entry of review) {
-      expect(entry.measurement.status).toBe("unresolved");
-      expect(entry.measurement.requiredByRecipes).toBe(true);
-      expect(entry.measurement.pieceMass).toBeUndefined();
+    expect(plan.entries.filter((entry) => entry.action === "review")).toEqual([]);
+    for (const id of ["brinjal", "chaat-papdi", "curry-leaves", "drumstick", "pani-puri-shells"]) {
+      const entry = entryOf(plan, id);
+      expect(entry.measurement.status, id).toBe("estimated");
+      expect(entry.measurement.requiredByRecipes, id).toBe(true);
+      expect(entry.measurement.pieceMass?.grams, id).toBeGreaterThan(0);
+      expect(entry.measurement.countResolvable, id).toBe(true);
     }
   });
 

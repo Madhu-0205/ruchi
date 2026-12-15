@@ -154,6 +154,40 @@ ing this requires an explicit operational decision, not a docs-only edit.
 The route returns 200 and processes a bounded batch; a long queue self-limits
 and resumes next cron. No queue infrastructure until volume demands it.
 
+## 4.1 Cooking timer push (added 2026-12-15)
+
+A cooking step timer must alert even after the tab is closed. Page code cannot
+run then, and Notification Triggers never shipped, so timer delivery is
+separate from the daily re-engagement pipeline above:
+
+- `POST /api/timers` stores `{ recipeId, stepIndex, deadline, subscription }`
+  in `cooking_timer_push` (migration 0013). The recipe catalog supplies the copy,
+  a browser subscription has at most one pending timer, and only a SHA-256
+  hash of the cancel token is stored. `DELETE /api/timers` cancels with the
+  id + token.
+- `GET/POST /api/notifications/timers` (CRON_SECRET gate) claims due pending
+  rows and sends `deliverTimerPush` through the same VAPID sender. A timer
+  row has a 10-minute delivery grace period and is not subject to quiet hours
+  or the weekly nudge cap (the user started it).
+- `vercel.json` schedules `/api/notifications/timers` every minute. Vercel
+  Hobby allows only daily crons, so a Hobby deployment needs an external
+  per-minute scheduler. A per-minute poll can deliver up to about a minute
+  after the deadline.
+- The local hidden-tab alert stays as the immediate fallback. When the page is
+  alive at the deadline it cancels the server copy; when a timer push arrives
+  while a visible RUCHI window exists, the service worker drops it because
+  the in-app Time's up state already shows. Both notifications use the same
+  `ruchi-timer:<recipe>:<step>` tag so they collapse into one.
+- No account is required: the subscription travels with the timer row. If push
+  setup fails (no VAPID key, permission denied, unsupported browser), the
+  timer still runs and only the closed-tab alert is unavailable.
+- `POST /api/timers` is public, so it is rate-limited per subscription and
+  capped on pending rows; dead subscriptions (404/410) are cancelled and their
+  pending timers dropped on the next cron run.
+- Timer alerts are separate from the daily "dinner nudges" opt-in: they fire
+  for a timer the user started, even when dinner nudges are off. They follow
+  the browser notification permission, not the profile notification switch.
+
 ## 5. Deliberate constraints
 
 - **No notification for `incomplete_session` in v1.** A resume is urgent only

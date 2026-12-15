@@ -18,6 +18,7 @@
     "verify:household": "bash supabase/tests/verify-0009.sh",
     "verify:household-sync": "bash supabase/tests/verify-0010.sh",
     "verify:household-concurrent": "bash supabase/tests/verify-0011.sh",
+    "verify:ingredient-conversions": "bash supabase/tests/verify-0012.sh",
     "verify:e2e": "node supabase/tests/e2e-sim.mjs",
     "verify:notify": "tsx supabase/tests/e2e-notifications.mts"
   },

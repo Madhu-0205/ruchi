@@ -177,6 +177,17 @@ describe("splash gate (source contract)", () => {
     expect(src).toMatch(/setTimeout\(\(\) => setCapFired\(true\), SPLASH_CAP_MS\)/);
   });
 
+  it("deep links also run for a settled signed-out guest (timer notification taps)", () => {
+    const src = read("src/components/SafeArea.tsx");
+    const start = src.indexOf("const deepLinkReady");
+    expect(start).toBeGreaterThan(-1);
+    const expr = src.slice(start, src.indexOf(";", start));
+    expect(expr).toContain('authFlow === "unauthenticated"');
+    expect(expr).toContain('authFlow === "authenticated"');
+    expect(expr).toContain('authFlow === "recovery"');
+    expect(expr).not.toContain('authFlow === "initializing"');
+  });
+
   it("guest-first: the gate covers recovery/confirmation, never a settled signed-out state", () => {
     const src = read("src/components/SafeArea.tsx");
     // The gate still exists for the two states that ARE an auth action.

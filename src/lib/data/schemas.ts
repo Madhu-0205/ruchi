@@ -58,6 +58,7 @@ export const ingredientSchema = z.object({
       grams: z.number().positive(),
       source: z.string().min(1),
       confidence: z.enum(["verified", "estimated"]),
+      unit: z.enum(["piece", "clove", "packet"]).optional(),
     })
     .optional(),
   costPer100: z.number().min(0).max(1200),

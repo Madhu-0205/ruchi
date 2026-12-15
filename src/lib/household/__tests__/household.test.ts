@@ -13,6 +13,7 @@ import {
   aggregateMealRequirements,
   computeGroceryLine,
   computeQuickBill,
+  conversionsFor,
   optimisePacks,
   planHouseholdGroceries,
   planMealGroceries,
@@ -48,6 +49,63 @@ describe("grocery units and money", () => {
     expect(rupeesToPaise(40)).toBe(4000);
     expect(formatINR(3200)).toBe("₹32");
     expect(toBase({ value: 1, unit: "dozen" })).toEqual({ dimension: "count", amount: 12 });
+  });
+
+  it("converts across dimensions with catalog evidence: density, piece mass, packet mass", () => {
+    expect(conversionsFor("egg")).toMatchObject({ gramsPerPiece: 50 });
+    expect(conversionsFor("oil")).toMatchObject({ gramsPerMl: 0.91 });
+    expect(conversionsFor("noodles")).toMatchObject({ gramsPerPacket: 70 });
+    expect(conversionsFor("rice")).toEqual({});
+    // 2 tbsp oil = 30 ml × 0.91 g/ml = 27.3 g
+    expect(
+      addQuantities({ value: 100, unit: "g" }, { value: 2, unit: "tbsp" }, conversionsFor("oil")),
+    ).toEqual({ value: 127.3, unit: "g" });
+    // 1 dozen eggs = 12 × 50 g = 600 g
+    expect(
+      addQuantities({ value: 500, unit: "g" }, { value: 1, unit: "dozen" }, conversionsFor("egg")),
+    ).toEqual({ value: 1100, unit: "g" });
+    // 1 packet of noodles = 70 g
+    expect(
+      addQuantities({ value: 100, unit: "g" }, { value: 1, unit: "packet" }, conversionsFor("noodles")),
+    ).toEqual({ value: 170, unit: "g" });
+  });
+
+  it("adds a purchase in a different unit to an existing pantry item", () => {
+    const base: PantryItem = {
+      id: "pantry-egg",
+      ingredientId: "egg",
+      name: "Eggs",
+      quantity: 500,
+      unit: "g",
+      category: "eggs",
+      storage: "pantry",
+      updatedAt: 1,
+    };
+    const afterEggs = addPurchase([base], {
+      ingredientId: "egg",
+      quantity: 1,
+      unit: "dozen",
+      now: 2,
+    });
+    expect(afterEggs[0]!.unit).toBe("g");
+    expect(afterEggs[0]!.quantity).toBe(1100);
+
+    const oil: PantryItem = {
+      ...base,
+      id: "pantry-oil",
+      ingredientId: "oil",
+      name: "Oil",
+      quantity: 100,
+      category: "oils",
+    };
+    const afterOil = addPurchase([oil], {
+      ingredientId: "oil",
+      quantity: 2,
+      unit: "tbsp",
+      now: 2,
+    });
+    expect(afterOil[0]!.unit).toBe("g");
+    expect(afterOil[0]!.quantity).toBeCloseTo(127.3, 5);
   });
 });
 

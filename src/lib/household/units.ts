@@ -81,6 +81,8 @@ export interface IngredientConversions {
   gramsPerMl?: number;
   /** edible grams per piece (evidence-backed only) */
   gramsPerPiece?: number;
+  /** grams per packet (evidence-backed only) */
+  gramsPerPacket?: number;
 }
 
 export interface UnitPrice {
@@ -138,7 +140,18 @@ export function fromBase(
     return info.dimension === "mass" ? grams / info.toBase : pieces / info.toBase;
   }
 
-  // packet is intentionally isolated: a "packet" has no universal size.
+  // mass ↔ packet needs a packet mass (no universal packet size).
+  if (
+    (base.dimension === "mass" && info.dimension === "packet") ||
+    (base.dimension === "packet" && info.dimension === "mass")
+  ) {
+    const packetMass = conv.gramsPerPacket;
+    if (!packetMass || !Number.isFinite(packetMass) || packetMass <= 0) return null;
+    const grams = base.dimension === "mass" ? base.amount : base.amount * packetMass;
+    const packets = base.dimension === "packet" ? base.amount : base.amount / packetMass;
+    return info.dimension === "mass" ? grams / info.toBase : packets / info.toBase;
+  }
+
   return null;
 }
 

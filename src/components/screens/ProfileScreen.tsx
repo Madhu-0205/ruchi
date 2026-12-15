@@ -977,6 +977,11 @@ function NotificationOptIn() {
         Off by default. If you turn these on, RUCHI will only reach out when it has
         something genuinely useful — and a quiet-hours limit always applies.
       </p>
+      <p className="mt-2 text-[12px] leading-relaxed text-muted">
+        Timer alerts are separate: a timer you start in Cooking Mode alerts when it
+        reaches zero, even if dinner nudges are off. They follow your browser
+        notification permission, not this switch.
+      </p>
     </Card>
   );
 }

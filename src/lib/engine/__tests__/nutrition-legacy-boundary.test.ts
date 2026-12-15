@@ -62,8 +62,8 @@ const count = (ingredientId: string, qty: number): RecipeIngredient => ({
 
 const eggOnly = () => makeRecipe([grams("egg", 200)]);
 const oilOnly = () => makeRecipe([grams("oil", 100)]);
-const partialRecipe = () => makeRecipe([grams("paneer", 100), count("brinjal", 1)]);
-const unresolvedOnly = () => makeRecipe([count("brinjal", 1)]);
+const partialRecipe = () => makeRecipe([grams("egg", 100), count("paneer", 1)]);
+const unresolvedOnly = () => makeRecipe([count("paneer", 1)]);
 
 // ── 1–4. New objects (engine-produced) ──────────────────────
 

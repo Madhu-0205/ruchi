@@ -43,10 +43,16 @@ const INGREDIENT_INDEX = new Map(INGREDIENTS.map((i) => [i.id, i]));
 export function conversionsFor(ingredientId: string): IngredientConversions {
   const ing = INGREDIENT_INDEX.get(ingredientId);
   if (!ing) return {};
-  const pieceMass = ing.pieceMass?.grams ?? ing.avgPieceG;
+  const unit = ing.pieceMass?.unit ?? "piece";
+  // A packet mass is not a piece mass, and a clove mass is also the piece
+  // mass when the catalog carries no separate avgPieceG.
+  const gramsPerPacket = unit === "packet" ? ing.pieceMass?.grams : undefined;
+  const gramsPerPiece =
+    unit === "packet" ? ing.avgPieceG : (ing.pieceMass?.grams ?? ing.avgPieceG);
   return {
     ...(ing.density ? { gramsPerMl: ing.density.gramsPerMl } : {}),
-    ...(pieceMass ? { gramsPerPiece: pieceMass } : {}),
+    ...(gramsPerPiece ? { gramsPerPiece } : {}),
+    ...(gramsPerPacket ? { gramsPerPacket } : {}),
   };
 }
 

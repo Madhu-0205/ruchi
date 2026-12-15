@@ -71,11 +71,11 @@ const count = (ingredientId: string, qty: number): RecipeIngredient => ({
 const completeRecipe = () => makeRecipe([grams("egg", 100), grams("spinach", 100)]);
 /** Egg only: everything resolves but the catalog has no fibre for egg. */
 const eggOnly = () => makeRecipe([grams("egg", 200)]);
-/** Paneer resolves; brinjal is a count food with no piece weight. */
+/** Egg resolves; paneer is counted without a piece weight, so it stays unresolved. */
 const partialRecipe = () =>
-  makeRecipe([grams("paneer", 100), count("brinjal", 1)]);
-/** Nothing resolves. */
-const unresolvedOnly = () => makeRecipe([count("brinjal", 1)]);
+  makeRecipe([grams("egg", 100), count("paneer", 1)]);
+/** Nothing resolves: paneer has no piece mass. */
+const unresolvedOnly = () => makeRecipe([count("paneer", 1)]);
 
 const FIXTURE_SOURCE: NutritionSource = { id: "fixture-source", name: "Phase 1B.5 fixture source" };
 
@@ -139,7 +139,7 @@ describe("partially known nutrition", () => {
   it("keeps the known part and flags the unresolved line", () => {
     const n = computeNutrition(partialRecipe(), 2);
     expect(n.complete).toBe(false);
-    expect(n.unresolved).toContain("brinjal");
+    expect(n.unresolved).toContain("paneer");
     // The resolvable line still counts: availability is not all-or-nothing.
     expect(isNutrientAvailable(n.availability, "protein")).toBe(true);
     expect(n.availability?.protein).toBe("estimated");
@@ -159,7 +159,7 @@ describe("entirely unavailable nutrition", () => {
   it("marks every nutrient unavailable instead of presenting zeros as data", () => {
     const n = computeNutrition(unresolvedOnly(), 2);
     expect(n.complete).toBe(false);
-    expect(n.unresolved).toEqual(["brinjal"]);
+    expect(n.unresolved).toEqual(["paneer"]);
     expect(n.availability).toEqual({
       calories: "unavailable",
       protein: "unavailable",
@@ -282,16 +282,16 @@ describe("missing fibre", () => {
 describe("unresolved recipe ingredients", () => {
   it("reports grams as null and never substitutes a weight", () => {
     const lines = resolveRecipeLines(partialRecipe(), 2);
-    const brinjal = lines.find((l) => l.effectiveIngredientId === "brinjal")!;
-    expect(brinjal.grams).toBeNull();
-    expect(brinjal.reason).toBeTruthy();
     const paneer = lines.find((l) => l.effectiveIngredientId === "paneer")!;
-    expect(paneer.grams).toBe(100);
+    expect(paneer.grams).toBeNull();
+    expect(paneer.reason).toBeTruthy();
+    const egg = lines.find((l) => l.effectiveIngredientId === "egg")!;
+    expect(egg.grams).toBe(100);
   });
 
   it("excludes unresolved lines from totals and lists them", () => {
     const breakdown = computeNutritionBreakdown(partialRecipe(), 2);
-    expect(breakdown.unresolved).toEqual(["brinjal"]);
+    expect(breakdown.unresolved).toEqual(["paneer"]);
     expect(breakdown.perServing.availability?.protein).toBe("estimated");
     expect(breakdown.complete).toBe(false);
   });

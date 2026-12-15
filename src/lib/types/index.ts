@@ -170,6 +170,8 @@ export interface PieceMass {
   grams: number;
   source: string;
   confidence: "verified" | "estimated";
+  /** The counted unit this mass is for; omitted means one piece. */
+  unit?: "piece" | "clove" | "packet";
 }
 
 export interface Ingredient {

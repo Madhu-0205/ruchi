@@ -28,7 +28,7 @@ Copy `.env.example` and set these in the staging environment. Names must match e
 Rules: never prefix a secret with `NEXT_PUBLIC_`. Store secrets in the host's environment settings, not in the repository.
 
 ## 3. Database
-1. Apply migrations in order: `supabase/migrations/0001_ruchi_init.sql` through `0011_household_concurrent_stock.sql`.
+1. Apply migrations in order: `supabase/migrations/0001_ruchi_init.sql` through `0012_ingredient_conversions.sql`.
 2. Verify each layer:
    - `npm run verify:db`
    - `npm run verify:ledger`
@@ -36,6 +36,7 @@ Rules: never prefix a secret with `NEXT_PUBLIC_`. Store secrets in the host's en
    - `npm run verify:household` (expected: 41 PASS / 0 FAIL)
    - `npm run verify:household-sync` (expected: 15 PASS / 0 FAIL)
    - `npm run verify:household-concurrent` (expected: 27 PASS / 0 FAIL)
+   - `npm run verify:ingredient-conversions` (expected: 21 PASS / 0 FAIL)
    - `npm run verify:e2e`
 3. In Supabase Auth → URL Configuration, add the staging origin and the password-reset redirect URL.
 

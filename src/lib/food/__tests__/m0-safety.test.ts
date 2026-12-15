@@ -298,22 +298,32 @@ describe("M0-C — no universal volume→mass conversion", () => {
     expect(resolveGrams(ml, 2, findIngredient("water")!).grams).toBeCloseTo(200);
   });
 
-  it("leaves an arbitrary spice spoon unresolved and says why", () => {
+  it("uses catalogued density for a spice spoon and leaves an uncatalogued one unresolved", () => {
     const tsp = { ingredientId: "turmeric", qty: 1, unit: "tsp" as const, scalable: false };
     const result = resolveGrams(tsp, 2, findIngredient("turmeric")!);
-    expect(result.grams).toBeNull();
-    expect(result.reason).toMatch(/density/i);
+    expect(result.grams).toBeCloseTo(3); // 5 ml × 0.6 g/ml
 
-    const tbsp = { ingredientId: "oil", qty: 1, unit: "tbsp" as const, scalable: false };
-    expect(resolveGrams(tbsp, 2, findIngredient("oil")!).grams).toBeNull();
+    const unknown = { ingredientId: "synthetic-spice", qty: 1, unit: "tbsp" as const, scalable: false };
+    const missing = resolveGrams(unknown, 2, synthetic({}));
+    expect(missing.grams).toBeNull();
+    expect(missing.reason).toMatch(/density/i);
   });
 
   it("never falls back to 1 g, 5 g, 15 g, 100 g or 200 g for a volume", () => {
     for (const unit of ["ml", "tsp", "tbsp", "cup"] as const) {
       const ri = { ingredientId: "oil", qty: 1, unit, scalable: false };
       const grams = resolveGrams(ri, 2, findIngredient("oil")!).grams;
-      expect(grams, unit).toBeNull();
+      // A cup still needs an explicit capacity; the spoon measures use the
+      // catalogued density (0.91 g/ml), never a universal 1 g/ml.
+      if (unit === "cup") expect(grams, unit).toBeNull();
+      else expect(grams, unit).toBeCloseTo((unit === "ml" ? 1 : unit === "tsp" ? 5 : 15) * 0.91);
     }
+    const syntheticVolume = resolveGrams(
+      { ingredientId: "synthetic-spice", qty: 1, unit: "tbsp", scalable: false },
+      2,
+      synthetic({}),
+    );
+    expect(syntheticVolume.grams).toBeNull();
   });
 
   it("resolves a count only when piece mass exists, and never guesses one", () => {
@@ -335,20 +345,28 @@ describe("M0-C — no universal volume→mass conversion", () => {
   });
 
   it("keeps unresolved nutrition honest and scales per serving", () => {
+    // Masala omelette now resolves (oil and spices carry estimated densities).
     const dish = recipe("masala-omelette");
     const two = computeNutritionBreakdown(dish, 2);
     const four = computeNutritionBreakdown(dish, 4);
-
-    expect(two.unresolved.length).toBeGreaterThan(0); // oil / spices are volume
-    expect(two.complete).toBe(false);
-    expect(two.total.calories).toBeGreaterThanOrEqual(0);
+    expect(two.unresolved).toEqual([]);
+    expect(two.complete).toBe(true);
+    expect(two.total.calories).toBeGreaterThan(0);
     expect(Math.abs(two.perServing.calories - two.total.calories / 2)).toBeLessThanOrEqual(1);
     expect(Math.abs(four.perServing.calories - four.total.calories / 4)).toBeLessThanOrEqual(1);
 
-    // Cost behaves the same way: a partial total, never a made-up one.
-    const cost = computeCostBreakdown(dish, 2);
+    // Without density evidence the same shape stays unresolved and partial
+    // (paneer has no density, so a spoon of it cannot become grams).
+    const unresolvedDish = {
+      ...dish,
+      ingredients: [{ ingredientId: "paneer", qty: 1, unit: "tsp" as const, scalable: false }],
+    };
+    const partial = computeNutritionBreakdown(unresolvedDish, 2);
+    expect(partial.complete).toBe(false);
+    expect(partial.unresolved).toContain("paneer");
+    const cost = computeCostBreakdown(unresolvedDish, 2);
     expect(cost.complete).toBe(false);
-    expect(cost.unresolved.length).toBeGreaterThan(0);
+    expect(cost.unresolved).toContain("paneer");
   });
 });
 
@@ -475,7 +493,10 @@ describe("M0-E — nutrition never invents completeness", () => {
     const two = computeNutritionBreakdown(dish, 2);
     expect(one.perServing.calories).toBe(Math.round(one.total.calories / 1));
     expect(two.perServing.calories).toBe(Math.round(two.total.calories / 2));
-    expect(computeNutrition(dish, 2).calories).toBe(one.perServing.calories);
+    // Each serving count has its own batch (seasonings are capped above two
+    // servings), so compare like with like at that serving count.
+    expect(computeNutrition(dish, 2).calories).toBe(two.perServing.calories);
+    expect(computeNutrition(dish, 1).calories).toBe(one.perServing.calories);
   });
 });
 

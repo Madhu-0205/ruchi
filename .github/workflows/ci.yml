@@ -21,6 +21,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Secret scan (gitleaks)
+        uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_CONFIG: .gitleaks.toml
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -28,6 +34,13 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      # Reports high and critical findings. It does not fail the job yet: the
+      # audit on 2026-12-15 found 20 open vulnerabilities (see checklist §E.8).
+      # Remove continue-on-error once those are fixed.
+      - name: Dependency audit
+        run: npm audit --audit-level=high
+        continue-on-error: true
 
       - name: Store shape (imports ⇄ RuchiState ⇄ implementation)
         run: npm run verify:store

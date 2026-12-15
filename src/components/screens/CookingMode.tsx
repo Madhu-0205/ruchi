@@ -63,12 +63,36 @@ import {
   readStoredTimer,
   restoredTimer,
   writeStoredTimer,
-  type RestoredTimer,
 } from "@/lib/cooking/timer";
+import { buildTimerAlert, timerAlerts, type TimerAlert } from "@/lib/cooking/timer-notification";
 
 /** Module-level so the render purity rule sees a call, not a clock read. */
 function currentStreak(): number {
   return computeStreak(useRuchi.getState().history, Date.now());
+}
+
+interface CountdownState {
+  remaining: number | null;
+  running: boolean;
+  /** Stable deadline of the running timer (ms epoch), or null when not running. */
+  endsAt: number | null;
+}
+
+/** Recipe-step alert for a persist key ("<recipeId>:<stepIndex>"). */
+function timerAlertForKey(key: string | undefined, deadline: number): TimerAlert | null {
+  if (!key) return null;
+  const split = key.lastIndexOf(":");
+  if (split <= 0) return null;
+  const recipe = getRecipe(key.slice(0, split));
+  const stepIndex = Number(key.slice(split + 1));
+  if (!recipe || !Number.isInteger(stepIndex) || stepIndex < 0) return null;
+  return buildTimerAlert({
+    recipeId: recipe.id,
+    recipeName: recipe.name,
+    stepIndex,
+    stepCount: recipe.steps.length,
+    deadline,
+  });
 }
 
 function useCountdown(minutes?: number, persistKey?: string) {
@@ -77,11 +101,34 @@ function useCountdown(minutes?: number, persistKey?: string) {
   // timer was running. A running timer is recomputed from its stored deadline
   // (not the stored seconds), so the time the tab was closed counts. A paused
   // timer restores its remainder and stays paused.
-  const [restored] = useState<RestoredTimer>(() =>
-    restoredTimer(readStoredTimer(persistKey), minutes, Date.now()),
-  );
-  const [remaining, setRemaining] = useState<number | null>(restored.remaining);
-  const [running, setRunning] = useState(restored.running);
+  const [timer, setTimer] = useState<CountdownState>(() => {
+    const stored = readStoredTimer(persistKey);
+    const restored = restoredTimer(stored, minutes, Date.now());
+    const endsAt = restored.running
+      ? (stored?.endsAt ?? Date.now() + (restored.remaining ?? 0) * 1000)
+      : null;
+    return { remaining: restored.remaining, running: restored.running, endsAt };
+  });
+  const { remaining, running, endsAt } = timer;
+
+  // Re-arm the timer-end alert once on mount when a running timer was
+  // restored. A reload creates a new page, so the alert must be scheduled
+  // again. Never prompts here: the prompt belongs to the Start gesture.
+  // Cancels on unmount (cook exit).
+  useEffect(() => {
+    if (!persistKey) return;
+    const stored = readStoredTimer(persistKey);
+    const restored = restoredTimer(stored, minutes, Date.now());
+    if (restored.running && stored?.endsAt) {
+      const alert = timerAlertForKey(persistKey, stored.endsAt);
+      if (alert) void timerAlerts.arm(alert, { prompt: false });
+    }
+    return () => {
+      timerAlerts.cancel();
+    };
+    // Mount/unmount only: a remount restores the timer once from storage.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Step change → fresh timer, unless this exact step left a timer behind
   // before a reload. The hook lives across steps (it sits in the parent, so
@@ -95,11 +142,19 @@ function useCountdown(minutes?: number, persistKey?: string) {
   useEffect(() => {
     if (restoredKey.current === persistKey) return;
     restoredKey.current = persistKey;
+    timerAlerts.cancel();
     // The hook lives across steps, so a new step must read its own stored
     // timer. This is the one intentional state sync per step.
-    const next = restoredTimer(readStoredTimer(persistKey), minutes, Date.now());
-    setRemaining(next.remaining);
-    setRunning(next.running);
+    const stored = readStoredTimer(persistKey);
+    const next = restoredTimer(stored, minutes, Date.now());
+    const nextEndsAt = next.running
+      ? (stored?.endsAt ?? Date.now() + (next.remaining ?? 0) * 1000)
+      : null;
+    setTimer({ remaining: next.remaining, running: next.running, endsAt: nextEndsAt });
+    if (next.running && nextEndsAt !== null) {
+      const alert = timerAlertForKey(persistKey, nextEndsAt);
+      if (alert) void timerAlerts.arm(alert, { prompt: false });
+    }
   }, [persistKey, minutes]);
 
   // Persist the timer for this step so a refresh (or a backgrounded tab that
@@ -112,20 +167,22 @@ function useCountdown(minutes?: number, persistKey?: string) {
     }
     writeStoredTimer(persistKey, {
       remaining,
-      endsAt: running ? Date.now() + remaining * 1000 : null,
+      // Keep the deadline stable: it is what the timer-end alert is armed for.
+      endsAt: running ? (endsAt ?? Date.now() + remaining * 1000) : null,
     });
-  }, [persistKey, remaining, running]);
+  }, [persistKey, remaining, running, endsAt]);
 
   useEffect(() => {
     if (!running) return;
     const iv = setInterval(() => {
-      setRemaining((r) => {
-        if (r === null) return null;
-        if (r <= 1) {
-          setRunning(false);
-          return 0;
+      setTimer((t) => {
+        if (!t.running || t.remaining === null) return t;
+        if (t.remaining <= 1) {
+          // Natural finish: the alert is already armed and must not be
+          // cancelled here. Only a pause, reset or step change cancels it.
+          return { ...t, remaining: 0, running: false, endsAt: null };
         }
-        return r - 1;
+        return { ...t, remaining: t.remaining - 1 };
       });
     }, 1000);
     return () => clearInterval(iv);
@@ -136,13 +193,22 @@ function useCountdown(minutes?: number, persistKey?: string) {
     running,
     total,
     start: () => {
-      if (remaining === null || remaining === 0) setRemaining(total);
-      setRunning(true);
+      const nextRemaining = remaining === null || remaining === 0 ? total : remaining;
+      const deadline = Date.now() + nextRemaining * 1000;
+      setTimer({ remaining: nextRemaining, running: true, endsAt: deadline });
+      // Ask for permission inside the click gesture, then arm the alert.
+      // A newer Start or cancel() discards this arm if the timer is paused,
+      // reset, left or restarted before the permission prompt is answered.
+      const alert = timerAlertForKey(persistKey, deadline);
+      if (alert) void timerAlerts.arm(alert);
     },
-    pause: () => setRunning(false),
+    pause: () => {
+      timerAlerts.cancel();
+      setTimer((t) => ({ ...t, running: false, endsAt: null }));
+    },
     reset: () => {
-      setRemaining(total);
-      setRunning(false);
+      timerAlerts.cancel();
+      setTimer({ remaining: total, running: false, endsAt: null });
     },
   };
 }
@@ -396,6 +462,7 @@ export default function CookingMode() {
   // Complete cook: log history + celebrate once
   const finishCook = () => {
     if (!recipe || !completionGuardRef.current.claim()) return;
+    timerAlerts.cancel(); // a finished cook needs no later timer alert
     useRuchi.getState().clearPausedCooking(); // session genuinely completed
     const breakdown = computeNutritionBreakdown(recipe, servings, {
       includedOptionalIds: optionalIds,
@@ -842,6 +909,10 @@ export default function CookingMode() {
                           Give it a look — the pan decides, not the clock.
                         </p>
                       )}
+                      <p className="mt-3 text-[11.5px] leading-relaxed text-cream/45">
+                        Timer alerts use your browser notification permission and fire even if
+                        dinner nudges are off in your profile.
+                      </p>
                     </div>
                   ) : null}
 

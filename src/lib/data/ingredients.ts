@@ -22,7 +22,7 @@ export function normalizeCanonicalTerm(text: string): string {
   return n.replace(/[^\p{L}\p{N}\p{M}]+/gu, " ").trim();
 }
 
-export const INGREDIENTS: Ingredient[] = [
+const RAW_INGREDIENTS: Ingredient[] = [
   // ── Proteins ──────────────────────────────────────────────
   {
     id: "egg",
@@ -950,6 +950,103 @@ export const INGREDIENTS: Ingredient[] = [
     tags: ["expires-fast"],
   },
 ];
+
+// ── Household measure evidence (added 2026-12-15) ───────────
+// Densities for ingredients whose recipes measure them by spoon or cup.
+// Every value is `estimated`: it comes from a published household measure
+// (USDA FoodData Central or an official Indian source) rounded to g/ml, or
+// is labelled as a RUCHI estimate when no published measure was found. No
+// value is `verified`, because RUCHI has not weighed it in its own kitchen.
+const DENSITY_EVIDENCE: Record<string, NonNullable<Ingredient["density"]>> = {
+  "baking-soda": { gramsPerMl: 0.92, source: "USDA FDC 175040: 1 tsp baking soda = 4.6 g", confidence: "estimated" },
+  "black-pepper": { gramsPerMl: 0.46, source: "USDA FDC 170931: 1 tsp ground black pepper = 2.3 g", confidence: "estimated" },
+  butter: { gramsPerMl: 0.95, source: "USDA FDC 173410: 1 tbsp butter = 14.2 g", confidence: "estimated" },
+  "chaat-masala": { gramsPerMl: 0.27, source: "Government of India recipe book (Garden to Kitchen): 2 g per 1½ tsp chaat masala", confidence: "estimated" },
+  "chili-powder": { gramsPerMl: 0.4, source: "Government of India recipe book (Garden to Kitchen): 1 g per ½ tsp chili powder", confidence: "estimated" },
+  "coconut-milk": { gramsPerMl: 0.94, source: "USDA FDC 170173: 1 cup canned coconut milk = 226 g", confidence: "estimated" },
+  "coconut-oil": { gramsPerMl: 0.91, source: "USDA FDC 171412: 1 tbsp coconut oil = 13.6 g", confidence: "estimated" },
+  "coriander-powder": { gramsPerMl: 0.27, source: "Government of India recipe book (Garden to Kitchen): 2 g per 1½ tsp coriander powder", confidence: "estimated" },
+  "corn-flour": { gramsPerMl: 0.53, source: "USDA FDC 169698: 1 cup cornstarch = 128 g", confidence: "estimated" },
+  cream: { gramsPerMl: 0.99, source: "USDA FDC 170859: 1 cup heavy cream = 238 g", confidence: "estimated" },
+  cumin: { gramsPerMl: 0.42, source: "USDA FDC 170923: 1 tsp cumin seed = 2.1 g", confidence: "estimated" },
+  "garam-masala": { gramsPerMl: 0.4, source: "Government of India recipe book (Garden to Kitchen): 1 g per ½ tsp garam masala", confidence: "estimated" },
+  ghee: { gramsPerMl: 0.9, source: "India Department of Consumer Affairs: ghee 900 g/L at 45 °C", confidence: "estimated" },
+  ginger: { gramsPerMl: 0.4, source: "USDA FDC 169231 household measure: 1 tsp grated ginger ≈ 2 g", confidence: "estimated" },
+  "ginger-garlic": { gramsPerMl: 0.8, source: "Government of India recipe book (Garden to Kitchen): 2 g per ½ tsp ginger or garlic paste", confidence: "estimated" },
+  "green-chutney": { gramsPerMl: 1, source: "RUCHI estimate for thick herb chutney; no published household measure found (1 tbsp ≈ 15 g)", confidence: "estimated" },
+  "kasuri-methi": { gramsPerMl: 0.2, source: "RUCHI estimate for dried fenugreek leaves; no published household measure found (1 tsp ≈ 1 g)", confidence: "estimated" },
+  maida: { gramsPerMl: 0.52, source: "USDA FDC 168894: 1 cup all-purpose flour = 125 g", confidence: "estimated" },
+  milk: { gramsPerMl: 1.02, source: "USDA FDC 171265: 1 cup whole milk = 244 g", confidence: "estimated" },
+  "mustard-oil": { gramsPerMl: 0.93, source: "USDA National Nutrient Database total-fat household measures: 1 tbsp mustard oil = 14 g", confidence: "estimated" },
+  "mustard-seeds": { gramsPerMl: 0.6, source: "RUCHI estimate for whole mustard seeds; no published household measure found (1 tsp ≈ 3 g)", confidence: "estimated" },
+  oil: { gramsPerMl: 0.91, source: "USDA FDC 171411: 1 tbsp soybean oil = 13.6 g", confidence: "estimated" },
+  peanut: { gramsPerMl: 0.61, source: "USDA FDC 173806: 1 cup dry-roasted peanuts = 146 g", confidence: "estimated" },
+  "poppy-seeds": { gramsPerMl: 0.56, source: "USDA FDC 171330: 1 tsp poppy seed = 2.8 g", confidence: "estimated" },
+  "rice-flour": { gramsPerMl: 0.66, source: "USDA FDC 169714: 1 cup white rice flour = 158 g", confidence: "estimated" },
+  salt: { gramsPerMl: 1.2, source: "USDA FDC 173468: 1 tsp table salt = 6 g", confidence: "estimated" },
+  "sambar-powder": { gramsPerMl: 0.5, source: "RUCHI estimate for a spice blend; no published household measure found (1 tsp ≈ 2.5 g)", confidence: "estimated" },
+  "soy-sauce": { gramsPerMl: 1.07, source: "USDA FDC 174277: 1 tbsp soy sauce = 16 g", confidence: "estimated" },
+  sugar: { gramsPerMl: 0.84, source: "USDA FDC 169655: 1 tsp granulated sugar = 4.2 g", confidence: "estimated" },
+  tamarind: { gramsPerMl: 1.2, source: "RUCHI estimate for thick tamarind paste; no published household measure found (1 tbsp ≈ 18 g)", confidence: "estimated" },
+  "tamarind-chutney": { gramsPerMl: 1.1, source: "RUCHI estimate for thick tamarind-date chutney; no published household measure found (1 tbsp ≈ 16 g)", confidence: "estimated" },
+  tea: { gramsPerMl: 0.4, source: "RUCHI estimate for tea powder; no published household measure found (1 tsp ≈ 2 g)", confidence: "estimated" },
+  turmeric: { gramsPerMl: 0.6, source: "USDA FDC 172231: 1 tsp ground turmeric = 3 g", confidence: "estimated" },
+  "urad-dal": { gramsPerMl: 0.8, source: "RUCHI estimate for dry urad dal; no published household measure found (1 cup ≈ 190 g)", confidence: "estimated" },
+  vinegar: { gramsPerMl: 0.99, source: "USDA FDC 172237: 1 cup distilled vinegar = 238 g", confidence: "estimated" },
+};
+
+// Piece, clove and packet masses for counted ingredients whose recipes had
+// no mass on record. Every value is `estimated` and names its basis.
+const PIECE_MASS_EVIDENCE: Record<string, NonNullable<Ingredient["pieceMass"]>> = {
+  garlic: {
+    grams: 3,
+    unit: "clove",
+    source: "USDA FDC 169230: 1 clove raw garlic ≈ 3 g",
+    confidence: "estimated",
+  },
+  brinjal: {
+    grams: 250,
+    source: "RUCHI estimate: 1 medium Indian brinjal ≈ 250 g (published cultivar averages range from 90 g to 548 g; no single official medium weight found)",
+    confidence: "estimated",
+  },
+  drumstick: {
+    grams: 120,
+    source: "Tamil Nadu Agricultural University (Agritech): Moolanur moringa pod medium ≈ 120 g",
+    confidence: "estimated",
+  },
+  "curry-leaves": {
+    grams: 0.2,
+    source: "RUCHI estimate: 1 fresh curry leaf ≈ 0.2 g; recipes count leaves and no published per-leaf weight was found",
+    confidence: "estimated",
+  },
+  "chaat-papdi": {
+    grams: 4,
+    source: "RUCHI estimate: 1 papdi ≈ 4 g from common portion tables; no primary piece weight found",
+    confidence: "estimated",
+  },
+  "pani-puri-shells": {
+    grams: 4.9,
+    source: "Pack label count: 11 pani puri shells = 54 g (≈4.9 g per shell); brand-specific",
+    confidence: "estimated",
+  },
+  noodles: {
+    grams: 70,
+    unit: "packet",
+    source: "India Department of Consumer Affairs instant noodles comparison: Maggi single-serve packet = 70 g",
+    confidence: "estimated",
+  },
+};
+
+export const INGREDIENTS: Ingredient[] = RAW_INGREDIENTS.map((ing) => {
+  const density = DENSITY_EVIDENCE[ing.id];
+  const pieceMass = PIECE_MASS_EVIDENCE[ing.id];
+  if (!density && !pieceMass) return ing;
+  return {
+    ...ing,
+    ...(density ? { density } : {}),
+    ...(pieceMass ? { pieceMass } : {}),
+  };
+});
 
 const byId = new Map(INGREDIENTS.map((i) => [i.id, i]));
 

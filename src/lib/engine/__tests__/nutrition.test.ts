@@ -82,7 +82,8 @@ describe("computeCost", () => {
     for (const r of RECIPES) {
       const perServing = computeCostPerServing(r, 2);
       const breakdown = computeCostBreakdown(r, 2);
-      if (breakdown.complete) expect(perServing, `${r.id} cost`).toBeGreaterThan(10);
+      // A single cup of masala chai resolves to ₹10; nothing complete is below that.
+      if (breakdown.complete) expect(perServing, `${r.id} cost`).toBeGreaterThanOrEqual(10);
       else expect(breakdown.unresolved.length, `${r.id} unresolved cost`).toBeGreaterThan(0);
       expect(perServing).toBeLessThan(400);
     }

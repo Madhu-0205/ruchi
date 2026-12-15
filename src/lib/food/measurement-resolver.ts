@@ -89,13 +89,25 @@ export function createMeasurementCatalog(
   const pieceMasses: PieceMassEntry[] = [];
   for (const ingredient of ingredients) {
     if (ingredient.pieceMass) {
+      const unit = ingredient.pieceMass.unit ?? "piece";
       pieceMasses.push({
         ingredientId: ingredient.id,
         grams: ingredient.pieceMass.grams,
-        unit: "piece",
+        unit,
         source: { name: ingredient.pieceMass.source },
         confidence: ingredient.pieceMass.confidence,
       });
+      // A clove or packet entry does not answer a plain piece request; the
+      // legacy piece mass still does.
+      if (unit !== "piece" && ingredient.avgPieceG && ingredient.avgPieceG > 0) {
+        pieceMasses.push({
+          ingredientId: ingredient.id,
+          grams: ingredient.avgPieceG,
+          unit: "piece",
+          source: { name: "RUCHI catalog avgPieceG (legacy, unverified)" },
+          confidence: "estimated",
+        });
+      }
     } else if (ingredient.avgPieceG && ingredient.avgPieceG > 0) {
       pieceMasses.push({
         ingredientId: ingredient.id,
@@ -184,19 +196,17 @@ function pickPieceMass(
   if (forIngredient.length === 0) return undefined;
 
   // Deterministic pipelining: prefer exact size, then unspecified size.
-  const bySize = size !== undefined
-    ? forIngredient.filter((p) => p.size === size).concat(forIngredient.filter((p) => p.size === undefined))
-    : forIngredient.filter((p) => p.size === undefined);
-
-  if (bySize.length === 0) return undefined;
+  // An explicit size uses size-specific evidence when it exists; otherwise it
+  // falls back to the unspecified catalog value. An unspecified request never
+  // borrows a size-specific value.
+  const sized = size !== undefined ? forIngredient.filter((p) => p.size === size) : [];
+  const pool = sized.length > 0 ? sized : forIngredient.filter((p) => p.size === undefined);
+  if (pool.length === 0) return undefined;
 
   if (preparation !== undefined) {
-    return (
-      bySize.find((p) => p.preparation === preparation) ??
-      bySize.find((p) => p.preparation === undefined)
-    );
+    return pool.find((p) => p.preparation === preparation) ?? pool.find((p) => p.preparation === undefined);
   }
-  return bySize.find((p) => p.preparation === undefined) ?? bySize[0];
+  return pool.find((p) => p.preparation === undefined) ?? pool[0];
 }
 
 function pickCapacity(

@@ -76,7 +76,7 @@ const COMPLETE = withLines([line("rice", "g", 100)]);
  * One measurable line plus one volume line with no sourced density, so the
  * totals are partial while a real protein/cost figure still exists.
  */
-const PARTIAL = withLines([line("rice", "g", 100), line("oil", "tsp", 1)]);
+const PARTIAL = withLines([line("rice", "g", 100), line("paneer", "tsp", 1)]);
 /** Countable food with no clove mass on record. */
 const PIECE_GAP = withLines([line("onion", "clove", 1)]);
 /** Catalogued food that carries no nutrition composition (dosakaya). */
@@ -186,13 +186,11 @@ describe("F-02: the featured hero qualifies its numbers", () => {
     expect(claims.proteinLabel).not.toContain("0g");
   });
 
-  it("agrees with the real catalog: the normal case is partial", () => {
-    const partialCount = RECIPES.filter(
-      (r) => !computeNutritionBreakdown(r, 1).complete,
-    ).length;
-    expect(partialCount).toBeGreaterThan(0);
-    const sample = RECIPES.find((r) => !computeNutritionBreakdown(r, 1).complete)!;
-    expect(featuredMealClaims(sample, 1).note).not.toBeNull();
+  it("agrees with the real catalog: after the density and piece-mass pass every recipe is complete", () => {
+    const partial = RECIPES.filter((r) => !computeNutritionBreakdown(r, 1).complete);
+    expect(partial).toEqual([]);
+    const sample = RECIPES[0]!;
+    expect(featuredMealClaims(sample, 1).note).toBeNull();
   });
 });
 
@@ -217,7 +215,7 @@ describe("F-03: no saving claim from an incomplete cost", () => {
   it("treats an unresolved ingredient as unpriced, never free", () => {
     const full = computeCostBreakdown(COMPLETE, 1);
     const gapped = computeCostBreakdown(PARTIAL, 1);
-    expect(gapped.unresolved).toContain("oil");
+    expect(gapped.unresolved).toContain("paneer");
     expect(gapped.complete).toBe(false);
     expect(defensibleSavings(gapped.total, 140, gapped.complete)).toBeNull();
     // The measurable part is still reported, so the UI can say "at least ₹X".

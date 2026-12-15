@@ -1,0 +1,14 @@
+# Gitleaks configuration for RUCHI.
+
+# Use the default gitleaks rules.
+[extend]
+useDefault = true
+
+# Allow only the two dummy Clerk publishable keys used in unit-test fixtures.
+# They are base64 of "clerk.ruchi.test" and "abcdefghijklmno", not real keys.
+[allowlist]
+description = "Dummy Clerk publishable keys in test fixtures"
+regexes = [
+  '''pk_test_Y2xlcmsucnVjaGkudGVzdA''',
+  '''pk_live_YWJjZGVmZ2hpamtsbW5v''',
+]

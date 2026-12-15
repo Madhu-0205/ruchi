@@ -60,16 +60,24 @@ describe("count-to-gram resolution", () => {
     expect(resolveGrams(count("spring-onion", 2), 2, ingredient("spring-onion")).grams).toBe(30);
   });
 
-  it("returns an explicit unresolved state for traditional count foods", () => {
-    for (const id of ["brinjal", "chaat-papdi", "pani-puri-shells", "drumstick"]) {
-      const ing = findIngredient(id);
-      // The dataset may not yet carry every traditional food; either way a
-      // missing piece weight must be unresolved, never one gram.
-      if (!ing) continue;
-      const result = resolveGrams(count(id, 1), 2, ing);
-      expect(result.grams, id).toBeNull();
-      expect(result.reason, id).toBeTruthy();
+  it("uses the estimated catalog piece masses for traditional count foods", () => {
+    for (const [id, grams] of [
+      ["brinjal", 250],
+      ["chaat-papdi", 4],
+      ["pani-puri-shells", 4.9],
+      ["drumstick", 120],
+    ] as const) {
+      const result = resolveGrams(count(id, 1), 2, ingredient(id));
+      expect(result.grams, id).toBe(grams);
     }
+  });
+
+  it("still returns an explicit unresolved state when no piece weight exists", () => {
+    // Paneer is sold by weight; it has no piece mass, so one "paneer" stays
+    // unresolved rather than becoming one gram.
+    const result = resolveGrams(count("paneer", 1), 2, ingredient("paneer"));
+    expect(result.grams).toBeNull();
+    expect(result.reason).toBeTruthy();
   });
 
   it("accepts an explicit user-entered weight", () => {
@@ -80,13 +88,13 @@ describe("count-to-gram resolution", () => {
 
   it("does not silently include unresolved lines in nutrition", () => {
     const recipe = recipeWith([
-      { ingredientId: "paneer", qty: 100, unit: "g", scalable: true },
-      count("brinjal", 1),
+      { ingredientId: "egg", qty: 100, unit: "g", scalable: true },
+      count("paneer", 1),
     ]);
     const n = computeNutrition(recipe, 2);
     expect(n.complete).toBe(false);
-    expect(n.unresolved).toContain("brinjal");
-    // Paneer still contributes; brinjal contributes nothing until resolved.
+    expect(n.unresolved).toContain("paneer");
+    // Egg still contributes; unresolved paneer contributes nothing.
     expect(n.protein).toBeGreaterThan(0);
   });
 });

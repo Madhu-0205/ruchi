@@ -220,12 +220,18 @@ export default function SafeArea({ children }: { children: React.ReactNode }) {
 
   // Deep-link bridge: read the URL once, route to the right screen,
   // and record the notification as opened. Runs only after auth settles
-  // and the cap has fired, so the real UI surfaces first.
+  // and the cap has fired, so the real UI surfaces first. A settled signed-out
+  // guest is a real app user too, so notification taps (including a timer
+  // alert's ?resume=<recipeId>) must land on their screen as well.
+  const deepLinkReady =
+    authFlow === "authenticated" ||
+    authFlow === "recovery" ||
+    authFlow === "unauthenticated";
   useEffect(() => {
-    if (authFlow === "authenticated" || authFlow === "recovery") {
+    if (deepLinkReady) {
       applyDeepLinkOnce();
     }
-  }, [authFlow, applyDeepLinkOnce]);
+  }, [deepLinkReady, applyDeepLinkOnce]);
 
   // Reload recovery: once the loaded owner's saved cook is in memory,
   // land back in Cooking Mode at that step instead of Home. Runs once per
@@ -235,8 +241,8 @@ export default function SafeArea({ children }: { children: React.ReactNode }) {
   const reloadResumeDone = useRef(false);
   const deepLinkApplied = useRef(false);
   useEffect(() => {
-    if (authFlow === "authenticated" || authFlow === "recovery") deepLinkApplied.current = true;
-  }, [authFlow]);
+    if (deepLinkReady) deepLinkApplied.current = true;
+  }, [deepLinkReady]);
   useEffect(() => {
     if (reloadResumeDone.current) return;
     if (!persistenceReady) return;

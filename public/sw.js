@@ -35,15 +35,29 @@ self.addEventListener("push", (event) => {
   }
 
   event.waitUntil(
-    self.registration.showNotification(payload.title, {
-      body: typeof payload.body === "string" ? payload.body : "",
-      // Quiet by construction: no vibration pattern, no urgency games.
-      silent: false,
-      badge: "/ruchi-logo-192.png",
-      icon: "/ruchi-logo-192.png",
-      tag: payload.contextType || "ruchi", // collapse repeats of one context
-      data: { deepLink: payload.deepLink || "/", recipeId: payload.recipeId },
-    }),
+    (async () => {
+      // A visible tab already shows the in-app "Time's up" state, so a
+      // server-scheduled timer push stays silent while RUCHI is on screen.
+      if (payload.kind === "timer") {
+        const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+        if (windows.some((client) => client.visibilityState === "visible")) return;
+      }
+
+      const data = { deepLink: payload.deepLink || "/", recipeId: payload.recipeId };
+      if (typeof payload.kind === "string" && payload.kind) data.kind = payload.kind;
+
+      await self.registration.showNotification(payload.title, {
+        body: typeof payload.body === "string" ? payload.body : "",
+        // Quiet by construction: no vibration pattern, no urgency games.
+        silent: false,
+        badge: "/ruchi-logo-192.png",
+        icon: "/ruchi-logo-192.png",
+        // Prefer the explicit timer tag so the local alert and server push
+        // collapse into one notification; older pushes keep contextType.
+        tag: (typeof payload.tag === "string" && payload.tag) || payload.contextType || "ruchi",
+        data,
+      });
+    })(),
   );
 });
 

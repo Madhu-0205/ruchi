@@ -7,6 +7,7 @@ import type {
 } from "@/lib/store/household";
 import type { PantryItem } from "../pantry";
 import type { GroceryUnit } from "../units";
+import { conversionsFor } from "../grocery";
 import {
   acknowledgeOp,
   enqueueOp,
@@ -50,13 +51,29 @@ const DIMENSION: Record<string, string> = {
   packet: "packet",
 };
 
-/** Mirrors public.ruchi_convert_quantity: null when the units differ in kind. */
-function convert(q: number, from: string, to: string): number | null {
+/**
+ * Mirrors public.ruchi_convert_ingredient_quantity (migrations 0011 + 0012):
+ * same-dimension factors, or a cross-dimension conversion through grams when
+ * the catalog carries density / piece / packet evidence. Null when it does not.
+ */
+function convert(q: number, from: string, to: string, ingredientId: string): number | null {
   if (from === to) return q;
   const a = DIMENSION[from];
   const b = DIMENSION[to];
-  if (!a || !b || a !== b) return null;
-  return (q * FACTOR[from]!) / FACTOR[to]!;
+  if (!a || !b) return null;
+  if (a === b) return (q * FACTOR[from]!) / FACTOR[to]!;
+  const conv = conversionsFor(ingredientId);
+  let grams: number | null = null;
+  if (a === "mass") grams = q * FACTOR[from]!;
+  else if (a === "volume" && conv.gramsPerMl) grams = q * FACTOR[from]! * conv.gramsPerMl;
+  else if (a === "count" && conv.gramsPerPiece) grams = q * FACTOR[from]! * conv.gramsPerPiece;
+  else if (a === "packet" && conv.gramsPerPacket) grams = q * conv.gramsPerPacket;
+  if (grams === null) return null;
+  if (b === "mass") return grams / FACTOR[to]!;
+  if (b === "volume" && conv.gramsPerMl) return grams / conv.gramsPerMl / FACTOR[to]!;
+  if (b === "count" && conv.gramsPerPiece) return grams / conv.gramsPerPiece / FACTOR[to]!;
+  if (b === "packet" && conv.gramsPerPacket) return grams / conv.gramsPerPacket / FACTOR[to]!;
+  return null;
 }
 
 interface AccountState {
@@ -135,9 +152,10 @@ class FakeServer {
           if (current) {
             unit = current.unit;
             if (current.quantity === null) {
-              quantity = convert(item.quantity, item.unit, current.unit) ?? item.quantity;
+              quantity =
+                convert(item.quantity, item.unit, current.unit, item.ingredientId) ?? item.quantity;
             } else {
-              const converted = convert(item.quantity, item.unit, current.unit);
+              const converted = convert(item.quantity, item.unit, current.unit, item.ingredientId);
               quantity = converted === null ? current.quantity : current.quantity + converted;
             }
           }
@@ -163,7 +181,7 @@ class FakeServer {
           seen.add(marker);
           const current = state.pantry.get(item.ingredientId);
           if (!current || current.quantity === null) continue;
-          const want = convert(item.quantity, item.unit, current.unit);
+          const want = convert(item.quantity, item.unit, current.unit, item.ingredientId);
           if (want === null) continue;
           state.pantry.set(item.ingredientId, {
             ...current,
@@ -673,6 +691,72 @@ describe("household sync — concurrent offline stock", () => {
     expect(merged.pantry.filter((p) => p.ingredientId === "rice")).toHaveLength(1);
     // Two independent "set stock" writes: the newer timestamp wins.
     expect(rice(merged)).toBe(750);
+  });
+
+  it("adds a purchase in a different unit using catalog evidence: eggs in dozen, oil in tbsp", async () => {
+    const server = new FakeServer();
+    const device = memoryStorage();
+    enqueueOp(
+      OWNER_A,
+      {
+        kind: "pantry-upsert",
+        item: { id: "pantry-egg", ingredientId: "egg", name: "Eggs", quantity: 500, unit: "g", category: "eggs", storage: "pantry", updatedAt: 1_000 },
+      },
+      device,
+    );
+    enqueueOp(
+      OWNER_A,
+      {
+        kind: "pantry-upsert",
+        item: { id: "pantry-oil", ingredientId: "oil", name: "Oil", quantity: 100, unit: "g", category: "oils", storage: "pantry", updatedAt: 1_000 },
+      },
+      device,
+    );
+    enqueueOp(
+      OWNER_A,
+      {
+        kind: "purchase",
+        key: "purchase-cross-unit",
+        items: [
+          { ingredientId: "egg", name: "Eggs", quantity: 1, unit: "dozen" as GroceryUnit },
+          { ingredientId: "oil", name: "Oil", quantity: 2, unit: "tbsp" as GroceryUnit },
+        ],
+        totalPaise: 8_000,
+        at: 2_000,
+      },
+      device,
+    );
+    await flushOutbox(OWNER_A, server.transport(OWNER_A), device);
+
+    const merged = await view(server, emptyLocal);
+    const egg = merged.pantry.find((p) => p.ingredientId === "egg");
+    const oil = merged.pantry.find((p) => p.ingredientId === "oil");
+    expect(egg?.unit).toBe("g");
+    expect(egg?.quantity).toBe(1100); // 500 g + 1 dozen × 50 g
+    expect(oil?.unit).toBe("g");
+    expect(oil?.quantity).toBeCloseTo(127.3, 5); // 100 g + 2 tbsp × 15 ml × 0.91 g/ml
+    expect(merged.purchases).toHaveLength(1);
+  });
+
+  it("keeps the stored balance for an ingredient with no conversion evidence", async () => {
+    const server = new FakeServer();
+    await seed(server);
+    const device = memoryStorage();
+    enqueueOp(
+      OWNER_A,
+      {
+        kind: "purchase",
+        key: "purchase-rice-pieces",
+        items: [{ ingredientId: "rice", name: "Rice", quantity: 2, unit: "piece" as GroceryUnit }],
+        totalPaise: 3_000,
+        at: 2_000,
+      },
+      device,
+    );
+    await flushOutbox(OWNER_A, server.transport(OWNER_A), device);
+    const merged = await view(server, emptyLocal);
+    expect(rice(merged)).toBe(1000);
+    expect(merged.purchases).toHaveLength(1);
   });
 
   it("rejects a delayed pantry edit when a newer purchase exists", async () => {

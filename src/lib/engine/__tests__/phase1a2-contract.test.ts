@@ -118,13 +118,13 @@ describe("optional selection consistency", () => {
 });
 
 describe("unresolved and special scaling", () => {
-  it("keeps unresolved count lines explicit and excludes their mass", () => {
+  it("now resolves a counted brinjal with the estimated piece mass", () => {
     const recipe = getRecipe("baingan-bharta");
     if (!recipe) throw new Error("baingan-bharta missing");
 
     const breakdown = computeNutritionBreakdown(recipe, 2);
-    expect(breakdown.complete).toBe(false);
-    expect(breakdown.unresolved).toContain("brinjal");
+    expect(breakdown.complete).toBe(true);
+    expect(breakdown.unresolved).toEqual([]);
     expect(breakdown.total.calories).toBeGreaterThan(0);
     expect(breakdown.perServing.calories).toBe(
       Math.round(breakdown.total.calories / 2),
@@ -137,9 +137,11 @@ describe("unresolved and special scaling", () => {
     const oil = recipe.ingredients.find((ri) => ri.ingredientId === "oil");
     if (!oil) throw new Error("oil missing");
 
-    // Oil has no catalogued density: a tablespoon is 15 ml, not 15 g (M0-C).
-    expect(resolveGrams(oil, 2, findIngredient("oil")!).grams).toBeNull();
-    expect(resolveGrams(oil, 2, findIngredient("oil")!).reason).toMatch(/density/i);
+    // Oil carries an estimated density (15 ml × 0.91 g/ml), not 1 g/ml.
+    const oilGrams = resolveGrams(oil, 2, findIngredient("oil")!).grams;
+    expect(oilGrams).not.toBeNull();
+    expect(oilGrams!).toBeGreaterThan(0);
+    expect(resolveGrams(oil, 2, findIngredient("oil")!).source).toMatch(/0\.91/);
 
     const four = computeNutritionBreakdown(recipe, 4);
     const two = computeNutritionBreakdown(recipe, 2);

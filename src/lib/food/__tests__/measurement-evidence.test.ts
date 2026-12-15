@@ -95,16 +95,18 @@ describe("independent measurement resolution", () => {
     expect(small.grams).not.toBe(large.grams);
   });
 
-  it("still refuses an unspecified brinjal count", () => {
+  it("uses the categorized estimate for an unspecified brinjal count", () => {
+    // Size-specific evidence still wins when a size is given (tested above);
+    // an unspecified count now uses the catalog's estimated medium mass.
     const result = resolveMeasurement(
       { quantity: 1, unit: "piece", ingredientId: "brinjal" },
       DEFAULT_MEASUREMENT_CATALOG,
     );
-    expect(result.outcome).toBe("unresolved");
-    expect(result.grams).toBeUndefined();
+    expect(result.outcome).toBe("estimated");
+    expect(result.grams).toBe(250);
   });
 
-  it("resolves the documented medium drumstick and refuses an unspecified one", () => {
+  it("resolves the documented medium drumstick and also an unspecified one", () => {
     const medium = resolveMeasurement(
       { quantity: 1, unit: "piece", ingredientId: "drumstick", size: "medium" },
       DEFAULT_MEASUREMENT_CATALOG,
@@ -116,7 +118,8 @@ describe("independent measurement resolution", () => {
       { quantity: 1, unit: "piece", ingredientId: "drumstick" },
       DEFAULT_MEASUREMENT_CATALOG,
     );
-    expect(unspecified.outcome).toBe("unresolved");
+    expect(unspecified.outcome).toBe("estimated");
+    expect(unspecified.grams).toBe(120);
   });
 
   it("scales evidence linearly without losing confidence", () => {
@@ -128,14 +131,18 @@ describe("independent measurement resolution", () => {
     expect(six.outcome).toBe("estimated");
   });
 
-  it("leaves the three rejected foods unresolved", () => {
-    for (const ingredientId of ["curry-leaves", "chaat-papdi", "pani-puri-shells"]) {
+  it("resolves the three previously rejected foods with estimated catalog masses", () => {
+    for (const [ingredientId, grams] of [
+      ["curry-leaves", 0.2],
+      ["chaat-papdi", 4],
+      ["pani-puri-shells", 4.9],
+    ] as const) {
       const result = resolveMeasurement(
         { quantity: 1, unit: "piece", ingredientId },
         DEFAULT_MEASUREMENT_CATALOG,
       );
-      expect(result.outcome).toBe("unresolved");
-      expect(result.grams).toBeUndefined();
+      expect(result.outcome, ingredientId).toBe("estimated");
+      expect(result.grams, ingredientId).toBe(grams);
     }
   });
 
@@ -224,21 +231,20 @@ describe("migration plan integration", () => {
     expect(brinjal?.measurement.evidenceGap).toContain("weigh");
     expect(drumstick?.measurement.evidence).toHaveLength(1);
     expect(drumstick?.measurement.evidence[0]?.grams).toBe(120);
-    expect(brinjal?.action).toBe("review");
-    expect(drumstick?.action).toBe("review");
+    expect(brinjal?.action).toBe("keep");
+    expect(drumstick?.action).toBe("keep");
   });
 
-  it("keeps the count unresolved and reports the evidence", () => {
+  it("reports the count foods as resolved with estimated masses", () => {
     const plan = buildCatalogMigration();
     for (const ingredientId of TARGETS) {
       const entry = plan.entries.find((item) => item.ingredientId === ingredientId);
-      expect(entry?.measurement.status).toBe("unresolved");
-      expect(entry?.measurement.countResolvable).toBe(false);
-      expect(entry?.action).toBe("review");
+      expect(entry?.measurement.status).toBe("estimated");
+      expect(entry?.measurement.countResolvable).toBe(true);
+      expect(entry?.action).toBe("keep");
     }
     expect(plan.summary.measurementEvidenceEntries).toBe(MEASUREMENT_EVIDENCE.length);
     expect(plan.summary.measurementsWithSizedEvidence).toBe(2);
-    expect(plan.summary.unresolvedMeasurementsRequired).toBe(5);
   });
 
   it("keeps the fingerprint deterministic after the evidence update", () => {
@@ -263,19 +269,16 @@ describe("recipe integrity after the evidence update", () => {
     expect(plan.summary.recipes).toBe(173);
   });
 
-  it("keeps the five count foods unresolved and every unresolved line explicit", () => {
+  it("resolves every recipe now that densities and piece masses have estimates", () => {
     const plan = buildCatalogMigration();
     const unresolved = new Set(
       plan.entries
         .filter((entry) => entry.measurement.requiredByRecipes && entry.measurement.status === "unresolved")
         .map((entry) => entry.ingredientId),
     );
-    // Count foods still have no piece evidence; M0-C also stops pretending
-    // that a spoon of an arbitrary ingredient is 5 g / 15 g, so every recipe
-    // with a volume line is now honestly partial until densities are sourced.
-    expect([...unresolved].sort()).toEqual([...TARGETS].sort());
-    expect(plan.summary.recipesWithUnresolvedLines).toBe(172);
-    expect(plan.summary.recipesNutritionComplete).toBe(1);
+    expect([...unresolved]).toEqual([]);
+    expect(plan.summary.recipesWithUnresolvedLines).toBe(0);
+    expect(plan.summary.recipesNutritionComplete).toBe(173);
   });
 
   it("never turns an unknown value into zero or changes availability", () => {

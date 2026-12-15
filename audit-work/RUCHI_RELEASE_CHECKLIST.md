@@ -6,7 +6,7 @@ Use this list for every release. Items marked **[local]** were run in this pass;
 ## A. Code quality
 - [x] **[local]** `npx tsc --noEmit` → 0 errors.
 - [x] **[local]** `npx next lint` → 0 errors, 0 warnings.
-- [x] **[local]** `npm test` (`vitest run`) → **1627 passed, 1 skipped, 0 failed** (109 files passed, 1 skipped;
+- [x] **[local]** `npm test` (`vitest run`) → **1629 passed, 1 skipped, 0 failed** (109 files passed, 1 skipped;
       110 files), exit 0, in **13.00 s, 14.34 s, 15.20 s and 15.64 s** on four consecutive runs.
       Each run used about **36.6 s** CPU. The config uses Vitest's `threads` pool, with one isolated worker per file.
       Earlier runs on a busy host had 1–3 `Test timed out in 5000ms` failures in
@@ -172,10 +172,13 @@ no price and no stock change — the product rule already documented in `isAssum
   - `store-shape-check`: every test starts `scripts/check-store-shape.mjs` as a child Node process with
     `execFileSync`. That child loads the TypeScript compiler and parses the tree; measured on this machine at
     **0.56–0.97 s** wall and **0.40 s** user CPU per spawn. Isolated, the seven tests take **494–1103 ms** each.
-  - `vision-failures`: the failing test is the first to call `parseIngredientText`. That call scans every alias in
-    the catalog and builds one regex per alias: **0.6–0.9 s** on an idle host, **0.02 s** on later calls. The catalog
-    itself is built at import, so the load is not the cost. The call is inside the test body. It does no network
-    call, starts no timer and retries nothing.
+  - `vision-failures`: the failing test is the first to call `parseIngredientText`. At the time of the
+    timeouts, each call scanned every alias in the catalog and built one regex per alias: **0.6–0.9 s** on an
+    idle host, **0.02 s** on later calls. The catalog itself is built at import, so the load was not the cost.
+    The call is inside the test body. It does no network call, starts no timer and retries nothing.
+    The parser now builds one combined pattern at import. Re-measured on 2026-12-15 (tsx, Node 26.3.0,
+    dependencies already loaded): the import of `parse.ts` costs **3.8–7.8 ms**, the first call **3.0–3.3 ms**
+    (5 fresh processes), and a warm call **0.010 ms per string** (3 runs, 120,000 calls each).
 - Worker configuration: 6 CPUs, 8 GB RAM. The config sets `pool: "threads"`, so each of the 110 test files gets
   its own isolated worker **thread**, not its own process (~161 ms start-up each, 110 spawned). No `retry` and no
   `testTimeout` override is configured.

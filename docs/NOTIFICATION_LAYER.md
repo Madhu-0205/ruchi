@@ -169,10 +169,11 @@ separate from the daily re-engagement pipeline above:
   rows and sends `deliverTimerPush` through the same VAPID sender. A timer
   row has a 10-minute delivery grace period and is not subject to quiet hours
   or the weekly nudge cap (the user started it).
-- `vercel.json` schedules `/api/notifications/timers` every minute. Vercel
-  Hobby allows only daily crons, so a Hobby deployment needs an external
-  per-minute scheduler. A per-minute poll can deliver up to about a minute
-  after the deadline.
+- One Supabase Cron job (`supabase/cron/timer_push_cron.sql`, every minute)
+  calls `/api/notifications/timers` with `pg_net`. The route URL, `CRON_SECRET`
+  and the optional Vercel protection-bypass secret live in Supabase Vault.
+  `vercel.json` does not schedule this route; Vercel Hobby allows only daily
+  crons. A per-minute poll can deliver up to about a minute after the deadline.
 - The local hidden-tab alert stays as the immediate fallback. When the page is
   alive at the deadline it cancels the server copy; when a timer push arrives
   while a visible RUCHI window exists, the service worker drops it because

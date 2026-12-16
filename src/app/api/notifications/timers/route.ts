@@ -2,15 +2,15 @@
 // RUCHI — GET/POST /api/notifications/timers  (timer push cron target)
 // ─────────────────────────────────────────────────────────────
 // Sends the web pushes for cooking step timers whose server-stored
-// deadline has passed. Vercel Cron invokes this route via GET, so GET
-// and POST share one handler; both require CRON_SECRET as a Bearer token
+// deadline has passed. A scheduler invokes this route via GET or POST;
+// both share one handler and require CRON_SECRET as a Bearer token
 // (same gate as /api/notifications/run).
 //
-// Configure a per-minute cron in vercel.json. Vercel Hobby only allows
-// once-a-day crons; a deployment on Hobby must point an external
-// scheduler at this route every minute. A minute cron can deliver up to
-// about a minute after the deadline; the service worker still shows the
-// alert unless the timer is more than TIMER_PUSH_GRACE_MS late.
+// Supabase Cron calls this route every minute (see
+// supabase/cron/timer_push_cron.sql). Vercel Hobby allows only daily
+// crons, so this route is not in vercel.json. A minute cron can deliver
+// up to about a minute after the deadline; the service worker still
+// shows the alert unless the timer is more than TIMER_PUSH_GRACE_MS late.
 
 import { NextResponse } from "next/server";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
@@ -56,5 +56,5 @@ export async function POST(req: Request) {
   }
 }
 
-// Vercel Cron uses HTTP GET; share the exact same handler and auth gate.
+// Schedulers may call with GET; share the exact same handler and auth gate.
 export const GET = POST;

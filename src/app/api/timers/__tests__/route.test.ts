@@ -133,6 +133,21 @@ describe("POST /api/timers rate limits and caps", () => {
     await expect(res.json()).resolves.toEqual({ error: "rate-limited" });
   });
 
+  it("returns 503 when a count query fails (fail closed)", async () => {
+    vi.mocked(countRecentSchedules).mockRejectedValue(new Error("db down"));
+    vi.mocked(countRecentSchedulesGlobal).mockResolvedValue(0);
+    vi.mocked(countPendingTimers).mockResolvedValue(0);
+    const res = await POST(
+      new Request(BASE, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(validBody()),
+      }),
+    );
+    expect(res.status).toBe(503);
+    await expect(res.json()).resolves.toEqual({ error: "storage-failed" });
+  });
+
   it("returns 503 when the pending-row cap is reached", async () => {
     vi.mocked(countRecentSchedules).mockResolvedValue(0);
     vi.mocked(countRecentSchedulesGlobal).mockResolvedValue(0);

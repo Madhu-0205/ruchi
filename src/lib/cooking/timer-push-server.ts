@@ -162,7 +162,7 @@ export async function countRecentSchedules(
     .select("id", { count: "exact", head: true })
     .eq("subscription_endpoint", endpoint)
     .gte("created_at", sinceIso);
-  if (error) return 0;
+  if (error) throw error;
   return count ?? 0;
 }
 
@@ -171,7 +171,7 @@ export async function countPendingTimers(supabase: SupabaseClient): Promise<numb
     .from(COOKING_TIMER_TABLE)
     .select("id", { count: "exact", head: true })
     .eq("status", "pending");
-  if (error) return 0;
+  if (error) throw error;
   return count ?? 0;
 }
 
@@ -184,7 +184,7 @@ export async function countRecentSchedulesGlobal(
     .from(COOKING_TIMER_TABLE)
     .select("id", { count: "exact", head: true })
     .gte("created_at", sinceIso);
-  if (error) return 0;
+  if (error) throw error;
   return count ?? 0;
 }
 

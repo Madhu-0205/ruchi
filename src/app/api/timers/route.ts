@@ -68,16 +68,23 @@ export async function POST(req: Request) {
   // Rate limit per browser subscription so a public endpoint cannot be
   // hammered into storing thousands of rows.
   const sinceIso = new Date(Date.now() - TIMER_PUSH_RATE_LIMIT_WINDOW_MS).toISOString();
-  const [recent, globalRecent] = await Promise.all([
-    countRecentSchedules(supabase, built.schedule.subscription_endpoint, sinceIso),
-    countRecentSchedulesGlobal(supabase, sinceIso),
-  ]);
+  let recent = 0;
+  let globalRecent = 0;
+  let pending = 0;
+  try {
+    [recent, globalRecent, pending] = await Promise.all([
+      countRecentSchedules(supabase, built.schedule.subscription_endpoint, sinceIso),
+      countRecentSchedulesGlobal(supabase, sinceIso),
+      countPendingTimers(supabase),
+    ]);
+  } catch {
+    return NextResponse.json({ error: "storage-failed" }, { status: 503 });
+  }
   if (recent >= TIMER_PUSH_RATE_LIMIT_PER_MINUTE || globalRecent >= TIMER_PUSH_GLOBAL_RATE_LIMIT_PER_MINUTE) {
     return NextResponse.json({ error: "rate-limited" }, { status: 429 });
   }
 
   // Hard cap on pending rows so the table cannot grow without bound.
-  const pending = await countPendingTimers(supabase);
   if (pending >= TIMER_PUSH_MAX_PENDING) {
     return NextResponse.json({ error: "too-many-pending" }, { status: 503 });
   }

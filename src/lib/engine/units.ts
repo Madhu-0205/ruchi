@@ -67,10 +67,15 @@ export const BASELINE_SERVINGS = 2;
  * multiplication. Every displayed quantity and every nutrition/cost
  * calculation uses this same factor.
  */
-export function servingFactor(ri: RecipeIngredient, servings: number): number {
-  const safeServings = Math.max(1, Number.isFinite(servings) ? servings : BASELINE_SERVINGS);
-  if (ri.scalable) return safeServings / BASELINE_SERVINGS;
-  if (safeServings <= BASELINE_SERVINGS) return safeServings / BASELINE_SERVINGS;
+export function servingFactor(
+  ri: RecipeIngredient,
+  servings: number,
+  baselineServings: number = BASELINE_SERVINGS,
+): number {
+  const baseline = Math.max(1, Number.isFinite(baselineServings) ? baselineServings : BASELINE_SERVINGS);
+  const safeServings = Math.max(1, Number.isFinite(servings) ? servings : baseline);
+  if (ri.scalable) return safeServings / baseline;
+  if (safeServings <= baseline) return safeServings / baseline;
   return 1.5;
 }
 
@@ -80,8 +85,12 @@ export function servingFactor(ri: RecipeIngredient, servings: number): number {
  * measure; nutrition and cost must use that same number, not a hidden more
  * precise one.
  */
-export function scaledQuantity(ri: RecipeIngredient, servings: number): number {
-  const qty = ri.qty * servingFactor(ri, servings);
+export function scaledQuantity(
+  ri: RecipeIngredient,
+  servings: number,
+  baselineServings: number = BASELINE_SERVINGS,
+): number {
+  const qty = ri.qty * servingFactor(ri, servings, baselineServings);
   // A whole egg cannot be split: the list and the step both name whole eggs,
   // so 3 eggs over two servings reads "2 eggs" for one serving, not "1½".
   if (ri.unit === "count" && ri.ingredientId === "egg") {
@@ -97,8 +106,9 @@ export function formatQuantity(
   ri: RecipeIngredient,
   servings: number,
   ing?: Ingredient,
+  baselineServings: number = BASELINE_SERVINGS,
 ): string {
-  const qty = scaledQuantity(ri, servings);
+  const qty = scaledQuantity(ri, servings, baselineServings);
 
   if (ri.unit === "count" && ing?.avgPieceG) {
     // count-based produce: "½ medium Onion"
@@ -149,8 +159,9 @@ export function resolveGrams(
   servings: number,
   ing: Ingredient,
   explicitGrams?: number,
+  baselineServings: number = BASELINE_SERVINGS,
 ): GramResolution {
-  const qty = scaledQuantity(ri, servings);
+  const qty = scaledQuantity(ri, servings, baselineServings);
 
   if (explicitGrams !== undefined) {
     if (!Number.isFinite(explicitGrams) || explicitGrams <= 0) {
@@ -185,12 +196,17 @@ export function quantityForGrams(
   servings: number,
   ing: Ingredient,
   explicitGrams?: number,
+  baselineServings: number = BASELINE_SERVINGS,
 ): number | null {
-  return resolveGrams(ri, servings, ing, explicitGrams).grams;
+  return resolveGrams(ri, servings, ing, explicitGrams, baselineServings).grams;
 }
 
-export function scaleForServings(ri: RecipeIngredient, servings: number): number {
-  return Math.round(scaledQuantity(ri, servings) * 100) / 100;
+export function scaleForServings(
+  ri: RecipeIngredient,
+  servings: number,
+  baselineServings: number = BASELINE_SERVINGS,
+): number {
+  return Math.round(scaledQuantity(ri, servings, baselineServings) * 100) / 100;
 }
 
 // ── Step-text scaling ───────────────────────────────────────
@@ -375,13 +391,14 @@ export function scaleStepText(text: string, factor: number): string {
  */
 export function scaleStepTextForRecipe(
   text: string,
-  recipe: { ingredients: RecipeIngredient[] },
+  recipe: { ingredients: RecipeIngredient[]; servings?: number },
   servings: number,
 ): string {
+  const baseline = Math.max(1, recipe.servings ?? BASELINE_SERVINGS);
   const factors = new Map<string, number>();
   for (const line of recipe.ingredients) {
     const key = line.unit === "count" ? "count" : line.unit;
-    const factor = servingFactor(line, servings);
+    const factor = servingFactor(line, servings, baseline);
     const previous = factors.get(key);
     factors.set(key, previous === undefined ? factor : Math.min(previous, factor));
   }
@@ -392,7 +409,7 @@ export function scaleStepTextForRecipe(
     // smallest millilitre factor can be a capped frying-oil line (1.5×), and
     // it must not cap the cooking water the list scales to twice the amount.
     if (word === "cup") {
-      if (waterLine) return servingFactor(waterLine, servings);
+      if (waterLine) return servingFactor(waterLine, servings, baseline);
       return factors.get("ml") ?? factors.get("cup") ?? 1;
     }
     if (word === "ml") return factors.get("ml") ?? factors.get("cup") ?? 1;

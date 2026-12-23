@@ -43,13 +43,19 @@ import { useAsk } from "@/lib/store/ask";
 import { RECIPES, getRecipe } from "@/lib/data/recipes";
 import { INGREDIENTS, searchIngredients } from "@/lib/data/ingredients";
 import { FOOD_IMAGES } from "@/lib/data/food-images";
-import { recommend } from "@/lib/engine/match";
+import {
+  chooseForMe,
+  nearRecipes,
+  recommend,
+  type MatchFilters,
+} from "@/lib/engine/match";
 import { computeCostPerServing, computeNutrition } from "@/lib/engine/nutrition";
 import { recipePartialEvidence, type PartialEvidenceSummary } from "@/lib/food/partial-data";
 import {
   browseCatalog,
   filterForUser,
   isGeneralCatalogBrowsing,
+  isPrimaryMealRole,
 } from "@/lib/food/recommendation-policy";
 import { decideScanGoalTransfer } from "@/lib/store/scan-goals";
 import { expiryCopy, expiryStatus } from "@/lib/household/pantry";
@@ -161,25 +167,43 @@ export default function HomeScreen() {
   );
 
   const safePool = useMemo(() => {
-    if (isGeneralCatalogBrowsing(prefs)) return browseCatalog(RECIPES, prefs);
-    return filterForUser(RECIPES, prefs).allowed;
+    const allowed = isGeneralCatalogBrowsing(prefs)
+      ? browseCatalog(RECIPES, prefs)
+      : filterForUser(RECIPES, prefs).allowed;
+    // Home shelves are meal suggestions; condiments, premixes and sides stay
+    // available in Cookbook search and recipe detail.
+    return allowed.filter(isPrimaryMealRole);
   }, [prefs]);
 
+  const matchFilters = useMemo<MatchFilters>(
+    () => ({
+      hasIds: [...availableIds],
+      intents,
+      timeMax: 0,
+      budgetMax: 0,
+      servings: prefs.defaultServings,
+      diet: prefs.diet,
+      allergies: prefs.allergies,
+      allergyStatus: prefs.allergyStatus,
+    }),
+    [availableIds, intents, prefs],
+  );
+
   const recommendations = useMemo(
-    () =>
-      inventory.length >= 2
-        ? recommend({
-            hasIds: [...availableIds],
-            intents,
-            timeMax: 0,
-            budgetMax: 0,
-            servings: prefs.defaultServings,
-            diet: prefs.diet,
-            allergies: prefs.allergies,
-            allergyStatus: prefs.allergyStatus,
-          }).slice(0, 4)
-        : [],
-    [availableIds, inventory.length, intents, prefs],
+    () => (inventory.length >= 2 ? recommend(matchFilters).slice(0, 4) : []),
+    [inventory.length, matchFilters],
+  );
+
+  // The single deterministic pick for this kitchen, from the same strict gate.
+  const ruchiPick = useMemo(
+    () => (inventory.length >= 2 ? chooseForMe(matchFilters) : null),
+    [inventory.length, matchFilters],
+  );
+
+  // Clearly separate 1–2-ingredient-away candidates; never mixed into ready picks.
+  const almostThere = useMemo(
+    () => (inventory.length >= 2 ? nearRecipes(matchFilters, 4) : []),
+    [inventory.length, matchFilters],
   );
 
   // Variety: one recipe appears in only one shelf, in this priority order.
@@ -191,6 +215,8 @@ export default function HomeScreen() {
   };
 
   for (const rec of recommendations) used.add(rec.recipe.id);
+  const almostTherePicks = almostThere;
+  for (const rec of almostTherePicks) used.add(rec.recipe.id);
 
   const quick = useMemo(
     () =>
@@ -218,8 +244,10 @@ export default function HomeScreen() {
   const budgetPicks = take(budget, 4);
   const proteinPicks = take(protein, 4);
   const recommendedPicks = take(popular, 4);
+  // Editorial shelves obey the same diet/allergy policy as every other
+  // suggestion surface (for needs_review: diet-filtered catalog browsing).
   const onePanPicks = take(
-    RECIPES.filter((r) => r.collectionId === "livezy-one-pan" || r.id.startsWith("livezy-")),
+    safePool.filter((r) => r.collectionId === "livezy-one-pan" || r.id.startsWith("livezy-")),
     4,
   );
 
@@ -610,9 +638,21 @@ export default function HomeScreen() {
             eyebrow="From your kitchen"
             title="Cook with what you have"
             right={
-              <span className="text-[12px] font-medium text-muted">
-                {recommendations.length} ready now
-              </span>
+              <div className="flex items-center gap-3">
+                <span className="text-[12px] font-medium text-muted">
+                  {recommendations.length} ready now
+                </span>
+                {ruchiPick && (
+                  <button
+                    type="button"
+                    onClick={() => go("meal", { recipeId: ruchiPick.recipe.id })}
+                    className="inline-flex min-h-[44px] sm:min-h-[40px] items-center gap-1.5 text-[12.5px] font-semibold text-ink underline decoration-line-strong underline-offset-4 hover:text-flame-deep"
+                  >
+                    Let RUCHI choose
+                    <ArrowRight size={13} aria-hidden />
+                  </button>
+                )}
+              </div>
             }
           />
           <Rail>
@@ -638,6 +678,56 @@ export default function HomeScreen() {
                     tags={rec.recipe.tags.slice(0, 2)}
                     onClick={() => go("meal", { recipeId: rec.recipe.id })}
                     onCook={() => go("cooking", { recipeId: rec.recipe.id, servings: prefs.defaultServings })}
+                  />
+                </RailItem>
+              );
+            })}
+          </Rail>
+        </section>
+      )}
+
+      {/* ── Almost there: 1–2 ingredients away ───────────── */}
+      {almostTherePicks.length > 0 && (
+        <section className="mb-10">
+          <SectionHeading
+            eyebrow="Not ready yet"
+            title="Almost there"
+            right={
+              <span className="text-[12px] font-medium text-muted">
+                {almostTherePicks.length} close {almostTherePicks.length === 1 ? "pick" : "picks"}
+              </span>
+            }
+          />
+          <p className="mb-3 -mt-2 max-w-2xl text-[12px] leading-relaxed text-muted">
+            These dishes need 1–2 more ingredients. They are not ready to cook yet. Open one to see
+            what is missing.
+          </p>
+          <Rail>
+            {almostTherePicks.map((rec) => {
+              const f = factsFor(rec.recipe);
+              const missingNames = rec.missing.map(
+                (id) => INGREDIENTS.find((i) => i.id === id)?.name ?? id,
+              );
+              return (
+                <RailItem key={rec.recipe.id}>
+                  <RecipeCard
+                    recipe={rec.recipe}
+                    protein={rec.protein}
+                    proteinAvailable={rec.proteinAvailability !== "unavailable"}
+                    calories={f.calories}
+                    caloriesAvailable={f.caloriesAvailable}
+                    costPerServing={rec.costPerServing}
+                    nutritionGap={f.gap}
+                    missingCount={rec.missing.length}
+                    missingNames={missingNames}
+                    canCookNow={false}
+                    coreMatched={rec.coreMatched}
+                    coreTotal={rec.coreTotal}
+                    reason={rec.reason}
+                    why={rec.why}
+                    notNeeded={rec.notNeeded}
+                    tags={rec.recipe.tags.slice(0, 2)}
+                    onClick={() => go("meal", { recipeId: rec.recipe.id })}
                   />
                 </RailItem>
               );

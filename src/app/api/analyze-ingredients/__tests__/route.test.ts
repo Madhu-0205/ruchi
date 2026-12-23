@@ -87,6 +87,22 @@ describe("POST /api/analyze-ingredients — success + retry configuration", () =
     expect(holder.generateContent.mock.calls[0]![0].model).toBe("gemini-2.5-flash");
   });
 
+  it("asks the model for the catalog's own ingredient names", async () => {
+    holder.generateContent.mockResolvedValue(OK_BODY);
+    await POST(await makeRequest());
+
+    const call = holder.generateContent.mock.calls[0]![0] as {
+      contents: { parts: { text?: string }[] }[];
+    };
+    const prompt = call.contents[0]!.parts.find((p) => typeof p.text === "string")!.text!;
+    // Models returned "chilli" for green chillies, which the alias index
+    // cannot map — the prompt must ask for the catalog's exact names.
+    expect(prompt).toContain('Write "green chilli"');
+    expect(prompt).toContain("coriander leaves");
+    expect(prompt).toContain("drumstick");
+    expect(prompt).toContain("toor dal");
+  });
+
   it("configures SDK backoff retries for transient provider statuses", async () => {
     holder.generateContent.mockResolvedValue(OK_BODY);
     await POST(await makeRequest());

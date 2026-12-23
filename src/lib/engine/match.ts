@@ -21,7 +21,7 @@ import {
   isNutrientAvailable,
   nutrientForRanking,
 } from "./nutrition";
-import { evaluateRecipe } from "@/lib/food/recommendation-policy";
+import { evaluateRecipe, mealRoleAllowsContext, type MealContext } from "@/lib/food/recommendation-policy";
 
 export interface MatchFilters {
   hasIds: string[]; // ingredient ids the user has
@@ -38,6 +38,8 @@ export interface MatchFilters {
    * eligibility by forgetting it.
    */
   allergyStatus: AllergyPreferenceStatus;
+  /** Requested meal context; defaults to a complete meal recommendation. */
+  mealContext?: MealContext;
 }
 
 export interface MatchScore {
@@ -103,6 +105,7 @@ export function matchRecipes(f: MatchFilters): MatchScore[] {
   };
 
   for (const r of RECIPES) {
+    if (!mealRoleAllowsContext(r, f.mealContext ?? "meal")) continue;
     if (!evaluateRecipe(r, prefs).allowed) continue;
 
     // Time & budget are PERSONALIZATION RANKERS, not hard gates (spec:
@@ -313,8 +316,8 @@ export function whyThis(m: MatchScore, f: MatchFilters): string[] {
       ? `Uses all ${coreCount} ingredients you have`
       : `Uses ${coreCount - m.missingCount} of ${coreCount} ingredients you already have`,
   );
-  if (proteinAvailable && n.protein >= 30) why.push(`${n.protein}g protein — seriously filling`);
-  else if (proteinAvailable && n.protein >= 20) why.push(`${n.protein}g protein`);
+  if (proteinAvailable && n.protein >= 30) why.push(`${n.protein}g protein (estimate) — seriously filling`);
+  else if (proteinAvailable && n.protein >= 20) why.push(`${n.protein}g protein (estimate)`);
   if (m.recipe.timeMin <= 15) why.push(`${m.recipe.timeMin} minutes, faster than delivery`);
   else why.push(`${m.recipe.timeMin} minutes`);
   if (cost <= 100) why.push(`₹${cost} per serving — under ₹100`);

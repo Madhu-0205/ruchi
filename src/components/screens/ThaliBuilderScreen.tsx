@@ -82,8 +82,10 @@ const CATEGORY_FILTERS: { id: string; label: string; match: (r: Recipe) => boole
   },
   {
     id: "salad",
-    label: "Salad / side",
-    match: (r) => /salad|chutney|pickle/i.test(r.name),
+    label: "Salad / side / accompaniment",
+    // New side dishes (for example kimchi or dahi tadka) must be selectable in
+    // a thali even when their name does not contain "salad" or "raita".
+    match: (r) => r.mealRole === "side" || /salad|chutney|pickle/i.test(r.name),
   },
 ];
 
@@ -104,7 +106,9 @@ export default function ThaliBuilderScreen() {
   const options = useMemo(() => {
     const filter = CATEGORY_FILTERS.find((c) => c.id === category);
     if (!filter) return [];
-    const pool = RECIPES.filter(filter.match);
+    const pool = RECIPES.filter(filter.match).filter(
+      (r) => r.mealRole !== "condiment" && r.mealRole !== "premix",
+    );
     if (category === "bread") {
       return [{ id: CHAPATI, name: CHAPATI_FACTS.label, custom: true }, ...pool.slice(0, 6).map((r) => ({ id: r.id, name: r.name, custom: false }))];
     }
@@ -273,7 +277,7 @@ export default function ThaliBuilderScreen() {
                     <span className="block truncate text-[13px] font-semibold">{opt.name}</span>
                     <span className="block text-[10.5px] text-muted">
                       {recipe
-                        ? `₹${computeCostPerServing(recipe, 1)} · ${computeNutrition(recipe, 1).protein}g protein`
+                        ? `₹${computeCostPerServing(recipe, 1)} · ${computeNutrition(recipe, 1).protein}g protein (est.)`
                         : "Estimate · bread"}
                     </span>
                   </span>

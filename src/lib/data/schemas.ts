@@ -44,6 +44,7 @@ export const ingredientSchema = z.object({
     fat: z.number().min(0).max(100),
     fiber: z.number().min(0).max(95).optional(),
   }),
+  nutritionSource: z.string().min(1).optional(),
   avgPieceG: z.number().positive().optional(),
   density: z
     .object({
@@ -112,7 +113,17 @@ export const recipeSchema = z.object({
   restMin: z.number().int().min(0).max(120).optional(),
   testStatus: z.enum(["estimated", "tested"]).optional(),
   difficulty: z.enum(["easy", "medium"]),
-  servings: z.literal(2), // dataset baseline is always 2 servings
+  servings: z.number().int().min(1).max(100), // recipe-specific scaling baseline
+  yield: z
+    .object({
+      amount: z.number().positive(),
+      unit: z.enum(["servings", "pieces", "ml", "g"]),
+      label: z.string().min(1).optional(),
+    })
+    .optional(),
+  mealRole: z
+    .enum(["complete", "breakfast", "snack", "side", "condiment", "premix", "beverage", "dessert"])
+    .optional(),
   ingredients: z.array(recipeIngredientSchema).min(2),
   steps: z.array(recipeStepSchema).min(3).max(14),
   nutritionPerServing: nutritionSchema,

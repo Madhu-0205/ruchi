@@ -9,6 +9,7 @@ import type {
   RecipeIngredient,
   SubstitutionRule,
 } from "@/lib/types";
+import { substitutionAllowed, type PreferenceSlice } from "@/lib/food/recommendation-policy";
 
 export interface MissingIngredientItem {
   ri: RecipeIngredient;
@@ -16,6 +17,8 @@ export interface MissingIngredientItem {
   name: string;
   qty: string;
   sub?: SubstitutionRule;
+  /** True when the recipe has a concrete swap that is unsafe for the user. */
+  subBlocked?: boolean;
   swapOwned: boolean;
   swapName?: string;
 }
@@ -29,6 +32,7 @@ export function missingIngredientItems(
   recipe: Recipe,
   inventoryIds: readonly string[],
   servings: number,
+  prefs?: PreferenceSlice,
 ): MissingIngredientItem[] {
   return recipe.ingredients
     .filter(
@@ -39,14 +43,17 @@ export function missingIngredientItems(
     )
     .map((ri) => {
       const ing = findIngredient(ri.ingredientId);
-      const sub = recipe.substitutions.find((s) => s.missingId === ri.ingredientId);
+      const rawSub = recipe.substitutions.find((s) => s.missingId === ri.ingredientId);
+      const allowed = rawSub ? (prefs ? substitutionAllowed(rawSub.useId, prefs) : true) : true;
+      const sub = allowed ? rawSub : undefined;
       const swapName = sub?.useId ? findIngredient(sub.useId)?.name : undefined;
       return {
         ri,
         ing,
         name: ing?.name ?? ri.ingredientId,
-        qty: formatQuantity(ri, servings, ing),
+        qty: formatQuantity(ri, servings, ing, recipe.servings),
         sub,
+        ...(rawSub && !allowed ? { subBlocked: true } : {}),
         swapOwned: sub?.useId ? inventoryIds.includes(sub.useId) : false,
         swapName,
       };
@@ -58,13 +65,16 @@ export function MissingIngredientList({
   inventoryIds,
   servings,
   onAdd,
+  prefs,
 }: {
   recipe: Recipe;
   inventoryIds: readonly string[];
   servings: number;
   onAdd: (id: string) => void;
+  /** When given, swaps that conflict with the user's diet/allergies are hidden. */
+  prefs?: PreferenceSlice;
 }) {
-  const items = missingIngredientItems(recipe, inventoryIds, servings);
+  const items = missingIngredientItems(recipe, inventoryIds, servings, prefs);
   if (items.length === 0) return null;
 
   return (
@@ -73,7 +83,7 @@ export function MissingIngredientList({
         {items.length === 1 ? "Missing 1 ingredient" : `Missing ${items.length} ingredients`}
       </p>
       <ul className="mt-2.5 space-y-2">
-        {items.map(({ ri, name, qty, sub, swapOwned, swapName }) => (
+        {items.map(({ ri, name, qty, sub, subBlocked, swapOwned, swapName }) => (
           <li key={ri.ingredientId} className="text-[13.5px] leading-relaxed">
             <span className="flex items-center justify-between gap-2">
               <span className="min-w-0 font-semibold text-ink">
@@ -92,6 +102,10 @@ export function MissingIngredientList({
                 You have{" "}
                 <span className="font-semibold text-sage">{swapName.toLowerCase()}</span> —{" "}
                 {sub.message}
+              </span>
+            ) : subBlocked ? (
+              <span className="text-muted">
+                No swap here is safe for your saved allergies.
               </span>
             ) : (
               sub?.message && <span className="text-muted">{sub.message}</span>

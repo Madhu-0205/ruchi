@@ -383,7 +383,7 @@ export function resolveRecipeLines(
       continue;
     }
 
-    const resolution = resolveGrams(line.ri, safe, line.ing, override);
+    const resolution = resolveGrams(line.ri, safe, line.ing, override, recipe.servings);
     lines.push({
       originalIngredientId: line.ri.ingredientId,
       effectiveIngredientId: line.effectiveId,
@@ -428,7 +428,7 @@ export function computeNutritionBreakdown(
     const override =
       options?.gramOverrides?.[line.ri.ingredientId] ??
       options?.gramOverrides?.[line.effectiveId];
-    const resolution = resolveGrams(line.ri, safe, line.ing, override);
+    const resolution = resolveGrams(line.ri, safe, line.ing, override, recipe.servings);
     if (resolution.grams === null) {
       unresolved.push(line.ri.ingredientId);
       continue;
@@ -490,7 +490,7 @@ export function computeCostBreakdown(
     const override =
       options?.gramOverrides?.[line.ri.ingredientId] ??
       options?.gramOverrides?.[line.effectiveId];
-    const resolution = resolveGrams(line.ri, safe, line.ing, override);
+    const resolution = resolveGrams(line.ri, safe, line.ing, override, recipe.servings);
     if (resolution.grams === null) {
       unresolved.push(line.ri.ingredientId);
       continue;

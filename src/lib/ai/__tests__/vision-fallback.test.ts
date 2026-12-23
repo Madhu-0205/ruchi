@@ -91,6 +91,10 @@ describe("scan screen mapping", () => {
     expect(scanErrorForFallback(null)).toBe("vision-unavailable");
   });
 
+  it("shows nothing-found for a valid empty answer, not scanner unavailable", () => {
+    expect(scanErrorForFallback("no-ingredients-detected")).toBe("nothing-found");
+  });
+
   it("offers a retry only for transient failures", () => {
     expect(isTransientScanError("network")).toBe(true);
     expect(isTransientScanError("scanner-busy")).toBe(true);

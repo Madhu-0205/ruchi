@@ -47,6 +47,12 @@ describe("parseIngredientText", () => {
     expect(ids("paneer aur dahi")).toEqual(["paneer", "curd"]); // hinglish filler ignored
   });
 
+  it("maps cinnamon and dalchini to the cinnamon catalog item", () => {
+    expect(ids("cinnamon")).toEqual(["cinnamon"]);
+    expect(ids("dalchini")).toEqual(["cinnamon"]);
+    expect(ids("cinnamon sticks")).toEqual(["cinnamon"]);
+  });
+
   it("maps chicken to chicken-breast", () => {
     expect(ids("chicken")).toEqual(["chicken-breast"]);
   });

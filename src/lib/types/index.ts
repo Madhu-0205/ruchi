@@ -98,6 +98,24 @@ export function isIntentGoalChipId(id: string): id is GoalChipId {
 /** Meal slot — drives Discover sections and search. */
 export type RecipeCategory = "breakfast" | "lunch" | "dinner" | "snack" | "drink";
 
+/** What a recipe is allowed to represent in recommendation and planning flows. */
+export type MealRole =
+  | "complete"
+  | "breakfast"
+  | "snack"
+  | "side"
+  | "condiment"
+  | "premix"
+  | "beverage"
+  | "dessert";
+
+/** Physical output of the recipe; `servings` remains the scaling baseline. */
+export interface RecipeYield {
+  amount: number;
+  unit: "servings" | "pieces" | "ml" | "g";
+  label?: string;
+}
+
 export type Equipment = "stove" | "kadai" | "pan" | "pot" | "pressure_cooker" | "oven" | "microwave" | "none";
 
 export type HeatLevel = "off" | "low" | "medium-low" | "medium" | "medium-high" | "high";
@@ -181,6 +199,8 @@ export interface Ingredient {
   category: IngredientCategory;
   // Reference nutrition per 100 g/ml (count items normalized by avg piece weight)
   nutritionPer100: { kcal: number; protein: number; carbs: number; fat: number; fiber?: number };
+  /** Human-readable source and basis for nutritionPer100, when established. */
+  nutritionSource?: string;
   /** Legacy average piece weight. Prefer `pieceMass` when provenance exists. */
   avgPieceG?: number;
   /** Verified/estimated mass of one countable item, with provenance. */
@@ -203,7 +223,7 @@ export interface Ingredient {
 
 export interface RecipeIngredient {
   ingredientId: string;
-  qty: number; // for 2 servings baseline
+  qty: number; // for the recipe's servings baseline
   unit: Unit;
   scalable: boolean; // spices/oil don't always scale 1:1 (use 0.75 factor)
   optional?: boolean;
@@ -244,7 +264,11 @@ export interface Recipe {
   /** How the recipe was validated. Most catalog entries are estimates. */
   testStatus?: "estimated" | "tested";
   difficulty: "easy" | "medium";
-  servings: number; // baseline the ingredient quantities are written for (always 2)
+  servings: number; // baseline the ingredient quantities are written for
+  /** Optional physical yield for pieces, batches, ml or gram-based recipes. */
+  yield?: RecipeYield;
+  /** Role used to keep condiments, premixes and sides out of complete-meal picks. */
+  mealRole?: MealRole;
   ingredients: RecipeIngredient[];
   steps: RecipeStep[];
   /**

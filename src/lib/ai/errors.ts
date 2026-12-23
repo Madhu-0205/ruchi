@@ -54,6 +54,7 @@ export type ScanErrorState =
   | "scanner-busy" // provider capacity/quota — retrying can work
   | "sign-in-required" // signed-out caller — scanning needs an account
   | "session-expired" // signed-in caller whose session is no longer valid
+  | "nothing-found" // valid empty answer — no ingredients in the photo
   | "vision-unavailable"; // configuration or unclassified server failure
 
 /** Map a recorded fallback reason (or a thrown failure kind) to UI state. */
@@ -66,9 +67,11 @@ export function scanErrorForFallback(reason: string | null): ScanErrorState {
       return "scanner-busy";
     case "auth-required":
       return "sign-in-required";
+    case "no-ingredients-detected":
+      return "nothing-found";
     default:
       // Includes "unavailable" from a thrown, unclassified error and
-      // "server-error" / "no-ingredients-detected" (never shown here).
+      // "server-error".
       return "vision-unavailable";
   }
 }

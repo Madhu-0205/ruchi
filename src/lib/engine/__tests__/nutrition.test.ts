@@ -40,14 +40,16 @@ describe("computeNutrition", () => {
 
   it("never returns negative or absurd values", () => {
     for (const r of RECIPES) {
-      const n = computeNutrition(r, 2);
-      const breakdown = computeNutritionBreakdown(r, 2);
+      const n = computeNutrition(r, r.servings);
+      const breakdown = computeNutritionBreakdown(r, r.servings);
+      const light = ["condiment", "side", "premix", "snack", "dessert", "beverage"].includes(r.mealRole ?? "");
       // A recipe whose volume lines are unresolved reports a genuinely
       // partial total (M0-C) — never a fabricated one. Only complete recipes
-      // are held to the meal-range floors.
+      // are held to the meal-range floors; small-role recipes are checked for
+      // a positive, sensible serving instead.
       if (breakdown.complete) {
-        expect(n.calories, `${r.id} kcal`).toBeGreaterThan(50);
-        expect(n.protein, `${r.id} protein`).toBeGreaterThan(0);
+        expect(n.calories, `${r.id} kcal`).toBeGreaterThan(light ? 20 : 50);
+        expect(n.protein, `${r.id} protein`).toBeGreaterThanOrEqual(light ? 0 : 1);
       } else {
         expect(breakdown.unresolved.length, `${r.id} unresolved`).toBeGreaterThan(0);
         expect(n.calories, `${r.id} partial kcal`).toBeGreaterThanOrEqual(0);
@@ -80,10 +82,18 @@ describe("computeCost", () => {
 
   it("keeps costs in believable rupee territory", () => {
     for (const r of RECIPES) {
-      const perServing = computeCostPerServing(r, 2);
-      const breakdown = computeCostBreakdown(r, 2);
-      // A single cup of masala chai resolves to ₹10; nothing complete is below that.
-      if (breakdown.complete) expect(perServing, `${r.id} cost`).toBeGreaterThanOrEqual(10);
+      const perServing = computeCostPerServing(r, r.servings);
+      const breakdown = computeCostBreakdown(r, r.servings);
+      const light = ["condiment", "side", "premix", "snack", "dessert", "beverage"].includes(r.mealRole ?? "");
+      // Cheap home staples and small snack portions can resolve below ₹5;
+      // complete meals stay at ₹5 or more per serving.
+      if (breakdown.complete) {
+        // Existing recipes keep the original ₹10 floor. Stage D small roles
+        // can be cheaper; new complete meals stay at ₹5 or more.
+        expect(perServing, `${r.id} cost`).toBeGreaterThanOrEqual(
+          r.mealRole === undefined ? 10 : light ? 1 : 5,
+        );
+      }
       else expect(breakdown.unresolved.length, `${r.id} unresolved cost`).toBeGreaterThan(0);
       expect(perServing).toBeLessThan(400);
     }

@@ -167,7 +167,7 @@ export default function MealDetailScreen() {
       .map((ri) => ({
         ri,
         ing: findIngredient(ri.ingredientId),
-        qty: formatQuantity(ri, servings, findIngredient(ri.ingredientId)),
+        qty: formatQuantity(ri, servings, findIngredient(ri.ingredientId), recipe.servings),
       }));
   }, [recipe, inventoryIds, servings]);
 
@@ -187,7 +187,7 @@ export default function MealDetailScreen() {
     const groups = new Map<string, { qty: number; unit: RecipeIngredient["unit"] }>();
     for (const ri of recipe.ingredients) {
       if (!isAssumedPantry(ri.ingredientId)) continue;
-      const qty = scaledQuantity(ri, servings);
+      const qty = scaledQuantity(ri, servings, recipe.servings);
       const prev = groups.get(ri.ingredientId);
       if (!prev) groups.set(ri.ingredientId, { qty, unit: ri.unit });
       else if (prev.unit === ri.unit) prev.qty += qty;
@@ -393,7 +393,14 @@ export default function MealDetailScreen() {
           ))}
         </div>
         <p className="mt-2 text-[13px] text-muted">
-          Quantities and nutrition update instantly. No math for you.
+          Quantities and estimated nutrition update instantly. No math for you. Recipe basis: {recipe.servings}{" "}
+          {recipe.servings === 1 ? "serving" : "servings"}
+          {recipe.yield
+            ? ` · Estimated yield: ${recipe.yield.amount} ${recipe.yield.unit}${
+                recipe.yield.label ? ` — ${recipe.yield.label}` : ""
+              }`
+            : ""}
+          .
         </p>
         {servings > 2 && recipe.ingredients.some((ri) => !ri.scalable) && (
           <p className="mt-1 text-[12px] text-muted">
@@ -456,6 +463,7 @@ export default function MealDetailScreen() {
             inventoryIds={inventoryIds}
             servings={servings}
             onAdd={addItem}
+            prefs={prefs}
           />
 
           {/* OPTIONAL — visibly included or skipped, never a silent add-in */}
@@ -678,7 +686,7 @@ export default function MealDetailScreen() {
                       id: ri.ingredientId,
                       ingredientId: ri.ingredientId,
                       name: ing?.name ?? ri.ingredientId,
-                      quantity: scaledQuantity(ri, servings),
+                      quantity: scaledQuantity(ri, servings, recipe.servings),
                       unit: groceryUnitFor(ri.unit),
                     };
                   });

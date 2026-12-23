@@ -266,7 +266,7 @@ describe("recipe integrity after the evidence update", () => {
   it("leaves serving scaling unchanged for every recipe", () => {
     const plan = buildCatalogMigration();
     expect(plan.recipes.every((recipe) => recipe.servingScalingConsistent)).toBe(true);
-    expect(plan.summary.recipes).toBe(173);
+    expect(plan.summary.recipes).toBe(210);
   });
 
   it("resolves every recipe now that densities and piece masses have estimates", () => {
@@ -278,7 +278,7 @@ describe("recipe integrity after the evidence update", () => {
     );
     expect([...unresolved]).toEqual([]);
     expect(plan.summary.recipesWithUnresolvedLines).toBe(0);
-    expect(plan.summary.recipesNutritionComplete).toBe(173);
+    expect(plan.summary.recipesNutritionComplete).toBe(210);
   });
 
   it("never turns an unknown value into zero or changes availability", () => {

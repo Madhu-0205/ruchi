@@ -92,7 +92,7 @@ export function recipeRequirement(
     // lines added for serving scaling must not create a pack purchase, change
     // estimated spending or reduce stock.
     if (isAssumedPantry(line.ingredientId)) continue;
-    const qty = scaledQuantity(line, servings) * Math.max(1, batches);
+    const qty = scaledQuantity(line, servings, recipe.servings) * Math.max(1, batches);
     out.push({
       ingredientId: line.ingredientId,
       quantity: { value: roundQty(qty), unit: groceryUnitFor(line.unit) },

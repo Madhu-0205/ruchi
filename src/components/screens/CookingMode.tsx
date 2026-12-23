@@ -21,7 +21,7 @@ import { useHousehold } from "@/lib/store/household";
 import { scaledQuantity } from "@/lib/engine/units";
 import { groceryUnitFor } from "@/lib/household/grocery";
 import { getRecipe } from "@/lib/data/recipes";
-import { evaluateCooking } from "@/lib/food/recommendation-policy";
+import { evaluateCooking, substitutionAllowed } from "@/lib/food/recommendation-policy";
 import { findIngredient } from "@/lib/data/ingredients";
 import { getHelp } from "@/lib/data/help";
 import { getAssistantService, aiConfigured } from "@/lib/ai";
@@ -416,11 +416,17 @@ export default function CookingMode() {
   // not missing-ingredient advice.
   const ingredientSubHelp = (): string | null => {
     if (!recipe || !step) return null;
-    const lines = recipe.substitutions.map((s) => {
-      const missingName = findIngredient(s.missingId)?.name ?? s.missingId;
-      return `${missingName}: ${s.message}`;
-    });
-    if (lines.length === 0) return getHelp("substitute")?.answer ?? null;
+    const lines = recipe.substitutions
+      .filter((s) => substitutionAllowed(s.useId, prefs))
+      .map((s) => {
+        const missingName = findIngredient(s.missingId)?.name ?? s.missingId;
+        return `${missingName}: ${s.message}`;
+      });
+    if (lines.length === 0) {
+      return recipe.substitutions.length > 0
+        ? "No swap here is safe for your saved allergies. Skip the ingredient or pick a different dish."
+        : (getHelp("substitute")?.answer ?? null);
+    }
     return lines.join(" ");
   };
 
@@ -1286,6 +1292,11 @@ function CompletionView({
           {protein !== null ? `${protein}g protein` : "— protein"} ·{" "}
           {calories !== null ? `${calories} kcal` : "— kcal"}
         </motion.p>
+        {(protein !== null || calories !== null) && (
+          <motion.p {...enter(0.29)} className="mt-1 text-[12px] font-medium text-cream/45">
+            Nutrition figures are estimates, not lab-verified values.
+          </motion.p>
+        )}
         {partialNotice && (
           <motion.p {...enter(0.3)} className="mt-1 text-[12px] font-medium text-gold-soft">
             {partialNotice}
@@ -1396,7 +1407,7 @@ function PantryConfirm({
     .filter((ri) => !ri.optional && pantry.some((p) => p.ingredientId === ri.ingredientId))
     .map((ri) => ({
       ingredientId: ri.ingredientId,
-      quantity: { value: scaledQuantity(ri, servings), unit: groceryUnitFor(ri.unit) },
+      quantity: { value: scaledQuantity(ri, servings, recipe.servings), unit: groceryUnitFor(ri.unit) },
     }));
 
   if (tracked.length === 0 || state === "skipped") return null;

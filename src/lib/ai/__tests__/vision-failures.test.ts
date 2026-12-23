@@ -98,6 +98,25 @@ describe("mapToAnalysis (post-response normalization)", () => {
     expect(ids).toContain("tomato");
     expect(ids).not.toContain("magic-meat");
   });
+
+  it("maps the common Indian kitchen names Gemini is asked to return", () => {
+    // Each pair is a name the route prompt asks for → its catalog id. A
+    // regression in the alias index or prompt would leave them as guesses.
+    const expected: [name: string, id: string][] = [
+      ["tomato", "tomato"], ["onion", "onion"], ["potato", "potato"],
+      ["carrot", "carrot"], ["brinjal", "brinjal"], ["green chilli", "green-chili"],
+      ["garlic", "garlic"], ["ginger", "ginger"],
+      ["coriander leaves", "coriander-leaves"], ["curry leaves", "curry-leaves"],
+      ["lemon", "lemon"], ["rice", "rice"], ["eggs", "egg"], ["paneer", "paneer"],
+      ["capsicum", "capsicum"], ["cucumber", "cucumber"],
+      ["dosakaya", "dosakaya"], ["drumstick", "drumstick"],
+    ];
+    for (const [name, id] of expected) {
+      const analysis = mapToAnalysis([name], 1);
+      expect(analysis.ingredients.map((i) => i.catalogId), name).toEqual([id]);
+      expect(analysis.uncertainItems, name).toEqual([]);
+    }
+  }, 15_000);
 });
 
 // ── 3. Uncertain detections survive to the confirm screen ────

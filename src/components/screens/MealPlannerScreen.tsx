@@ -35,7 +35,13 @@ import { planMealsForGrocery } from "@/lib/household/planner";
 import { planMealGroceries } from "@/lib/household/grocery";
 import { dateRange, generatePlan, parsePlanRequest } from "@/lib/household/planner";
 import { formatINR } from "@/lib/household/units";
-import { browseCatalog, filterForUser, isGeneralCatalogBrowsing } from "@/lib/food/recommendation-policy";
+import {
+  browseCatalog,
+  filterForUser,
+  isGeneralCatalogBrowsing,
+  isPlannerPoolRole,
+  isPrimaryMealRole,
+} from "@/lib/food/recommendation-policy";
 import { recipePartialEvidence } from "@/lib/food/partial-data";
 
 const PLANNER_EXAMPLES = [
@@ -72,8 +78,11 @@ export default function MealPlannerScreen() {
   const dates = useMemo(() => dateRange(startDate, days), [startDate, days]);
 
   const safePool = useMemo(() => {
-    if (isGeneralCatalogBrowsing(prefs)) return browseCatalog(RECIPES, prefs);
-    return filterForUser(RECIPES, prefs).allowed;
+    const allowed = isGeneralCatalogBrowsing(prefs)
+      ? browseCatalog(RECIPES, prefs)
+      : filterForUser(RECIPES, prefs).allowed;
+    // Main slots admit complete/breakfast meals; the snacks slot admits snacks.
+    return allowed.filter(isPlannerPoolRole);
   }, [prefs]);
 
   const rangeEntries = mealPlans
@@ -203,8 +212,9 @@ export default function MealPlannerScreen() {
         .filter((p) => p.date === date && p.kind === "recipe")
         .map((p) => p.recipeId),
     );
-    const candidates = safePool.filter((r) => r.category === category && !used.has(r.id));
-    const pool = candidates.length > 0 ? candidates : safePool.filter((r) => !used.has(r.id));
+    const eligible = safePool.filter((r) => slot === "snacks" || isPrimaryMealRole(r));
+    const candidates = eligible.filter((r) => r.category === category && !used.has(r.id));
+    const pool = candidates.length > 0 ? candidates : eligible.filter((r) => !used.has(r.id));
     const recipe = pool[0] ?? safePool[0];
     if (!recipe) return;
     addMealPlanEntry({
@@ -223,8 +233,9 @@ export default function MealPlannerScreen() {
     if (!entry) return;
     const category = entry.slot === "snacks" ? "snack" : entry.slot;
     const used = new Set(mealPlans.filter((p) => p.date === entry.date).map((p) => p.recipeId));
-    const candidates = safePool.filter((r) => r.category === category && !used.has(r.id));
-    const pool = candidates.length > 0 ? candidates : safePool.filter((r) => !used.has(r.id));
+    const eligible = safePool.filter((r) => entry.slot === "snacks" || isPrimaryMealRole(r));
+    const candidates = eligible.filter((r) => r.category === category && !used.has(r.id));
+    const pool = candidates.length > 0 ? candidates : eligible.filter((r) => !used.has(r.id));
     const next = pool[0];
     if (!next) return;
     updateMealPlanEntry(entryId, { recipeId: next.id, label: next.name, kind: "recipe" });
@@ -385,7 +396,7 @@ export default function MealPlannerScreen() {
       {stats.planned > 0 && (
         <p className="mt-2 text-[11.5px] text-muted">
           {stats.planned} planned meals · {formatINR(stats.perPerson * 100)} per person per day ·
-          estimates from RUCHI&apos;s reference tables.
+          all nutrition and cost figures are estimates from RUCHI&apos;s reference tables.
         </p>
       )}
       {stats.planned > 0 && (stats.proteinPartial > 0 || stats.proteinUnavailable > 0) && (

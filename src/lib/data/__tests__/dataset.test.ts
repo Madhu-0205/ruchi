@@ -32,7 +32,14 @@ describe("ingredient catalog", () => {
       if (ing.id !== "water") {
         expect(ing.costPer100).toBeGreaterThan(0);
       }
-      if (ing.id !== "water" && ing.id !== "salt" && ing.id !== "baking-soda") {
+      if (
+        ing.id !== "water" &&
+        ing.id !== "salt" &&
+        ing.id !== "baking-soda" &&
+        ing.id !== "fruit-salt" &&
+        ing.id !== "rock-salt" &&
+        ing.id !== "black-salt"
+      ) {
         expect(ing.nutritionPer100.kcal).toBeGreaterThan(0);
       }
       expect(ing.nutritionPer100.protein).toBeGreaterThanOrEqual(0);
@@ -75,9 +82,16 @@ describe("recipe dataset", () => {
     }
   });
 
-  it("every recipe is written for the 2-serving baseline", () => {
-    // Step-text scaling and formatQuantity both assume this baseline.
-    for (const r of RECIPES) expect(r.servings).toBe(2);
+  it("every recipe has a valid serving baseline while existing recipes keep 2", () => {
+    for (const r of RECIPES) {
+      expect(Number.isInteger(r.servings)).toBe(true);
+      expect(r.servings).toBeGreaterThan(0);
+    }
+    // All 173 pre-existing recipes (no Stage D mealRole) keep the original
+    // fixed 2-serving baseline.
+    for (const r of RECIPES.filter((recipe) => recipe.mealRole === undefined)) {
+      expect(r.servings, `${r.id} existing baseline`).toBe(2);
+    }
   });
 
   it("every step has a look-for cue — the core product promise", () => {
@@ -111,9 +125,10 @@ describe("recipe dataset", () => {
 
   it("nutrition and delivery data are present and sane", () => {
     for (const r of RECIPES) {
-      expect(r.nutritionPerServing.protein).toBeGreaterThan(0);
-      expect(r.nutritionPerServing.calories).toBeGreaterThan(50);
-      expect(r.deliveryCompare.cost).toBeGreaterThan(0);
+      const light = ["condiment", "side", "premix", "snack", "dessert", "beverage"].includes(r.mealRole ?? "");
+      expect(r.nutritionPerServing.protein, `${r.id} protein`).toBeGreaterThanOrEqual(light ? 0 : 1);
+      expect(r.nutritionPerServing.calories, `${r.id} calories`).toBeGreaterThan(light ? 20 : 50);
+      expect(r.deliveryCompare.cost, `${r.id} delivery cost`).toBeGreaterThan(0);
       expect(r.deliveryCompare.name.length).toBeGreaterThan(0);
     }
   });
@@ -173,10 +188,18 @@ describe("recipe dataset", () => {
       const cost = computeCostPerServing(r, r.servings);
       const complete = computeNutritionBreakdown(r, r.servings).complete;
       if (complete) {
-        // 67 kcal masala-chaas is honest — a drink, not a meal
-        expect(n.calories, `${r.id} kcal`).toBeGreaterThanOrEqual(60);
-        expect(n.protein, `${r.id} protein`).toBeGreaterThanOrEqual(2);
-        expect(cost, `${r.id} cost`).toBeGreaterThanOrEqual(10);
+        const small = ["condiment", "side", "premix", "snack", "dessert", "beverage"].includes(r.mealRole ?? "");
+        if (small) {
+          expect(n.calories, `${r.id} small-role kcal`).toBeGreaterThan(0);
+          expect(n.protein, `${r.id} small-role protein`).toBeGreaterThanOrEqual(0);
+          expect(cost, `${r.id} small-role cost`).toBeGreaterThan(0);
+        } else {
+          // Existing 173 recipes keep the original floors; new complete roles
+          // use the same meal floor except cheap home staples (cost floor 5).
+          expect(n.calories, `${r.id} kcal`).toBeGreaterThanOrEqual(60);
+          expect(n.protein, `${r.id} protein`).toBeGreaterThanOrEqual(2);
+          expect(cost, `${r.id} cost`).toBeGreaterThanOrEqual(r.mealRole === undefined ? 10 : 5);
+        }
       } else {
         expect(n.calories, `${r.id} partial kcal`).toBeGreaterThanOrEqual(0);
       }

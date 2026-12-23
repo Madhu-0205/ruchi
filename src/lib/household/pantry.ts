@@ -154,6 +154,33 @@ export function isOutOfStock(item: PantryItem): boolean {
   return item.quantity !== null && item.quantity <= 0;
 }
 
+/**
+ * Reconcile the legacy presence list (KitchenItem ids) with pantry lines.
+ * A pantry ingredient counts as present unless every one of its lines is
+ * out of stock (quantity 0). Ingredient ids with no pantry line keep the
+ * legacy presence they already had.
+ */
+export function legacyPresenceSync(
+  pantry: readonly PantryItem[],
+  legacyIds: readonly string[],
+): { add: string[]; remove: string[] } {
+  const legacy = new Set(legacyIds);
+  const presentById = new Map<string, boolean>();
+  for (const item of pantry) {
+    presentById.set(
+      item.ingredientId,
+      (presentById.get(item.ingredientId) ?? false) || !isOutOfStock(item),
+    );
+  }
+  const add: string[] = [];
+  const remove: string[] = [];
+  for (const [id, present] of presentById) {
+    if (present && !legacy.has(id)) add.push(id);
+    if (!present && legacy.has(id)) remove.push(id);
+  }
+  return { add, remove };
+}
+
 /** Edible quantity in the item's own unit; null when unknown. */
 export function usableQuantity(item: PantryItem): Quantity | null {
   if (item.quantity === null) return null;

@@ -21,6 +21,30 @@ describe("identity-map — integration with existing catalog", () => {
     expect(result.food?.ingredientId).toBe("onion");
   });
 
+  it("resolveIngredientId finds onion via alias 'pyaaz'", () => {
+    const result = resolveIngredientId("pyaaz") as { outcome: string; food?: { ingredientId: string } };
+    expect(result.outcome).toBe("resolved");
+    expect(result.food?.ingredientId).toBe("onion");
+  });
+
+  it("resolveIngredientId finds toor dal via alias 'kandipappu'", () => {
+    const result = resolveIngredientId("kandipappu") as { outcome: string; food?: { ingredientId: string } };
+    expect(result.outcome).toBe("resolved");
+    expect(result.food?.ingredientId).toBe("toor-dal");
+  });
+
+  it("resolveIngredientId finds urad dal via alias 'minapappu'", () => {
+    const result = resolveIngredientId("minapappu") as { outcome: string; food?: { ingredientId: string } };
+    expect(result.outcome).toBe("resolved");
+    expect(result.food?.ingredientId).toBe("urad-dal");
+  });
+
+  it("resolveIngredientId finds green chili via alias 'green chillies'", () => {
+    const result = resolveIngredientId("green chillies") as { outcome: string; food?: { ingredientId: string } };
+    expect(result.outcome).toBe("resolved");
+    expect(result.food?.ingredientId).toBe("green-chili");
+  });
+
   it("resolveIngredientId not_found for unknown term", () => {
     const result = resolveIngredientId("something-that-does-not-exist");
     expect(result.outcome).toBe("not_found");

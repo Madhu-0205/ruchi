@@ -18,6 +18,7 @@ import type {
   Recipe,
   UserPreferences,
 } from "@/lib/types";
+import { isMeatIngredient } from "@/lib/data/diet";
 import {
   assessRecipeAllergens,
   allergenLabel,
@@ -55,6 +56,47 @@ export interface RecipeDecision {
 }
 
 /** Diet gate. Egg is distinct from meat; vegan is not a supported preference. */
+export type MealContext =
+  | "meal"
+  | "breakfast"
+  | "lunch"
+  | "dinner"
+  | "snack"
+  | "dessert"
+  | "beverage"
+  | "side"
+  | "condiment"
+  | "premix"
+  | "any";
+
+/**
+ * Backward-compatible role gate. Existing recipes have no mealRole and keep
+ * their previous eligibility. New recipes are eligible only in the matching
+ * context: condiments, premixes, sides, snacks, desserts and beverages are
+ * never standalone meal recommendations.
+ */
+export function mealRoleAllowsContext(
+  recipe: Pick<Recipe, "mealRole">,
+  context: MealContext,
+): boolean {
+  const role = recipe.mealRole;
+  if (!role) return true;
+  if (context === "any") return true;
+  if (context === "meal" || context === "breakfast") return role === "complete" || role === "breakfast";
+  if (context === "lunch" || context === "dinner") return role === "complete";
+  return role === context;
+}
+
+/** Primary meal recommendations, Home meal shelves and main planner slots. */
+export function isPrimaryMealRole(recipe: Pick<Recipe, "mealRole">): boolean {
+  return mealRoleAllowsContext(recipe, "meal");
+}
+
+/** Planner pool also admits snacks for the dedicated snacks slot. */
+export function isPlannerPoolRole(recipe: Pick<Recipe, "mealRole">): boolean {
+  return recipe.mealRole === "snack" || isPrimaryMealRole(recipe);
+}
+
 export function dietAllows(recipe: Pick<Recipe, "diet">, diet: DietPreference): boolean {
   if (diet === "vegetarian") return recipe.diet === "veg";
   if (diet === "eggetarian") return recipe.diet !== "nonveg";
@@ -248,6 +290,27 @@ export function allergyExclusionNote(excluded: readonly RecipeDecision[]): strin
 export function unsafeRecipeReason(recipe: Recipe, prefs: PreferenceSlice): string | null {
   const decision = evaluateRecipe(recipe, prefs);
   return decision.allowed ? null : (decision.reason ?? "This dish doesn't match your preferences.");
+}
+
+/**
+ * Whether a recipe's suggested swap is safe for this user. Applies the same
+ * diet and allergen rules as evaluateRecipe to the swap ingredient. A rule
+ * without a concrete swap ("skip it") is allowed; an unrecognized allergy
+ * selection fails closed.
+ */
+export function substitutionAllowed(
+  useId: string | undefined,
+  prefs: PreferenceSlice,
+): boolean {
+  if (!useId) return true;
+  if (isMeatIngredient(useId) && prefs.diet !== "non-vegetarian") return false;
+  if (allergyPreferenceState(prefs) === "unrecognized") return false;
+  return (
+    recipeSafety(
+      { ingredients: [{ ingredientId: useId, qty: 1, unit: "count", scalable: false }] },
+      prefs.allergies,
+    ).status === "safe"
+  );
 }
 
 export interface CookingDecision {

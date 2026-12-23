@@ -38,6 +38,7 @@ import {
   expiryStatus,
   isLowStock,
   isOutOfStock,
+  legacyPresenceSync,
   pantryCategoryFor,
   type PantryCategory,
   type StorageLocation,
@@ -71,6 +72,7 @@ export default function KitchenScreen() {
   const migrateKitchen = useHousehold((s) => s.migrateKitchen);
 
   const now = useNow();
+
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<"all" | PantryCategory>("all");
   const [adding, setAdding] = useState(false);
@@ -87,22 +89,34 @@ export default function KitchenScreen() {
   const [minStock, setMinStock] = useState("");
   const [expiry, setExpiry] = useState("");
 
-  // Keep presence in sync both ways: every pantry line is visible to the
-  // recommendation engine, and every legacy quick-add is a pantry line.
+  // Stable signature so the sync runs when pantry quantities or legacy items
+  // change, not only when their counts change.
+  const syncSig = useMemo(
+    () =>
+      pantry.map((p) => `${p.ingredientId}:${p.quantity}`).join(",") +
+      "|" +
+      legacyInventory.map((i) => i.ingredientId).join(","),
+    [pantry, legacyInventory],
+  );
+
+  // Keep presence in sync both ways: every in-stock pantry line is visible to
+  // the recommendation engine, and every legacy quick-add is a pantry line.
+  // An out-of-stock line (quantity 0) is not presence.
   useEffect(() => {
-    if (pantry.length > 0) {
-      for (const item of pantry) {
-        if (!legacyInventory.some((i) => i.ingredientId === item.ingredientId)) {
-          addLegacyItem(item.ingredientId);
-        }
-      }
-    }
-    if (legacyInventory.length > 0) {
+    const { add, remove } = legacyPresenceSync(
+      pantry,
+      legacyInventory.map((i) => i.ingredientId),
+    );
+    for (const id of add) addLegacyItem(id);
+    for (const id of remove) removeLegacyItem(id);
+    const pantryIds = new Set(pantry.map((p) => p.ingredientId));
+    const hasMissingLegacy = legacyInventory.some((i) => !pantryIds.has(i.ingredientId));
+    if (hasMissingLegacy) {
       migrateKitchen(legacyInventory);
     }
-    // Intentionally runs on pantry/legacy changes only.
+    // Runs when pantry quantities or legacy items change.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pantry.length, legacyInventory.length]);
+  }, [syncSig]);
 
   const candidates = useMemo(() => {
     const q = query.trim().toLowerCase();

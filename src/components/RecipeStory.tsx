@@ -83,7 +83,7 @@ export function RecipeStory({
     "Everything the dish needs, laid out on the counter.",
     `${recipe.steps.length} steps · ${recipe.timeMin} minutes, start to plate.`,
     firstStep ? firstStep.title : "Into the pan.",
-    proteinAvailable ? `${protein}g protein · ₹${costPerServing} a serving.` : `Protein unknown · ₹${costPerServing} a serving.`,
+    proteinAvailable ? `${protein}g protein (estimate) · ₹${costPerServing} a serving.` : `Protein unknown · ₹${costPerServing} a serving.`,
   ];
 
   // ── The scene ─────────────────────────────────────────────

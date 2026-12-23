@@ -35,6 +35,7 @@ export function RecipeCard({
   costPerServing,
   missingCount,
   canCookNow,
+  missingNames,
   coreMatched,
   coreTotal,
   onClick,
@@ -64,6 +65,8 @@ export function RecipeCard({
   costPerServing: number;
   missingCount: number;
   canCookNow: boolean;
+  /** Names of the missing core ingredients, shown in place of the bare count. */
+  missingNames?: string[];
   /** matched/total core-ingredient counts ("4/4 core ingredients available"). */
   coreMatched?: number;
   coreTotal?: number;
@@ -169,7 +172,7 @@ export function RecipeCard({
                 vocabulary the featured hero uses, so an undercount never
                 reads as a measured total. */}
             {proteinClaim.available ? (
-              <Stat value={proteinClaim.value} label={proteinClaim.label} tone="text-sage" />
+              <Stat value={proteinClaim.value} label={`est. ${proteinClaim.label}`} tone="text-sage" />
             ) : (
               <div className="flex flex-col items-center justify-center px-1">
                 <span className="text-center text-[11px] font-semibold leading-tight text-muted">
@@ -180,7 +183,7 @@ export function RecipeCard({
             {calories !== undefined ? (
               <Stat
                 value={caloriesAvailable ? `${nutritionGap ? "~" : ""}${calories}` : "—"}
-                label="Kcal"
+                label="est. kcal"
               />
             ) : (
               <Stat value={recipe.difficulty === "easy" ? "Easy" : "Medium"} label="Level" />
@@ -202,7 +205,11 @@ export function RecipeCard({
             </p>
           )}
           {!canCookNow && missingCount > 0 && (
-            <p className="mt-2.5 text-[12px] font-medium text-muted">{missingCount} missing</p>
+            <p className="mt-2.5 text-[12px] font-medium text-muted">
+              {missingNames && missingNames.length > 0
+                ? `Missing: ${missingNames.join(", ")}`
+                : `${missingCount} missing`}
+            </p>
           )}
 
           {/* Bottom block pinned down (mt-auto) so "Cook this" sits at a

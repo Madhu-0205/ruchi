@@ -57,8 +57,11 @@ Focus on ingredients commonly used in Indian home cooking.
 
 Rules:
 - Return only structured JSON matching the requested schema.
-- Ingredient names must be in English lowercase.
-- Use simple common ingredient names (for example: tomato, onion, paneer, eggs, rice, curd).
+- Ingredient names must be in English lowercase, singular, and simple.
+- Use the exact names RUCHI knows: tomato, onion, potato, carrot, brinjal, green chilli, garlic, ginger, coriander leaves, curry leaves, lemon, rice, eggs, paneer, curd, capsicum, cucumber, dosakaya, drumstick.
+- Write "green chilli" for green chillies — never "chilli", "chilies" or "green chillies" on their own.
+- Write "coriander leaves" (not cilantro), "drumstick" (not moringa), and "brinjal" (not eggplant or aubergine).
+- Name pulses specifically (toor dal, moong dal, chana dal, urad dal, rajma, chole). Use "lentils" or "dal" only when the type is not clear.
 - Do not include utensils.
 - Do not include plates, bowls, containers, countertops, or other non-food items.
 - Do not invent ingredients that are not visibly present.

@@ -40,6 +40,7 @@ import { useHousehold, localDateKey } from "@/lib/store/household";
 import { useScreen } from "@/lib/store/screens";
 import { useAsk } from "@/lib/store/ask";
 import { Button } from "@/components/ui";
+import { browseCatalog } from "@/lib/food/recommendation-policy";
 import type { Recipe } from "@/lib/types";
 
 const INGREDIENT_NAMES = new Map(INGREDIENTS.map((i) => [i.id, i.name]));
@@ -76,7 +77,14 @@ export function ThaliHero() {
   const addMealPlanEntry = useHousehold((s) => s.addMealPlanEntry);
   const reduce = useReducedMotion();
 
-  const dishes = THALI_DISHES;
+  // The thali makes ingredient claims about the user's kitchen, so it follows
+  // the same diet/allergy policy as every other suggestion surface.
+  const dishes = useMemo(() => {
+    const allowed = new Set(
+      browseCatalog(THALI_DISHES.map((d) => d.recipe), prefs).map((r) => r.id),
+    );
+    return THALI_DISHES.filter((d) => allowed.has(d.recipeId));
+  }, [prefs]);
   const step = 360 / Math.max(1, dishes.length);
 
   const [rotation, setRotation] = useState(0);
@@ -90,8 +98,8 @@ export function ThaliHero() {
   const snapTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const tableRef = useRef<HTMLDivElement>(null);
 
-  const activeIndex = mod(Math.round(-rotation / step), dishes.length);
-  const dish = dishes[activeIndex]!;
+  const activeIndex = dishes.length === 0 ? 0 : mod(Math.round(-rotation / step), dishes.length);
+  const dish = dishes[activeIndex];
 
   const present = useMemo(
     () => new Set(inventory.map((i) => i.ingredientId)),
@@ -99,6 +107,7 @@ export function ThaliHero() {
   );
 
   const facts = useMemo(() => {
+    if (!dish) return null;
     const nutrition = computeNutrition(dish.recipe, 1);
     return {
       cost: computeCostPerServing(dish.recipe, 1),
@@ -109,11 +118,6 @@ export function ThaliHero() {
       ...ingredientNames(dish.recipe, present),
     };
   }, [dish, present]);
-
-  const saved = savedRecipes.includes(dish.recipeId);
-  const servings = prefs.defaultServings;
-  const prepMin = Math.max(5, Math.round(dish.recipe.timeMin * 0.35));
-  const cookMin = Math.max(1, dish.recipe.timeMin - prepMin);
 
   const snapTo = useCallback(
     (rawRotation: number, animate = true) => {
@@ -150,6 +154,13 @@ export function ThaliHero() {
     },
     [],
   );
+
+  if (!dish || !facts) return null;
+
+  const saved = savedRecipes.includes(dish.recipeId);
+  const servings = prefs.defaultServings;
+  const prepMin = Math.max(5, Math.round(dish.recipe.timeMin * 0.35));
+  const cookMin = Math.max(1, dish.recipe.timeMin - prepMin);
 
   const angleAt = (event: React.PointerEvent<HTMLDivElement>) => {
     const rect = tableRef.current?.getBoundingClientRect();
@@ -466,14 +477,14 @@ export function ThaliHero() {
                 {facts.missing.length > 4 ? ` +${facts.missing.length - 4}` : ""}
               </p>
             ) : (
-              <p className="font-semibold text-sage">You can cook this right now.</p>
+              <p className="font-semibold text-sage">You have the core ingredients.</p>
             )}
           </div>
 
           <p className="mt-2.5 text-[11.5px] leading-relaxed text-muted">
             {facts.missing.length === 0
-              ? `Everything for ${servings} ${servings === 1 ? "serving" : "servings"} is in your kitchen.`
-              : `${facts.coreCount - facts.missing.length} of ${facts.coreCount} core ingredients ready for ${servings} ${servings === 1 ? "serving" : "servings"}.`}{" "}
+              ? `All ${facts.coreCount} core ingredients are in your kitchen — quantities aren't checked.`
+              : `${facts.coreCount - facts.missing.length} of ${facts.coreCount} core ingredients are in your kitchen.`}{" "}
             Nutrition and cost are estimates.
           </p>
 

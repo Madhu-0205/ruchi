@@ -66,7 +66,7 @@ describe.skipIf(!LIVE)("LIVE Gemini vision inference", () => {
   it("identifies the synthetic produce image and passes app validation", async () => {
     const key = readKey();
     expect(key, "GEMINI_API_KEY must be configured").toBeTruthy();
-    const fixture = "src/lib/ai/__tests__/fixtures/synthetic-produce.png";
+    const fixture = "src/lib/ai/__tests__/fixtures/synthetic-produce.png.bak";
     expect(fs.existsSync(fixture), "synthetic fixture must exist").toBe(true);
 
     const bytes = fs.readFileSync(fixture);

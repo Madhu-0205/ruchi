@@ -18,6 +18,8 @@ import { RECIPES_H } from "./recipes-h";
 import { RECIPES_I } from "./recipes-i";
 import { RECIPES_J } from "./recipes-j";
 import { RECIPES_K } from "./recipes-k";
+import { RECIPES_L } from "./recipes-l";
+import { computeCostPerServing, computeNutrition } from "@/lib/engine/nutrition";
 
 function validate(recipes: Recipe[]): Recipe[] {
   return recipes.map((r, i) => {
@@ -29,6 +31,43 @@ function validate(recipes: Recipe[]): Recipe[] {
       throw new Error(`[RUCHI] Invalid recipe #${i} (${r.id ?? "?"}): ${issues}`);
     }
     return parsed.data;
+  });
+}
+
+/**
+ * Stage D imported recipes: engine-derived nutrition/cost/tags are locked to
+ * the deterministic calculation so they can never drift from the ingredients.
+ * Existing 173 recipes are untouched and keep their declared snapshots.
+ */
+function finalizeImported(recipes: Recipe[]): Recipe[] {
+  return recipes.map((r) => {
+    const n = computeNutrition(r, r.servings);
+    const cost = computeCostPerServing(r, r.servings);
+    const tags = new Set(r.tags);
+    tags.delete("quick");
+    tags.delete("high-protein");
+    tags.delete("budget");
+    if (r.timeMin <= 20) tags.add("quick");
+    if (n.availability.protein !== "unavailable" && n.protein >= 20) tags.add("high-protein");
+    if (Number.isFinite(cost) && cost <= 35) tags.add("budget");
+    return {
+      ...r,
+      tags: [...tags],
+      nutritionPerServing: {
+        calories: n.calories,
+        protein: n.protein,
+        carbs: n.carbs,
+        fat: n.fat,
+        fiber: n.fiber,
+        complete: n.complete,
+        unresolved: n.unresolved,
+        confidence: n.confidence,
+      },
+      deliveryCompare: {
+        name: r.deliveryCompare.name,
+        cost: Math.max(40, Math.round(cost * 2.2)),
+      },
+    };
   });
 }
 
@@ -44,6 +83,7 @@ export const RECIPES: Recipe[] = [
   ...validate(RECIPES_I),
   ...validate(RECIPES_J),
   ...validate(RECIPES_K),
+  ...finalizeImported(validate(RECIPES_L)),
 ];
 
 const byId = new Map(RECIPES.map((r) => [r.id, r]));

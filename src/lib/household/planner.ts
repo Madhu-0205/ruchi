@@ -11,7 +11,7 @@ import type { AllergyPreferenceStatus, DietPreference, Recipe } from "@/lib/type
 import { dietAllows } from "@/lib/food/recommendation-policy";
 import { assessRecipeAllergens } from "@/lib/food/allergens";
 import { computeCostPerServing, computeNutrition } from "@/lib/engine/nutrition";
-import { filterForUser } from "@/lib/food/recommendation-policy";
+import { filterForUser, isPlannerPoolRole, isPrimaryMealRole } from "@/lib/food/recommendation-policy";
 import { aggregateMealRequirements, planMealGroceries, type PlannedMeal } from "./grocery";
 import type { Quantity } from "./units";
 
@@ -211,7 +211,10 @@ export function generatePlan(input: GeneratePlanInput): GeneratedPlan {
             assessRecipeAllergens(r, input.allergies ?? []).status !== "unsafe",
         );
 
-  const pool = safePool.length > 0 ? safePool : (input.recipes as Recipe[]).filter((r) => dietAllows(r, diet));
+  const plannerPool = safePool.filter(isPlannerPoolRole);
+  const pool = plannerPool.length > 0
+    ? plannerPool
+    : (input.recipes as Recipe[]).filter((r) => dietAllows(r, diet) && isPlannerPoolRole(r));
   if (pool.length === 0) {
     return {
       entries: [],
@@ -250,8 +253,9 @@ export function generatePlan(input: GeneratePlanInput): GeneratedPlan {
 
     slots.forEach((slot, slotIndex) => {
       const category = slotCategory(slot);
-      const slotPool = pool.filter((r) => r.category === category);
-      const candidates = (slotPool.length >= 2 ? slotPool : pool).filter(
+      const slotEligible = (r: Recipe) => slot === "snacks" || isPrimaryMealRole(r);
+      const slotPool = pool.filter((r) => r.category === category && slotEligible(r));
+      const candidates = (slotPool.length >= 2 ? slotPool : pool.filter(slotEligible)).filter(
         (r) => !usedToday.has(r.id),
       );
       if (candidates.length === 0) return;
@@ -305,7 +309,12 @@ export function generatePlan(input: GeneratePlanInput): GeneratedPlan {
       if (!target || target.cost <= 0) break;
       const usedIds = new Set(entries.map((e) => e.recipeId));
       const alternatives = pool
-        .filter((r) => r.category === slotCategory(target.slot) && !usedIds.has(r.id))
+        .filter(
+          (r) =>
+            r.category === slotCategory(target.slot) &&
+            (target.slot === "snacks" || isPrimaryMealRole(r)) &&
+            !usedIds.has(r.id),
+        )
         .map((r) => ({ recipe: r, cost: facts(r).cost }))
         .filter((a) => a.cost < target.cost)
         .sort((a, b) => a.cost - b.cost);

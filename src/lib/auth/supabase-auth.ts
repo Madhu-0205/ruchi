@@ -32,28 +32,18 @@ function classify(error: {
 } | null): AuthFailure {
   if (!error) return "error";
   const msg = (error.message ?? "").toLowerCase();
-  // supabase-js exposes stable error codes (e.g. "over_email_send_rate_limit")
-  // on some paths and human messages on others — match both.
   const code = String(error.code ?? "").toLowerCase();
-  if (msg.includes("invalid login credentials")) return "invalid-credentials";
-  if (msg.includes("email not confirmed") || msg.includes("not confirmed"))
-    return "email-not-confirmed";
+
+  if (msg.includes("failed to fetch") || msg.includes("network")) return "network";
+  if (code === "invalid_credentials" || msg.includes("invalid login credentials")) return "invalid-credentials";
+  if (code === "email_not_confirmed" || msg.includes("email not confirmed")) return "email-not-confirmed";
   if (msg.includes("already registered") || msg.includes("already exists")) return "email-taken";
   if (msg.includes("password") && (msg.includes("weak") || msg.includes("short") || msg.includes("at least")))
     return "weak-password";
   if (msg.includes("different from the old") || msg.includes("same as the old"))
     return "password-reuse";
-  if (
-    msg.includes("rate limit") ||
-    msg.includes("rate_limit") ||
-    msg.includes("too many") ||
-    code.includes("rate_limit") ||
-    error.status === 429 ||
-    code === "429"
-  )
+  if (code.includes("rate_limit") || msg.includes("too many") || error.status === 429)
     return "rate-limited";
-  if (msg.includes("fetch") || msg.includes("network") || msg.includes("failed to fetch"))
-    return "network";
   return "error";
 }
 

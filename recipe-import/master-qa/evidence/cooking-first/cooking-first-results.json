@@ -1,0 +1,366 @@
+{
+  "at": "2026-12-28T11:18:53.946Z",
+  "base": "http://127.0.0.1:3100",
+  "results": [
+    {
+      "name": "profile confirms no allergies (clicked)",
+      "pass": true,
+      "detail": "clicked=I have no allergies confirmed=true"
+    },
+    {
+      "name": "Kitchen quick-add (Paneer, Onion, Tomato)",
+      "pass": true,
+      "detail": "[{\"name\":\"Paneer\",\"clicked\":\"+ Paneer\"},{\"name\":\"Onion\",\"clicked\":\"+ Onion\"},{\"name\":\"Tomato\",\"clicked\":\"+ Tomato\"}]"
+    },
+    {
+      "name": "A: recipe opens with automatic 3 of 3 readiness",
+      "pass": true,
+      "detail": "summary=true headline=true"
+    },
+    {
+      "name": "A: Start Cooking is visible and enabled at 390",
+      "pass": true,
+      "detail": "{\"overflow\":0,\"innerWidth\":390,\"scrollWidth\":390,\"visibleStarts\":[{\"top\":751,\"bottom\":809,\"left\":16,\"right\":374,\"disabled\":false}],\"offscreen\":[],\"dialog\":null}"
+    },
+    {
+      "name": "A: Start Cooking enters guided cooking directly",
+      "pass": true,
+      "detail": "url=?screen=cooking&id=paneer-bhurji&servings=1&optional=capsicum%2Ccoriander-leaves step1=true"
+    },
+    {
+      "name": "profile confirms no allergies (clicked)",
+      "pass": true,
+      "detail": "clicked=I have no allergies confirmed=true"
+    },
+    {
+      "name": "Kitchen quick-add (Onion, Tomato, Tofu)",
+      "pass": true,
+      "detail": "[{\"name\":\"Onion\",\"clicked\":\"+ Onion\"},{\"name\":\"Tomato\",\"clicked\":\"+ Tomato\"},{\"name\":\"Tofu\",\"clicked\":\"+ Tofu\"}]"
+    },
+    {
+      "name": "B: readiness shows 2 of 3 before swap",
+      "pass": true,
+      "detail": "summary=true"
+    },
+    {
+      "name": "B: Kitchen alternative is prioritized and presented with Use tofu",
+      "pass": true,
+      "detail": "tofu availability + message + button"
+    },
+    {
+      "name": "B: selected swap updates readiness to 3 of 3 and active plan",
+      "pass": true,
+      "detail": "button=Use tofu url=?screen=meal&id=paneer-bhurji&servings=1&optional=capsicum%2Ccoriander-leaves&swap=paneer%3Atofu"
+    },
+    {
+      "name": "B: cooking plan reflects swap in banner and instruction",
+      "pass": true,
+      "detail": "swapBanner=true adapted=true"
+    },
+    {
+      "name": "B: Ingredients sheet lists active replacement without inventing a quantity",
+      "pass": true,
+      "detail": "Your cooking plan |  | Paneer Bhurji · 1 serving |  | Tofu instead of Paneer | Tofu is the 1:1 swap here — same quantity, same method. | Follow the recipe note | Onion | ½ medium | Tomato | ½ small | Capsicumoptional | ¼ medium | Cumin seedspantr"
+    },
+    {
+      "name": "profile confirms no allergies (clicked)",
+      "pass": true,
+      "detail": "clicked=I have no allergies confirmed=true"
+    },
+    {
+      "name": "C: empty Kitchen shows friendly check, not missing",
+      "pass": true,
+      "detail": "summary=true friendly=true"
+    },
+    {
+      "name": "C: Start opens compact ingredient check with disabled start until confirmed",
+      "pass": true,
+      "detail": "dialog=Check your ingredients |  | Confirm what you have or choose a suitable replacement.  disabled=true"
+    },
+    {
+      "name": "C: confirming available items evaluates eligibility and enables Start",
+      "pass": true,
+      "detail": "dialog3of3=true enabled=true"
+    },
+    {
+      "name": "C: confirmed recipe starts cooking from the sheet",
+      "pass": true,
+      "detail": "url=?screen=cooking&id=paneer-bhurji&servings=1&optional=capsicum%2Ccoriander-leaves"
+    },
+    {
+      "name": "Kitchen quick-add (Paneer, Onion, Tomato)",
+      "pass": true,
+      "detail": "[{\"name\":\"Paneer\",\"clicked\":\"+ Paneer\"},{\"name\":\"Onion\",\"clicked\":\"+ Onion\"},{\"name\":\"Tomato\",\"clicked\":\"+ Tomato\"}]"
+    },
+    {
+      "name": "D: Start opens inline allergy sheet without leaving recipe and nothing is preselected",
+      "pass": true,
+      "detail": "{\"nonePressed\":\"false\",\"noneText\":\"I have no known food allergies\\n○\",\"confirmDisabled\":true,\"confirmText\":\"Confirm and continue\"}"
+    },
+    {
+      "name": "D: explicit no-allergies choice enables confirmation",
+      "pass": true,
+      "detail": "{\"text\":\"Confirm no allergies\",\"disabled\":false}"
+    },
+    {
+      "name": "D: confirmed first-time user continues directly into cooking",
+      "pass": true,
+      "detail": "url=?screen=cooking&id=paneer-bhurji&servings=1&optional=capsicum%2Ccoriander-leaves"
+    },
+    {
+      "name": "E: returning user starts cooking without repeated allergy review",
+      "pass": true,
+      "detail": "backTo=Paneer Bhurji cooking=true dialog=false"
+    },
+    {
+      "name": "F: selecting Milk & dairy requires explicit confirm and keeps saved allergy",
+      "pass": true,
+      "detail": "label=Confirm and continue"
+    },
+    {
+      "name": "F: allergy-conflicting replacement (egg -> paneer) is blocked with reason",
+      "pass": true,
+      "detail": "blockedInSheet=true"
+    },
+    {
+      "name": "F: recipe screen also explains the blocked replacement honestly",
+      "pass": true,
+      "detail": "Paneer: This replacement contains milk & dairy."
+    },
+    {
+      "name": "F: recipe with confirmed milk allergy is restricted with explanation and safe recovery",
+      "pass": true,
+      "detail": "conflict=true url=?screen=meal&id=paneer-bhurji&servings=1&optional=capsicum%2Ccoriander-leaves"
+    },
+    {
+      "name": "F: direct cooking URL stays protected for confirmed allergy conflict",
+      "pass": true,
+      "detail": "blocked=true"
+    },
+    {
+      "name": "F: unsafe replacement in direct URL is rejected",
+      "pass": true,
+      "detail": "BEFORE YOU COOK |  | That replacement isn't safe for your preferences. |  | Return to the recipe and choose another suitable rep"
+    },
+    {
+      "name": "profile confirms no allergies (clicked)",
+      "pass": true,
+      "detail": "clicked=I have no allergies confirmed=true"
+    },
+    {
+      "name": "G: recipe with no verified swap says so honestly and invents none",
+      "pass": true,
+      "detail": "noReplacement=true useButtons=0"
+    },
+    {
+      "name": "G: ingredient check cannot start when required items have no replacement",
+      "pass": true,
+      "detail": "dialog=true disabled=true"
+    },
+    {
+      "name": "profile confirms no allergies (clicked)",
+      "pass": true,
+      "detail": "clicked=I have no allergies confirmed=true"
+    },
+    {
+      "name": "Kitchen quick-add (Wheat flour (atta), Potato)",
+      "pass": true,
+      "detail": "[{\"name\":\"Wheat flour (atta)\",\"clicked\":\"+ Wheat flour (atta)\"},{\"name\":\"Potato\",\"clicked\":\"+ Potato\"}]"
+    },
+    {
+      "name": "H: readiness shows 2 of 3 and authored swap quantity 3 tbsp at 2 servings",
+      "pass": true,
+      "detail": "summary=true qty3=true"
+    },
+    {
+      "name": "H: selecting oil updates readiness and shows 3 tbsp swap at 2 servings",
+      "pass": true,
+      "detail": "ready=true active=true"
+    },
+    {
+      "name": "H: changing servings to 4 updates replacement quantity to 6 tbsp",
+      "pass": true,
+      "detail": "has6=true has3dot=false"
+    },
+    {
+      "name": "H: cooking mode carries 4 servings and 6 tbsp swap",
+      "pass": true,
+      "detail": "cooking=true banner=true qty6=true"
+    },
+    {
+      "name": "H: plan sheet shows Oil 6 tbsp for 4 servings",
+      "pass": true,
+      "detail": "Your cooking plan |  | Aloo Paratha · 4 servings |  | Wheat flour (atta) | 400 g | Potato | 4 medium | Onionoptional | 1 medium | Green chilioptional | 2 small | Co"
+    },
+    {
+      "name": "profile confirms no allergies (clicked)",
+      "pass": true,
+      "detail": "clicked=I have no allergies confirmed=true"
+    },
+    {
+      "name": "Kitchen quick-add (Onion, Tomato, Tofu)",
+      "pass": true,
+      "detail": "[{\"name\":\"Onion\",\"clicked\":\"+ Onion\"},{\"name\":\"Tomato\",\"clicked\":\"+ Tomato\"},{\"name\":\"Tofu\",\"clicked\":\"+ Tofu\"}]"
+    },
+    {
+      "name": "I: Back from cooking returns to same recipe with active swap",
+      "pass": true,
+      "detail": "url=?screen=meal&id=paneer-bhurji&servings=1&optional=capsicum%2Ccoriander-leaves&swap=paneer%3Atofu swapActive=true"
+    },
+    {
+      "name": "I: Back to Discover restores search and result list",
+      "pass": true,
+      "detail": "{\"before\":29,\"restored\":{\"query\":\"paneer\",\"cards\":29,\"scrollY\":320},\"scrollBefore\":320}"
+    },
+    {
+      "name": "J: direct recipe URL restores servings and keeps the selected swap through review",
+      "pass": true,
+      "detail": "qty400=true url=?screen=meal&id=paneer-bhurji&servings=4&optional=capsicum%2Ccoriander-leaves&swap=paneer%3Atofu"
+    },
+    {
+      "name": "J: saved swap is active in the ingredient check after allergy confirmation",
+      "pass": true,
+      "detail": "Check your ingredients |  | Confirm what you have or choose a suitable replacement. Nothing is marked as missing unless you say so. |  | × |  | KITCHEN CHECK |  | You're almost ready to cook. |  | 1 o"
+    },
+    {
+      "name": "J: inline allergy confirm continues to ingredient check then cooking with context",
+      "pass": true,
+      "detail": "sheetOpened=true url=?screen=cooking&id=paneer-bhurji&servings=4&optional=capsicum%2Ccoriander-leaves&swap=paneer%3Atofu"
+    },
+    {
+      "name": "J: refresh keeps active cooking recipe, servings and swap",
+      "pass": true,
+      "detail": "url=?screen=cooking&id=paneer-bhurji&servings=4&optional=capsicum%2Ccoriander-leaves&swap=paneer%3Atofu swaps=true"
+    },
+    {
+      "name": "J: cooking completion is idempotent under repeated finish clicks",
+      "pass": true,
+      "detail": "historyBefore=0 after=1 completed=true"
+    },
+    {
+      "name": "J: refresh after completion does not reopen completed session as active",
+      "pass": true,
+      "detail": "active=false url=?screen=meal&id=paneer-bhurji&servings=4&optional=capsicum%2Ccoriander-leaves&swap=paneer%3Atofu top=Back |  | EASY / INDIAN |  | BREAKFAST |  | Paneer Bhurji |  | పన్నీర్ బుర్జీ |  | Crumbed"
+    },
+    {
+      "name": "Kitchen quick-add (Paneer, Onion, Tomato)",
+      "pass": true,
+      "detail": "[{\"name\":\"Paneer\",\"clicked\":\"+ Paneer\"},{\"name\":\"Onion\",\"clicked\":\"+ Onion\"},{\"name\":\"Tomato\",\"clicked\":\"+ Tomato\"}]"
+    },
+    {
+      "name": "K: failed allergy save shows recovery and does not continue cooking",
+      "pass": true,
+      "detail": "alert=We couldn't save your allergy preferences on this device. Ch url=?screen=meal&id=paneer-bhurji&servings=1&optional=capsicum%2Ccoriander-leaves"
+    },
+    {
+      "name": "K: retry after storage recovers saves and continues to cooking",
+      "pass": true,
+      "detail": "url=?screen=cooking&id=paneer-bhurji&servings=1&optional=capsicum%2Ccoriander-leaves"
+    },
+    {
+      "name": "profile confirms no allergies (clicked)",
+      "pass": true,
+      "detail": "clicked=I have no allergies confirmed=true"
+    },
+    {
+      "name": "Kitchen quick-add (Paneer, Onion, Tomato)",
+      "pass": true,
+      "detail": "[{\"name\":\"Paneer\",\"clicked\":\"+ Paneer\"},{\"name\":\"Onion\",\"clicked\":\"+ Onion\"},{\"name\":\"Tomato\",\"clicked\":\"+ Tomato\"}]"
+    },
+    {
+      "name": "L: rapid repeated Start Cooking creates one cooking session entry",
+      "pass": true,
+      "detail": "clicks=3 before=5 after=6 cookingEntries=1"
+    },
+    {
+      "name": "profile confirms no allergies (clicked)",
+      "pass": true,
+      "detail": "clicked=I have no allergies confirmed=true"
+    },
+    {
+      "name": "Kitchen quick-add (Onion, Tomato, Tofu)",
+      "pass": true,
+      "detail": "[{\"name\":\"Onion\",\"clicked\":\"+ Onion\"},{\"name\":\"Tomato\",\"clicked\":\"+ Tomato\"},{\"name\":\"Tofu\",\"clicked\":\"+ Tofu\"}]"
+    },
+    {
+      "name": "430px: recipe after swap has no overflow/clipping and visible Start",
+      "pass": true,
+      "detail": "{\"overflow\":0,\"innerWidth\":430,\"scrollWidth\":430,\"visibleStarts\":[{\"top\":839,\"bottom\":897,\"left\":16,\"right\":414,\"disabled\":false}],\"offscreen\":[],\"dialog\":null}"
+    },
+    {
+      "name": "430px: cooking mode has no overflow/clipping",
+      "pass": true,
+      "detail": "{\"overflow\":0,\"innerWidth\":430,\"scrollWidth\":430,\"visibleStarts\":[],\"offscreen\":[],\"dialog\":null}"
+    },
+    {
+      "name": "430px: cooking plan sheet fits the viewport",
+      "pass": true,
+      "detail": "{\"overflow\":0,\"dialog\":{\"left\":0,\"right\":430,\"top\":415,\"bottom\":932}}"
+    },
+    {
+      "name": "profile confirms no allergies (clicked)",
+      "pass": true,
+      "detail": "clicked=I have no allergies confirmed=true"
+    },
+    {
+      "name": "Kitchen quick-add (Onion, Tomato, Tofu)",
+      "pass": true,
+      "detail": "[{\"name\":\"Onion\",\"clicked\":\"+ Onion\"},{\"name\":\"Tomato\",\"clicked\":\"+ Tomato\"},{\"name\":\"Tofu\",\"clicked\":\"+ Tofu\"}]"
+    },
+    {
+      "name": "768px: recipe after swap has no overflow/clipping and visible Start",
+      "pass": true,
+      "detail": "{\"overflow\":0,\"innerWidth\":768,\"scrollWidth\":768,\"visibleStarts\":[{\"top\":931,\"bottom\":989,\"left\":72,\"right\":696,\"disabled\":false}],\"offscreen\":[],\"dialog\":null}"
+    },
+    {
+      "name": "768px: cooking mode has no overflow/clipping",
+      "pass": true,
+      "detail": "{\"overflow\":0,\"innerWidth\":768,\"scrollWidth\":768,\"visibleStarts\":[],\"offscreen\":[],\"dialog\":null}"
+    },
+    {
+      "name": "768px: cooking plan sheet fits the viewport",
+      "pass": true,
+      "detail": "{\"overflow\":0,\"dialog\":{\"left\":0,\"right\":768,\"top\":526,\"bottom\":1024}}"
+    },
+    {
+      "name": "profile confirms no allergies (clicked)",
+      "pass": true,
+      "detail": "clicked=I have no allergies confirmed=true"
+    },
+    {
+      "name": "Kitchen quick-add (Onion, Tomato, Tofu)",
+      "pass": true,
+      "detail": "[{\"name\":\"Onion\",\"clicked\":\"+ Onion\"},{\"name\":\"Tomato\",\"clicked\":\"+ Tomato\"},{\"name\":\"Tofu\",\"clicked\":\"+ Tofu\"}]"
+    },
+    {
+      "name": "1440px: recipe after swap has no overflow/clipping and visible Start",
+      "pass": true,
+      "detail": "{\"overflow\":0,\"innerWidth\":1440,\"scrollWidth\":1440,\"visibleStarts\":[{\"top\":371,\"bottom\":428,\"left\":800,\"right\":985,\"disabled\":false}],\"offscreen\":[],\"dialog\":null}"
+    },
+    {
+      "name": "1440px: cooking mode has no overflow/clipping",
+      "pass": true,
+      "detail": "{\"overflow\":0,\"innerWidth\":1440,\"scrollWidth\":1440,\"visibleStarts\":[],\"offscreen\":[],\"dialog\":null}"
+    },
+    {
+      "name": "1440px: cooking plan sheet fits the viewport",
+      "pass": true,
+      "detail": "{\"overflow\":0,\"dialog\":{\"left\":0,\"right\":1440,\"top\":502,\"bottom\":1000}}"
+    },
+    {
+      "name": "profile confirms no allergies (clicked)",
+      "pass": true,
+      "detail": "clicked=I have no allergies confirmed=true"
+    },
+    {
+      "name": "320px: recipe has no horizontal clipping and Start stays in viewport",
+      "pass": true,
+      "detail": "{\"overflow\":0,\"innerWidth\":320,\"scrollWidth\":320,\"visibleStarts\":[{\"top\":627,\"bottom\":685,\"left\":16,\"right\":304,\"disabled\":false}],\"offscreen\":[],\"dialog\":null}"
+    },
+    {
+      "name": "320px: inline allergy sheet fits and has no clipping",
+      "pass": true,
+      "detail": "{\"overflow\":0,\"dialog\":{\"left\":0,\"right\":320,\"top\":86,\"bottom\":720}}"
+    }
+  ]
+}

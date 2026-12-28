@@ -98,6 +98,30 @@ describe("route URL helpers", () => {
     expect(routeToUrl({ screen: "home" })).toBe("/");
   });
 
+  it("round-trips selected swaps and optional ingredients through the query", async () => {
+    const { parseRouteFromQuery, routeToUrl, sanitizeRoute } = await loadRouter();
+    const meal = {
+      screen: "meal" as const,
+      recipeId: "paneer-bhurji",
+      servings: 4 as const,
+      optionalIds: ["capsicum", "coriander-leaves"],
+      substitutions: { paneer: "tofu", capsicum: "tomato" },
+    };
+    const url = routeToUrl(meal);
+    expect(url).toContain("optional=capsicum%2Ccoriander-leaves");
+    expect(url).toContain("swap=paneer%3Atofu");
+    expect(url).toContain("swap=capsicum%3Atomato");
+    expect(parseRouteFromQuery(url.replace("/", ""))).toEqual(meal);
+    // Malformed ids are dropped, never trusted into the URL or state.
+    expect(
+      sanitizeRoute({
+        screen: "cooking",
+        recipeId: "paneer-bhurji",
+        substitutions: { "bad id": "tofu", paneer: "to fu" },
+      }),
+    ).toEqual({ screen: "cooking", recipeId: "paneer-bhurji" });
+  });
+
   it("rejects unknown screens, recipe-less recipe URLs and invalid servings", async () => {
     const { parseRouteFromQuery, sanitizeRoute } = await loadRouter();
     expect(parseRouteFromQuery("?screen=unicorn")).toEqual({ screen: "home" });
@@ -132,17 +156,29 @@ describe("history-backed screen navigation", () => {
     );
   });
 
-  it("Back returns to the previous screen with its recipe and servings intact", async () => {
+  it("Back returns to the previous screen with its recipe, servings and swaps intact", async () => {
     installBrowser();
     const { useScreen } = await loadRouter();
     useScreen.getState().hydrate();
 
     useScreen.getState().go("discover");
     useScreen.getState().go("meal", { recipeId: "paneer-bhurji", servings: 2 });
+    // The recipe screen updates its own history entry with the active plan.
+    useScreen.getState().go(
+      "meal",
+      {
+        recipeId: "paneer-bhurji",
+        servings: 2,
+        optionalIds: ["onion"],
+        substitutions: { paneer: "tofu" },
+        replace: true,
+      },
+    );
     useScreen.getState().go("cooking", {
       recipeId: "paneer-bhurji",
       servings: 2,
       optionalIds: ["onion"],
+      substitutions: { paneer: "tofu" },
     });
     expect(useScreen.getState().screen).toBe("cooking");
 
@@ -150,6 +186,8 @@ describe("history-backed screen navigation", () => {
     expect(useScreen.getState().screen).toBe("meal");
     expect(useScreen.getState().recipeId).toBe("paneer-bhurji");
     expect(useScreen.getState().servings).toBe(2);
+    expect(useScreen.getState().optionalIds).toEqual(["onion"]);
+    expect(useScreen.getState().substitutions).toEqual({ paneer: "tofu" });
 
     useScreen.getState().back();
     expect(useScreen.getState().screen).toBe("discover");
@@ -160,6 +198,25 @@ describe("history-backed screen navigation", () => {
     // No internal previous destination: Back on Home is a no-op, never a loop.
     useScreen.getState().back();
     expect(useScreen.getState().screen).toBe("home");
+  });
+
+  it("rapid repeated Start Cooking clicks push only one cooking entry", async () => {
+    const browser = installBrowser();
+    const { useScreen } = await loadRouter();
+    useScreen.getState().hydrate();
+    useScreen.getState().go("meal", { recipeId: "paneer-bhurji", servings: 2 });
+    const before = browser.entries.length;
+    const target = {
+      recipeId: "paneer-bhurji",
+      servings: 2 as const,
+      substitutions: { paneer: "tofu" },
+    };
+    useScreen.getState().go("cooking", target);
+    useScreen.getState().go("cooking", target);
+    useScreen.getState().go("cooking", target);
+    expect(browser.entries.length).toBe(before + 1);
+    expect(useScreen.getState().screen).toBe("cooking");
+    expect(useScreen.getState().substitutions).toEqual({ paneer: "tofu" });
   });
 
   it("Browser Forward after Back restores the recipe detail", async () => {

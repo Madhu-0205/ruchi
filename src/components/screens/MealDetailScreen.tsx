@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowLeft,
@@ -18,7 +18,19 @@ import { heroReveal } from "@/lib/motion";
 import { pushLastAction } from "@/lib/auth/supabase-data";
 import { FoodVisual } from "@/components/FoodVisual";
 import { RecipeStory } from "@/components/RecipeStory";
-import { MissingIngredientList } from "@/components/MissingIngredientList";
+import {
+  IngredientCheckBody,
+  IngredientReadinessPanel,
+  type ReadinessActions,
+} from "@/components/cooking/IngredientReadiness";
+import { AllergyReviewBody } from "@/components/cooking/AllergyReviewSheet";
+import { CookingSheet } from "@/components/cooking/CookingSheet";
+import {
+  buildCookingPlan,
+  evaluateIngredientReadiness,
+  decideStartAction,
+  sanitizeReplacements,
+} from "@/lib/cooking/readiness";
 import { useScreen } from "@/lib/store/screens";
 import { useRuchi } from "@/lib/store";
 import { useHousehold, localDateKey } from "@/lib/store/household";
@@ -32,7 +44,7 @@ import {
 } from "@/lib/engine/nutrition";
 import { defensibleSavings } from "@/lib/personality";
 import { partialEstimateNotice, recipePartialEvidence } from "@/lib/food/partial-data";
-import { formatNumber, formatQuantity, scaledQuantity, unitLabel } from "@/lib/engine/units";
+import { formatNumber, scaledQuantity, unitLabel } from "@/lib/engine/units";
 import { groceryUnitFor } from "@/lib/household/grocery";
 import { fromBase, toBase } from "@/lib/household/units";
 import { evaluateCooking, filterForUser } from "@/lib/food/recommendation-policy";
@@ -72,6 +84,7 @@ function ActionPill({
 export default function MealDetailScreen() {
   const recipeId = useScreen((s) => s.recipeId);
   const routeServings = useScreen((s) => s.servings);
+  const routeSubstitutions = useScreen((s) => s.substitutions);
   const back = useScreen((s) => s.back);
   const go = useScreen((s) => s.go);
   const syncRoute = useScreen((s) => s.syncRoute);
@@ -85,6 +98,14 @@ export default function MealDetailScreen() {
   const saveGroceryList = useHousehold((s) => s.saveGroceryList);
   const openAsk = useAsk((s) => s.openAsk);
   const [detailFlash, setDetailFlash] = useState<string | null>(null);
+  const [selectedReplacements, setSelectedReplacements] = useState<Record<string, string>>(
+    () => routeSubstitutions ?? {},
+  );
+  const [markedMissingIds, setMarkedMissingIds] = useState<string[]>([]);
+  // One prep sheet swaps body content in place: confirming allergies can move
+  // straight to the ingredient check without closing/reopening the overlay.
+  const [prepSheet, setPrepSheet] = useState<"allergy" | "ingredients" | null>(null);
+  const conflictRef = useRef<HTMLDivElement | null>(null);
 
   const recipe = recipeId ? getRecipe(recipeId) : undefined;
   const validRouteServings = (value?: number): People | null =>
@@ -110,6 +131,8 @@ export default function MealDetailScreen() {
       ),
     );
     setPeople(validRouteServings(routeServings) ?? 1);
+    setSelectedReplacements(routeSubstitutions ?? {});
+    setMarkedMissingIds([]);
   }
 
   // Keep the chosen portion in the current route entry so cooking → Back and
@@ -117,8 +140,28 @@ export default function MealDetailScreen() {
   const recipeKey = recipe?.id;
   useEffect(() => {
     if (!recipeKey) return;
-    syncRoute({ servings: people });
-  }, [recipeKey, people, syncRoute]);
+    syncRoute({
+      servings: people,
+      optionalIds: [...selectedOptional],
+      substitutions: selectedReplacements,
+    });
+  }, [recipeKey, people, selectedOptional, selectedReplacements, syncRoute]);
+
+  // A replacement selected before an allergy review may no longer be safe
+  // after confirmation. Keep the saved selection while review is pending so
+  // the recipe, servings and swaps survive the inline sheet; drop any invalid
+  // swap once preferences are confirmed.
+  const swapPreferenceState = allergyPreferenceState(prefs);
+  if (
+    recipe &&
+    swapPreferenceState !== "needs_review" &&
+    swapPreferenceState !== "unrecognized"
+  ) {
+    const valid = sanitizeReplacements(recipe, selectedReplacements, prefs);
+    if (JSON.stringify(valid) !== JSON.stringify(selectedReplacements)) {
+      setSelectedReplacements(valid);
+    }
+  }
 
   // Honest EXPLICIT_FOLLOWUP signal: the user viewed THIS dish (real id,
   // real moment — fire-and-forget, own-row scoped by RLS).
@@ -127,9 +170,41 @@ export default function MealDetailScreen() {
   }, [recipe]);
 
   const servings = people;
+  const includedOptionalIds = useMemo(() => [...selectedOptional], [selectedOptional]);
+  const readiness = useMemo(
+    () =>
+      recipe
+        ? evaluateIngredientReadiness({
+            recipe,
+            servings,
+            inventoryIds,
+            prefs,
+            markedMissingIds,
+            selectedReplacements,
+          })
+        : null,
+    [recipe, servings, inventoryIds, prefs, markedMissingIds, selectedReplacements],
+  );
+  const startDecision = useMemo(
+    () => (recipe && readiness ? decideStartAction(recipe, prefs, readiness) : null),
+    [recipe, prefs, readiness],
+  );
+  const activePlan = useMemo(
+    () =>
+      recipe
+        ? buildCookingPlan({
+            recipe,
+            servings,
+            includedOptionalIds,
+            selectedReplacements,
+            prefs,
+          })
+        : null,
+    [recipe, servings, includedOptionalIds, selectedReplacements, prefs],
+  );
   const nutritionOptions = useMemo(
-    () => ({ includedOptionalIds: [...selectedOptional] }),
-    [selectedOptional],
+    () => activePlan?.nutritionOptions ?? { includedOptionalIds: [...selectedOptional] },
+    [activePlan, selectedOptional],
   );
   const nutrition = useMemo(
     () => (recipe ? computeNutrition(recipe, servings, nutritionOptions) : null),
@@ -153,34 +228,92 @@ export default function MealDetailScreen() {
   );
   const partialNotice = partialEstimateNotice(partialEvidence, { maxNames: 4 });
 
-  const startCooking = () => {
+  const startCookingNow = () => {
     if (!recipe) return;
-    // Safety: never start cooking a dish we cannot confirm is safe for this
-    // user. The banner above explains why.
-    if (unsafeReason) return;
+    const currentPrefs = useRuchi.getState().prefs;
+    const validSwaps = sanitizeReplacements(recipe, selectedReplacements, currentPrefs);
     useRuchi.getState().setPrefs({ defaultServings: people });
+    setPrepSheet(null);
     go("cooking", {
       recipeId: recipe.id,
       servings: people,
       optionalIds: [...selectedOptional],
+      substitutions: validSwaps,
     });
   };
 
-  // YOU HAVE / YOU NEED / PANTRY breakdown. Cores first, owned optionals
-  // alongside; pantry staples stay a footnote, never a checklist.
-  const haveList = useMemo(() => {
-    if (!recipe) return [];
-    return recipe.ingredients
-      .filter(
-        (ri) =>
-          !isAssumedPantry(ri.ingredientId) && inventoryIds.includes(ri.ingredientId),
-      )
-      .map((ri) => ({
-        ri,
-        ing: findIngredient(ri.ingredientId),
-        qty: formatQuantity(ri, servings, findIngredient(ri.ingredientId), recipe.servings),
-      }));
-  }, [recipe, inventoryIds, servings]);
+  const handleStart = () => {
+    if (!recipe || !startDecision) return;
+    if (startDecision.action === "review_allergy") {
+      setPrepSheet("allergy");
+      return;
+    }
+    if (startDecision.action === "blocked_conflict") {
+      conflictRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      conflictRef.current?.focus({ preventScroll: true });
+      return;
+    }
+    if (startDecision.action === "review_ingredients") {
+      setPrepSheet("ingredients");
+      return;
+    }
+    startCookingNow();
+  };
+
+  const handleAllergySaved = () => {
+    if (!recipe) return;
+    const nextPrefs = useRuchi.getState().prefs;
+    const nextReadiness = evaluateIngredientReadiness({
+      recipe,
+      servings,
+      inventoryIds,
+      prefs: nextPrefs,
+      markedMissingIds,
+      selectedReplacements,
+    });
+    const decision = decideStartAction(recipe, nextPrefs, nextReadiness);
+    if (decision.action === "cook") {
+      startCookingNow();
+      return;
+    }
+    if (decision.action === "review_ingredients") {
+      setPrepSheet("ingredients");
+      return;
+    }
+    setPrepSheet(null);
+    if (decision.action === "blocked_conflict") {
+      window.setTimeout(() => {
+        conflictRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+        conflictRef.current?.focus({ preventScroll: true });
+      }, 0);
+    }
+  };
+
+  const readinessActions: ReadinessActions = {
+    onHave: (ingredientId) => {
+      addItem(ingredientId);
+      setMarkedMissingIds((prev) => prev.filter((id) => id !== ingredientId));
+      setSelectedReplacements((prev) => {
+        if (!(ingredientId in prev)) return prev;
+        const next = { ...prev };
+        delete next[ingredientId];
+        return next;
+      });
+    },
+    onMarkMissing: (ingredientId) =>
+      setMarkedMissingIds((prev) =>
+        prev.includes(ingredientId) ? prev : [...prev, ingredientId],
+      ),
+    onSelectReplacement: (missingId, useId) =>
+      setSelectedReplacements((prev) => ({ ...prev, [missingId]: useId })),
+    onClearReplacement: (missingId) =>
+      setSelectedReplacements((prev) => {
+        if (!(missingId in prev)) return prev;
+        const next = { ...prev };
+        delete next[missingId];
+        return next;
+      }),
+  };
 
   const optionalChoices = useMemo(() => {
     if (!recipe) return [];
@@ -290,57 +423,6 @@ export default function MealDetailScreen() {
         </p>
       </div>
 
-      {unsafeReason && (
-        <div
-          id="cook-blocked-reason"
-          role="status"
-          className="mb-5 rounded-2xl border border-gold/40 bg-gold-soft/70 px-4 py-3 text-[13px] font-medium leading-relaxed text-gold"
-        >
-          <p>
-            {unsafeReason}
-            {cooking.hiddenFromPersonalized
-              ? " We've hidden this dish from your recommendations."
-              : null}
-          </p>
-          <div className="mt-2.5 flex flex-wrap gap-2">
-            {needsReview ? (
-              <button
-                type="button"
-                onClick={() =>
-                  go("profile", {
-                    section: "allergies",
-                    returnTo: {
-                      screen: "meal",
-                      recipeId: recipe.id,
-                      servings: people,
-                    },
-                  })
-                }
-                className="min-h-[44px] rounded-full bg-ink px-4 text-[13px] font-semibold text-cream"
-              >
-                Review allergy preferences
-              </button>
-            ) : blockedAlternative ? (
-              <button
-                type="button"
-                onClick={() => go("meal", { recipeId: blockedAlternative.id })}
-                className="min-h-[44px] rounded-full bg-ink px-4 text-[13px] font-semibold text-cream"
-              >
-                Try {blockedAlternative.name} instead
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => go("discover")}
-                className="min-h-[44px] rounded-full bg-ink px-4 text-[13px] font-semibold text-cream"
-              >
-                Browse dishes that fit your preferences
-              </button>
-            )}
-          </div>
-        </div>
-      )}
-
       {/* ── Editorial hero — image settles first, text follows ── */}
       <div className="lg:grid lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-14">
         <motion.div {...heroReveal.image}>
@@ -393,19 +475,179 @@ export default function MealDetailScreen() {
                 variant="flame"
                 size="lg"
                 className="w-full sm:w-auto"
-                onClick={startCooking}
-                disabled={!!unsafeReason}
-                aria-disabled={!!unsafeReason}
-                aria-describedby={unsafeReason ? "cook-blocked-reason" : undefined}
+                onClick={handleStart}
+                aria-describedby="start-cooking-helper"
               >
                 <ShimmerSweep />
                 <ChefHat size={18} />
                 <span className="relative">Start cooking</span>
               </Button>
             </SpringButton>
+            <p
+              id="start-cooking-helper"
+              className="mt-2 text-center text-[12px] text-muted lg:text-left"
+            >
+              {startDecision?.helper}
+            </p>
           </div>
         </motion.div>
       </div>
+
+      {/* ── Cooking-first readiness ─────────────────────── */}
+      <section className="mt-8 space-y-4" aria-label="Get ready to cook">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="kicker">Servings</p>
+            <p className="mt-1 text-[12.5px] text-muted">
+              Quantities, readiness and estimated nutrition update instantly. Recipe basis:{" "}
+              {recipe.servings} {recipe.servings === 1 ? "serving" : "servings"}.
+            </p>
+          </div>
+          <div className="flex items-center gap-1.5 rounded-2xl border border-line bg-surface p-1.5 shadow-soft">
+            {PEOPLE_OPTIONS.map((p) => (
+              <button
+                key={p}
+                type="button"
+                onClick={() => setPeople(p)}
+                aria-pressed={people === p}
+                className={`relative h-10 min-w-10 rounded-xl px-3 text-[14px] font-semibold transition-colors duration-150 ${
+                  people === p ? "bg-ink text-cream shadow-soft" : "text-ink"
+                }`}
+              >
+                {p}
+              </button>
+            ))}
+          </div>
+        </div>
+        {servings > 2 && recipe.ingredients.some((ri) => !ri.scalable) && (
+          <p className="text-[12px] text-muted">
+            Oil and seasonings are capped at 1.5× for larger batches, so per-serving values can
+            differ slightly.
+          </p>
+        )}
+
+        {readiness && (
+          <IngredientReadinessPanel readiness={readiness} actions={readinessActions} />
+        )}
+
+        {optionalChoices.length > 0 && (
+          <Card className="p-4 sm:p-5">
+            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted">
+              Optional — choose what you&apos;re using
+            </p>
+            <ul className="mt-2.5 space-y-1.5">
+              {optionalChoices.map(({ ri, ing }) => {
+                const included = selectedOptional.has(ri.ingredientId);
+                const owned = inventoryIds.includes(ri.ingredientId);
+                return (
+                  <li key={ri.ingredientId}>
+                    <button
+                      type="button"
+                      aria-pressed={included}
+                      onClick={() =>
+                        setSelectedOptional((prev) => {
+                          const next = new Set(prev);
+                          if (next.has(ri.ingredientId)) next.delete(ri.ingredientId);
+                          else next.add(ri.ingredientId);
+                          return next;
+                        })
+                      }
+                      className={`flex w-full items-center justify-between gap-3 rounded-xl px-2.5 py-2 text-left text-[13px] transition-colors ${
+                        included ? "bg-cream text-ink" : "text-muted hover:bg-cream/70"
+                      }`}
+                    >
+                      <span className="flex min-w-0 items-center gap-2 font-semibold">
+                        <span aria-hidden className={included ? "text-sage" : "text-muted"}>
+                          {included ? "✓" : "○"}
+                        </span>
+                        <span className="truncate">{ing?.name ?? ri.ingredientId}</span>
+                      </span>
+                      <span className="shrink-0 text-[11px] font-medium text-muted">
+                        {included ? "Included" : "Skipped"}
+                        {owned ? " · you have it" : " · not in kitchen"}
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="mt-2 text-[12px] text-muted">
+              Optional ingredients never count as mandatory. Skip freely — the dish works without
+              them.
+            </p>
+          </Card>
+        )}
+
+        {pantryUsed.length > 0 && (
+          <p className="text-[12.5px] leading-relaxed text-muted">
+            <span className="font-semibold text-ink-soft">You usually have:</span>{" "}
+            {pantryUsed.join(", ")} — assumed in every RUCHI recipe.
+            {pantryUsed.some((line) => /\d(\.\d+)? cups?\)/.test(line))
+              ? " Water is listed in millilitres and cups; 1 cup is 240 ml."
+              : ""}
+          </p>
+        )}
+
+        {needsReview && (
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-line bg-surface px-4 py-3 text-[12.5px] leading-relaxed text-muted">
+            <span>
+              Confirm your allergy preferences to start cooking. We ask once and reuse your answer
+              for your next dishes.
+            </span>
+            <button
+              type="button"
+              onClick={() => setPrepSheet("allergy")}
+              className="min-h-[40px] rounded-full border border-line bg-cream px-4 text-[12.5px] font-semibold text-ink hover:border-line-strong"
+            >
+              Confirm allergies
+            </button>
+          </div>
+        )}
+
+        {unsafeReason && !needsReview && (
+          <div
+            ref={conflictRef}
+            tabIndex={-1}
+            id="cook-blocked-reason"
+            role="status"
+            className="scroll-mt-24 rounded-2xl border border-gold/40 bg-gold-soft/70 px-4 py-3 text-[13px] font-medium leading-relaxed text-gold outline-none"
+          >
+            <p>
+              {unsafeReason}
+              {cooking.hiddenFromPersonalized
+                ? " We've hidden this dish from your recommendations."
+                : null}
+            </p>
+            <div className="mt-2.5 flex flex-wrap gap-2">
+              {blockedAlternative ? (
+                <button
+                  type="button"
+                  onClick={() => go("meal", { recipeId: blockedAlternative.id })}
+                  className="min-h-[44px] rounded-full bg-ink px-4 text-[13px] font-semibold text-cream"
+                >
+                  Try {blockedAlternative.name} instead
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => go("discover")}
+                  className="min-h-[44px] rounded-full bg-ink px-4 text-[13px] font-semibold text-cream"
+                >
+                  Browse dishes that fit your preferences
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+
+        {activePlan?.hasReplacements && (
+          <p role="status" className="text-[12px] leading-relaxed text-muted">
+            Your selected replacements are reflected in the cooking plan. Nutrition and cost below
+            are recalculated for them
+            {activePlan.nutritionEstimated ? " and marked as estimates." : "."}
+          </p>
+        )}
+      </section>
 
       {/* ── Nutrition band ───────────────────────────────── */}
       <Card className="mt-9 p-5 lg:mt-10">
@@ -438,6 +680,14 @@ export default function MealDetailScreen() {
         <p className="mt-4 border-t border-line pt-3.5 text-[13px] leading-relaxed text-muted">
           {proteinLine} Nutrition is an estimate, not a lab report.
         </p>
+        {activePlan?.hasReplacements && (
+          <p role="status" className="mt-2 text-[12px] font-medium leading-relaxed text-muted">
+            Estimated with your selected replacements
+            {activePlan.nutritionEstimated
+              ? ". The recipe note has no authored amount, so check the amount as you cook."
+              : " using the recipe's authored swap amounts."}
+          </p>
+        )}
         {partialNotice && (
           <p
             role="status"
@@ -449,52 +699,6 @@ export default function MealDetailScreen() {
         )}
       </Card>
 
-      {/* ── Servings scaler ──────────────────────────────── */}
-      <div className="mt-10">
-        <SectionTitle>Servings</SectionTitle>
-        <div className="flex items-center gap-1.5 rounded-2xl border border-line bg-surface p-1.5 shadow-soft">
-          {PEOPLE_OPTIONS.map((p) => (
-            <button
-              key={p}
-              onClick={() => setPeople(p)}
-              aria-pressed={people === p}
-              className="relative h-11 flex-1 rounded-xl text-[15px] font-semibold transition-colors duration-150"
-            >
-              {people === p && (
-                <motion.span
-                  layoutId="servings-thumb"
-                  className="absolute inset-0 rounded-xl bg-ink shadow-soft"
-                  transition={{ type: "spring", damping: 30, stiffness: 350 }}
-                />
-              )}
-              <span
-                className={`relative transition-colors duration-150 ${
-                  people === p ? "text-cream" : "text-ink"
-                }`}
-              >
-                {p}
-              </span>
-            </button>
-          ))}
-        </div>
-        <p className="mt-2 text-[13px] text-muted">
-          Quantities and estimated nutrition update instantly. No math for you. Recipe basis: {recipe.servings}{" "}
-          {recipe.servings === 1 ? "serving" : "servings"}
-          {recipe.yield
-            ? ` · Estimated yield: ${recipe.yield.amount} ${recipe.yield.unit}${
-                recipe.yield.label ? ` — ${recipe.yield.label}` : ""
-              }`
-            : ""}
-          .
-        </p>
-        {servings > 2 && recipe.ingredients.some((ri) => !ri.scalable) && (
-          <p className="mt-1 text-[12px] text-muted">
-            Oil and seasonings are capped at 1.5× for larger batches, so per-serving values can
-            differ slightly.
-          </p>
-        )}
-      </div>
-
       {/* ── The dish, assembled (decorative retelling of the same data) ── */}
       <RecipeStory
         recipe={recipe}
@@ -502,115 +706,6 @@ export default function MealDetailScreen() {
         proteinAvailable={proteinAvailable}
         costPerServing={costPerServing}
       />
-
-      {/* ── Ingredients — YOU HAVE / YOU NEED / PANTRY ────────── */}
-      {/* The signature cookability pattern: three quiet groups instead of
-          one long list. The user sees ownership at a glance — what they
-          have, what's genuinely missing, what RUCHI assumes. */}
-      <div id="ingredients" className="mt-10 scroll-mt-24">
-        <SectionTitle
-          right={
-            <span className="text-[12px] font-medium text-muted">
-              exact amounts · {servings} {servings === 1 ? "person" : "people"}
-            </span>
-          }
-        >
-          Ingredients
-        </SectionTitle>
-        <div className="grid gap-3 sm:grid-cols-2">
-          {/* YOU HAVE — cores owned first, then owned optionals */}
- {haveList.length > 0 && (
-            <Card className="p-4 sm:p-5">
-              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-sage">
-                You have
-              </p>
-              <ul className="mt-2.5 space-y-1.5">
-                {haveList.map(({ ri, ing, qty }) => (
-                  <li key={ri.ingredientId} className="flex items-center justify-between gap-3 text-[14.5px]">
-                    <span className="flex min-w-0 items-center gap-2 font-semibold">
-                      <span aria-hidden className="text-sage">✓</span>
-                      <span className="truncate">{ing?.name ?? ri.ingredientId}</span>
-                      {ri.optional && (
-                        <span className="text-[11px] font-medium text-muted">optional</span>
-                      )}
-                    </span>
-                    <span className="shrink-0 text-[14px] font-bold text-flame-deep">{qty}</span>
-                  </li>
-                ))}
-              </ul>
-            </Card>
-          )}
-
-          {/* YOU NEED — missing cores with the same scaled quantities used
-              by nutrition and cost. */}
-          <MissingIngredientList
-            recipe={recipe}
-            inventoryIds={inventoryIds}
-            servings={servings}
-            onAdd={addItem}
-            prefs={prefs}
-          />
-
-          {/* OPTIONAL — visibly included or skipped, never a silent add-in */}
-          {optionalChoices.length > 0 && (
-            <Card className="p-4 sm:p-5">
-              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted">
-                Optional — choose what you&apos;re using
-              </p>
-              <ul className="mt-2.5 space-y-1.5">
-                {optionalChoices.map(({ ri, ing }) => {
-                  const included = selectedOptional.has(ri.ingredientId);
-                  const owned = inventoryIds.includes(ri.ingredientId);
-                  return (
-                    <li key={ri.ingredientId}>
-                      <button
-                        type="button"
-                        aria-pressed={included}
-                        onClick={() =>
-                          setSelectedOptional((prev) => {
-                            const next = new Set(prev);
-                            if (next.has(ri.ingredientId)) next.delete(ri.ingredientId);
-                            else next.add(ri.ingredientId);
-                            return next;
-                          })
-                        }
-                        className={`flex w-full items-center justify-between gap-3 rounded-xl px-2.5 py-2 text-left text-[13px] transition-colors ${
-                          included ? "bg-cream text-ink" : "text-muted hover:bg-cream/70"
-                        }`}
-                      >
-                        <span className="flex min-w-0 items-center gap-2 font-semibold">
-                          <span aria-hidden className={included ? "text-sage" : "text-muted"}>
-                            {included ? "✓" : "○"}
-                          </span>
-                          <span className="truncate">{ing?.name ?? ri.ingredientId}</span>
-                        </span>
-                        <span className="shrink-0 text-[11px] font-medium text-muted">
-                          {included ? "Included" : "Skipped"}
-                          {owned ? " · you have it" : " · not in kitchen"}
-                        </span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-              <p className="mt-2 text-[12px] text-muted">
-                Nutrition and cost update with your choices. Skip freely — the dish works without them.
-              </p>
-            </Card>
-          )}
-        </div>
-
-        {/* PANTRY — the assumed staples, one quiet footnote line */}
-        {pantryUsed.length > 0 && (
-          <p className="mt-3 text-[12.5px] leading-relaxed text-muted">
-            <span className="font-semibold text-ink-soft">You usually have:</span>{" "}
-            {pantryUsed.join(", ")} — assumed in every RUCHI recipe.
-            {pantryUsed.some((line) => /\d(\.\d+)? cups?\)/.test(line))
-              ? " Water is listed in millilitres and cups; 1 cup is 240 ml."
-              : ""}
-          </p>
-        )}
-      </div>
 
       {/* ── The delivery math ────────────────────────────── */}
       <div className="mt-9">
@@ -808,21 +903,49 @@ export default function MealDetailScreen() {
         <Button
           variant="flame"
           size="lg"
-          className="w-full py-4 shadow-cta disabled:bg-flame-soft disabled:text-flame-text disabled:opacity-100 disabled:shadow-none"
-          onClick={startCooking}
-          disabled={!!unsafeReason}
-          aria-disabled={!!unsafeReason}
-          aria-describedby={unsafeReason ? "cook-blocked-reason" : undefined}
+          className="w-full py-4 shadow-cta"
+          onClick={handleStart}
+          aria-describedby="mobile-start-helper"
         >
           <ShimmerSweep />
           <ChefHat size={18} />
           <span className="relative">Start cooking</span>
         </Button>
-        <p className="mt-2 text-center text-[12px] text-muted">
+        <p id="mobile-start-helper" className="mt-2 text-center text-[12px] text-muted">
           <Flame size={11} className="mr-1 inline" />
-          Step-by-step guidance, one instruction at a time.
+          {startDecision?.helper}
         </p>
       </div>
+
+      {prepSheet && recipe && (
+        <CookingSheet
+          id="meal-prep"
+          labelledBy={
+            prepSheet === "allergy" ? "allergy-review-title" : "ingredient-check-title"
+          }
+          width={prepSheet === "allergy" ? "lg" : "xl"}
+          onClose={() => setPrepSheet(null)}
+        >
+          {prepSheet === "allergy" ? (
+            <AllergyReviewBody
+              recipeName={recipe.name}
+              initialAllergies={prefs.allergies}
+              onSave={(payload) => useRuchi.getState().saveAllergyPreferences(payload)}
+              onSaved={handleAllergySaved}
+              onClose={() => setPrepSheet(null)}
+            />
+          ) : readiness ? (
+            <IngredientCheckBody
+              readiness={readiness}
+              actions={readinessActions}
+              onClose={() => setPrepSheet(null)}
+              onStart={() => {
+                if (readiness.readyForCooking) startCookingNow();
+              }}
+            />
+          ) : null}
+        </CookingSheet>
+      )}
     </div>
   );
 }

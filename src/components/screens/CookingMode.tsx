@@ -7,6 +7,7 @@ import {
   ArrowLeft,
   CircleHelp,
   Flame,
+  ListChecks,
   Mic,
   Pause,
   Play,
@@ -21,7 +22,7 @@ import { useFocusTrap } from "@/lib/nav/focus-trap";
 import { allergyPreferenceState } from "@/lib/food/allergens";
 import { useRuchi, computeStreak } from "@/lib/store";
 import { useHousehold } from "@/lib/store/household";
-import { scaledQuantity } from "@/lib/engine/units";
+import { scaledQuantity, scaleStepTextForRecipe } from "@/lib/engine/units";
 import { groceryUnitFor } from "@/lib/household/grocery";
 import { getRecipe } from "@/lib/data/recipes";
 import { evaluateCooking, substitutionAllowed } from "@/lib/food/recommendation-policy";
@@ -58,6 +59,18 @@ import { RingProgress } from "@/components/ui";
 import { Celebration } from "@/components/motion";
 import { FoodVisual } from "@/components/FoodVisual";
 import { StepInstruction } from "@/components/cooking/StepInstruction";
+import { AllergyReviewSheet } from "@/components/cooking/AllergyReviewSheet";
+import {
+  adaptInstructionForPlan,
+  buildCookingPlan,
+  sanitizeReplacements,
+} from "@/lib/cooking/readiness";
+import {
+  clearCompletedCook,
+  markCookCompleted,
+  readCompletedCook,
+  sameCookRoute,
+} from "@/lib/cooking/completion-marker";
 import { stepTransition, EASE } from "@/lib/motion";
 import type { AiHelpAnswer } from "@/lib/data/schemas";
 import type { Recipe, RecipeStep } from "@/lib/types";
@@ -220,6 +233,7 @@ export default function CookingMode() {
   const recipeId = useScreen((s) => s.recipeId);
   const routeServings = useScreen((s) => s.servings);
   const routeOptionalIds = useScreen((s) => s.optionalIds);
+  const routeSubstitutions = useScreen((s) => s.substitutions);
   const screenBack = useScreen((s) => s.back);
   const go = useScreen((s) => s.go);
   const prefs = useRuchi((s) => s.prefs);
@@ -245,7 +259,13 @@ export default function CookingMode() {
     // Entered from a direct link (no internal previous destination): land on
     // the recipe detail instead of Home or a blank screen.
     if (!useScreen.getState().canBack()) {
-      go("meal", { recipeId: recipe.id, servings, optionalIds, replace: true });
+      go("meal", {
+        recipeId: recipe.id,
+        servings,
+        optionalIds,
+        substitutions: routeSubstitutions,
+        replace: true,
+      });
       return;
     }
     screenBack();
@@ -254,12 +274,36 @@ export default function CookingMode() {
   const [stepIndex, setStepIndex] = useState(0);
   // Early "stop" is a deliberate, confirmed exit — never a completion.
   const [stopOpen, setStopOpen] = useState(false);
+  const [planOpen, setPlanOpen] = useState(false);
+  const [allergyOpen, setAllergyOpen] = useState(false);
   // One idempotency token per cooking session, minted at mount — every
   // completion write (however many clicks) reuses it; the server
   // deduplicates. Consumed server-side once recorded.
   useEffect(() => {
-    const currentId = useScreen.getState().recipeId;
+    const screen = useScreen.getState();
+    const currentId = screen.recipeId;
     const currentRecipe = currentId ? getRecipe(currentId) : undefined;
+    const currentRoute = {
+      recipeId: currentId,
+      servings: screen.servings,
+      optionalIds: screen.optionalIds ?? [],
+      substitutions: screen.substitutions ?? {},
+    };
+    // A refresh on a just-finished cook must return to the recipe, never
+    // reopen it as an active session or mint a second completion token.
+    const completedMarker = readCompletedCook();
+    if (completedMarker && sameCookRoute(completedMarker, currentRoute)) {
+      clearCompletedCook();
+      go("meal", {
+        recipeId: currentId,
+        servings: screen.servings,
+        optionalIds: screen.optionalIds,
+        substitutions: screen.substitutions,
+        replace: true,
+      });
+      return;
+    }
+    clearCompletedCook();
     // A direct/deep-link entry must not mint a cooking session for a dish
     // whose allergy compatibility has not been established.
     if (
@@ -268,8 +312,14 @@ export default function CookingMode() {
     ) {
       useRuchi.getState().beginCookingSession();
     }
-  }, []);
+  }, [go]);
   const [completed, setCompleted] = useState(false);
+  // Leaving a finished screen through SPA navigation clears the refresh
+  // marker; a hard refresh never runs this cleanup, so the guard survives.
+  useEffect(() => {
+    if (!completed) return;
+    return () => clearCompletedCook();
+  }, [completed]);
   const [readAloud, setReadAloud] = useState(false);
   const [listening, setListening] = useState(false);
   const [voiceNote, setVoiceNote] = useState<string | null>(null);
@@ -333,32 +383,72 @@ export default function CookingMode() {
   useBackClose(stopOpen, "cook-stop", () => setStopOpen(false));
   useBackClose(helpOpen, "cook-help", () => setHelpOpen(false));
   useBackClose(subHelp !== null, "cook-sub", () => setSubHelp(null));
+  useBackClose(planOpen, "cook-plan", () => setPlanOpen(false));
 
-  // Modal keyboard behaviour for the three cooking sheets.
+  // Modal keyboard behaviour for the cooking sheets.
   const stopDialogRef = useRef<HTMLDivElement | null>(null);
   const subDialogRef = useRef<HTMLDivElement | null>(null);
   const helpDialogRef = useRef<HTMLDivElement | null>(null);
+  const planDialogRef = useRef<HTMLDivElement | null>(null);
   useFocusTrap(stopOpen, stopDialogRef, { onEscape: () => setStopOpen(false) });
   useFocusTrap(subHelp !== null, subDialogRef, { onEscape: () => setSubHelp(null) });
   useFocusTrap(helpOpen, helpDialogRef, { onEscape: () => setHelpOpen(false) });
+  useFocusTrap(planOpen, planDialogRef, { onEscape: () => setPlanOpen(false) });
 
   const recipe = recipeId ? getRecipe(recipeId) : undefined;
   const steps = recipe?.steps ?? [];
   const step: RecipeStep | undefined = steps[stepIndex];
 
+  const optionalIds =
+    routeOptionalIds ??
+    recipe?.ingredients.filter((ri) => ri.optional).map((ri) => ri.ingredientId) ??
+    [];
+  const activePlan = recipe
+    ? buildCookingPlan({
+        recipe,
+        servings,
+        includedOptionalIds: optionalIds,
+        selectedReplacements: routeSubstitutions,
+        prefs,
+      })
+    : null;
+  const requestedSwaps = routeSubstitutions ?? {};
+  const validRequestedSwaps = recipe
+    ? sanitizeReplacements(recipe, requestedSwaps, prefs)
+    : {};
+  const hasInvalidSwap = Object.entries(requestedSwaps).some(
+    ([missingId, useId]) => validRequestedSwaps[missingId] !== useId,
+  );
+
+  const displayStepText = (text: string): string => {
+    const scaled = recipe ? scaleStepTextForRecipe(text, recipe, servings) : text;
+    return activePlan ? adaptInstructionForPlan(scaled, activePlan) : scaled;
+  };
+  // A stable string so speech restarts only when the spoken step changes.
+  const stepSpeech =
+    step && recipe
+      ? `${displayStepText(step.title)}. ${displayStepText(step.text)} ${displayStepText(step.lookFor)}`
+      : "";
+
   // Optional read-aloud. Telugu text gets a Telugu voice when the device has
   // one; otherwise the instruction is still spoken with the closest voice.
   useEffect(() => {
-    if (!readAloud || !step || typeof window === "undefined" || !("speechSynthesis" in window)) {
+    if (
+      !readAloud ||
+      !step ||
+      !stepSpeech ||
+      typeof window === "undefined" ||
+      !("speechSynthesis" in window)
+    ) {
       return;
     }
-    const utterance = new SpeechSynthesisUtterance(`${step.title}. ${step.text} ${step.lookFor}`);
+    const utterance = new SpeechSynthesisUtterance(stepSpeech);
     utterance.lang = /[\u0C00-\u0C7F]/.test(step.text) ? "te-IN" : "en-IN";
     utterance.rate = 0.96;
     window.speechSynthesis.cancel();
     window.speechSynthesis.speak(utterance);
     return () => window.speechSynthesis.cancel();
-  }, [readAloud, step]);
+  }, [readAloud, step, stepSpeech]);
 
   // Arriving with a paused session for THIS recipe resumes at the saved step;
   // anything else drops the stale pause. Done during render against the
@@ -411,23 +501,22 @@ export default function CookingMode() {
     if (recipe && stepIndex === 0) track("cooking_started", { recipeId: recipe.id });
   }, [recipe, stepIndex]);
 
-  const optionalIds =
-    routeOptionalIds ??
-    recipe?.ingredients.filter((ri) => ri.optional).map((ri) => ri.ingredientId) ??
-    [];
+  const planNutritionOptions = activePlan?.nutritionOptions ?? {
+    includedOptionalIds: optionalIds,
+  };
   const nutritionBreakdown = recipe
-    ? computeNutritionBreakdown(recipe, servings, { includedOptionalIds: optionalIds })
+    ? computeNutritionBreakdown(recipe, servings, planNutritionOptions)
     : null;
   const nutrition = nutritionBreakdown?.perServing ?? null;
   // Cost keeps its own completeness: unresolved lines have no price, so the
   // total is a floor and cannot support a precise saving claim.
   const costBreakdown = recipe
-    ? computeCostBreakdown(recipe, servings, { includedOptionalIds: optionalIds })
+    ? computeCostBreakdown(recipe, servings, planNutritionOptions)
     : null;
   const totalCost = costBreakdown?.total ?? 0;
   const costComplete = costBreakdown?.complete === true;
   const partialNotice = partialEstimateNotice(
-    recipe ? recipePartialEvidence(recipe, servings, { includedOptionalIds: optionalIds }) : null,
+    recipe ? recipePartialEvidence(recipe, servings, planNutritionOptions) : null,
     { maxNames: 3 },
   );
 
@@ -491,16 +580,10 @@ export default function CookingMode() {
     if (!recipe || !completionGuardRef.current.claim()) return;
     timerAlerts.cancel(); // a finished cook needs no later timer alert
     useRuchi.getState().clearPausedCooking(); // session genuinely completed
-    const breakdown = computeNutritionBreakdown(recipe, servings, {
-      includedOptionalIds: optionalIds,
-    });
+    const breakdown = computeNutritionBreakdown(recipe, servings, planNutritionOptions);
     const n = breakdown.perServing;
-    const cooked = computeCookedMealTotals(recipe, servings, {
-      includedOptionalIds: optionalIds,
-    });
-    const costTotals = computeCostBreakdown(recipe, servings, {
-      includedOptionalIds: optionalIds,
-    });
+    const cooked = computeCookedMealTotals(recipe, servings, planNutritionOptions);
+    const costTotals = computeCostBreakdown(recipe, servings, planNutritionOptions);
     useRuchi.getState().logCookedMeal({
       recipeId: recipe.id,
       recipeName: recipe.name,
@@ -549,6 +632,16 @@ export default function CookingMode() {
     if (echoPick) {
       track("content_shown", { surface: "completion_echo", item_id: echoPick.item.id, pool: echoPick.pool });
     }
+    markCookCompleted({
+      recipeId: recipe.id,
+      servings,
+      optionalIds: [...optionalIds],
+      substitutions: sanitizeReplacements(
+        recipe,
+        routeSubstitutions,
+        useRuchi.getState().prefs,
+      ),
+    });
     setCompleted(true);
   };
 
@@ -580,9 +673,9 @@ export default function CookingMode() {
   }
 
   const cooking = evaluateCooking(recipe, prefs);
-  if (!cooking.allowed) {
-    const prefsState = allergyPreferenceState(prefs);
-    const needsReview = prefsState === "needs_review" || prefsState === "unrecognized";
+  const prefsState = allergyPreferenceState(prefs);
+  const needsReview = prefsState === "needs_review" || prefsState === "unrecognized";
+  if (!cooking.allowed && needsReview) {
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink px-5 text-cream">
         <div className="w-full max-w-md rounded-[2rem] border border-cream/15 bg-cream/5 p-6 text-center">
@@ -590,45 +683,106 @@ export default function CookingMode() {
             Before you cook
           </p>
           <h1 className="mt-3 font-display text-[28px] font-semibold leading-tight">
-            {needsReview
-              ? "Let's confirm your allergies first."
-              : "This dish doesn't fit your preferences."}
+            Let&apos;s confirm your allergies first.
+          </h1>
+          <p className="mt-3 text-[14px] leading-relaxed text-cream/75">
+            We ask once so we can keep dishes with your allergens out of your cooking plan. Your
+            recipe and swaps stay right here.
+          </p>
+          <div className="mt-6 flex flex-col gap-2.5">
+            <button
+              type="button"
+              onClick={() => setAllergyOpen(true)}
+              className="rounded-2xl bg-flame-cta px-5 py-3.5 text-[15px] font-bold text-white"
+            >
+              Confirm allergies
+            </button>
+            <button
+              type="button"
+              onClick={() => back()}
+              className="rounded-2xl border border-cream/20 px-5 py-3 text-[14px] font-semibold text-cream/80"
+            >
+              Back to the recipe
+            </button>
+          </div>
+        </div>
+        {allergyOpen && (
+          <AllergyReviewSheet
+            recipeName={recipe.name}
+            initialAllergies={prefs.allergies}
+            onSave={(payload) => useRuchi.getState().saveAllergyPreferences(payload)}
+            onSaved={(payload) => {
+              const nextPrefs = {
+                ...useRuchi.getState().prefs,
+                allergies: payload.allergies,
+                allergyStatus: payload.allergyStatus,
+              };
+              setAllergyOpen(false);
+              if (
+                evaluateCooking(recipe, nextPrefs).allowed &&
+                useRuchi.getState().cookingSessionToken === null
+              ) {
+                useRuchi.getState().beginCookingSession();
+              }
+            }}
+            onClose={() => setAllergyOpen(false)}
+          />
+        )}
+      </div>
+    );
+  }
+  if (!cooking.allowed) {
+    return (
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink px-5 text-cream">
+        <div className="w-full max-w-md rounded-[2rem] border border-cream/15 bg-cream/5 p-6 text-center">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cream/60">
+            Before you cook
+          </p>
+          <h1 className="mt-3 font-display text-[28px] font-semibold leading-tight">
+            This dish doesn&apos;t fit your preferences.
           </h1>
           <p className="mt-3 text-[14px] leading-relaxed text-cream/75">
             {cooking.reason}
           </p>
           <div className="mt-6 flex flex-col gap-2.5">
-            {needsReview ? (
-              <button
-                type="button"
-                onClick={() =>
-                  go("profile", {
-                    section: "allergies",
-                    returnTo: {
-                      screen: "meal",
-                      recipeId: recipe.id,
-                      servings,
-                      optionalIds,
-                    },
-                  })
-                }
-                className="rounded-2xl bg-flame-cta px-5 py-3.5 text-[15px] font-bold text-white"
-              >
-                Review allergy preferences
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => go("discover")}
-                className="rounded-2xl bg-flame-cta px-5 py-3.5 text-[15px] font-bold text-white"
-              >
-                Browse dishes that fit your preferences
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={() => go("discover")}
+              className="rounded-2xl bg-flame-cta px-5 py-3.5 text-[15px] font-bold text-white"
+            >
+              Browse dishes that fit your preferences
+            </button>
             <button
               type="button"
               onClick={() => back()}
               className="rounded-2xl border border-cream/20 px-5 py-3 text-[14px] font-semibold text-cream/80"
+            >
+              Back to the recipe
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+  if (hasInvalidSwap) {
+    return (
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink px-5 text-cream">
+        <div className="w-full max-w-md rounded-[2rem] border border-cream/15 bg-cream/5 p-6 text-center">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cream/60">
+            Before you cook
+          </p>
+          <h1 className="mt-3 font-display text-[28px] font-semibold leading-tight">
+            That replacement isn&apos;t safe for your preferences.
+          </h1>
+          <p className="mt-3 text-[14px] leading-relaxed text-cream/75">
+            Return to the recipe and choose another suitable replacement or confirm your
+            ingredients.
+          </p>
+          <div className="mt-6 flex flex-col gap-2.5">
+            <button
+              type="button"
+              onClick={() => back()}
+              className="rounded-2xl bg-flame-cta px-5 py-3.5 text-[15px] font-bold text-white"
             >
               Back to the recipe
             </button>
@@ -697,7 +851,10 @@ export default function CookingMode() {
 
   const repeatStep = () => {
     if (!step || typeof window === "undefined" || !("speechSynthesis" in window)) return;
-    const utterance = new SpeechSynthesisUtterance(`${step.title}. ${step.text} ${step.lookFor}`);
+    const title = activePlan ? adaptInstructionForPlan(step.title, activePlan) : step.title;
+    const text = displayStepText(step.text);
+    const lookFor = activePlan ? adaptInstructionForPlan(step.lookFor, activePlan) : step.lookFor;
+    const utterance = new SpeechSynthesisUtterance(`${title}. ${text} ${lookFor}`);
     utterance.lang = /[\u0C00-\u0C7F]/.test(step.text) ? "te-IN" : "en-IN";
     window.speechSynthesis.cancel();
     window.speechSynthesis.speak(utterance);
@@ -816,6 +973,14 @@ export default function CookingMode() {
             {readAloud ? <Volume2 size={18} /> : <VolumeX size={18} />}
           </button>
           <button
+            onClick={() => setPlanOpen(true)}
+            className="inline-flex items-center gap-1.5 rounded-full bg-cream/10 px-3 py-2 text-[12.5px] font-semibold text-cream/80 transition-colors hover:bg-cream/15 hover:text-cream"
+            aria-label="Show ingredients for this cook"
+          >
+            <ListChecks size={16} />
+            <span className="hidden sm:inline">Ingredients</span>
+          </button>
+          <button
             onClick={() => openHelp("I don't have this utensil")}
             className="hidden rounded-full bg-cream/10 p-2 text-cream/80 transition-colors hover:bg-cream/15 hover:text-cream sm:inline-flex"
             aria-label="Help"
@@ -861,6 +1026,24 @@ export default function CookingMode() {
             ))}
           </div>
 
+          {activePlan && activePlan.hasReplacements && (
+            <div className="mb-5 rounded-2xl border border-gold/30 bg-gold/10 p-3.5 text-[13px] leading-relaxed text-cream/90">
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-gold-soft">
+                Your swaps
+              </p>
+              <ul className="mt-1.5 space-y-1">
+                {activePlan.swaps.map((swap) => (
+                  <li key={swap.missingId}>
+                    <span className="font-semibold">{swap.name}</span> instead of{" "}
+                    {swap.originalName}
+                    {swap.qtyText ? ` — ${swap.qtyText}` : ""}.{" "}
+                    <span className="text-cream/65">{swap.message}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {/* Personality — sparse, only when there's a real estimate */}
           {minutesLeft > 0 && (
             <p className="mb-5 text-[13px] font-medium text-cream/50">
@@ -891,7 +1074,12 @@ export default function CookingMode() {
           >
               {step && recipe && (
                 <>
-                  <StepInstruction step={step} servings={servings} recipe={recipe} />
+                  <StepInstruction
+                    step={step}
+                    servings={servings}
+                    recipe={recipe}
+                    plan={activePlan ?? undefined}
+                  />
 
                   {/* Heat + duration meta */}
                   <div className="mt-5 flex flex-wrap gap-2">
@@ -999,7 +1187,9 @@ export default function CookingMode() {
                     <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-sage">
                       Look for
                     </p>
-                    <p className="mt-1.5 text-[15.5px] leading-relaxed text-cream/90">{step.lookFor}</p>
+                    <p className="mt-1.5 text-[15.5px] leading-relaxed text-cream/90">
+                      {activePlan ? adaptInstructionForPlan(step.lookFor, activePlan) : step.lookFor}
+                    </p>
                   </div>
 
                   {/* "I don't have this" — grounded swaps for the current step */}
@@ -1163,6 +1353,77 @@ export default function CookingMode() {
                   Swaps from this recipe only — RUCHI won&apos;t guess with your dinner.
                 </p>
               </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Active cooking plan sheet — ingredients and selected replacements */}
+      <AnimatePresence>
+        {planOpen && activePlan && (
+          <motion.div
+            className="fixed inset-0 z-[60] flex items-end bg-black/50"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setPlanOpen(false)}
+          >
+            <motion.div
+              ref={planDialogRef}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="cook-plan-title"
+              className="max-h-[80dvh] w-full overflow-y-auto rounded-t-3xl border-t border-cream/15 bg-ink p-5 pb-[max(env(safe-area-inset-bottom),20px)] text-cream"
+              initial={{ y: "100%" }}
+              animate={{ y: 0 }}
+              exit={{ y: "100%" }}
+              transition={{ type: "spring", damping: 30, stiffness: 300 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="mb-3 flex items-start justify-between gap-3">
+                <div>
+                  <h3 id="cook-plan-title" className="text-[17px] font-bold">
+                    Your cooking plan
+                  </h3>
+                  <p className="mt-0.5 text-[13px] text-cream/60">
+                    {recipe.name} · {servings} {servings === 1 ? "serving" : "servings"}
+                  </p>
+                </div>
+                <button
+                  onClick={() => setPlanOpen(false)}
+                  aria-label="Close cooking plan"
+                  className="p-1 text-cream/60 hover:text-cream"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+              <ul className="space-y-1.5 rounded-2xl bg-cream/[0.06] p-4 text-[14px] leading-relaxed">
+                {activePlan.lines.map((line) => (
+                  <li key={line.originalId} className="flex items-start justify-between gap-3">
+                    <span>
+                      <span className="font-semibold">{line.name}</span>
+                      {line.replaced && (
+                        <span className="text-cream/60"> instead of {line.originalName}</span>
+                      )}
+                      {line.optional && (
+                        <span className="ml-1.5 text-[11px] font-medium text-cream/50">optional</span>
+                      )}
+                      {line.pantry && (
+                        <span className="ml-1.5 text-[11px] font-medium text-cream/50">pantry</span>
+                      )}
+                      {line.adjustment && (
+                        <span className="mt-0.5 block text-[12px] text-cream/60">{line.adjustment}</span>
+                      )}
+                    </span>
+                    <span className="shrink-0 font-semibold text-gold-soft">{line.qtyText}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 text-[12px] text-cream/50">
+                {activePlan.hasReplacements
+                  ? "Swaps come only from this recipe's verified substitutions."
+                  : "Quantities match the steps and the nutrition estimate."}
+              </p>
             </motion.div>
           </motion.div>
         )}

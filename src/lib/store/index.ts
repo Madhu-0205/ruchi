@@ -241,6 +241,14 @@ interface RuchiState {
   setItemExpiry: (ingredientId: string, expiresAt?: number) => void;
   clearKitchen: () => void;
   setPrefs: (p: Partial<UserPreferences>) => void;
+  /**
+   * Save explicit allergy confirmation. Rolls back and reports failure when
+   * the device write fails, so a failed save can never look confirmed.
+   */
+  saveAllergyPreferences: (p: {
+    allergies: string[];
+    allergyStatus: "confirmed_none" | "confirmed_selection";
+  }) => { ok: true } | { ok: false; reason: "storage" };
   logCookedMeal: (entry: Omit<MealHistoryEntry, "id" | "cookedAt">) => void;
   upsertNudges: (incoming: NudgeEvent[]) => void;
   markNudgesRead: () => void;
@@ -1131,6 +1139,25 @@ export const useRuchi = create<RuchiState>()(
             : {}),
         });
         scheduleProfilePush(get);
+      },
+
+      saveAllergyPreferences: (p) => {
+        const before = get();
+        const failuresBefore = persistenceDiagnostics().writeFailures;
+        get().setPrefs({ allergies: p.allergies, allergyStatus: p.allergyStatus });
+        if (persistenceDiagnostics().writeFailures > failuresBefore) {
+          // The device rejected the write. Keep the previous preference state
+          // (still "needs_review") and do not push unpersisted values.
+          cancelPendingProfilePush();
+          set({
+            prefs: before.prefs,
+            serverAllergyStatus: before.serverAllergyStatus,
+            serverAllergies: before.serverAllergies,
+            persistenceError: "storage",
+          });
+          return { ok: false, reason: "storage" };
+        }
+        return { ok: true };
       },
 
       logCookedMeal: (entry: Omit<MealHistoryEntry, "id" | "cookedAt">) => {

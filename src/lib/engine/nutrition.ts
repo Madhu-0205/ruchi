@@ -24,6 +24,7 @@ import type {
   NutritionWithAvailability,
   Recipe,
   RecipeIngredient,
+  Unit,
 } from "@/lib/types";
 import { resolveGrams } from "./units";
 import type { MissingEvidenceKind } from "@/lib/food/measurement-types";
@@ -35,6 +36,12 @@ export interface NutritionOptions {
   gramOverrides?: Readonly<Record<string, number>>;
   /** Missing ingredient id → ingredient id actually used. */
   substitutions?: Readonly<Record<string, string>>;
+  /**
+   * Authored replacement amounts for a substituted line (missing id → qty and
+   * unit). Only pass values that come from a validated substitution rule.
+   * Without an entry, the original line quantity is kept for compatibility.
+   */
+  substitutionQuantities?: Readonly<Record<string, { qty: number; unit: Unit }>>;
 }
 
 interface SelectedLine {
@@ -72,12 +79,18 @@ function selectedLines(recipe: Recipe, options?: NutritionOptions): SelectedLine
     ? new Set(options.includedOptionalIds)
     : null;
   const substitutions = options?.substitutions ?? {};
+  const substitutionQuantities = options?.substitutionQuantities ?? {};
   const lines: SelectedLine[] = [];
 
   for (const ri of recipe.ingredients) {
     if (ri.optional && optional && !optional.has(ri.ingredientId)) continue;
     const effectiveId = substitutions[ri.ingredientId] ?? ri.ingredientId;
-    lines.push({ ri, effectiveId, ing: findIngredient(effectiveId) });
+    // A validated replacement may carry its own authored amount. Keep the
+    // original ingredient id so overrides and reports still identify the line.
+    const amount =
+      effectiveId !== ri.ingredientId ? substitutionQuantities[ri.ingredientId] : undefined;
+    const lineRi = amount ? { ...ri, qty: amount.qty, unit: amount.unit } : ri;
+    lines.push({ ri: lineRi, effectiveId, ing: findIngredient(effectiveId) });
   }
 
   return lines;

@@ -48,6 +48,8 @@ export interface RouteTarget {
   recipeId?: string;
   servings?: number;
   optionalIds?: string[];
+  /** Selected approved replacements: original ingredient id → replacement id. */
+  substitutions?: Record<string, string>;
   /** Profile only: open and focus the allergies section. */
   section?: "allergies";
 }
@@ -64,6 +66,7 @@ interface GoOptions {
   recipeId?: string;
   servings?: number;
   optionalIds?: string[];
+  substitutions?: Record<string, string>;
   section?: "allergies";
   /** Where to return after completing the next screen's task (allergy review). */
   returnTo?: RouteTarget | null;
@@ -78,6 +81,8 @@ interface ScreenState {
   servings?: number;
   /** Optional ingredient ids the user selected for this cook. */
   optionalIds?: string[];
+  /** Selected approved replacements carried from recipe detail to cooking. */
+  substitutions?: Record<string, string>;
   cameFrom?: Screen;
   history: Screen[];
   /** Pending destination after finishing a task (allergy review). */
@@ -136,13 +141,44 @@ export function sanitizeRoute(input: Partial<RouteTarget> | null | undefined): R
   ) {
     route.servings = input.servings;
   }
-  if (input.screen === "cooking" && Array.isArray(input.optionalIds)) {
+  if (
+    (input.screen === "cooking" || input.screen === "meal") &&
+    Array.isArray(input.optionalIds)
+  ) {
     route.optionalIds = input.optionalIds.filter((v): v is string => typeof v === "string");
+  }
+  if (
+    (input.screen === "cooking" || input.screen === "meal") &&
+    input.substitutions &&
+    typeof input.substitutions === "object" &&
+    !Array.isArray(input.substitutions)
+  ) {
+    const clean: Record<string, string> = {};
+    for (const [missingId, useId] of Object.entries(input.substitutions)) {
+      if (
+        typeof useId === "string" &&
+        useId.length > 0 &&
+        missingId.length > 0 &&
+        /^[a-z0-9-]+$/i.test(missingId) &&
+        /^[a-z0-9-]+$/i.test(useId)
+      ) {
+        clean[missingId] = useId;
+      }
+    }
+    if (Object.keys(clean).length > 0) route.substitutions = clean;
   }
   if (input.screen === "profile" && input.section === "allergies") {
     route.section = "allergies";
   }
   return route;
+}
+
+function substitutionsKey(value?: Record<string, string>): string {
+  if (!value) return "";
+  return Object.keys(value)
+    .sort()
+    .map((key) => `${key}:${value[key]}`)
+    .join(",");
 }
 
 export function sameRoute(a: RouteTarget, b: RouteTarget): boolean {
@@ -151,7 +187,8 @@ export function sameRoute(a: RouteTarget, b: RouteTarget): boolean {
     a.recipeId === b.recipeId &&
     a.servings === b.servings &&
     a.section === b.section &&
-    JSON.stringify(a.optionalIds ?? []) === JSON.stringify(b.optionalIds ?? [])
+    JSON.stringify(a.optionalIds ?? []) === JSON.stringify(b.optionalIds ?? []) &&
+    substitutionsKey(a.substitutions) === substitutionsKey(b.substitutions)
   );
 }
 
@@ -168,10 +205,24 @@ export function parseRouteFromQuery(search: string): RouteTarget {
   const rawId = params.get("id") ?? undefined;
   const rawServings = params.get("servings");
   const servings = rawServings ? Number(rawServings) : undefined;
+  const optionalIds = params.get("optional")
+    ? params
+        .get("optional")!
+        .split(",")
+        .map((v) => v.trim())
+        .filter(Boolean)
+    : undefined;
+  const substitutions: Record<string, string> = {};
+  for (const pair of params.getAll("swap")) {
+    const [missingId, useId] = pair.split(":");
+    if (missingId && useId) substitutions[missingId] = useId;
+  }
   return sanitizeRoute({
     screen: rawScreen,
     recipeId: rawId,
     servings,
+    optionalIds,
+    substitutions: Object.keys(substitutions).length > 0 ? substitutions : undefined,
     section: params.get("section") === "allergies" ? "allergies" : undefined,
   });
 }
@@ -184,6 +235,14 @@ export function routeToUrl(route: RouteTarget, basePath = "/"): string {
     params.set("screen", safe.screen);
     if (safe.recipeId) params.set("id", safe.recipeId);
     if (safe.servings) params.set("servings", String(safe.servings));
+    if (safe.optionalIds && safe.optionalIds.length > 0) {
+      params.set("optional", safe.optionalIds.join(","));
+    }
+    if (safe.substitutions) {
+      for (const [missingId, useId] of Object.entries(safe.substitutions)) {
+        params.append("swap", `${missingId}:${useId}`);
+      }
+    }
     if (safe.section) params.set("section", safe.section);
   }
   const qs = params.toString();
@@ -274,6 +333,7 @@ export const useScreen = create<ScreenState>()((set, get) => {
       recipeId: route.recipeId,
       servings: route.servings,
       optionalIds: route.optionalIds,
+      substitutions: route.substitutions,
       profileSection: route.section,
       cameFrom: route.screen === st.screen ? st.cameFrom : st.screen,
       history: [...st.history, st.screen].slice(-20),
@@ -297,7 +357,11 @@ export const useScreen = create<ScreenState>()((set, get) => {
         entry.route.screen === current.screen &&
         entry.route.recipeId === current.recipeId &&
         entry.route.servings === current.servings &&
-        entry.route.section === current.profileSection
+        entry.route.section === current.profileSection &&
+        JSON.stringify(entry.route.optionalIds ?? []) ===
+          JSON.stringify(current.optionalIds ?? []) &&
+        substitutionsKey(entry.route.substitutions) ===
+          substitutionsKey(current.substitutions)
       ) {
         set({ overlayId: entry.overlay });
         return;
@@ -313,6 +377,7 @@ export const useScreen = create<ScreenState>()((set, get) => {
         recipeId: entry.route.recipeId,
         servings: entry.route.servings,
         optionalIds: entry.route.optionalIds,
+        substitutions: entry.route.substitutions,
         profileSection: entry.route.section,
         cameFrom: current.screen,
         overlayId: entry.overlay,
@@ -342,6 +407,7 @@ export const useScreen = create<ScreenState>()((set, get) => {
       recipeId: fromUrl.recipeId,
       servings: fromUrl.servings,
       optionalIds: fromUrl.optionalIds,
+      substitutions: fromUrl.substitutions,
       profileSection: fromUrl.section,
       cameFrom: current.screen,
       overlayId: undefined,
@@ -354,6 +420,7 @@ export const useScreen = create<ScreenState>()((set, get) => {
   return {
     screen: "home",
     recipeId: undefined,
+    substitutions: undefined,
     cameFrom: undefined,
     history: [],
     returnTo: null,
@@ -370,7 +437,10 @@ export const useScreen = create<ScreenState>()((set, get) => {
         screen: s,
         recipeId,
         servings: s === "cooking" || s === "meal" ? opts?.servings : undefined,
-        optionalIds: s === "cooking" ? opts?.optionalIds : undefined,
+        optionalIds:
+          s === "cooking" || s === "meal" ? opts?.optionalIds : undefined,
+        substitutions:
+          s === "cooking" || s === "meal" ? opts?.substitutions : undefined,
         section: s === "profile" ? opts?.section : undefined,
       });
 
@@ -379,6 +449,7 @@ export const useScreen = create<ScreenState>()((set, get) => {
         recipeId: st.recipeId,
         servings: st.servings,
         optionalIds: st.optionalIds,
+        substitutions: st.substitutions,
         section: st.profileSection,
       });
       const nextReturnTo =
@@ -427,6 +498,7 @@ export const useScreen = create<ScreenState>()((set, get) => {
           recipeId: target.recipeId,
           servings: target.servings,
           optionalIds: target.optionalIds,
+          substitutions: target.substitutions,
           profileSection: target.section,
           cameFrom: st.screen,
           overlayId: undefined,
@@ -460,6 +532,7 @@ export const useScreen = create<ScreenState>()((set, get) => {
           recipeId: undefined,
           servings: undefined,
           optionalIds: undefined,
+          substitutions: undefined,
           profileSection: undefined,
           cameFrom: st.screen,
           returnTo: null,
@@ -492,6 +565,7 @@ export const useScreen = create<ScreenState>()((set, get) => {
         recipeId: undefined,
         servings: undefined,
         optionalIds: undefined,
+        substitutions: undefined,
         cameFrom: undefined,
         profileSection: undefined,
         returnTo: null,
@@ -515,6 +589,7 @@ export const useScreen = create<ScreenState>()((set, get) => {
               recipeId: st.recipeId,
               servings: st.servings,
               optionalIds: st.optionalIds,
+              substitutions: st.substitutions,
               section: st.profileSection,
             });
       const entry: RouteEntry = { route: keep, stack: [keep], index: 0 };
@@ -530,6 +605,7 @@ export const useScreen = create<ScreenState>()((set, get) => {
         recipeId: keep.recipeId,
         servings: keep.servings,
         optionalIds: keep.optionalIds,
+        substitutions: keep.substitutions,
         profileSection: keep.section,
         cameFrom: undefined,
         overlayId: undefined,
@@ -548,6 +624,7 @@ export const useScreen = create<ScreenState>()((set, get) => {
         recipeId: st.recipeId,
         servings: st.servings,
         optionalIds: st.optionalIds,
+        substitutions: st.substitutions,
         section: st.profileSection,
       });
       const next = sanitizeRoute({ ...current, ...patch });
@@ -567,6 +644,7 @@ export const useScreen = create<ScreenState>()((set, get) => {
         recipeId: next.recipeId,
         servings: next.servings,
         optionalIds: next.optionalIds,
+        substitutions: next.substitutions,
         profileSection: next.section,
       });
     },
@@ -585,6 +663,7 @@ export const useScreen = create<ScreenState>()((set, get) => {
         recipeId: target.recipeId,
         servings: target.servings,
         optionalIds: target.optionalIds,
+        substitutions: target.substitutions,
         replace: true,
       });
       set({ returnTo: null });
@@ -603,6 +682,7 @@ export const useScreen = create<ScreenState>()((set, get) => {
         recipeId: st.recipeId,
         servings: st.servings,
         optionalIds: st.optionalIds,
+        substitutions: st.substitutions,
         section: st.profileSection,
       });
       const base: RouteEntry = entry ?? { route, stack: [route], index: 0 };
@@ -650,6 +730,7 @@ export const useScreen = create<ScreenState>()((set, get) => {
           recipeId: route.recipeId,
           servings: route.servings,
           optionalIds: route.optionalIds,
+          substitutions: route.substitutions,
           profileSection: route.section,
           overlayId,
           navKind: "initial",
@@ -657,9 +738,7 @@ export const useScreen = create<ScreenState>()((set, get) => {
 
       const parsed = parseRouteFromQuery(loc.search);
       const entry = readEntry();
-      const urlMatchesEntry =
-        entry &&
-        sameRoute({ ...parsed, optionalIds: entry.route.optionalIds }, entry.route);
+      const urlMatchesEntry = entry && sameRoute(parsed, entry.route);
       if (entry && urlMatchesEntry) {
         applyInitial(entry.route, entry.overlay);
         return;

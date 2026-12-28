@@ -17,6 +17,7 @@ import {
   computeCostPerServing,
   computeNutrition,
   nutrientForRanking,
+  proteinForEligibility,
 } from "@/lib/engine/nutrition";
 import type { Recipe } from "@/lib/types";
 import {
@@ -73,7 +74,10 @@ export const DISCOVER_CATEGORIES: DiscoverCategory[] = [
     label: "High Protein",
     blurb: "20g+ per serving. Gains included.",
     group: "mood",
-    matches: (r) => proteinOf(r) >= 20,
+    matches: (r) => {
+      const eligibility = proteinForEligibility(r, 1);
+      return eligibility.available && eligibility.protein >= 20;
+    },
     order: "protein",
   },
   {

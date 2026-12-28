@@ -107,10 +107,11 @@ export const recipeSchema = z.object({
   diet: z.enum(["veg", "egg", "nonveg"]),
   category: z.enum(["breakfast", "lunch", "dinner", "snack", "drink"]),
   heroEmoji: z.string().min(1),
-  timeMin: z.number().int().min(5).max(120),
+  // Extended 120 → 240 for honest chilling times (e.g. chia pudding, 2 h+).
+  timeMin: z.number().int().min(5).max(240),
   prepMin: z.number().int().min(0).max(120).optional(),
   cookMin: z.number().int().min(0).max(120).optional(),
-  restMin: z.number().int().min(0).max(120).optional(),
+  restMin: z.number().int().min(0).max(240).optional(),
   testStatus: z.enum(["estimated", "tested"]).optional(),
   difficulty: z.enum(["easy", "medium"]),
   servings: z.number().int().min(1).max(100), // recipe-specific scaling baseline

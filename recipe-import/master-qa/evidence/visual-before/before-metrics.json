@@ -1,0 +1,4955 @@
+[
+  {
+    "width": 320,
+    "height": 640,
+    "screen": "home",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-home-320.png",
+    "metrics": {
+      "url": "/",
+      "vw": 320,
+      "vh": 640,
+      "scrollW": 320,
+      "scrollH": 12723,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 549,
+        "width": 320,
+        "height": 91,
+        "top": 549,
+        "right": 320,
+        "bottom": 640,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": {
+        "top": 2187,
+        "bottom": 2293,
+        "height": 106
+      },
+      "mainPadBottom": "104px",
+      "h1": "Show RUCHI what you have. Let's cook.",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nLATE-NIGHT KITCHEN\n\nShow RUCHI what you have"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "screen": "discover",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-discover-320.png",
+    "metrics": {
+      "url": "/?screen=discover",
+      "vw": 320,
+      "vh": 640,
+      "scrollW": 320,
+      "scrollH": 22449,
+      "overflowX": false,
+      "offenders": [
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[40px] shrink-0 rounded-full px-3.5 text-[12px] font-semib",
+          "left": 322,
+          "right": 415,
+          "width": 93,
+          "text": "Snacks53",
+          "pos": "static"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "ml-1.5 text-muted",
+          "left": 385,
+          "right": 400,
+          "width": 15,
+          "text": "53",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[40px] shrink-0 rounded-full px-3.5 text-[12px] font-semib",
+          "left": 423,
+          "right": 558,
+          "width": 135,
+          "text": "Andhra specials1",
+          "pos": "static"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "ml-1.5 text-muted",
+          "left": 538,
+          "right": 543,
+          "width": 5,
+          "text": "1",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[40px] shrink-0 rounded-full px-3.5 text-[12px] font-semib",
+          "left": 566,
+          "right": 718,
+          "width": 152,
+          "text": "Telangana specials1",
+          "pos": "static"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "ml-1.5 text-muted",
+          "left": 698,
+          "right": 703,
+          "width": 5,
+          "text": "1",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[40px] shrink-0 rounded-full px-3.5 text-[12px] font-semib",
+          "left": 726,
+          "right": 868,
+          "width": 142,
+          "text": "One-Pan Kitchen7",
+          "pos": "static"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "ml-1.5 text-muted",
+          "left": 846,
+          "right": 853,
+          "width": 7,
+          "text": "7",
+          "pos": "static"
+        }
+      ],
+      "bottomNav": {
+        "x": 0,
+        "y": 549,
+        "width": 320,
+        "height": 91,
+        "top": 549,
+        "right": 320,
+        "bottom": 640,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "188px",
+      "h1": "The cookbook",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nTHE WHOLE KITCHEN\n\nThe cookbook\n\n15 chapters"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "screen": "kitchen",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-kitchen-320.png",
+    "metrics": {
+      "url": "/?screen=kitchen",
+      "vw": 320,
+      "vh": 640,
+      "scrollW": 320,
+      "scrollH": 1432,
+      "overflowX": false,
+      "offenders": [
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 271,
+          "right": 359,
+          "width": 89,
+          "text": "Vegetables",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 365,
+          "right": 423,
+          "width": 57,
+          "text": "Fruits",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 429,
+          "right": 484,
+          "width": 55,
+          "text": "Dairy",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 490,
+          "right": 544,
+          "width": 54,
+          "text": "Eggs",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 550,
+          "right": 638,
+          "width": 89,
+          "text": "Meat & fish",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 644,
+          "right": 733,
+          "width": 88,
+          "text": "Oils & ghee",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 739,
+          "right": 802,
+          "width": 64,
+          "text": "Spices",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 808,
+          "right": 863,
+          "width": 54,
+          "text": "Flour",
+          "pos": "static"
+        }
+      ],
+      "bottomNav": {
+        "x": 0,
+        "y": 549,
+        "width": 320,
+        "height": 91,
+        "top": 549,
+        "right": 320,
+        "bottom": 640,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "188px",
+      "h1": "Kitchen",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nTHE PANTRY\n\nKitchen\n\nWhat you actually have,"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "screen": "profile",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-profile-320.png",
+    "metrics": {
+      "url": "/?screen=profile",
+      "vw": 320,
+      "vh": 640,
+      "scrollW": 320,
+      "scrollH": 3159,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 549,
+        "width": 320,
+        "height": 91,
+        "top": 549,
+        "right": 320,
+        "bottom": 640,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "188px",
+      "h1": "Your profile",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nYOUR RUCHI\n\nYour profile\n\nNothing marked coo"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "screen": "meal",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-meal-320.png",
+    "metrics": {
+      "url": "/?screen=meal&id=paneer-bhurji&servings=2",
+      "vw": 320,
+      "vh": 640,
+      "scrollW": 320,
+      "scrollH": 3314,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": null,
+      "topNav": null,
+      "stickyBar": {
+        "top": 515,
+        "bottom": 640,
+        "height": 125
+      },
+      "mainPadBottom": "0px",
+      "h1": "Paneer Bhurji",
+      "brokenImgs": [],
+      "bodyText": "Back\n\nEASY / INDIAN\n\nAllergy compatibility hasn't been established for this dish"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "screen": "planner",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-planner-320.png",
+    "metrics": {
+      "url": "/?screen=planner",
+      "vw": 320,
+      "vh": 640,
+      "scrollW": 320,
+      "scrollH": 1538,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 549,
+        "width": 320,
+        "height": 91,
+        "top": 549,
+        "right": 320,
+        "bottom": 640,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "104px",
+      "h1": "Meal planner",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nTHE WEEK, PRICED\n\nMeal planner\n\nSay it in on"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "screen": "grocery",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-grocery-320.png",
+    "metrics": {
+      "url": "/?screen=grocery",
+      "vw": 320,
+      "vh": 640,
+      "scrollW": 320,
+      "scrollH": 1427,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 549,
+        "width": 320,
+        "height": 91,
+        "top": 549,
+        "right": 320,
+        "bottom": 640,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "104px",
+      "h1": "Grocery calculator",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nHOUSEHOLD MONEY\n\nGrocery calculator\n\nPrice a"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "screen": "scan",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-scan-320.png",
+    "metrics": {
+      "url": "/?screen=scan",
+      "vw": 320,
+      "vh": 640,
+      "scrollW": 320,
+      "scrollH": 1099,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": null,
+      "topNav": null,
+      "stickyBar": null,
+      "mainPadBottom": "104px",
+      "h1": "Show me the kitchen",
+      "brokenImgs": [],
+      "bodyText": "Back\nShow me the kitchen\n\nOne photo and RUCHI reads what you have — then it deci"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "screen": "cooking",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-cooking-320.png",
+    "metrics": {
+      "url": "/?screen=cooking&id=paneer-bhurji&servings=2",
+      "vw": 320,
+      "vh": 640,
+      "scrollW": 320,
+      "scrollH": 640,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": null,
+      "topNav": null,
+      "stickyBar": null,
+      "mainPadBottom": "104px",
+      "h1": "Let's confirm your allergies first.",
+      "brokenImgs": [],
+      "bodyText": "BEFORE YOU COOK\n\nLet's confirm your allergies first.\n\nAllergy compatibility hasn"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "screen": "builder",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-builder-320.png",
+    "metrics": {
+      "url": "/?screen=builder",
+      "vw": 320,
+      "vh": 640,
+      "scrollW": 320,
+      "scrollH": 2201,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 549,
+        "width": 320,
+        "height": 91,
+        "top": 549,
+        "right": 320,
+        "bottom": 640,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "188px",
+      "h1": "Build your own thali",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nYOUR PLATE\n\nBuild your own thali\n\nRice, dal,"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 360,
+    "height": 740,
+    "screen": "home",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-home-360.png",
+    "metrics": {
+      "url": "/",
+      "vw": 360,
+      "vh": 740,
+      "scrollW": 360,
+      "scrollH": 12732,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 649,
+        "width": 360,
+        "height": 91,
+        "top": 649,
+        "right": 360,
+        "bottom": 740,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": {
+        "top": 2108,
+        "bottom": 2214,
+        "height": 106
+      },
+      "mainPadBottom": "104px",
+      "h1": "Show RUCHI what you have. Let's cook.",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nLATE-NIGHT KITCHEN\n\nShow RUCHI what you have"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 360,
+    "height": 740,
+    "screen": "discover",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-discover-360.png",
+    "metrics": {
+      "url": "/?screen=discover",
+      "vw": 360,
+      "vh": 740,
+      "scrollW": 360,
+      "scrollH": 23084,
+      "overflowX": false,
+      "offenders": [
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[40px] shrink-0 rounded-full px-3.5 text-[12px] font-semib",
+          "left": 322,
+          "right": 415,
+          "width": 93,
+          "text": "Snacks53",
+          "pos": "static"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "ml-1.5 text-muted",
+          "left": 385,
+          "right": 400,
+          "width": 15,
+          "text": "53",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[40px] shrink-0 rounded-full px-3.5 text-[12px] font-semib",
+          "left": 423,
+          "right": 558,
+          "width": 135,
+          "text": "Andhra specials1",
+          "pos": "static"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "ml-1.5 text-muted",
+          "left": 538,
+          "right": 543,
+          "width": 5,
+          "text": "1",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[40px] shrink-0 rounded-full px-3.5 text-[12px] font-semib",
+          "left": 566,
+          "right": 718,
+          "width": 152,
+          "text": "Telangana specials1",
+          "pos": "static"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "ml-1.5 text-muted",
+          "left": 698,
+          "right": 703,
+          "width": 5,
+          "text": "1",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[40px] shrink-0 rounded-full px-3.5 text-[12px] font-semib",
+          "left": 726,
+          "right": 868,
+          "width": 142,
+          "text": "One-Pan Kitchen7",
+          "pos": "static"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "ml-1.5 text-muted",
+          "left": 846,
+          "right": 853,
+          "width": 7,
+          "text": "7",
+          "pos": "static"
+        }
+      ],
+      "bottomNav": {
+        "x": 0,
+        "y": 649,
+        "width": 360,
+        "height": 91,
+        "top": 649,
+        "right": 360,
+        "bottom": 740,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "188px",
+      "h1": "The cookbook",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nTHE WHOLE KITCHEN\n\nThe cookbook\n\n15 chapters"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 360,
+    "height": 740,
+    "screen": "kitchen",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-kitchen-360.png",
+    "metrics": {
+      "url": "/?screen=kitchen",
+      "vw": 360,
+      "vh": 740,
+      "scrollW": 360,
+      "scrollH": 1298,
+      "overflowX": false,
+      "offenders": [
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 365,
+          "right": 423,
+          "width": 57,
+          "text": "Fruits",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 429,
+          "right": 484,
+          "width": 55,
+          "text": "Dairy",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 490,
+          "right": 544,
+          "width": 54,
+          "text": "Eggs",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 550,
+          "right": 638,
+          "width": 89,
+          "text": "Meat & fish",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 644,
+          "right": 733,
+          "width": 88,
+          "text": "Oils & ghee",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 739,
+          "right": 802,
+          "width": 64,
+          "text": "Spices",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 808,
+          "right": 863,
+          "width": 54,
+          "text": "Flour",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 869,
+          "right": 978,
+          "width": 109,
+          "text": "Packaged food",
+          "pos": "static"
+        }
+      ],
+      "bottomNav": {
+        "x": 0,
+        "y": 649,
+        "width": 360,
+        "height": 91,
+        "top": 649,
+        "right": 360,
+        "bottom": 740,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "188px",
+      "h1": "Kitchen",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nTHE PANTRY\n\nKitchen\n\nWhat you actually have,"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 360,
+    "height": 740,
+    "screen": "profile",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-profile-360.png",
+    "metrics": {
+      "url": "/?screen=profile",
+      "vw": 360,
+      "vh": 740,
+      "scrollW": 360,
+      "scrollH": 2974,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 649,
+        "width": 360,
+        "height": 91,
+        "top": 649,
+        "right": 360,
+        "bottom": 740,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "188px",
+      "h1": "Your profile",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nYOUR RUCHI\n\nYour profile\n\nNothing marked coo"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 360,
+    "height": 740,
+    "screen": "meal",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-meal-360.png",
+    "metrics": {
+      "url": "/?screen=meal&id=paneer-bhurji&servings=2",
+      "vw": 360,
+      "vh": 740,
+      "scrollW": 360,
+      "scrollH": 3165,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": null,
+      "topNav": null,
+      "stickyBar": {
+        "top": 634,
+        "bottom": 740,
+        "height": 106
+      },
+      "mainPadBottom": "0px",
+      "h1": "Paneer Bhurji",
+      "brokenImgs": [],
+      "bodyText": "Back\n\nEASY / INDIAN\n\nAllergy compatibility hasn't been established for this dish"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 360,
+    "height": 740,
+    "screen": "planner",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-planner-360.png",
+    "metrics": {
+      "url": "/?screen=planner",
+      "vw": 360,
+      "vh": 740,
+      "scrollW": 360,
+      "scrollH": 1476,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 649,
+        "width": 360,
+        "height": 91,
+        "top": 649,
+        "right": 360,
+        "bottom": 740,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "104px",
+      "h1": "Meal planner",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nTHE WEEK, PRICED\n\nMeal planner\n\nSay it in on"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 360,
+    "height": 740,
+    "screen": "grocery",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-grocery-360.png",
+    "metrics": {
+      "url": "/?screen=grocery",
+      "vw": 360,
+      "vh": 740,
+      "scrollW": 360,
+      "scrollH": 1427,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 649,
+        "width": 360,
+        "height": 91,
+        "top": 649,
+        "right": 360,
+        "bottom": 740,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "104px",
+      "h1": "Grocery calculator",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nHOUSEHOLD MONEY\n\nGrocery calculator\n\nPrice a"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 360,
+    "height": 740,
+    "screen": "scan",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-scan-360.png",
+    "metrics": {
+      "url": "/?screen=scan",
+      "vw": 360,
+      "vh": 740,
+      "scrollW": 360,
+      "scrollH": 1061,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": null,
+      "topNav": null,
+      "stickyBar": null,
+      "mainPadBottom": "104px",
+      "h1": "Show me the kitchen",
+      "brokenImgs": [],
+      "bodyText": "Back\nShow me the kitchen\n\nOne photo and RUCHI reads what you have — then it deci"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 360,
+    "height": 740,
+    "screen": "cooking",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-cooking-360.png",
+    "metrics": {
+      "url": "/?screen=cooking&id=paneer-bhurji&servings=2",
+      "vw": 360,
+      "vh": 740,
+      "scrollW": 360,
+      "scrollH": 740,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": null,
+      "topNav": null,
+      "stickyBar": null,
+      "mainPadBottom": "104px",
+      "h1": "Let's confirm your allergies first.",
+      "brokenImgs": [],
+      "bodyText": "BEFORE YOU COOK\n\nLet's confirm your allergies first.\n\nAllergy compatibility hasn"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 360,
+    "height": 740,
+    "screen": "builder",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-builder-360.png",
+    "metrics": {
+      "url": "/?screen=builder",
+      "vw": 360,
+      "vh": 740,
+      "scrollW": 360,
+      "scrollH": 2101,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 649,
+        "width": 360,
+        "height": 91,
+        "top": 649,
+        "right": 360,
+        "bottom": 740,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "188px",
+      "h1": "Build your own thali",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nYOUR PLATE\n\nBuild your own thali\n\nRice, dal,"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 375,
+    "height": 812,
+    "screen": "home",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-home-375.png",
+    "metrics": {
+      "url": "/",
+      "vw": 375,
+      "vh": 812,
+      "scrollW": 375,
+      "scrollH": 12964,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 721,
+        "width": 375,
+        "height": 91,
+        "top": 721,
+        "right": 375,
+        "bottom": 812,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": {
+        "top": 2133,
+        "bottom": 2239,
+        "height": 106
+      },
+      "mainPadBottom": "104px",
+      "h1": "Show RUCHI what you have. Let's cook.",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nLATE-NIGHT KITCHEN\n\nShow RUCHI what you have"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 375,
+    "height": 812,
+    "screen": "discover",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-discover-375.png",
+    "metrics": {
+      "url": "/?screen=discover",
+      "vw": 375,
+      "vh": 812,
+      "scrollW": 375,
+      "scrollH": 23636,
+      "overflowX": false,
+      "offenders": [
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[40px] shrink-0 rounded-full px-3.5 text-[12px] font-semib",
+          "left": 322,
+          "right": 415,
+          "width": 93,
+          "text": "Snacks53",
+          "pos": "static"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "ml-1.5 text-muted",
+          "left": 385,
+          "right": 400,
+          "width": 15,
+          "text": "53",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[40px] shrink-0 rounded-full px-3.5 text-[12px] font-semib",
+          "left": 423,
+          "right": 558,
+          "width": 135,
+          "text": "Andhra specials1",
+          "pos": "static"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "ml-1.5 text-muted",
+          "left": 538,
+          "right": 543,
+          "width": 5,
+          "text": "1",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[40px] shrink-0 rounded-full px-3.5 text-[12px] font-semib",
+          "left": 566,
+          "right": 718,
+          "width": 152,
+          "text": "Telangana specials1",
+          "pos": "static"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "ml-1.5 text-muted",
+          "left": 698,
+          "right": 703,
+          "width": 5,
+          "text": "1",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[40px] shrink-0 rounded-full px-3.5 text-[12px] font-semib",
+          "left": 726,
+          "right": 868,
+          "width": 142,
+          "text": "One-Pan Kitchen7",
+          "pos": "static"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "ml-1.5 text-muted",
+          "left": 846,
+          "right": 853,
+          "width": 7,
+          "text": "7",
+          "pos": "static"
+        }
+      ],
+      "bottomNav": {
+        "x": 0,
+        "y": 721,
+        "width": 375,
+        "height": 91,
+        "top": 721,
+        "right": 375,
+        "bottom": 812,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "188px",
+      "h1": "The cookbook",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nTHE WHOLE KITCHEN\n\nThe cookbook\n\n15 chapters"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 375,
+    "height": 812,
+    "screen": "kitchen",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-kitchen-375.png",
+    "metrics": {
+      "url": "/?screen=kitchen",
+      "vw": 375,
+      "vh": 812,
+      "scrollW": 375,
+      "scrollH": 1298,
+      "overflowX": false,
+      "offenders": [
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 365,
+          "right": 423,
+          "width": 57,
+          "text": "Fruits",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 429,
+          "right": 484,
+          "width": 55,
+          "text": "Dairy",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 490,
+          "right": 544,
+          "width": 54,
+          "text": "Eggs",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 550,
+          "right": 638,
+          "width": 89,
+          "text": "Meat & fish",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 644,
+          "right": 733,
+          "width": 88,
+          "text": "Oils & ghee",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 739,
+          "right": 802,
+          "width": 64,
+          "text": "Spices",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 808,
+          "right": 863,
+          "width": 54,
+          "text": "Flour",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 869,
+          "right": 978,
+          "width": 109,
+          "text": "Packaged food",
+          "pos": "static"
+        }
+      ],
+      "bottomNav": {
+        "x": 0,
+        "y": 721,
+        "width": 375,
+        "height": 91,
+        "top": 721,
+        "right": 375,
+        "bottom": 812,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "188px",
+      "h1": "Kitchen",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nTHE PANTRY\n\nKitchen\n\nWhat you actually have,"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 375,
+    "height": 812,
+    "screen": "profile",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-profile-375.png",
+    "metrics": {
+      "url": "/?screen=profile",
+      "vw": 375,
+      "vh": 812,
+      "scrollW": 375,
+      "scrollH": 2826,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 721,
+        "width": 375,
+        "height": 91,
+        "top": 721,
+        "right": 375,
+        "bottom": 812,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "188px",
+      "h1": "Your profile",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nYOUR RUCHI\n\nYour profile\n\nNothing marked coo"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 375,
+    "height": 812,
+    "screen": "meal",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-meal-375.png",
+    "metrics": {
+      "url": "/?screen=meal&id=paneer-bhurji&servings=2",
+      "vw": 375,
+      "vh": 812,
+      "scrollW": 375,
+      "scrollH": 3133,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": null,
+      "topNav": null,
+      "stickyBar": {
+        "top": 706,
+        "bottom": 812,
+        "height": 106
+      },
+      "mainPadBottom": "0px",
+      "h1": "Paneer Bhurji",
+      "brokenImgs": [],
+      "bodyText": "Back\n\nEASY / INDIAN\n\nAllergy compatibility hasn't been established for this dish"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 375,
+    "height": 812,
+    "screen": "planner",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-planner-375.png",
+    "metrics": {
+      "url": "/?screen=planner",
+      "vw": 375,
+      "vh": 812,
+      "scrollW": 375,
+      "scrollH": 1476,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 721,
+        "width": 375,
+        "height": 91,
+        "top": 721,
+        "right": 375,
+        "bottom": 812,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "104px",
+      "h1": "Meal planner",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nTHE WEEK, PRICED\n\nMeal planner\n\nSay it in on"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 375,
+    "height": 812,
+    "screen": "grocery",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-grocery-375.png",
+    "metrics": {
+      "url": "/?screen=grocery",
+      "vw": 375,
+      "vh": 812,
+      "scrollW": 375,
+      "scrollH": 1427,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 721,
+        "width": 375,
+        "height": 91,
+        "top": 721,
+        "right": 375,
+        "bottom": 812,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "104px",
+      "h1": "Grocery calculator",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nHOUSEHOLD MONEY\n\nGrocery calculator\n\nPrice a"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 375,
+    "height": 812,
+    "screen": "scan",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-scan-375.png",
+    "metrics": {
+      "url": "/?screen=scan",
+      "vw": 375,
+      "vh": 812,
+      "scrollW": 375,
+      "scrollH": 988,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": null,
+      "topNav": null,
+      "stickyBar": null,
+      "mainPadBottom": "104px",
+      "h1": "Show me the kitchen",
+      "brokenImgs": [],
+      "bodyText": "Back\nShow me the kitchen\n\nOne photo and RUCHI reads what you have — then it deci"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 375,
+    "height": 812,
+    "screen": "cooking",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-cooking-375.png",
+    "metrics": {
+      "url": "/?screen=cooking&id=paneer-bhurji&servings=2",
+      "vw": 375,
+      "vh": 812,
+      "scrollW": 375,
+      "scrollH": 812,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": null,
+      "topNav": null,
+      "stickyBar": null,
+      "mainPadBottom": "104px",
+      "h1": "Let's confirm your allergies first.",
+      "brokenImgs": [],
+      "bodyText": "BEFORE YOU COOK\n\nLet's confirm your allergies first.\n\nAllergy compatibility hasn"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 375,
+    "height": 812,
+    "screen": "builder",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-builder-375.png",
+    "metrics": {
+      "url": "/?screen=builder",
+      "vw": 375,
+      "vh": 812,
+      "scrollW": 375,
+      "scrollH": 2101,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 721,
+        "width": 375,
+        "height": 91,
+        "top": 721,
+        "right": 375,
+        "bottom": 812,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "188px",
+      "h1": "Build your own thali",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nYOUR PLATE\n\nBuild your own thali\n\nRice, dal,"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "screen": "home",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-home-390.png",
+    "metrics": {
+      "url": "/",
+      "vw": 390,
+      "vh": 844,
+      "scrollW": 390,
+      "scrollH": 13118,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 753,
+        "width": 390,
+        "height": 91,
+        "top": 753,
+        "right": 390,
+        "bottom": 844,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": {
+        "top": 2157,
+        "bottom": 2263,
+        "height": 106
+      },
+      "mainPadBottom": "104px",
+      "h1": "Show RUCHI what you have. Let's cook.",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nLATE-NIGHT KITCHEN\n\nShow RUCHI what you have"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "screen": "discover",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-discover-390.png",
+    "metrics": {
+      "url": "/?screen=discover",
+      "vw": 390,
+      "vh": 844,
+      "scrollW": 390,
+      "scrollH": 24191,
+      "overflowX": false,
+      "offenders": [
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[40px] shrink-0 rounded-full px-3.5 text-[12px] font-semib",
+          "left": 322,
+          "right": 415,
+          "width": 93,
+          "text": "Snacks53",
+          "pos": "static"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "ml-1.5 text-muted",
+          "left": 385,
+          "right": 400,
+          "width": 15,
+          "text": "53",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[40px] shrink-0 rounded-full px-3.5 text-[12px] font-semib",
+          "left": 423,
+          "right": 558,
+          "width": 135,
+          "text": "Andhra specials1",
+          "pos": "static"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "ml-1.5 text-muted",
+          "left": 538,
+          "right": 543,
+          "width": 5,
+          "text": "1",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[40px] shrink-0 rounded-full px-3.5 text-[12px] font-semib",
+          "left": 566,
+          "right": 718,
+          "width": 152,
+          "text": "Telangana specials1",
+          "pos": "static"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "ml-1.5 text-muted",
+          "left": 698,
+          "right": 703,
+          "width": 5,
+          "text": "1",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[40px] shrink-0 rounded-full px-3.5 text-[12px] font-semib",
+          "left": 726,
+          "right": 868,
+          "width": 142,
+          "text": "One-Pan Kitchen7",
+          "pos": "static"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "ml-1.5 text-muted",
+          "left": 846,
+          "right": 853,
+          "width": 7,
+          "text": "7",
+          "pos": "static"
+        }
+      ],
+      "bottomNav": {
+        "x": 0,
+        "y": 753,
+        "width": 390,
+        "height": 91,
+        "top": 753,
+        "right": 390,
+        "bottom": 844,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "188px",
+      "h1": "The cookbook",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nTHE WHOLE KITCHEN\n\nThe cookbook\n\n15 chapters"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "screen": "kitchen",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-kitchen-390.png",
+    "metrics": {
+      "url": "/?screen=kitchen",
+      "vw": 390,
+      "vh": 844,
+      "scrollW": 390,
+      "scrollH": 1269,
+      "overflowX": false,
+      "offenders": [
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 365,
+          "right": 423,
+          "width": 57,
+          "text": "Fruits",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 429,
+          "right": 484,
+          "width": 55,
+          "text": "Dairy",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 490,
+          "right": 544,
+          "width": 54,
+          "text": "Eggs",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 550,
+          "right": 638,
+          "width": 89,
+          "text": "Meat & fish",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 644,
+          "right": 733,
+          "width": 88,
+          "text": "Oils & ghee",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 739,
+          "right": 802,
+          "width": 64,
+          "text": "Spices",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 808,
+          "right": 863,
+          "width": 54,
+          "text": "Flour",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 869,
+          "right": 978,
+          "width": 109,
+          "text": "Packaged food",
+          "pos": "static"
+        }
+      ],
+      "bottomNav": {
+        "x": 0,
+        "y": 753,
+        "width": 390,
+        "height": 91,
+        "top": 753,
+        "right": 390,
+        "bottom": 844,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "188px",
+      "h1": "Kitchen",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nTHE PANTRY\n\nKitchen\n\nWhat you actually have,"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "screen": "profile",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-profile-390.png",
+    "metrics": {
+      "url": "/?screen=profile",
+      "vw": 390,
+      "vh": 844,
+      "scrollW": 390,
+      "scrollH": 2756,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 753,
+        "width": 390,
+        "height": 91,
+        "top": 753,
+        "right": 390,
+        "bottom": 844,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "188px",
+      "h1": "Your profile",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nYOUR RUCHI\n\nYour profile\n\nNothing marked coo"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "screen": "meal",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-meal-390.png",
+    "metrics": {
+      "url": "/?screen=meal&id=paneer-bhurji&servings=2",
+      "vw": 390,
+      "vh": 844,
+      "scrollW": 390,
+      "scrollH": 3144,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": null,
+      "topNav": null,
+      "stickyBar": {
+        "top": 738,
+        "bottom": 844,
+        "height": 106
+      },
+      "mainPadBottom": "0px",
+      "h1": "Paneer Bhurji",
+      "brokenImgs": [],
+      "bodyText": "Back\n\nEASY / INDIAN\n\nAllergy compatibility hasn't been established for this dish"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "screen": "planner",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-planner-390.png",
+    "metrics": {
+      "url": "/?screen=planner",
+      "vw": 390,
+      "vh": 844,
+      "scrollW": 390,
+      "scrollH": 1447,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 753,
+        "width": 390,
+        "height": 91,
+        "top": 753,
+        "right": 390,
+        "bottom": 844,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "104px",
+      "h1": "Meal planner",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nTHE WEEK, PRICED\n\nMeal planner\n\nSay it in on"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "screen": "grocery",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-grocery-390.png",
+    "metrics": {
+      "url": "/?screen=grocery",
+      "vw": 390,
+      "vh": 844,
+      "scrollW": 390,
+      "scrollH": 1398,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 753,
+        "width": 390,
+        "height": 91,
+        "top": 753,
+        "right": 390,
+        "bottom": 844,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "104px",
+      "h1": "Grocery calculator",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nHOUSEHOLD MONEY\n\nGrocery calculator\n\nPrice a"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "screen": "scan",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-scan-390.png",
+    "metrics": {
+      "url": "/?screen=scan",
+      "vw": 390,
+      "vh": 844,
+      "scrollW": 390,
+      "scrollH": 988,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": null,
+      "topNav": null,
+      "stickyBar": null,
+      "mainPadBottom": "104px",
+      "h1": "Show me the kitchen",
+      "brokenImgs": [],
+      "bodyText": "Back\nShow me the kitchen\n\nOne photo and RUCHI reads what you have — then it deci"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "screen": "cooking",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-cooking-390.png",
+    "metrics": {
+      "url": "/?screen=cooking&id=paneer-bhurji&servings=2",
+      "vw": 390,
+      "vh": 844,
+      "scrollW": 390,
+      "scrollH": 844,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": null,
+      "topNav": null,
+      "stickyBar": null,
+      "mainPadBottom": "104px",
+      "h1": "Let's confirm your allergies first.",
+      "brokenImgs": [],
+      "bodyText": "BEFORE YOU COOK\n\nLet's confirm your allergies first.\n\nAllergy compatibility hasn"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "screen": "builder",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-builder-390.png",
+    "metrics": {
+      "url": "/?screen=builder",
+      "vw": 390,
+      "vh": 844,
+      "scrollW": 390,
+      "scrollH": 2101,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 753,
+        "width": 390,
+        "height": 91,
+        "top": 753,
+        "right": 390,
+        "bottom": 844,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "188px",
+      "h1": "Build your own thali",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nYOUR PLATE\n\nBuild your own thali\n\nRice, dal,"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 414,
+    "height": 896,
+    "screen": "home",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-home-414.png",
+    "metrics": {
+      "url": "/",
+      "vw": 414,
+      "vh": 896,
+      "scrollW": 414,
+      "scrollH": 13462,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 805,
+        "width": 414,
+        "height": 91,
+        "top": 805,
+        "right": 414,
+        "bottom": 896,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": {
+        "top": 2146,
+        "bottom": 2252,
+        "height": 106
+      },
+      "mainPadBottom": "104px",
+      "h1": "Show RUCHI what you have. Let's cook.",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nLATE-NIGHT KITCHEN\n\nShow RUCHI what you have"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 414,
+    "height": 896,
+    "screen": "discover",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-discover-414.png",
+    "metrics": {
+      "url": "/?screen=discover",
+      "vw": 414,
+      "vh": 896,
+      "scrollW": 414,
+      "scrollH": 25056,
+      "overflowX": false,
+      "offenders": [
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[40px] shrink-0 rounded-full px-3.5 text-[12px] font-semib",
+          "left": 322,
+          "right": 415,
+          "width": 93,
+          "text": "Snacks53",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[40px] shrink-0 rounded-full px-3.5 text-[12px] font-semib",
+          "left": 423,
+          "right": 558,
+          "width": 135,
+          "text": "Andhra specials1",
+          "pos": "static"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "ml-1.5 text-muted",
+          "left": 538,
+          "right": 543,
+          "width": 5,
+          "text": "1",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[40px] shrink-0 rounded-full px-3.5 text-[12px] font-semib",
+          "left": 566,
+          "right": 718,
+          "width": 152,
+          "text": "Telangana specials1",
+          "pos": "static"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "ml-1.5 text-muted",
+          "left": 698,
+          "right": 703,
+          "width": 5,
+          "text": "1",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[40px] shrink-0 rounded-full px-3.5 text-[12px] font-semib",
+          "left": 726,
+          "right": 868,
+          "width": 142,
+          "text": "One-Pan Kitchen7",
+          "pos": "static"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "ml-1.5 text-muted",
+          "left": 846,
+          "right": 853,
+          "width": 7,
+          "text": "7",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[40px] shrink-0 rounded-full px-3.5 text-[12px] font-semib",
+          "left": 876,
+          "right": 1000,
+          "width": 124,
+          "text": "South Indian34",
+          "pos": "static"
+        }
+      ],
+      "bottomNav": {
+        "x": 0,
+        "y": 805,
+        "width": 414,
+        "height": 91,
+        "top": 805,
+        "right": 414,
+        "bottom": 896,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "188px",
+      "h1": "The cookbook",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nTHE WHOLE KITCHEN\n\nThe cookbook\n\n15 chapters"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 414,
+    "height": 896,
+    "screen": "kitchen",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-kitchen-414.png",
+    "metrics": {
+      "url": "/?screen=kitchen",
+      "vw": 414,
+      "vh": 896,
+      "scrollW": 414,
+      "scrollH": 1269,
+      "overflowX": false,
+      "offenders": [
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 365,
+          "right": 423,
+          "width": 57,
+          "text": "Fruits",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 429,
+          "right": 484,
+          "width": 55,
+          "text": "Dairy",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 490,
+          "right": 544,
+          "width": 54,
+          "text": "Eggs",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 550,
+          "right": 638,
+          "width": 89,
+          "text": "Meat & fish",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 644,
+          "right": 733,
+          "width": 88,
+          "text": "Oils & ghee",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 739,
+          "right": 802,
+          "width": 64,
+          "text": "Spices",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 808,
+          "right": 863,
+          "width": 54,
+          "text": "Flour",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 869,
+          "right": 978,
+          "width": 109,
+          "text": "Packaged food",
+          "pos": "static"
+        }
+      ],
+      "bottomNav": {
+        "x": 0,
+        "y": 805,
+        "width": 414,
+        "height": 91,
+        "top": 805,
+        "right": 414,
+        "bottom": 896,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "188px",
+      "h1": "Kitchen",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nTHE PANTRY\n\nKitchen\n\nWhat you actually have,"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 414,
+    "height": 896,
+    "screen": "profile",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-profile-414.png",
+    "metrics": {
+      "url": "/?screen=profile",
+      "vw": 414,
+      "vh": 896,
+      "scrollW": 414,
+      "scrollH": 2736,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 805,
+        "width": 414,
+        "height": 91,
+        "top": 805,
+        "right": 414,
+        "bottom": 896,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "188px",
+      "h1": "Your profile",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nYOUR RUCHI\n\nYour profile\n\nNothing marked coo"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 414,
+    "height": 896,
+    "screen": "meal",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-meal-414.png",
+    "metrics": {
+      "url": "/?screen=meal&id=paneer-bhurji&servings=2",
+      "vw": 414,
+      "vh": 896,
+      "scrollW": 414,
+      "scrollH": 3075,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": null,
+      "topNav": null,
+      "stickyBar": {
+        "top": 790,
+        "bottom": 896,
+        "height": 106
+      },
+      "mainPadBottom": "0px",
+      "h1": "Paneer Bhurji",
+      "brokenImgs": [],
+      "bodyText": "Back\n\nEASY / INDIAN\n\nAllergy compatibility hasn't been established for this dish"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 414,
+    "height": 896,
+    "screen": "planner",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-planner-414.png",
+    "metrics": {
+      "url": "/?screen=planner",
+      "vw": 414,
+      "vh": 896,
+      "scrollW": 414,
+      "scrollH": 1391,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 805,
+        "width": 414,
+        "height": 91,
+        "top": 805,
+        "right": 414,
+        "bottom": 896,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "104px",
+      "h1": "Meal planner",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nTHE WEEK, PRICED\n\nMeal planner\n\nSay it in on"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 414,
+    "height": 896,
+    "screen": "grocery",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-grocery-414.png",
+    "metrics": {
+      "url": "/?screen=grocery",
+      "vw": 414,
+      "vh": 896,
+      "scrollW": 414,
+      "scrollH": 1398,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 805,
+        "width": 414,
+        "height": 91,
+        "top": 805,
+        "right": 414,
+        "bottom": 896,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "104px",
+      "h1": "Grocery calculator",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nHOUSEHOLD MONEY\n\nGrocery calculator\n\nPrice a"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 414,
+    "height": 896,
+    "screen": "scan",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-scan-414.png",
+    "metrics": {
+      "url": "/?screen=scan",
+      "vw": 414,
+      "vh": 896,
+      "scrollW": 414,
+      "scrollH": 968,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": null,
+      "topNav": null,
+      "stickyBar": null,
+      "mainPadBottom": "104px",
+      "h1": "Show me the kitchen",
+      "brokenImgs": [],
+      "bodyText": "Back\nShow me the kitchen\n\nOne photo and RUCHI reads what you have — then it deci"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 414,
+    "height": 896,
+    "screen": "cooking",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-cooking-414.png",
+    "metrics": {
+      "url": "/?screen=cooking&id=paneer-bhurji&servings=2",
+      "vw": 414,
+      "vh": 896,
+      "scrollW": 414,
+      "scrollH": 896,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": null,
+      "topNav": null,
+      "stickyBar": null,
+      "mainPadBottom": "104px",
+      "h1": "Let's confirm your allergies first.",
+      "brokenImgs": [],
+      "bodyText": "BEFORE YOU COOK\n\nLet's confirm your allergies first.\n\nAllergy compatibility hasn"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 414,
+    "height": 896,
+    "screen": "builder",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-builder-414.png",
+    "metrics": {
+      "url": "/?screen=builder",
+      "vw": 414,
+      "vh": 896,
+      "scrollW": 414,
+      "scrollH": 2101,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 805,
+        "width": 414,
+        "height": 91,
+        "top": 805,
+        "right": 414,
+        "bottom": 896,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "188px",
+      "h1": "Build your own thali",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nYOUR PLATE\n\nBuild your own thali\n\nRice, dal,"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "screen": "home",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-home-430.png",
+    "metrics": {
+      "url": "/",
+      "vw": 430,
+      "vh": 932,
+      "scrollW": 430,
+      "scrollH": 13690,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 841,
+        "width": 430,
+        "height": 91,
+        "top": 841,
+        "right": 430,
+        "bottom": 932,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": {
+        "top": 2172,
+        "bottom": 2278,
+        "height": 106
+      },
+      "mainPadBottom": "104px",
+      "h1": "Show RUCHI what you have. Let's cook.",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nLATE-NIGHT KITCHEN\n\nShow RUCHI what you have"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "screen": "discover",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-discover-430.png",
+    "metrics": {
+      "url": "/?screen=discover",
+      "vw": 430,
+      "vh": 932,
+      "scrollW": 430,
+      "scrollH": 25648,
+      "overflowX": false,
+      "offenders": [
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[40px] shrink-0 rounded-full px-3.5 text-[12px] font-semib",
+          "left": 423,
+          "right": 558,
+          "width": 135,
+          "text": "Andhra specials1",
+          "pos": "static"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "ml-1.5 text-muted",
+          "left": 538,
+          "right": 543,
+          "width": 5,
+          "text": "1",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[40px] shrink-0 rounded-full px-3.5 text-[12px] font-semib",
+          "left": 566,
+          "right": 718,
+          "width": 152,
+          "text": "Telangana specials1",
+          "pos": "static"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "ml-1.5 text-muted",
+          "left": 698,
+          "right": 703,
+          "width": 5,
+          "text": "1",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[40px] shrink-0 rounded-full px-3.5 text-[12px] font-semib",
+          "left": 726,
+          "right": 868,
+          "width": 142,
+          "text": "One-Pan Kitchen7",
+          "pos": "static"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "ml-1.5 text-muted",
+          "left": 846,
+          "right": 853,
+          "width": 7,
+          "text": "7",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[40px] shrink-0 rounded-full px-3.5 text-[12px] font-semib",
+          "left": 876,
+          "right": 1000,
+          "width": 124,
+          "text": "South Indian34",
+          "pos": "static"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "ml-1.5 text-muted",
+          "left": 969,
+          "right": 985,
+          "width": 16,
+          "text": "34",
+          "pos": "static"
+        }
+      ],
+      "bottomNav": {
+        "x": 0,
+        "y": 841,
+        "width": 430,
+        "height": 91,
+        "top": 841,
+        "right": 430,
+        "bottom": 932,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "188px",
+      "h1": "The cookbook",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nTHE WHOLE KITCHEN\n\nThe cookbook\n\n15 chapters"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "screen": "kitchen",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-kitchen-430.png",
+    "metrics": {
+      "url": "/?screen=kitchen",
+      "vw": 430,
+      "vh": 932,
+      "scrollW": 430,
+      "scrollH": 1269,
+      "overflowX": false,
+      "offenders": [
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 429,
+          "right": 484,
+          "width": 55,
+          "text": "Dairy",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 490,
+          "right": 544,
+          "width": 54,
+          "text": "Eggs",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 550,
+          "right": 638,
+          "width": 89,
+          "text": "Meat & fish",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 644,
+          "right": 733,
+          "width": 88,
+          "text": "Oils & ghee",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 739,
+          "right": 802,
+          "width": 64,
+          "text": "Spices",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 808,
+          "right": 863,
+          "width": 54,
+          "text": "Flour",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 869,
+          "right": 978,
+          "width": 109,
+          "text": "Packaged food",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[36px] shrink-0 rounded-full px-3 text-[11.5px] font-semib",
+          "left": 984,
+          "right": 1069,
+          "width": 85,
+          "text": "Beverages",
+          "pos": "static"
+        }
+      ],
+      "bottomNav": {
+        "x": 0,
+        "y": 841,
+        "width": 430,
+        "height": 91,
+        "top": 841,
+        "right": 430,
+        "bottom": 932,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "188px",
+      "h1": "Kitchen",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nTHE PANTRY\n\nKitchen\n\nWhat you actually have,"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "screen": "profile",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-profile-430.png",
+    "metrics": {
+      "url": "/?screen=profile",
+      "vw": 430,
+      "vh": 932,
+      "scrollW": 430,
+      "scrollH": 2736,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 841,
+        "width": 430,
+        "height": 91,
+        "top": 841,
+        "right": 430,
+        "bottom": 932,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "188px",
+      "h1": "Your profile",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nYOUR RUCHI\n\nYour profile\n\nNothing marked coo"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "screen": "meal",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-meal-430.png",
+    "metrics": {
+      "url": "/?screen=meal&id=paneer-bhurji&servings=2",
+      "vw": 430,
+      "vh": 932,
+      "scrollW": 430,
+      "scrollH": 3087,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": null,
+      "topNav": null,
+      "stickyBar": {
+        "top": 826,
+        "bottom": 932,
+        "height": 106
+      },
+      "mainPadBottom": "0px",
+      "h1": "Paneer Bhurji",
+      "brokenImgs": [],
+      "bodyText": "Back\n\nEASY / INDIAN\n\nAllergy compatibility hasn't been established for this dish"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "screen": "planner",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-planner-430.png",
+    "metrics": {
+      "url": "/?screen=planner",
+      "vw": 430,
+      "vh": 932,
+      "scrollW": 430,
+      "scrollH": 1372,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 841,
+        "width": 430,
+        "height": 91,
+        "top": 841,
+        "right": 430,
+        "bottom": 932,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "104px",
+      "h1": "Meal planner",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nTHE WEEK, PRICED\n\nMeal planner\n\nSay it in on"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "screen": "grocery",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-grocery-430.png",
+    "metrics": {
+      "url": "/?screen=grocery",
+      "vw": 430,
+      "vh": 932,
+      "scrollW": 430,
+      "scrollH": 1348,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 841,
+        "width": 430,
+        "height": 91,
+        "top": 841,
+        "right": 430,
+        "bottom": 932,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "104px",
+      "h1": "Grocery calculator",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nHOUSEHOLD MONEY\n\nGrocery calculator\n\nPrice a"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "screen": "scan",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-scan-430.png",
+    "metrics": {
+      "url": "/?screen=scan",
+      "vw": 430,
+      "vh": 932,
+      "scrollW": 430,
+      "scrollH": 968,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": null,
+      "topNav": null,
+      "stickyBar": null,
+      "mainPadBottom": "104px",
+      "h1": "Show me the kitchen",
+      "brokenImgs": [],
+      "bodyText": "Back\nShow me the kitchen\n\nOne photo and RUCHI reads what you have — then it deci"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "screen": "cooking",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-cooking-430.png",
+    "metrics": {
+      "url": "/?screen=cooking&id=paneer-bhurji&servings=2",
+      "vw": 430,
+      "vh": 932,
+      "scrollW": 430,
+      "scrollH": 932,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": null,
+      "topNav": null,
+      "stickyBar": null,
+      "mainPadBottom": "104px",
+      "h1": "Let's confirm your allergies first.",
+      "brokenImgs": [],
+      "bodyText": "BEFORE YOU COOK\n\nLet's confirm your allergies first.\n\nAllergy compatibility hasn"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "screen": "builder",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-builder-430.png",
+    "metrics": {
+      "url": "/?screen=builder",
+      "vw": 430,
+      "vh": 932,
+      "scrollW": 430,
+      "scrollH": 2072,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 841,
+        "width": 430,
+        "height": 91,
+        "top": 841,
+        "right": 430,
+        "bottom": 932,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "188px",
+      "h1": "Build your own thali",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nYOUR PLATE\n\nBuild your own thali\n\nRice, dal,"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "screen": "home",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-home-768.png",
+    "metrics": {
+      "url": "/",
+      "vw": 768,
+      "vh": 1024,
+      "scrollW": 768,
+      "scrollH": 8491,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 933,
+        "width": 768,
+        "height": 91,
+        "top": 933,
+        "right": 768,
+        "bottom": 1024,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": {
+        "top": 2203,
+        "bottom": 2309,
+        "height": 106
+      },
+      "mainPadBottom": "104px",
+      "h1": "Show RUCHI what you have. Let's cook.",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nLATE-NIGHT KITCHEN\n\nShow RUCHI what\nyou have"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "screen": "discover",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-discover-768.png",
+    "metrics": {
+      "url": "/?screen=discover",
+      "vw": 768,
+      "vh": 1024,
+      "scrollW": 768,
+      "scrollH": 12278,
+      "overflowX": false,
+      "offenders": [
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[40px] shrink-0 rounded-full px-3.5 text-[12px] font-semib",
+          "left": 622,
+          "right": 774,
+          "width": 152,
+          "text": "Telangana specials1",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[40px] shrink-0 rounded-full px-3.5 text-[12px] font-semib",
+          "left": 782,
+          "right": 924,
+          "width": 142,
+          "text": "One-Pan Kitchen7",
+          "pos": "static"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "ml-1.5 text-muted",
+          "left": 902,
+          "right": 909,
+          "width": 7,
+          "text": "7",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[40px] shrink-0 rounded-full px-3.5 text-[12px] font-semib",
+          "left": 932,
+          "right": 1056,
+          "width": 124,
+          "text": "South Indian34",
+          "pos": "static"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "ml-1.5 text-muted",
+          "left": 1025,
+          "right": 1041,
+          "width": 16,
+          "text": "34",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[40px] shrink-0 rounded-full px-3.5 text-[12px] font-semib",
+          "left": 1064,
+          "right": 1184,
+          "width": 120,
+          "text": "North Indian19",
+          "pos": "static"
+        },
+        {
+          "tag": "SPAN",
+          "cls": "ml-1.5 text-muted",
+          "left": 1156,
+          "right": 1169,
+          "width": 13,
+          "text": "19",
+          "pos": "static"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "min-h-[44px] sm:min-h-[40px] shrink-0 rounded-full px-3.5 text-[12px] font-semib",
+          "left": 1192,
+          "right": 1312,
+          "width": 120,
+          "text": "High protein61",
+          "pos": "static"
+        }
+      ],
+      "bottomNav": {
+        "x": 0,
+        "y": 933,
+        "width": 768,
+        "height": 91,
+        "top": 933,
+        "right": 768,
+        "bottom": 1024,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "188px",
+      "h1": "The cookbook",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nTHE WHOLE KITCHEN\n\nThe cookbook\n\n15 chapters"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "screen": "kitchen",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-kitchen-768.png",
+    "metrics": {
+      "url": "/?screen=kitchen",
+      "vw": 768,
+      "vh": 1024,
+      "scrollW": 768,
+      "scrollH": 1183,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 933,
+        "width": 768,
+        "height": 91,
+        "top": 933,
+        "right": 768,
+        "bottom": 1024,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "188px",
+      "h1": "Kitchen",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nTHE PANTRY\n\nKitchen\n\nWhat you actually have,"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "screen": "profile",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-profile-768.png",
+    "metrics": {
+      "url": "/?screen=profile",
+      "vw": 768,
+      "vh": 1024,
+      "scrollW": 768,
+      "scrollH": 2246,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 933,
+        "width": 768,
+        "height": 91,
+        "top": 933,
+        "right": 768,
+        "bottom": 1024,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "188px",
+      "h1": "Your profile",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nYOUR RUCHI\n\nYour profile\n\nNothing marked coo"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "screen": "meal",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-meal-768.png",
+    "metrics": {
+      "url": "/?screen=meal&id=paneer-bhurji&servings=2",
+      "vw": 768,
+      "vh": 1024,
+      "scrollW": 768,
+      "scrollH": 2926,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": null,
+      "topNav": null,
+      "stickyBar": {
+        "top": 918,
+        "bottom": 1024,
+        "height": 106
+      },
+      "mainPadBottom": "0px",
+      "h1": "Paneer Bhurji",
+      "brokenImgs": [],
+      "bodyText": "Back\n\nEASY / INDIAN\n\nAllergy compatibility hasn't been established for this dish"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "screen": "planner",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-planner-768.png",
+    "metrics": {
+      "url": "/?screen=planner",
+      "vw": 768,
+      "vh": 1024,
+      "scrollW": 768,
+      "scrollH": 1116,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 933,
+        "width": 768,
+        "height": 91,
+        "top": 933,
+        "right": 768,
+        "bottom": 1024,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "104px",
+      "h1": "Meal planner",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nTHE WEEK, PRICED\n\nMeal planner\n\nSay it in on"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "screen": "grocery",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-grocery-768.png",
+    "metrics": {
+      "url": "/?screen=grocery",
+      "vw": 768,
+      "vh": 1024,
+      "scrollW": 768,
+      "scrollH": 1060,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 933,
+        "width": 768,
+        "height": 91,
+        "top": 933,
+        "right": 768,
+        "bottom": 1024,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "104px",
+      "h1": "Grocery calculator",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nHOUSEHOLD MONEY\n\nGrocery calculator\n\nPrice a"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "screen": "scan",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-scan-768.png",
+    "metrics": {
+      "url": "/?screen=scan",
+      "vw": 768,
+      "vh": 1024,
+      "scrollW": 768,
+      "scrollH": 1024,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": null,
+      "topNav": null,
+      "stickyBar": null,
+      "mainPadBottom": "104px",
+      "h1": "Show me the kitchen",
+      "brokenImgs": [],
+      "bodyText": "Back\nShow me the kitchen\n\nOne photo and RUCHI reads what you have — then it deci"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "screen": "cooking",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-cooking-768.png",
+    "metrics": {
+      "url": "/?screen=cooking&id=paneer-bhurji&servings=2",
+      "vw": 768,
+      "vh": 1024,
+      "scrollW": 768,
+      "scrollH": 1024,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": null,
+      "topNav": null,
+      "stickyBar": null,
+      "mainPadBottom": "104px",
+      "h1": "Let's confirm your allergies first.",
+      "brokenImgs": [],
+      "bodyText": "BEFORE YOU COOK\n\nLet's confirm your allergies first.\n\nAllergy compatibility hasn"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "screen": "builder",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-builder-768.png",
+    "metrics": {
+      "url": "/?screen=builder",
+      "vw": 768,
+      "vh": 1024,
+      "scrollW": 768,
+      "scrollH": 1701,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 933,
+        "width": 768,
+        "height": 91,
+        "top": 933,
+        "right": 768,
+        "bottom": 1024,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "188px",
+      "h1": "Build your own thali",
+      "brokenImgs": [],
+      "bodyText": "HOME\nDISCOVER\nSCAN\nKITCHEN\nPROFILE\n\nYOUR PLATE\n\nBuild your own thali\n\nRice, dal,"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "screen": "home",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-home-1024.png",
+    "metrics": {
+      "url": "/",
+      "vw": 1024,
+      "vh": 768,
+      "scrollW": 1024,
+      "scrollH": 8567,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 1024,
+        "height": 65,
+        "top": 0,
+        "right": 1024,
+        "bottom": 65,
+        "left": 0
+      },
+      "stickyBar": {
+        "top": 1168,
+        "bottom": 1274,
+        "height": 106
+      },
+      "mainPadBottom": "64px",
+      "h1": "Show RUCHI what you have. Let's cook.",
+      "brokenImgs": [],
+      "bodyText": "RUCHI\n·\nరుచి\nHome\nCookbook\nPlan\nGroceries\nKitchen\nProfile\nAsk\nScan\n\nLATE-NIGHT K"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "screen": "discover",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-discover-1024.png",
+    "metrics": {
+      "url": "/?screen=discover",
+      "vw": 1024,
+      "vh": 768,
+      "scrollW": 1024,
+      "scrollH": 14765,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 1024,
+        "height": 65,
+        "top": 0,
+        "right": 1024,
+        "bottom": 65,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "112px",
+      "h1": "The cookbook",
+      "brokenImgs": [],
+      "bodyText": "RUCHI\n·\nరుచి\nHome\nCookbook\nPlan\nGroceries\nKitchen\nProfile\nAsk\nScan\n\nTHE WHOLE KI"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "screen": "kitchen",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-kitchen-1024.png",
+    "metrics": {
+      "url": "/?screen=kitchen",
+      "vw": 1024,
+      "vh": 768,
+      "scrollW": 1024,
+      "scrollH": 1145,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 1024,
+        "height": 65,
+        "top": 0,
+        "right": 1024,
+        "bottom": 65,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "112px",
+      "h1": "Kitchen",
+      "brokenImgs": [],
+      "bodyText": "RUCHI\n·\nరుచి\nHome\nCookbook\nPlan\nGroceries\nKitchen\nProfile\nAsk\nScan\n\nTHE PANTRY\n\n"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "screen": "profile",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-profile-1024.png",
+    "metrics": {
+      "url": "/?screen=profile",
+      "vw": 1024,
+      "vh": 768,
+      "scrollW": 1024,
+      "scrollH": 2221,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 1024,
+        "height": 65,
+        "top": 0,
+        "right": 1024,
+        "bottom": 65,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "112px",
+      "h1": "Your profile",
+      "brokenImgs": [],
+      "bodyText": "RUCHI\n·\nరుచి\nHome\nCookbook\nPlan\nGroceries\nKitchen\nProfile\nAsk\nScan\n\nYOUR RUCHI\n\n"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "screen": "meal",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-meal-1024.png",
+    "metrics": {
+      "url": "/?screen=meal&id=paneer-bhurji&servings=2",
+      "vw": 1024,
+      "vh": 768,
+      "scrollW": 1024,
+      "scrollH": 2467,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": null,
+      "topNav": null,
+      "stickyBar": {
+        "top": 521,
+        "bottom": 540,
+        "height": 19
+      },
+      "mainPadBottom": "64px",
+      "h1": "Paneer Bhurji",
+      "brokenImgs": [],
+      "bodyText": "Back\n\nEASY / INDIAN\n\nAllergy compatibility hasn't been established for this dish"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "screen": "planner",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-planner-1024.png",
+    "metrics": {
+      "url": "/?screen=planner",
+      "vw": 1024,
+      "vh": 768,
+      "scrollW": 1024,
+      "scrollH": 1072,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 1024,
+        "height": 65,
+        "top": 0,
+        "right": 1024,
+        "bottom": 65,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "64px",
+      "h1": "Meal planner",
+      "brokenImgs": [],
+      "bodyText": "RUCHI\n·\nరుచి\nHome\nCookbook\nPlan\nGroceries\nKitchen\nProfile\nAsk\nScan\n\nTHE WEEK, PR"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "screen": "grocery",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-grocery-1024.png",
+    "metrics": {
+      "url": "/?screen=grocery",
+      "vw": 1024,
+      "vh": 768,
+      "scrollW": 1024,
+      "scrollH": 1050,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 1024,
+        "height": 65,
+        "top": 0,
+        "right": 1024,
+        "bottom": 65,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "64px",
+      "h1": "Grocery calculator",
+      "brokenImgs": [],
+      "bodyText": "RUCHI\n·\nరుచి\nHome\nCookbook\nPlan\nGroceries\nKitchen\nProfile\nAsk\nScan\n\nHOUSEHOLD MO"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "screen": "scan",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-scan-1024.png",
+    "metrics": {
+      "url": "/?screen=scan",
+      "vw": 1024,
+      "vh": 768,
+      "scrollW": 1024,
+      "scrollH": 935,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": null,
+      "topNav": null,
+      "stickyBar": null,
+      "mainPadBottom": "64px",
+      "h1": "Show me the kitchen",
+      "brokenImgs": [],
+      "bodyText": "Back\nShow me the kitchen\n\nOne photo and RUCHI reads what you have — then it deci"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "screen": "cooking",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-cooking-1024.png",
+    "metrics": {
+      "url": "/?screen=cooking&id=paneer-bhurji&servings=2",
+      "vw": 1024,
+      "vh": 768,
+      "scrollW": 1024,
+      "scrollH": 768,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": null,
+      "topNav": null,
+      "stickyBar": null,
+      "mainPadBottom": "64px",
+      "h1": "Let's confirm your allergies first.",
+      "brokenImgs": [],
+      "bodyText": "BEFORE YOU COOK\n\nLet's confirm your allergies first.\n\nAllergy compatibility hasn"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "screen": "builder",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-builder-1024.png",
+    "metrics": {
+      "url": "/?screen=builder",
+      "vw": 1024,
+      "vh": 768,
+      "scrollW": 1024,
+      "scrollH": 1313,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 1024,
+        "height": 65,
+        "top": 0,
+        "right": 1024,
+        "bottom": 65,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "112px",
+      "h1": "Build your own thali",
+      "brokenImgs": [],
+      "bodyText": "RUCHI\n·\nరుచి\nHome\nCookbook\nPlan\nGroceries\nKitchen\nProfile\nAsk\nScan\n\nYOUR PLATE\n\n"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 1280,
+    "height": 800,
+    "screen": "home",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-home-1280.png",
+    "metrics": {
+      "url": "/",
+      "vw": 1280,
+      "vh": 800,
+      "scrollW": 1280,
+      "scrollH": 5095,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 65,
+        "top": 0,
+        "right": 1280,
+        "bottom": 65,
+        "left": 0
+      },
+      "stickyBar": {
+        "top": 1088,
+        "bottom": 1194,
+        "height": 106
+      },
+      "mainPadBottom": "64px",
+      "h1": "Show RUCHI what you have. Let's cook.",
+      "brokenImgs": [],
+      "bodyText": "RUCHI\n·\nరుచి\nHome\nCookbook\nPlan\nGroceries\nKitchen\nProfile\nAsk\nScan\n\nLATE-NIGHT K"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 1280,
+    "height": 800,
+    "screen": "discover",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-discover-1280.png",
+    "metrics": {
+      "url": "/?screen=discover",
+      "vw": 1280,
+      "vh": 800,
+      "scrollW": 1280,
+      "scrollH": 8786,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 65,
+        "top": 0,
+        "right": 1280,
+        "bottom": 65,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "112px",
+      "h1": "The cookbook",
+      "brokenImgs": [],
+      "bodyText": "RUCHI\n·\nరుచి\nHome\nCookbook\nPlan\nGroceries\nKitchen\nProfile\nAsk\nScan\n\nTHE WHOLE KI"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 1280,
+    "height": 800,
+    "screen": "kitchen",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-kitchen-1280.png",
+    "metrics": {
+      "url": "/?screen=kitchen",
+      "vw": 1280,
+      "vh": 800,
+      "scrollW": 1280,
+      "scrollH": 1149,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 65,
+        "top": 0,
+        "right": 1280,
+        "bottom": 65,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "112px",
+      "h1": "Kitchen",
+      "brokenImgs": [],
+      "bodyText": "RUCHI\n·\nరుచి\nHome\nCookbook\nPlan\nGroceries\nKitchen\nProfile\nAsk\nScan\n\nTHE PANTRY\n\n"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 1280,
+    "height": 800,
+    "screen": "profile",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-profile-1280.png",
+    "metrics": {
+      "url": "/?screen=profile",
+      "vw": 1280,
+      "vh": 800,
+      "scrollW": 1280,
+      "scrollH": 2176,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 65,
+        "top": 0,
+        "right": 1280,
+        "bottom": 65,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "112px",
+      "h1": "Your profile",
+      "brokenImgs": [],
+      "bodyText": "RUCHI\n·\nరుచి\nHome\nCookbook\nPlan\nGroceries\nKitchen\nProfile\nAsk\nScan\n\nYOUR RUCHI\n\n"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 1280,
+    "height": 800,
+    "screen": "meal",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-meal-1280.png",
+    "metrics": {
+      "url": "/?screen=meal&id=paneer-bhurji&servings=2",
+      "vw": 1280,
+      "vh": 800,
+      "scrollW": 1280,
+      "scrollH": 2521,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": null,
+      "topNav": null,
+      "stickyBar": {
+        "top": 549,
+        "bottom": 568,
+        "height": 19
+      },
+      "mainPadBottom": "64px",
+      "h1": "Paneer Bhurji",
+      "brokenImgs": [],
+      "bodyText": "Back\n\nEASY / INDIAN\n\nAllergy compatibility hasn't been established for this dish"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 1280,
+    "height": 800,
+    "screen": "planner",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-planner-1280.png",
+    "metrics": {
+      "url": "/?screen=planner",
+      "vw": 1280,
+      "vh": 800,
+      "scrollW": 1280,
+      "scrollH": 1076,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 65,
+        "top": 0,
+        "right": 1280,
+        "bottom": 65,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "64px",
+      "h1": "Meal planner",
+      "brokenImgs": [],
+      "bodyText": "RUCHI\n·\nరుచి\nHome\nCookbook\nPlan\nGroceries\nKitchen\nProfile\nAsk\nScan\n\nTHE WEEK, PR"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 1280,
+    "height": 800,
+    "screen": "grocery",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-grocery-1280.png",
+    "metrics": {
+      "url": "/?screen=grocery",
+      "vw": 1280,
+      "vh": 800,
+      "scrollW": 1280,
+      "scrollH": 1054,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 65,
+        "top": 0,
+        "right": 1280,
+        "bottom": 65,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "64px",
+      "h1": "Grocery calculator",
+      "brokenImgs": [],
+      "bodyText": "RUCHI\n·\nరుచి\nHome\nCookbook\nPlan\nGroceries\nKitchen\nProfile\nAsk\nScan\n\nHOUSEHOLD MO"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 1280,
+    "height": 800,
+    "screen": "scan",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-scan-1280.png",
+    "metrics": {
+      "url": "/?screen=scan",
+      "vw": 1280,
+      "vh": 800,
+      "scrollW": 1280,
+      "scrollH": 941,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": null,
+      "topNav": null,
+      "stickyBar": null,
+      "mainPadBottom": "64px",
+      "h1": "Show me the kitchen",
+      "brokenImgs": [],
+      "bodyText": "Back\nShow me the kitchen\n\nOne photo and RUCHI reads what you have — then it deci"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 1280,
+    "height": 800,
+    "screen": "cooking",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-cooking-1280.png",
+    "metrics": {
+      "url": "/?screen=cooking&id=paneer-bhurji&servings=2",
+      "vw": 1280,
+      "vh": 800,
+      "scrollW": 1280,
+      "scrollH": 800,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": null,
+      "topNav": null,
+      "stickyBar": null,
+      "mainPadBottom": "64px",
+      "h1": "Let's confirm your allergies first.",
+      "brokenImgs": [],
+      "bodyText": "BEFORE YOU COOK\n\nLet's confirm your allergies first.\n\nAllergy compatibility hasn"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 1280,
+    "height": 800,
+    "screen": "builder",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-builder-1280.png",
+    "metrics": {
+      "url": "/?screen=builder",
+      "vw": 1280,
+      "vh": 800,
+      "scrollW": 1280,
+      "scrollH": 1317,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 65,
+        "top": 0,
+        "right": 1280,
+        "bottom": 65,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "112px",
+      "h1": "Build your own thali",
+      "brokenImgs": [],
+      "bodyText": "RUCHI\n·\nరుచి\nHome\nCookbook\nPlan\nGroceries\nKitchen\nProfile\nAsk\nScan\n\nYOUR PLATE\n\n"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "screen": "home",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-home-1440.png",
+    "metrics": {
+      "url": "/",
+      "vw": 1440,
+      "vh": 900,
+      "scrollW": 1440,
+      "scrollH": 5095,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 65,
+        "top": 0,
+        "right": 1440,
+        "bottom": 65,
+        "left": 0
+      },
+      "stickyBar": {
+        "top": 1088,
+        "bottom": 1194,
+        "height": 106
+      },
+      "mainPadBottom": "64px",
+      "h1": "Show RUCHI what you have. Let's cook.",
+      "brokenImgs": [],
+      "bodyText": "RUCHI\n·\nరుచి\nHome\nCookbook\nPlan\nGroceries\nKitchen\nProfile\nAsk\nScan\n\nLATE-NIGHT K"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "screen": "discover",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-discover-1440.png",
+    "metrics": {
+      "url": "/?screen=discover",
+      "vw": 1440,
+      "vh": 900,
+      "scrollW": 1440,
+      "scrollH": 8786,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 65,
+        "top": 0,
+        "right": 1440,
+        "bottom": 65,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "112px",
+      "h1": "The cookbook",
+      "brokenImgs": [],
+      "bodyText": "RUCHI\n·\nరుచి\nHome\nCookbook\nPlan\nGroceries\nKitchen\nProfile\nAsk\nScan\n\nTHE WHOLE KI"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "screen": "kitchen",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-kitchen-1440.png",
+    "metrics": {
+      "url": "/?screen=kitchen",
+      "vw": 1440,
+      "vh": 900,
+      "scrollW": 1440,
+      "scrollH": 1149,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 65,
+        "top": 0,
+        "right": 1440,
+        "bottom": 65,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "112px",
+      "h1": "Kitchen",
+      "brokenImgs": [],
+      "bodyText": "RUCHI\n·\nరుచి\nHome\nCookbook\nPlan\nGroceries\nKitchen\nProfile\nAsk\nScan\n\nTHE PANTRY\n\n"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "screen": "profile",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-profile-1440.png",
+    "metrics": {
+      "url": "/?screen=profile",
+      "vw": 1440,
+      "vh": 900,
+      "scrollW": 1440,
+      "scrollH": 2176,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 65,
+        "top": 0,
+        "right": 1440,
+        "bottom": 65,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "112px",
+      "h1": "Your profile",
+      "brokenImgs": [],
+      "bodyText": "RUCHI\n·\nరుచి\nHome\nCookbook\nPlan\nGroceries\nKitchen\nProfile\nAsk\nScan\n\nYOUR RUCHI\n\n"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "screen": "meal",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-meal-1440.png",
+    "metrics": {
+      "url": "/?screen=meal&id=paneer-bhurji&servings=2",
+      "vw": 1440,
+      "vh": 900,
+      "scrollW": 1440,
+      "scrollH": 2521,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": null,
+      "topNav": null,
+      "stickyBar": {
+        "top": 549,
+        "bottom": 568,
+        "height": 19
+      },
+      "mainPadBottom": "64px",
+      "h1": "Paneer Bhurji",
+      "brokenImgs": [],
+      "bodyText": "Back\n\nEASY / INDIAN\n\nAllergy compatibility hasn't been established for this dish"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "screen": "planner",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-planner-1440.png",
+    "metrics": {
+      "url": "/?screen=planner",
+      "vw": 1440,
+      "vh": 900,
+      "scrollW": 1440,
+      "scrollH": 1076,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 65,
+        "top": 0,
+        "right": 1440,
+        "bottom": 65,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "64px",
+      "h1": "Meal planner",
+      "brokenImgs": [],
+      "bodyText": "RUCHI\n·\nరుచి\nHome\nCookbook\nPlan\nGroceries\nKitchen\nProfile\nAsk\nScan\n\nTHE WEEK, PR"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "screen": "grocery",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-grocery-1440.png",
+    "metrics": {
+      "url": "/?screen=grocery",
+      "vw": 1440,
+      "vh": 900,
+      "scrollW": 1440,
+      "scrollH": 1054,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 65,
+        "top": 0,
+        "right": 1440,
+        "bottom": 65,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "64px",
+      "h1": "Grocery calculator",
+      "brokenImgs": [],
+      "bodyText": "RUCHI\n·\nరుచి\nHome\nCookbook\nPlan\nGroceries\nKitchen\nProfile\nAsk\nScan\n\nHOUSEHOLD MO"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "screen": "scan",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-scan-1440.png",
+    "metrics": {
+      "url": "/?screen=scan",
+      "vw": 1440,
+      "vh": 900,
+      "scrollW": 1440,
+      "scrollH": 941,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": null,
+      "topNav": null,
+      "stickyBar": null,
+      "mainPadBottom": "64px",
+      "h1": "Show me the kitchen",
+      "brokenImgs": [],
+      "bodyText": "Back\nShow me the kitchen\n\nOne photo and RUCHI reads what you have — then it deci"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "screen": "cooking",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-cooking-1440.png",
+    "metrics": {
+      "url": "/?screen=cooking&id=paneer-bhurji&servings=2",
+      "vw": 1440,
+      "vh": 900,
+      "scrollW": 1440,
+      "scrollH": 900,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": null,
+      "topNav": null,
+      "stickyBar": null,
+      "mainPadBottom": "64px",
+      "h1": "Let's confirm your allergies first.",
+      "brokenImgs": [],
+      "bodyText": "BEFORE YOU COOK\n\nLet's confirm your allergies first.\n\nAllergy compatibility hasn"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "screen": "builder",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-builder-1440.png",
+    "metrics": {
+      "url": "/?screen=builder",
+      "vw": 1440,
+      "vh": 900,
+      "scrollW": 1440,
+      "scrollH": 1317,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 65,
+        "top": 0,
+        "right": 1440,
+        "bottom": 65,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "112px",
+      "h1": "Build your own thali",
+      "brokenImgs": [],
+      "bodyText": "RUCHI\n·\nరుచి\nHome\nCookbook\nPlan\nGroceries\nKitchen\nProfile\nAsk\nScan\n\nYOUR PLATE\n\n"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "screen": "home",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-home-1920.png",
+    "metrics": {
+      "url": "/",
+      "vw": 1920,
+      "vh": 1080,
+      "scrollW": 1920,
+      "scrollH": 5095,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 65,
+        "top": 0,
+        "right": 1920,
+        "bottom": 65,
+        "left": 0
+      },
+      "stickyBar": {
+        "top": 1088,
+        "bottom": 1194,
+        "height": 106
+      },
+      "mainPadBottom": "64px",
+      "h1": "Show RUCHI what you have. Let's cook.",
+      "brokenImgs": [],
+      "bodyText": "RUCHI\n·\nరుచి\nHome\nCookbook\nPlan\nGroceries\nKitchen\nProfile\nAsk\nScan\n\nLATE-NIGHT K"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "screen": "discover",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-discover-1920.png",
+    "metrics": {
+      "url": "/?screen=discover",
+      "vw": 1920,
+      "vh": 1080,
+      "scrollW": 1920,
+      "scrollH": 8786,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 65,
+        "top": 0,
+        "right": 1920,
+        "bottom": 65,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "112px",
+      "h1": "The cookbook",
+      "brokenImgs": [],
+      "bodyText": "RUCHI\n·\nరుచి\nHome\nCookbook\nPlan\nGroceries\nKitchen\nProfile\nAsk\nScan\n\nTHE WHOLE KI"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "screen": "kitchen",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-kitchen-1920.png",
+    "metrics": {
+      "url": "/?screen=kitchen",
+      "vw": 1920,
+      "vh": 1080,
+      "scrollW": 1920,
+      "scrollH": 1149,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 65,
+        "top": 0,
+        "right": 1920,
+        "bottom": 65,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "112px",
+      "h1": "Kitchen",
+      "brokenImgs": [],
+      "bodyText": "RUCHI\n·\nరుచి\nHome\nCookbook\nPlan\nGroceries\nKitchen\nProfile\nAsk\nScan\n\nTHE PANTRY\n\n"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "screen": "profile",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-profile-1920.png",
+    "metrics": {
+      "url": "/?screen=profile",
+      "vw": 1920,
+      "vh": 1080,
+      "scrollW": 1920,
+      "scrollH": 2176,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 65,
+        "top": 0,
+        "right": 1920,
+        "bottom": 65,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "112px",
+      "h1": "Your profile",
+      "brokenImgs": [],
+      "bodyText": "RUCHI\n·\nరుచి\nHome\nCookbook\nPlan\nGroceries\nKitchen\nProfile\nAsk\nScan\n\nYOUR RUCHI\n\n"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "screen": "meal",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-meal-1920.png",
+    "metrics": {
+      "url": "/?screen=meal&id=paneer-bhurji&servings=2",
+      "vw": 1920,
+      "vh": 1080,
+      "scrollW": 1920,
+      "scrollH": 2521,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": null,
+      "topNav": null,
+      "stickyBar": {
+        "top": 549,
+        "bottom": 568,
+        "height": 19
+      },
+      "mainPadBottom": "64px",
+      "h1": "Paneer Bhurji",
+      "brokenImgs": [],
+      "bodyText": "Back\n\nEASY / INDIAN\n\nAllergy compatibility hasn't been established for this dish"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "screen": "planner",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-planner-1920.png",
+    "metrics": {
+      "url": "/?screen=planner",
+      "vw": 1920,
+      "vh": 1080,
+      "scrollW": 1920,
+      "scrollH": 1080,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 65,
+        "top": 0,
+        "right": 1920,
+        "bottom": 65,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "64px",
+      "h1": "Meal planner",
+      "brokenImgs": [],
+      "bodyText": "RUCHI\n·\nరుచి\nHome\nCookbook\nPlan\nGroceries\nKitchen\nProfile\nAsk\nScan\n\nTHE WEEK, PR"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "screen": "grocery",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-grocery-1920.png",
+    "metrics": {
+      "url": "/?screen=grocery",
+      "vw": 1920,
+      "vh": 1080,
+      "scrollW": 1920,
+      "scrollH": 1080,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 65,
+        "top": 0,
+        "right": 1920,
+        "bottom": 65,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "64px",
+      "h1": "Grocery calculator",
+      "brokenImgs": [],
+      "bodyText": "RUCHI\n·\nరుచి\nHome\nCookbook\nPlan\nGroceries\nKitchen\nProfile\nAsk\nScan\n\nHOUSEHOLD MO"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "screen": "scan",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-scan-1920.png",
+    "metrics": {
+      "url": "/?screen=scan",
+      "vw": 1920,
+      "vh": 1080,
+      "scrollW": 1920,
+      "scrollH": 1080,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": null,
+      "topNav": null,
+      "stickyBar": null,
+      "mainPadBottom": "64px",
+      "h1": "Show me the kitchen",
+      "brokenImgs": [],
+      "bodyText": "Back\nShow me the kitchen\n\nOne photo and RUCHI reads what you have — then it deci"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "screen": "cooking",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-cooking-1920.png",
+    "metrics": {
+      "url": "/?screen=cooking&id=paneer-bhurji&servings=2",
+      "vw": 1920,
+      "vh": 1080,
+      "scrollW": 1920,
+      "scrollH": 1080,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": null,
+      "topNav": null,
+      "stickyBar": null,
+      "mainPadBottom": "64px",
+      "h1": "Let's confirm your allergies first.",
+      "brokenImgs": [],
+      "bodyText": "BEFORE YOU COOK\n\nLet's confirm your allergies first.\n\nAllergy compatibility hasn"
+    },
+    "exceptions": []
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "screen": "builder",
+    "file": "/Users/madhu/Documents/ruchi/recipe-import/master-qa/evidence/visual-before/before-builder-1920.png",
+    "metrics": {
+      "url": "/?screen=builder",
+      "vw": 1920,
+      "vh": 1080,
+      "scrollW": 1920,
+      "scrollH": 1317,
+      "overflowX": false,
+      "offenders": [],
+      "bottomNav": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "topNav": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 65,
+        "top": 0,
+        "right": 1920,
+        "bottom": 65,
+        "left": 0
+      },
+      "stickyBar": null,
+      "mainPadBottom": "112px",
+      "h1": "Build your own thali",
+      "brokenImgs": [],
+      "bodyText": "RUCHI\n·\nరుచి\nHome\nCookbook\nPlan\nGroceries\nKitchen\nProfile\nAsk\nScan\n\nYOUR PLATE\n\n"
+    },
+    "exceptions": []
+  }
+]

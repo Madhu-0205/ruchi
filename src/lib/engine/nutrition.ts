@@ -469,6 +469,45 @@ export function computeNutrition(
   return computeNutritionBreakdown(recipe, servings, options).perServing;
 }
 
+/**
+ * Unrounded per-serving protein for eligibility decisions (internal tags,
+ * discovery shelves, search credit). Display values stay rounded through
+ * `computeNutrition`; eligibility must not turn 19.6 g into 20 g by rounding.
+ *
+ * `available` is true only when every selected line resolves to protein data,
+ * so a partial or missing calculation can never qualify as verified evidence.
+ */
+export function proteinForEligibility(
+  recipe: Recipe,
+  servings: number,
+  options?: NutritionOptions,
+): { protein: number; available: boolean } {
+  const safe = safeServings(servings);
+  let totalProtein = 0;
+  let resolvedLines = 0;
+  let unresolved = false;
+  for (const line of selectedLines(recipe, options)) {
+    if (!line.ing || line.ing.dataStatus === "unavailable") {
+      unresolved = true;
+      continue;
+    }
+    const override =
+      options?.gramOverrides?.[line.ri.ingredientId] ??
+      options?.gramOverrides?.[line.effectiveId];
+    const resolution = resolveGrams(line.ri, safe, line.ing, override, recipe.servings);
+    if (resolution.grams === null) {
+      unresolved = true;
+      continue;
+    }
+    totalProtein += (resolution.grams / 100) * line.ing.nutritionPer100.protein;
+    resolvedLines += 1;
+  }
+  return {
+    protein: resolvedLines > 0 ? totalProtein / safe : 0,
+    available: resolvedLines > 0 && !unresolved,
+  };
+}
+
 export function computeCostBreakdown(
   recipe: Recipe,
   servings: number,

@@ -6,7 +6,7 @@
 // demanded a paragraph.
 
 import type { Metadata } from "next";
-import Link from "next/link";
+import PrivacyBack from "@/components/PrivacyBack";
 
 export const metadata: Metadata = {
   title: "Privacy & account deletion · RUCHI",
@@ -107,12 +107,7 @@ export default function PrivacyPage() {
 
       <p className="mt-10 border-t border-line pt-6 text-muted">
         RUCHI gives estimates, not medical or financial advice.{' '}
-        <Link
-          href="/"
-          className="underline hover:text-ink"
-        >
-          Back to RUCHI
-        </Link>
+        <PrivacyBack />
       </p>
     </div>
   );

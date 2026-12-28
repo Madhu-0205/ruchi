@@ -1,13 +1,15 @@
 "use client";
 
-import { useDeferredValue, useMemo, useState } from "react";
+import { useDeferredValue, useEffect, useMemo } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { Search, SlidersHorizontal, Sparkles, X } from "lucide-react";
 import { EmptyState, SectionTitle } from "@/components/ui";
 import { Reveal } from "@/components/motion";
 import { RecipeCard } from "@/components/RecipeCard";
 import { useScreen } from "@/lib/store/screens";
+import { useScreenMemory } from "@/lib/store/screen-memory";
 import { useRuchi } from "@/lib/store";
 import { useAsk } from "@/lib/store/ask";
 import { useHousehold } from "@/lib/store/household";
@@ -125,20 +127,37 @@ const CHAPTERS: {
 
 export default function DiscoverScreen() {
   const openAsk = useAsk((s) => s.openAsk);
-  const [query, setQuery] = useState("");
-  const [view, setView] = useState<"chapters" | "shelves">("chapters");
-  const [chapter, setChapter] = useState("breakfast");
-  const [showFilters, setShowFilters] = useState(false);
-  const [maxTime, setMaxTime] = useState(0);
-  const [diet, setDiet] = useState<RecipeFilters["diet"]>("all");
-  const [dietType, setDietType] = useState<RecipeFilters["dietType"]>("all");
+  // Screen context lives in the session store so returning from a recipe
+  // restores the exact search, chapter, shelf and filters the user left.
+  const query = useScreenMemory((s) => s.discover.query);
+  const view = useScreenMemory((s) => s.discover.view);
+  const chapter = useScreenMemory((s) => s.discover.chapter);
+  const showFilters = useScreenMemory((s) => s.discover.showFilters);
+  const maxTime = useScreenMemory((s) => s.discover.maxTime);
+  const diet = useScreenMemory((s) => s.discover.diet) as RecipeFilters["diet"];
+  const dietType = useScreenMemory((s) => s.discover.dietType) as RecipeFilters["dietType"];
+  const active = useScreenMemory((s) => s.discover.active);
+  const patchDiscover = useScreenMemory((s) => s.patchDiscover);
+  const setQuery = (q: string) => patchDiscover({ query: q });
+  const setView = (v: "chapters" | "shelves") => patchDiscover({ view: v });
+  const setChapter = (c: string) => patchDiscover({ chapter: c });
+  const setShowFilters = (fn: (v: boolean) => boolean) =>
+    patchDiscover({ showFilters: fn(showFilters) });
+  const setMaxTime = (n: number) => patchDiscover({ maxTime: n });
+  const setDiet = (d: RecipeFilters["diet"]) =>
+    patchDiscover({ diet: (d ?? "all") as "all" | "veg" | "egg" | "nonveg" });
+  const setDietType = (d: RecipeFilters["dietType"]) =>
+    patchDiscover({ dietType: (d ?? "all") as "all" | "veg" | "non_veg" });
+  const setActive = (id: string) => patchDiscover({ active: id });
   // Deep-link: land on the category the notification promised. The router
   // already consumed the param (and cleaned the URL) to get here, so its
   // routed value is preferred; the URL read stays as the fallback for any
   // other way Discover can be opened. Both are plain reads, so the value is
   // stable across renders and StrictMode's double render cannot eat it.
   const pendingCategory = peekRoutedCategory() ?? getPendingCategory();
-  const [active, setActive] = useState<string>(pendingCategory ?? "quick-easy");
+  useEffect(() => {
+    if (pendingCategory) patchDiscover({ active: pendingCategory });
+  }, [pendingCategory, patchDiscover]);
   const go = useScreen((s) => s.go);
   const inventory = useRuchi((s) => s.inventory);
   const prefs = useRuchi((s) => s.prefs);
@@ -277,12 +296,12 @@ export default function DiscoverScreen() {
             <p className="lede mt-2.5 max-w-lg">
               {CHAPTERS.length} chapters, one real catalog. Turn to a section instead of scrolling a feed.
             </p>
-            <a
+            <Link
               href="/cookbook"
               className="mt-3 inline-flex min-h-[44px] items-center text-[12.5px] font-semibold text-ink underline decoration-line-strong underline-offset-4 hover:text-flame-deep"
             >
               Open the printable One-Pan Kitchen cookbook
-            </a>
+            </Link>
           </div>
           {/* Editorial hero — the full Andhra table, with its whole rim. */}
           <button

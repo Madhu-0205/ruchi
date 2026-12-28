@@ -264,12 +264,21 @@ export function consumeRecoveryRedirect(): { recovery: boolean; email: string | 
         // will fail honestly on submit instead of pretending.
       })
       .finally(() => {
-        window.history.replaceState(null, "", window.location.pathname);
+        // Keep the router's history state while scrubbing auth params.
+        window.history.replaceState(
+          window.history.state ?? null,
+          "",
+          window.location.pathname,
+        );
       });
   } else {
     // Legacy implicit style: the SDK absorbs the hash tokens on its own;
     // scrubbing here keeps tokens out of the URL either way.
-    window.history.replaceState(null, "", window.location.pathname);
+    window.history.replaceState(
+      window.history.state ?? null,
+      "",
+      window.location.pathname,
+    );
   }
 
   return { recovery: true, email: null };

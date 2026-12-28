@@ -65,3 +65,6 @@ export function createCompletionGuard(): CompletionGuard {
     },
   };
 }
+
+/** The label shown on the “Exit / Back” button that returns the user to the home screen after cooking completion. */
+export const COMPLETION_EXIT_LABEL = "Back to home";

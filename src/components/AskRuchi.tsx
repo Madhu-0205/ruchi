@@ -18,6 +18,8 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUp, Loader2, Sparkles, X } from "lucide-react";
 import { useRuchi } from "@/lib/store";
 import { useAsk } from "@/lib/store/ask";
+import { useBackClose } from "@/lib/nav/overlay";
+import { useFocusTrap } from "@/lib/nav/focus-trap";
 import { findIngredient } from "@/lib/data/ingredients";
 import { getAssistantService } from "@/lib/ai";
 import { answerLocally } from "@/lib/ai/assistant-fallback";
@@ -56,6 +58,9 @@ export default function AskRuchi() {
   const prefill = useAsk((s) => s.prefill);
   const close = useAsk((s) => s.close);
 
+  // Browser / Android Back closes this sheet before leaving the screen.
+  useBackClose(open, "ask", close);
+
   const inventory = useRuchi((s) => s.inventory);
   const prefs = useRuchi((s) => s.prefs);
 
@@ -66,6 +71,7 @@ export default function AskRuchi() {
   const [failed, setFailed] = useState(false);
 
   const inputRef = useRef<HTMLInputElement>(null);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const appliedPrefill = useRef<string | undefined>(undefined);
 
@@ -98,24 +104,20 @@ export default function AskRuchi() {
       appliedPrefill.current = prefill;
       setInput(prefill);
     }
-    const t = setTimeout(() => inputRef.current?.focus(), 60);
-    return () => clearTimeout(t);
   }, [open, prefill]);
 
-  // Escape closes; page scroll is locked behind the sheet.
+  // Modal keyboard behaviour: focus stays inside, Escape closes, focus returns.
+  useFocusTrap(open, dialogRef, { initialFocusRef: inputRef, onEscape: close });
+
+  // Page scroll is locked behind the sheet.
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close();
-    };
-    window.addEventListener("keydown", onKey);
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
-      window.removeEventListener("keydown", onKey);
       document.body.style.overflow = prev;
     };
-  }, [open, close]);
+  }, [open]);
 
   // Keep the newest turn in view without hijacking the page.
   useEffect(() => {
@@ -188,6 +190,7 @@ export default function AskRuchi() {
     <AnimatePresence>
       {open && (
         <motion.div
+          role="presentation"
           className="fixed inset-0 z-[70] flex items-end justify-center sm:items-center sm:p-6"
           initial={reduce ? undefined : { opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -201,6 +204,7 @@ export default function AskRuchi() {
           />
 
           <motion.div
+            ref={dialogRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="ask-ruchi-title"

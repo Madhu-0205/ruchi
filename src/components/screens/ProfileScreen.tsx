@@ -13,6 +13,8 @@ import { RECIPES } from "@/lib/data/recipes";
 import { isNutrientAvailable, normalizeNutrition } from "@/lib/engine/nutrition";
 import { savingsDisplay } from "@/lib/engine/savings-display";
 import { useScreen } from "@/lib/store/screens";
+import { useBackClose } from "@/lib/nav/overlay";
+import { useFocusTrap } from "@/lib/nav/focus-trap";
 import type { NotificationChannel } from "@/lib/auth/supabase-data";
 import { insertBetaFeedback, type FeedbackTopic } from "@/lib/auth/supabase-data";
 import { getSupabase } from "@/lib/auth/supabase";
@@ -148,7 +150,24 @@ export default function ProfileScreen() {
       ? "Nothing marked cooked yet — your first meal will appear here."
       : `${totalMeals} meal${totalMeals === 1 ? "" : "s"} cooked${account ? "" : " on this device"}`;
   const go = useScreen((s) => s.go);
+  const profileSection = useScreen((s) => s.profileSection);
+  const returnTo = useScreen((s) => s.returnTo);
+  const navigateReturn = useScreen((s) => s.navigateReturn);
   const router = useRouter();
+  const allergiesRef = useRef<HTMLDivElement>(null);
+  const returnRecipe = returnTo?.recipeId
+    ? RECIPES.find((r) => r.id === returnTo.recipeId)
+    : undefined;
+
+  // Opening Profile from a blocked recipe focuses the allergies section.
+  useEffect(() => {
+    if (profileSection !== "allergies") return;
+    const id = window.setTimeout(() => {
+      allergiesRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      allergiesRef.current?.focus({ preventScroll: true });
+    }, 120);
+    return () => window.clearTimeout(id);
+  }, [profileSection]);
 
   const submitFeedback = async () => {
     setFeedbackStatus("sending");
@@ -178,6 +197,7 @@ export default function ProfileScreen() {
   // (keyboard users should never lose their place).
   const deleteTriggerRef = useRef<HTMLButtonElement>(null);
   const deleteCancelRef = useRef<HTMLButtonElement>(null);
+  const deleteDialogRef = useRef<HTMLDivElement | null>(null);
 
   const startDeleteConfirm = () => {
     setDeleteTarget("confirm");
@@ -189,20 +209,15 @@ export default function ProfileScreen() {
     deleteTriggerRef.current?.focus();
   };
 
-  // Modal behaviour: focus moves in, Escape closes, focus returns.
-  useEffect(() => {
-    if (deleteTarget !== "confirm") return;
-    deleteCancelRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && !deleting) {
-        setDeleteTarget("idle");
-        setDeleteError(null);
-        deleteTriggerRef.current?.focus();
-      }
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [deleteTarget, deleting]);
+  // Browser / Android Back dismisses the delete dialog before leaving Profile.
+  useBackClose(deleteTarget === "confirm", "delete-account", cancelDelete);
+
+  // Modal behaviour: focus moves in, Tab stays inside, Escape closes, focus returns.
+  useFocusTrap(deleteTarget === "confirm", deleteDialogRef, {
+    onEscape: () => {
+      if (!deleting) cancelDelete();
+    },
+  });
 
   const doDelete = async () => {
     setDeleting(true);
@@ -261,6 +276,25 @@ export default function ProfileScreen() {
         </h1>
         <p className="mt-2 text-[15px] text-muted">{summaryLine}</p>
       </header>
+
+      {returnTo && (
+        <div role="status" className="mb-6">
+          <Card className="p-4">
+            <p className="text-[13.5px] font-semibold text-ink">
+              {allergyState === "needs_review" || allergyState === "unrecognized"
+                ? `Confirm your allergies below, then return to ${returnRecipe?.name ?? "your recipe"}.`
+                : `Your allergy preferences are saved. Return to ${returnRecipe?.name ?? "your recipe"} to start cooking.`}
+            </p>
+            <button
+              type="button"
+              onClick={navigateReturn}
+              className="mt-2.5 inline-flex min-h-[44px] items-center justify-center rounded-full bg-ink px-4 text-[13px] font-semibold text-cream"
+            >
+              Return to {returnRecipe?.name ?? "recipe"}
+            </button>
+          </Card>
+        </div>
+      )}
 
       <ExpensesPanel />
 
@@ -361,6 +395,7 @@ export default function ProfileScreen() {
       {/* Account deletion confirmation overlay — shown once the user opts in. */}
       {deleteTarget === "confirm" && (
         <div
+          ref={deleteDialogRef}
           aria-modal="true"
           role="dialog"
           aria-labelledby="delete-account-title"
@@ -460,7 +495,7 @@ export default function ProfileScreen() {
           </div>
         </div>
 
-        <div>
+        <div ref={allergiesRef} id="allergies" tabIndex={-1} className="scroll-mt-24 outline-none">
           <SectionTitle>Allergies</SectionTitle>
           <p className="mb-3 max-w-md text-[13px] leading-relaxed text-muted">
             We hide any dish that contains these — and any dish we can&apos;t confirm is safe.

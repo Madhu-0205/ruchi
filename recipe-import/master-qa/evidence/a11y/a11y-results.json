@@ -1,0 +1,85 @@
+{
+  "results": [
+    {
+      "name": "Home Tab order reaches visible controls",
+      "pass": true,
+      "detail": "[\"BUTTON:Home\",\"BUTTON:Discover\",\"BUTTON:Scan ingredients\",\"BUTTON:Kitchen\",\"BUTTON:Profile\",\"INPUT:\"]"
+    },
+    {
+      "name": "Home keyboard focus shows a visible outline",
+      "pass": true,
+      "detail": "[\"true/solid/2px\",\"true/solid/2px\",\"true/solid/2px\",\"true/solid/2px\",\"true/solid/2px\",\"true/solid/2px\"]"
+    },
+    {
+      "name": "Ask dialog moves focus to the question input",
+      "pass": true,
+      "detail": "{\"tag\":\"INPUT\",\"label\":\"Ask RUCHI a question\",\"text\":\"\",\"insideDialog\":true,\"dialogLabel\":\"ask-ruchi-title\",\"outlineStyle\":\"solid\",\"outlineWidth\":\"2px\",\"outlineColor\":\"rgb(201, 86, 43)\",\"matchesFocusVisible\":true}"
+    },
+    {
+      "name": "Ask dialog keeps Tab focus inside the dialog",
+      "pass": true,
+      "detail": "[\"Close Ask RUCHI\",\"What can I cook?\",\"Make it cheaper\",\"High protein\",\"Replace an ingredient\",\"Use leftovers\",\"Explain this step\",\"Ask RUCHI a question\",\"Close Ask RUCHI\",\"What can I cook?\",\"Make it cheaper\",\"High protein\"]"
+    },
+    {
+      "name": "Ask dialog Shift+Tab stays inside",
+      "pass": true,
+      "detail": "{\"tag\":\"BUTTON\",\"label\":null,\"text\":\"Make it cheaper\",\"insideDialog\":true,\"dialogLabel\":\"ask-ruchi-title\",\"outlineStyle\":\"solid\",\"outlineWidth\":\"2px\",\"outlineColor\":\"rgb(201, 86, 43)\",\"matchesFocusVisible\":true}"
+    },
+    {
+      "name": "Escape closes Ask and returns focus to its trigger",
+      "pass": true,
+      "detail": "{\"closed\":true,\"after\":{\"tag\":\"BUTTON\",\"label\":\"Ask RUCHI\",\"text\":\"\",\"insideDialog\":false,\"dialogLabel\":null,\"outlineStyle\":\"solid\",\"outlineWidth\":\"2px\",\"outlineColor\":\"rgb(201, 86, 43)\",\"matchesFocusVisible\":true}}"
+    },
+    {
+      "name": "Stop dialog opens from keyboard and focuses Keep cooking",
+      "pass": true,
+      "detail": "{\"dialog\":{\"exists\":true,\"label\":\"stop-cooking-title\"},\"active\":{\"tag\":\"BUTTON\",\"label\":null,\"text\":\"Keep cooking\",\"insideDialog\":true,\"dialogLabel\":\"stop-cooking-title\",\"outlineStyle\":\"solid\",\"outlineWidth\":\"2px\",\"outlineColor\":\"rgb(201, 86, 43)\",\"matchesFocusVisible\":true}}"
+    },
+    {
+      "name": "Stop dialog keeps Tab focus inside",
+      "pass": true,
+      "detail": "[\"Stop cooking\",\"Keep cooking\",\"Stop cooking\",\"Keep cooking\"]"
+    },
+    {
+      "name": "Escape closes Stop dialog and returns focus",
+      "pass": true,
+      "detail": "{\"closed\":true,\"after\":{\"tag\":\"BUTTON\",\"label\":null,\"text\":\"Stop cooking\",\"insideDialog\":false,\"dialogLabel\":null,\"outlineStyle\":\"solid\",\"outlineWidth\":\"2px\",\"outlineColor\":\"rgb(201, 86, 43)\",\"matchesFocusVisible\":true}}"
+    },
+    {
+      "name": "Help sheet is a labelled dialog and focuses Close help",
+      "pass": true,
+      "detail": "{\"modal\":\"true\",\"active\":{\"tag\":\"BUTTON\",\"label\":\"Close help\",\"text\":\"\",\"insideDialog\":true,\"dialogLabel\":\"cook-help-title\",\"outlineStyle\":\"solid\",\"outlineWidth\":\"2px\",\"outlineColor\":\"rgb(201, 86, 43)\",\"matchesFocusVisible\":true}}"
+    },
+    {
+      "name": "Help sheet keeps Tab focus inside",
+      "pass": true,
+      "detail": "[\"Why prep everything first?\",\"How do I know it's ready?\",\"I added too much salt\",\"I burned it\",\"Why is this watery?\",\"I don't have this ingredient\",\"I don't have this utensil\",\"Close help\",\"Why prep everything first?\",\"How do I know it's ready?\"]"
+    },
+    {
+      "name": "Escape closes Help and returns focus",
+      "pass": true,
+      "detail": "{\"closed\":true,\"after\":{\"tag\":\"BUTTON\",\"label\":null,\"text\":\"How do I know it's ready?\",\"insideDialog\":false,\"dialogLabel\":null,\"outlineStyle\":\"solid\",\"outlineWidth\":\"2px\",\"outlineColor\":\"rgb(201, 86, 43)\",\"matchesFocusVisible\":true}}"
+    },
+    {
+      "name": "Substitution sheet is a labelled dialog and focuses Close substitutions",
+      "pass": true,
+      "detail": "{\"modal\":\"true\",\"active\":{\"tag\":\"BUTTON\",\"label\":\"Close substitutions\",\"text\":\"\",\"insideDialog\":true,\"dialogLabel\":\"cook-sub-title\",\"outlineStyle\":\"solid\",\"outlineWidth\":\"2px\",\"outlineColor\":\"rgb(201, 86, 43)\",\"matchesFocusVisible\":true}}"
+    },
+    {
+      "name": "Substitution sheet keeps Tab focus inside",
+      "pass": true,
+      "detail": "{\"tab1\":{\"tag\":\"BUTTON\",\"label\":\"Close substitutions\",\"text\":\"\",\"insideDialog\":true,\"dialogLabel\":\"cook-sub-title\",\"outlineStyle\":\"solid\",\"outlineWidth\":\"2px\",\"outlineColor\":\"rgb(201, 86, 43)\",\"matchesFocusVisible\":true},\"tab2\":{\"tag\":\"BUTTON\",\"label\":\"Close substitutions\",\"text\":\"\",\"insideDialog\":true,\"dialogLabel\":\"cook-sub-title\",\"outlineStyle\":\"solid\",\"outlineWidth\":\"2px\",\"outlineColor\":\"rgb(201, 86, 43)\",\"matchesFocusVisible\":true},\"shift\":{\"tag\":\"BUTTON\",\"label\":\"Close substitutions\",\"text\":\"\",\"insideDialog\":true,\"dialogLabel\":\"cook-sub-title\",\"outlineStyle\":\"solid\",\"outlineWidth\":\"2px\",\"outlineColor\":\"rgb(201, 86, 43)\",\"matchesFocusVisible\":true}}"
+    },
+    {
+      "name": "Escape closes Substitution and returns focus",
+      "pass": true,
+      "detail": "{\"closed\":true,\"after\":{\"tag\":\"BUTTON\",\"label\":null,\"text\":\"I don't have this\\nSee what works instead — swaps c\",\"insideDialog\":false,\"dialogLabel\":null,\"outlineStyle\":\"solid\",\"outlineWidth\":\"2px\",\"outlineColor\":\"rgb(201, 86, 43)\",\"matchesFocusVisible\":true}}"
+    },
+    {
+      "name": "no runtime exceptions",
+      "pass": true,
+      "detail": "[]"
+    }
+  ],
+  "exceptions": []
+}

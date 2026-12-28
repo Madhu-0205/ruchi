@@ -23,7 +23,7 @@ import { useScreen } from "@/lib/store/screens";
 import { useRuchi } from "@/lib/store";
 import { useHousehold, localDateKey } from "@/lib/store/household";
 import { useAsk } from "@/lib/store/ask";
-import { getRecipe } from "@/lib/data/recipes";
+import { getRecipe, RECIPES } from "@/lib/data/recipes";
 import { findIngredient, isAssumedPantry } from "@/lib/data/ingredients";
 import {
   computeCostBreakdown,
@@ -35,7 +35,8 @@ import { partialEstimateNotice, recipePartialEvidence } from "@/lib/food/partial
 import { formatNumber, formatQuantity, scaledQuantity, unitLabel } from "@/lib/engine/units";
 import { groceryUnitFor } from "@/lib/household/grocery";
 import { fromBase, toBase } from "@/lib/household/units";
-import { evaluateCooking } from "@/lib/food/recommendation-policy";
+import { evaluateCooking, filterForUser } from "@/lib/food/recommendation-policy";
+import { allergyPreferenceState } from "@/lib/food/allergens";
 import type { People, RecipeIngredient } from "@/lib/types";
 
 const PEOPLE_OPTIONS: People[] = [1, 2, 3, 4, 6];
@@ -70,8 +71,10 @@ function ActionPill({
 
 export default function MealDetailScreen() {
   const recipeId = useScreen((s) => s.recipeId);
+  const routeServings = useScreen((s) => s.servings);
   const back = useScreen((s) => s.back);
   const go = useScreen((s) => s.go);
+  const syncRoute = useScreen((s) => s.syncRoute);
   const addItem = useRuchi((s) => s.addItem);
   const prefs = useRuchi((s) => s.prefs);
   const inventory = useRuchi((s) => s.inventory);
@@ -84,7 +87,9 @@ export default function MealDetailScreen() {
   const [detailFlash, setDetailFlash] = useState<string | null>(null);
 
   const recipe = recipeId ? getRecipe(recipeId) : undefined;
-  const [people, setPeople] = useState<People>(1);
+  const validRouteServings = (value?: number): People | null =>
+    value != null && [1, 2, 3, 4, 6].includes(value) ? (value as People) : null;
+  const [people, setPeople] = useState<People>(() => validRouteServings(routeServings) ?? 1);
   const [selectedOptional, setSelectedOptional] = useState<Set<string>>(
     () =>
       new Set(
@@ -93,11 +98,8 @@ export default function MealDetailScreen() {
   );
   const [optionalRecipeId, setOptionalRecipeId] = useState(recipe?.id);
 
-  useEffect(() => {
-    if (!recipe) back();
-  }, [recipe, back]);
-
-  // A different recipe starts with all optional add-ins selected, visibly.
+  // A different recipe starts with all optional add-ins selected, visibly,
+  // and resets the portion to the route's portion (if one was carried back).
   // Adjusting state during render is the documented React pattern for a
   // prop/route change; an effect here would cascade an extra render.
   if (recipe && optionalRecipeId !== recipe.id) {
@@ -107,7 +109,16 @@ export default function MealDetailScreen() {
         recipe.ingredients.filter((ri) => ri.optional).map((ri) => ri.ingredientId),
       ),
     );
+    setPeople(validRouteServings(routeServings) ?? 1);
   }
+
+  // Keep the chosen portion in the current route entry so cooking → Back and
+  // the allergy-review return restore the same serving count.
+  const recipeKey = recipe?.id;
+  useEffect(() => {
+    if (!recipeKey) return;
+    syncRoute({ servings: people });
+  }, [recipeKey, people, syncRoute]);
 
   // Honest EXPLICIT_FOLLOWUP signal: the user viewed THIS dish (real id,
   // real moment — fire-and-forget, own-row scoped by RLS).
@@ -204,7 +215,39 @@ export default function MealDetailScreen() {
     });
   }, [recipe, servings]);
 
-  if (!recipe || !nutrition) return null;
+  // An inline suggestion from the SAME policy engine, only when the user's
+  // preferences are confirmed and this dish conflicts with them.
+  const blockedAlternative = useMemo(() => {
+    if (!recipe) return null;
+    if (evaluateCooking(recipe, prefs).allowed) return null;
+    const state = allergyPreferenceState(prefs);
+    if (state === "needs_review" || state === "unrecognized") return null;
+    return filterForUser(RECIPES, prefs).allowed.find((r) => r.id !== recipe.id) ?? null;
+  }, [recipe, prefs]);
+
+  if (!recipe || !nutrition) {
+    return (
+      <div className="pt-8 lg:pt-12">
+        <Card className="p-6">
+          <p className="kicker">Recipe not found</p>
+          <h1 className="mt-2 font-display text-[28px] font-semibold">
+            We couldn&apos;t find that recipe.
+          </h1>
+          <p className="mt-2 text-[14px] leading-relaxed text-muted">
+            The link may be incomplete, or the dish is not in this catalog.
+          </p>
+          <div className="mt-5 flex flex-wrap gap-2">
+            <Button variant="flame" onClick={back}>
+              Back
+            </Button>
+            <Button variant="secondary" onClick={() => useScreen.getState().backToHome()}>
+              Go to Home
+            </Button>
+          </div>
+        </Card>
+      </div>
+    );
+  }
 
   // Per-nutrient availability: an unavailable value must never be read as 0.
   const proteinAvailable = isNutrientAvailable(nutrition.availability, "protein");
@@ -213,6 +256,8 @@ export default function MealDetailScreen() {
   // review, but cooking remains blocked and no personal safety claim is made.
   const cooking = evaluateCooking(recipe, prefs);
   const unsafeReason = cooking.reason;
+  const allergyState = allergyPreferenceState(prefs);
+  const needsReview = allergyState === "needs_review" || allergyState === "unrecognized";
 
   const proteinLine = !proteinAvailable
     ? "Protein unavailable — no ingredient in this dish has a measured protein value."
@@ -225,7 +270,7 @@ export default function MealDetailScreen() {
           : `${nutrition.protein}g protein — pair it with dal or curd for more.`;
 
   return (
-    <div className="pb-8 lg:pb-16">
+    <div>
       {/* Back bar — quiet editorial chrome: a plain back link on the left,
           the dish's own classification on the right. */}
       <div className="mb-4 flex items-center justify-between gap-4 pt-4 lg:pt-8">
@@ -247,13 +292,52 @@ export default function MealDetailScreen() {
 
       {unsafeReason && (
         <div
+          id="cook-blocked-reason"
           role="status"
           className="mb-5 rounded-2xl border border-gold/40 bg-gold-soft/70 px-4 py-3 text-[13px] font-medium leading-relaxed text-gold"
         >
-          {unsafeReason}
-          {cooking.hiddenFromPersonalized
-            ? " We've hidden this dish from your recommendations."
-            : null}
+          <p>
+            {unsafeReason}
+            {cooking.hiddenFromPersonalized
+              ? " We've hidden this dish from your recommendations."
+              : null}
+          </p>
+          <div className="mt-2.5 flex flex-wrap gap-2">
+            {needsReview ? (
+              <button
+                type="button"
+                onClick={() =>
+                  go("profile", {
+                    section: "allergies",
+                    returnTo: {
+                      screen: "meal",
+                      recipeId: recipe.id,
+                      servings: people,
+                    },
+                  })
+                }
+                className="min-h-[44px] rounded-full bg-ink px-4 text-[13px] font-semibold text-cream"
+              >
+                Review allergy preferences
+              </button>
+            ) : blockedAlternative ? (
+              <button
+                type="button"
+                onClick={() => go("meal", { recipeId: blockedAlternative.id })}
+                className="min-h-[44px] rounded-full bg-ink px-4 text-[13px] font-semibold text-cream"
+              >
+                Try {blockedAlternative.name} instead
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => go("discover")}
+                className="min-h-[44px] rounded-full bg-ink px-4 text-[13px] font-semibold text-cream"
+              >
+                Browse dishes that fit your preferences
+              </button>
+            )}
+          </div>
         </div>
       )}
 
@@ -312,6 +396,7 @@ export default function MealDetailScreen() {
                 onClick={startCooking}
                 disabled={!!unsafeReason}
                 aria-disabled={!!unsafeReason}
+                aria-describedby={unsafeReason ? "cook-blocked-reason" : undefined}
               >
                 <ShimmerSweep />
                 <ChefHat size={18} />
@@ -719,7 +804,7 @@ export default function MealDetailScreen() {
       )}
 
       {/* ── Sticky Start Cooking (mobile) ────────────────── */}
-      <div className="sticky bottom-[calc(86px+env(safe-area-inset-bottom))] z-30 mt-6 -mx-4 border-t border-line bg-cream/95 px-4 pb-2 pt-3 backdrop-blur lg:hidden">
+      <div className="sticky bottom-0 z-30 mt-6 -mx-4 border-t border-line bg-cream/95 px-4 pb-[calc(8px+env(safe-area-inset-bottom))] pt-3 backdrop-blur lg:hidden">
         <Button
           variant="flame"
           size="lg"
@@ -727,6 +812,7 @@ export default function MealDetailScreen() {
           onClick={startCooking}
           disabled={!!unsafeReason}
           aria-disabled={!!unsafeReason}
+          aria-describedby={unsafeReason ? "cook-blocked-reason" : undefined}
         >
           <ShimmerSweep />
           <ChefHat size={18} />

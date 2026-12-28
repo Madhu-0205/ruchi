@@ -329,6 +329,57 @@ export const INGREDIENT_ALLERGENS: Readonly<Record<string, IngredientAllergenPro
   "chilli-flakes": { allergens: [] },
   "tamarind-powder": { allergens: [] },
   saffron: { allergens: [] },
+  // ── Stage P3 protein expansion ────────────────────────────
+  "egg-white": { allergens: ["egg"] },
+  "chicken-mince": { allergens: [], note: "Meat carries no declarable allergen of the ten; diet gate handles it." },
+  honey: { allergens: [] },
+  "moringa-leaves": { allergens: [], note: "Fresh moringa leaves; distinct from drumstick pods." },
+  walnuts: { allergens: ["tree_nut"] },
+  "italian-herb-mix": {
+    allergens: [],
+    unknownFor: ["wheat", "milk", "soy", "sesame", "mustard"],
+    note: "Dried herb blend; label required for carrier and cross-contact allergens. Fails closed for listed allergens.",
+  },
+  "chilli-sauce": {
+    allergens: ["soy", "wheat"],
+    unknownFor: ["fish", "shellfish", "sesame", "mustard"],
+    note: "Provisional: bottled chilli sauce often contains soy sauce/vinegar (soy, wheat) and may contain fish extract. Label required.",
+  },
+  "whole-wheat-pasta": { allergens: ["wheat"], note: "Dry whole-wheat pasta; check the label if egg pasta is bought." },
+  "whole-wheat-noodles": {
+    allergens: ["wheat"],
+    unknownFor: ["egg", "soy"],
+    note: "Dry wheat noodles; check the label for egg or soy additives.",
+  },
+  salmon: { allergens: ["fish"] },
+  "mustard-sauce": {
+    allergens: ["mustard"],
+    unknownFor: ["wheat", "milk", "egg"],
+    note: "Prepared mustard; some brands add wheat flour, milk or egg. Label required.",
+  },
+  "pav-bhaji-masala": {
+    allergens: [],
+    unknownFor: ["wheat", "mustard", "sesame", "milk"],
+    note: "Composite blend; asafoetida is often carried on wheat flour. Label required.",
+  },
+  "tandoori-masala": {
+    allergens: [],
+    unknownFor: ["wheat", "milk", "mustard", "sesame"],
+    note: "Composite blend; carrier and cross-contact allergens need a label.",
+  },
+  "chickpeas-cooked": { allergens: [], note: "Boiled chickpeas; distinct from dried chickpeas." },
+  "whey-protein": {
+    allergens: ["milk"],
+    unknownFor: ["soy"],
+    note: "Milk-derived whey; many powders contain soy lecithin. Label required.",
+  },
+  "chia-seeds": { allergens: [] },
+  "vanilla-extract": { allergens: [] },
+  "dark-chocolate-chips": {
+    allergens: ["milk", "soy"],
+    unknownFor: ["tree_nut", "peanut", "wheat"],
+    note: "Provisional: most chocolate chips contain milk or soy lecithin and may share lines with nuts. Label required.",
+  },
 };
 
 export function allergenProfile(ingredientId: string): IngredientAllergenProfile | undefined {

@@ -1,0 +1,155 @@
+{
+  "results": [
+    {
+      "name": "recipe opens",
+      "pass": true,
+      "detail": "/?screen=meal&id=paneer-bhurji&servings=2 h1=Paneer Bhurji"
+    },
+    {
+      "name": "start cooking enters step 1",
+      "pass": true,
+      "detail": "/?screen=cooking&id=paneer-bhurji&servings=2 Step 1 of 6 h1=Crumble the paneer"
+    },
+    {
+      "name": "next goes to step 2",
+      "pass": true,
+      "detail": "Step 2 of 6 h1=Cumin sizzle"
+    },
+    {
+      "name": "previous goes to step 1",
+      "pass": true,
+      "detail": "Step 1 of 6 h1=Crumble the paneer"
+    },
+    {
+      "name": "next goes to step 3",
+      "pass": true,
+      "detail": "Step 3 of 6 h1=Onion down"
+    },
+    {
+      "name": "timer starts and counts down",
+      "pass": true,
+      "detail": "before=3:00 after=2:59"
+    },
+    {
+      "name": "timer pause stops countdown",
+      "pass": true,
+      "detail": "paused=2:59 later=2:59"
+    },
+    {
+      "name": "timer reset cancels back to full time",
+      "pass": true,
+      "detail": "timer=3:00 buttons=Exit|1|2|3|4|6|Start|I don't have this\nSee what works instead — swaps come from this recipe only.|Back|Next →|Stop cooking|How do I know it's ready?"
+    },
+    {
+      "name": "help sheet opens",
+      "pass": true,
+      "detail": "buttons=Exit|1|2|3|4|6|Start|I don't have this\nSee what works instead — swaps come from this recipe only.|Back|Next →|Stop cooking|How do I know it's ready?|How do I know the onion is ready?|I added too much salt|I burned it|Why is this watery?|I don't have this ingredient|I don't have this utensil"
+    },
+    {
+      "name": "browser Back closes help without leaving cooking",
+      "pass": true,
+      "detail": "url=/?screen=cooking&id=paneer-bhurji&servings=2 step=Step 3 of 6 closed=true"
+    },
+    {
+      "name": "help close button closes sheet",
+      "pass": true,
+      "detail": "step=Step 3 of 6 closed=true"
+    },
+    {
+      "name": "substitution sheet opens",
+      "pass": true,
+      "detail": "step=Step 3 of 6 buttons=Exit|1|2|3|4|6|Start|I don't have this\nSee what works instead — swaps come from this recipe only.|Back|Next →|Stop cooking|How do I know it's ready?"
+    },
+    {
+      "name": "browser Back closes substitution without leaving cooking",
+      "pass": true,
+      "detail": "step=Step 3 of 6 closed=true"
+    },
+    {
+      "name": "substitution close button closes sheet",
+      "pass": true,
+      "detail": "step=Step 3 of 6 closed=true"
+    },
+    {
+      "name": "stop confirmation opens",
+      "pass": true,
+      "detail": "dialogs=[\"Stop cooking?\\n\\nThis won't be marked as cooked. Your saved cook is cleared, so a \"]"
+    },
+    {
+      "name": "browser Back closes stop dialog without leaving cooking",
+      "pass": true,
+      "detail": "step=Step 3 of 6 closed=true dialogs=[]"
+    },
+    {
+      "name": "Keep cooking closes dialog and stays on step 3",
+      "pass": true,
+      "detail": "step=Step 3 of 6"
+    },
+    {
+      "name": "refresh during cooking restores step 3",
+      "pass": true,
+      "detail": "url=/?screen=cooking&id=paneer-bhurji&servings=2 step=Step 3 of 6 h1=Onion down"
+    },
+    {
+      "name": "refresh restores running timer",
+      "pass": true,
+      "detail": "before=2:59 after=2:59"
+    },
+    {
+      "name": "Exit returns to same recipe with servings",
+      "pass": true,
+      "detail": "/?screen=meal&id=paneer-bhurji&servings=2 h1=Paneer Bhurji"
+    },
+    {
+      "name": "restart after Exit resumes saved step 3",
+      "pass": true,
+      "detail": "Step 3 of 6 h1=Onion down"
+    },
+    {
+      "name": "confirmed Stop returns to recipe",
+      "pass": true,
+      "detail": "/?screen=meal&id=paneer-bhurji&servings=2 h1=Paneer Bhurji buttons=Back|1|2|3|4|6|+ I have it|✓\nCapsicum\nIncluded · not in kitchen|✓\nCoriander leaves\nIncluded · not in kitchen|Save recipe|Add to plan|Add groceries|Ask RUCHI|Start cooking"
+    },
+    {
+      "name": "restart after Stop starts at step 1",
+      "pass": true,
+      "detail": "Step 1 of 6 h1=Crumble the paneer"
+    },
+    {
+      "name": "advance reaches last step 6",
+      "pass": true,
+      "detail": "Step 6 of 6 h1=Finish"
+    },
+    {
+      "name": "completion view opens once with Back to home",
+      "pass": true,
+      "detail": "buttons=Cook it again|Back to home"
+    },
+    {
+      "name": "Back to home goes to Home",
+      "pass": true,
+      "detail": "url=/ h1=What's for dinner, really?"
+    },
+    {
+      "name": "Back after completion does not reopen cooking",
+      "pass": true,
+      "detail": "url=/?screen=meal&id=paneer-bhurji&servings=2 h1=Paneer Bhurji"
+    },
+    {
+      "name": "Forward after completion returns Home, not cooking",
+      "pass": true,
+      "detail": "url=/ h1=What's for dinner, really?"
+    },
+    {
+      "name": "Profile records one completed meal",
+      "pass": true,
+      "detail": "url=/?screen=profile"
+    },
+    {
+      "name": "no runtime exceptions",
+      "pass": true,
+      "detail": "[]"
+    }
+  ],
+  "exceptions": []
+}

@@ -9,7 +9,11 @@
 import { RECIPES } from "@/lib/data/recipes";
 import { INGREDIENTS, findIngredient } from "@/lib/data/ingredients";
 import { dietTypeOf } from "@/lib/data/diet";
-import { computeCostPerServing, computeNutrition, nutrientForRanking } from "./nutrition";
+import {
+  computeCostPerServing,
+  nutrientForRanking,
+  proteinForEligibility,
+} from "./nutrition";
 import {
   dietAllows,
   isRecipeAllergenSafe,
@@ -222,8 +226,12 @@ export function searchRecipes(query: string, prefs?: PreferenceSlice): Recipe[] 
     }
     if (wantsProtein) {
       if (r.tags.includes("high-protein")) score += 18;
-      // Unavailable protein earns no protein-search credit (fail closed).
-      else score += proteinSearchCredit(computeNutrition(r, 1));
+      // Unavailable or partial protein earns no protein-search credit. Use the
+      // unrounded per-serving value so 14.7 g never becomes 15 g by rounding.
+      else {
+        const eligibility = proteinForEligibility(r, 1);
+        score += eligibility.available && eligibility.protein >= 15 ? 8 : 0;
+      }
     }
     if (wantsBreakfast && r.category === "breakfast") score += 18;
     if (wantsLunch && r.category === "lunch") score += 18;

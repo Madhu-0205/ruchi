@@ -513,7 +513,11 @@ async function syncMeals(get: () => RuchiState): Promise<void> {
 }
 
 function resetScreenToHome(): void {
-  useScreen.setState({ screen: "home", recipeId: undefined, cameFrom: undefined, history: [] });
+  // An owner change keeps the current safe destination (a user who signs in
+  // from Profile stays on Profile; a recipe they opened stays open) and only
+  // drops the previous owner's navigation stack. Cooking or a transient scan
+  // is retired to Home because it belongs to the previous owner's session.
+  useScreen.getState().onOwnerChange();
 }
 
 // ── owner-partitioned transitions (Phase P1) ─────────────────

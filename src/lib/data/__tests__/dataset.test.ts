@@ -8,6 +8,7 @@ import {
   computeCostPerServing,
   computeNutrition,
   computeNutritionBreakdown,
+  proteinForEligibility,
 } from "@/lib/engine/nutrition";
 import { INGREDIENTS, findIngredient, isAssumedPantry, ASSUMED_PANTRY } from "@/lib/data/ingredients";
 import { getRecipe, RECIPES, RECIPE_COUNT } from "@/lib/data/recipes";
@@ -175,9 +176,12 @@ describe("recipe dataset", () => {
       expect(r.tags.includes("quick"), `${r.id} quick (${r.timeMin}min)`).toBe(r.timeMin <= 20);
       // Protein/cost tags can only be re-derived when every line resolved.
       if (!breakdown.complete || !costBreakdown.complete) continue;
-      const n = computeNutrition(r, r.servings);
       const cost = computeCostPerServing(r, r.servings);
-      expect(r.tags.includes("high-protein"), `${r.id} high-protein (${n.protein}g)`).toBe(n.protein >= 20);
+      const proteinEligibility = proteinForEligibility(r, r.servings);
+      expect(
+        r.tags.includes("high-protein"),
+        `${r.id} high-protein (${proteinEligibility.protein.toFixed(2)}g raw)`,
+      ).toBe(proteinEligibility.available && proteinEligibility.protein >= 20);
       expect(r.tags.includes("budget"), `${r.id} budget (₹${cost})`).toBe(cost <= 35);
     }
   });

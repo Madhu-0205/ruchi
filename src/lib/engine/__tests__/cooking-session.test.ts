@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { createCompletionGuard, exitOutcome } from "@/lib/engine/cooking-session";
+import { COMPLETION_EXIT_LABEL, createCompletionGuard, exitOutcome } from "@/lib/engine/cooking-session";
 
 describe("cooking session exits", () => {
+  it("COMPLETION_EXIT_LABEL is the expected back label", () => {
+    expect(COMPLETION_EXIT_LABEL).toBe("Back to home");
+  });
+
   it("first-step exit records nothing and does not pause", () => {
     expect(exitOutcome(0, 6)).toEqual({ recordCompletion: false, pause: false, discard: false });
   });

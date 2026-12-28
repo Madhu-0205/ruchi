@@ -20,6 +20,7 @@ import {
   computeNutrition,
   isNutrientAvailable,
   nutrientForRanking,
+  proteinForEligibility,
 } from "./nutrition";
 import { evaluateRecipe, mealRoleAllowsContext, type MealContext } from "@/lib/food/recommendation-policy";
 
@@ -316,8 +317,11 @@ export function whyThis(m: MatchScore, f: MatchFilters): string[] {
       ? `Uses all ${coreCount} ingredients you have`
       : `Uses ${coreCount - m.missingCount} of ${coreCount} ingredients you already have`,
   );
-  if (proteinAvailable && n.protein >= 30) why.push(`${n.protein}g protein (estimate) — seriously filling`);
-  else if (proteinAvailable && n.protein >= 20) why.push(`${n.protein}g protein (estimate)`);
+  const proteinEligibility = proteinForEligibility(m.recipe, f.servings);
+  if (proteinAvailable && proteinEligibility.available && proteinEligibility.protein >= 30)
+    why.push(`${n.protein}g protein (estimate) — seriously filling`);
+  else if (proteinAvailable && proteinEligibility.available && proteinEligibility.protein >= 20)
+    why.push(`${n.protein}g protein (estimate)`);
   if (m.recipe.timeMin <= 15) why.push(`${m.recipe.timeMin} minutes, faster than delivery`);
   else why.push(`${m.recipe.timeMin} minutes`);
   if (cost <= 100) why.push(`₹${cost} per serving — under ₹100`);

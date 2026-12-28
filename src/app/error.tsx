@@ -87,7 +87,7 @@ export default function Error({
               textDecoration: "none",
             }}
           >
-            Back to kitchen
+            Back to home
           </Link>
         </div>
       </div>

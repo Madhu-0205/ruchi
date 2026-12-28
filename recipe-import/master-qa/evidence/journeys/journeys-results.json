@@ -1,0 +1,200 @@
+{
+  "results": [
+    {
+      "name": "home opens",
+      "pass": true,
+      "detail": "/ h1=Show RUCHI what you have. Let's cook."
+    },
+    {
+      "name": "Discover tab opens",
+      "pass": true,
+      "detail": "/?screen=discover h1=The cookbook"
+    },
+    {
+      "name": "Discover search shows results for egg",
+      "pass": true,
+      "detail": "{\"value\":\"egg\",\"heading\":\"RESULTS FOR “EGG”\",\"cards\":25,\"first\":\"Egg Bhurji\"}"
+    },
+    {
+      "name": "Discover card opens recipe detail",
+      "pass": true,
+      "detail": "card=Egg Bhurji /?screen=meal&id=egg-bhurji&servings=1 h1=Egg Bhurji"
+    },
+    {
+      "name": "Back restores Discover search and result list",
+      "pass": true,
+      "detail": "{\"query\":\"egg\",\"heading\":\"RESULTS FOR “EGG”\",\"cards\":25,\"scrollY\":500}"
+    },
+    {
+      "name": "Back restores Discover scroll position",
+      "pass": true,
+      "detail": "before=500 after=500"
+    },
+    {
+      "name": "Discover zero results state",
+      "pass": true,
+      "detail": "{\"text\":true,\"dishes\":\"0 dishes\"}"
+    },
+    {
+      "name": "Discover time filter narrows results",
+      "pass": true,
+      "detail": "before=48 after=21"
+    },
+    {
+      "name": "Discover Reset filters restores all results",
+      "pass": true,
+      "detail": "before=48 after=48"
+    },
+    {
+      "name": "Discover chapter changes list",
+      "pass": true,
+      "detail": "button=Dinner42 buttons=[\"Chapters\",\"Shelves\",\"Breakfast48\",\"Lunch35\",\"Dinner42\",\"Snacks53\",\"Andhra specials1\",\"Telangana specials1\",\"One-Pan Kitchen7\",\"South Indian34\",\"North Indian19\",\"High protein61\",\"Budget meals154\",\"Quick meals86\",\"Hostel recipes84\",\"Leftover recipes19\"] cards=42"
+    },
+    {
+      "name": "Discover Shelves and active category survive recipe Back",
+      "pass": true,
+      "detail": "chip=Quick & Easy84 recipe=Banana Oats Smoothie restored={\"shelves\":true,\"pressed\":[\"Shelves\",\"Quick & Easy84\"],\"cards\":84}"
+    },
+    {
+      "name": "Kitchen tab opens with empty pantry",
+      "pass": true,
+      "detail": "/?screen=kitchen h1=Kitchen"
+    },
+    {
+      "name": "Kitchen Add item adds Paneer with quantity",
+      "pass": true,
+      "detail": "candidate=Paneer add=Add Paneer info={\"hasPaneer\":true,\"has200\":true,\"hasDelete\":true}"
+    },
+    {
+      "name": "Kitchen quick-add adds all ingredients",
+      "pass": true,
+      "detail": "adds=[{\"name\":\"Onion\",\"clicked\":true},{\"name\":\"Tomato\",\"clicked\":true},{\"name\":\"Cumin seeds\",\"clicked\":true},{\"name\":\"Turmeric\",\"clicked\":true},{\"name\":\"Chili powder\",\"clicked\":true},{\"name\":\"Garam masala\",\"clicked\":true},{\"name\":\"Salt\",\"clicked\":true},{\"name\":\"Oil\",\"clicked\":true}] deletes=9"
+    },
+    {
+      "name": "Kitchen Increase updates quantity",
+      "pass": true,
+      "detail": "201g=true"
+    },
+    {
+      "name": "Kitchen Reduce updates quantity",
+      "pass": true,
+      "detail": "200g=true"
+    },
+    {
+      "name": "Kitchen pantry persists across refresh",
+      "pass": true,
+      "detail": "{\"h1\":\"Kitchen\",\"url\":\"/?screen=kitchen\",\"deletes\":9,\"hasPaneer\":true,\"has200\":true}"
+    },
+    {
+      "name": "Kitchen search filters items",
+      "pass": true,
+      "detail": "{\"paneer\":true,\"onion\":false}"
+    },
+    {
+      "name": "Profile confirms no allergies to enable recommendations",
+      "pass": true,
+      "detail": "clicked=I have no allergies confirmed=true"
+    },
+    {
+      "name": "Home shows recipe recommendations from Kitchen items",
+      "pass": true,
+      "detail": "{\"section\":true,\"paneerCard\":true,\"headings\":[\"Turn the thali. Pick dinner.\",\"Today's meals\",\"Cook with what you have\",\"Almost there\",\"One-Pan Kitchen\",\"Ready in 15 minutes\",\"Meals under ₹100\",\"High-protein plates\",\"Grocery budget\",\"Recommended for you\",\"SAVED RECIPES\"]}"
+    },
+    {
+      "name": "Home recommendation opens recipe",
+      "pass": true,
+      "detail": "/?screen=meal&id=paneer-bhurji&servings=1 h1=Paneer Bhurji"
+    },
+    {
+      "name": "Recipe Back returns Home recommendations",
+      "pass": true,
+      "detail": "/ h1=What's for dinner, really?"
+    },
+    {
+      "name": "Kitchen Delete removes item",
+      "pass": true,
+      "detail": "{\"onion\":false,\"count\":8}"
+    },
+    {
+      "name": "Home opens Planner",
+      "pass": true,
+      "detail": "clicked=Plan the week /?screen=planner h1=Meal planner"
+    },
+    {
+      "name": "Planner Build plan creates 7-day plan",
+      "pass": true,
+      "detail": "{\"status\":\"28 meals · ₹359 estimated · 12 different dishes\",\"entries\":28,\"days\":8,\"grocery\":true}"
+    },
+    {
+      "name": "Planner Replace changes meal",
+      "pass": true,
+      "detail": "before=Besan Chilla after=Masala Omelette"
+    },
+    {
+      "name": "Planner More servings updates meal",
+      "pass": true,
+      "detail": "before=Masala Omelette\n\n4 servings · ₹14 after=Masala Omelette\n\n5 servings · ₹15"
+    },
+    {
+      "name": "Planner Lock and Unlock toggles meal",
+      "pass": true,
+      "detail": "lock=true unlockVisible=true unlock=true"
+    },
+    {
+      "name": "Planner Remove removes a meal",
+      "pass": true,
+      "detail": "before=28 after=27"
+    },
+    {
+      "name": "Planner range switch Today / 7 days filters days",
+      "pass": true,
+      "detail": "dayHeads before=8 today=2 after=8"
+    },
+    {
+      "name": "Planner Open in calculator opens Grocery",
+      "pass": true,
+      "detail": "/?screen=grocery h1=Grocery calculator"
+    },
+    {
+      "name": "Browser Back from Grocery restores Planner plan and range",
+      "pass": true,
+      "detail": "{\"h1\":\"Meal planner\",\"url\":\"/?screen=planner\",\"entries\":27,\"weekPressed\":true,\"grocery\":true}"
+    },
+    {
+      "name": "Planner plan persists across refresh",
+      "pass": true,
+      "detail": "{\"h1\":\"Meal planner\",\"entries\":27,\"url\":\"/?screen=planner\"}"
+    },
+    {
+      "name": "Rapid tab switching lands on the last tab with matching URL",
+      "pass": true,
+      "detail": "{\"activeTab\":\"Home\",\"h1\":\"What's for dinner, really?\",\"url\":\"/\",\"home\":true,\"dialog\":false}"
+    },
+    {
+      "name": "Rapid tab sequence follows Back and Forward order",
+      "pass": true,
+      "detail": "[\"/?screen=profile\",\"/?screen=kitchen\",\"/?screen=discover\",\"/\",\"/?screen=discover\",\"/?screen=kitchen\",\"/?screen=profile\"] h1=Your profile|Kitchen|The cookbook|What's for dinner, really?|The cookbook|Kitchen|Your profile"
+    },
+    {
+      "name": "Repeated tab tap does not add history entry",
+      "pass": true,
+      "detail": "len 20->20 back=/"
+    },
+    {
+      "name": "Ask overlay closes and immediate tab switch works",
+      "pass": true,
+      "detail": "open=true {\"dialog\":false,\"url\":\"/?screen=discover\",\"h1\":\"The cookbook\",\"askClose\":false}"
+    },
+    {
+      "name": "Browser Back closes Ask overlay without leaving Discover",
+      "pass": true,
+      "detail": "open=Ask RUCHI what to cook/true /?screen=discover h1=The cookbook"
+    },
+    {
+      "name": "no runtime exceptions",
+      "pass": true,
+      "detail": "[]"
+    }
+  ],
+  "exceptions": []
+}

@@ -19,7 +19,8 @@ import { RECIPES_I } from "./recipes-i";
 import { RECIPES_J } from "./recipes-j";
 import { RECIPES_K } from "./recipes-k";
 import { RECIPES_L } from "./recipes-l";
-import { computeCostPerServing, computeNutrition } from "@/lib/engine/nutrition";
+import { RECIPES_M } from "./recipes-m";
+import { computeCostPerServing, computeNutrition, proteinForEligibility } from "@/lib/engine/nutrition";
 
 function validate(recipes: Recipe[]): Recipe[] {
   return recipes.map((r, i) => {
@@ -48,7 +49,9 @@ function finalizeImported(recipes: Recipe[]): Recipe[] {
     tags.delete("high-protein");
     tags.delete("budget");
     if (r.timeMin <= 20) tags.add("quick");
-    if (n.availability.protein !== "unavailable" && n.protein >= 20) tags.add("high-protein");
+    // Eligibility uses unrounded protein so 19.6 g never becomes 20 g by rounding.
+    const proteinEligibility = proteinForEligibility(r, r.servings);
+    if (proteinEligibility.available && proteinEligibility.protein >= 20) tags.add("high-protein");
     if (Number.isFinite(cost) && cost <= 35) tags.add("budget");
     return {
       ...r,
@@ -84,6 +87,7 @@ export const RECIPES: Recipe[] = [
   ...validate(RECIPES_J),
   ...validate(RECIPES_K),
   ...finalizeImported(validate(RECIPES_L)),
+  ...finalizeImported(validate(RECIPES_M)),
 ];
 
 const byId = new Map(RECIPES.map((r) => [r.id, r]));

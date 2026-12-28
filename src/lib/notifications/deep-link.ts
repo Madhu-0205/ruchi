@@ -113,8 +113,9 @@ export function clearDeepLinkParams(): void {
     }
     if (!touched) return;
     const query = url.searchParams.toString();
+    // Preserve the router's own history state: the screen stack lives there.
     window.history.replaceState(
-      null,
+      window.history.state,
       "",
       `${url.pathname}${query ? `?${query}` : ""}${url.hash}`,
     );

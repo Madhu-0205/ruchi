@@ -15,7 +15,7 @@ import { RECIPES } from "@/lib/data/recipes";
 import type { DietType, Recipe } from "@/lib/types";
 
 /** Ingredient ids that make a recipe non-vegetarian (meat & seafood). */
-const MEAT_INGREDIENTS = new Set(["chicken-breast", "mutton", "fish", "prawn"]);
+const MEAT_INGREDIENTS = new Set(["chicken-breast", "chicken-mince", "mutton", "fish", "salmon", "prawn"]);
 
 /** True when the ingredient id is meat or seafood. */
 export function isMeatIngredient(ingredientId: string): boolean {

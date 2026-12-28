@@ -8,7 +8,9 @@
 //   • Import → the rows are merged into this account and uploaded once;
 //   • Keep   → nothing is uploaded and the guest rows stay on the device.
 
+import { useRef } from "react";
 import { formatINR } from "@/lib/household/units";
+import { useFocusTrap } from "@/lib/nav/focus-trap";
 import type { GuestImportDecision, GuestLedgerSummary } from "@/lib/household/import";
 
 function countLabel(count: number, singular: string, plural: string): string {
@@ -24,6 +26,9 @@ export default function HouseholdImportPrompt({
   accountLabel: string;
   onChoose: (decision: GuestImportDecision) => void;
 }) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(true, dialogRef);
+
   const parts = [
     countLabel(summary.pantryCount, "pantry item", "pantry items"),
     countLabel(summary.purchaseCount, "purchase", "purchases"),
@@ -34,6 +39,7 @@ export default function HouseholdImportPrompt({
 
   return (
     <div
+      ref={dialogRef}
       className="fixed inset-0 z-50 flex items-end justify-center overflow-y-auto bg-ink/45 p-4 sm:items-center"
       role="dialog"
       aria-modal="true"

@@ -30,6 +30,7 @@ import { Button, Card, EmptyState, Note, SectionTitle } from "@/components/ui";
 import { useRuchi } from "@/lib/store";
 import { useHousehold } from "@/lib/store/household";
 import { useScreen } from "@/lib/store/screens";
+import { useScreenMemory } from "@/lib/store/screen-memory";
 import { INGREDIENTS } from "@/lib/data/ingredients";
 import {
   PANTRY_CATEGORIES,
@@ -73,8 +74,12 @@ export default function KitchenScreen() {
 
   const now = useNow();
 
-  const [query, setQuery] = useState("");
-  const [category, setCategory] = useState<"all" | PantryCategory>("all");
+  // Persisted for the session so Kitchen → scan/add → Back keeps the view.
+  const query = useScreenMemory((s) => s.kitchen.query);
+  const category = useScreenMemory((s) => s.kitchen.category) as "all" | PantryCategory;
+  const patchKitchen = useScreenMemory((s) => s.patchKitchen);
+  const setQuery = (q: string) => patchKitchen({ query: q });
+  const setCategory = (c: "all" | PantryCategory) => patchKitchen({ category: c });
   const [adding, setAdding] = useState(false);
   const [editing, setEditing] = useState<string | null>(null);
   const [showHistory, setShowHistory] = useState(false);

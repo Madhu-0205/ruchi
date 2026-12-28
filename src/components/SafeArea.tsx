@@ -55,6 +55,7 @@ import { PageTransition } from "@/components/motion";
 import { startContentSession } from "@/lib/content";
 import { applyDeepLink } from "@/lib/notifications/deep-link";
 import { startupCookTarget } from "@/lib/engine/cooking-navigation";
+import { useScreenMemory } from "@/lib/store/screen-memory";
 import { getRecipe } from "@/lib/data/recipes";
 
 /** Max ms the splash may hold before falling through to the real UI. */
@@ -72,6 +73,8 @@ const INTRO_REDUCED_MS = 350;
 export default function SafeArea({ children }: { children: React.ReactNode }) {
   const screen = useScreen((s) => s.screen);
   const hydrate = useScreen((s) => s.hydrate);
+  const navKind = useScreen((s) => s.navKind);
+  const navTick = useScreen((s) => s.navTick);
   const pathname = usePathname();
   const openAsk = useAsk((s) => s.openAsk);
 
@@ -89,7 +92,8 @@ export default function SafeArea({ children }: { children: React.ReactNode }) {
     screen !== "meal" &&
     screen !== "grocery" &&
     screen !== "planner" &&
-    screen !== "home";
+    screen !== "home" &&
+    screen !== "discover";
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
@@ -101,9 +105,20 @@ export default function SafeArea({ children }: { children: React.ReactNode }) {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
+    // Content can grow after the splash/intro or after async data arrives.
+    // Re-check visibility when the page height changes so the floating
+    // assistant does not stay on top of cards near the top of a long screen.
+    const ro =
+      typeof ResizeObserver !== "undefined" ? new ResizeObserver(onScroll) : null;
+    if (ro) {
+      ro.observe(document.body);
+      const main = document.querySelector("main");
+      if (main) ro.observe(main);
+    }
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      ro?.disconnect();
     };
   }, [screen]);
   useEffect(() => {
@@ -272,6 +287,35 @@ export default function SafeArea({ children }: { children: React.ReactNode }) {
     return () => document.body.classList.remove("cooking-lock");
   }, [screen]);
 
+  // Scroll restoration: remember where each screen was left. Back / browser
+  // Back / Forward restore it; a new push starts at the top.
+  useEffect(() => {
+    if (screen === "cooking") return;
+    let frame = 0;
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        useScreenMemory.getState().setScroll(screen, window.scrollY);
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [screen]);
+  const lastNavTick = useRef(0);
+  useEffect(() => {
+    if (lastNavTick.current === navTick) return;
+    lastNavTick.current = navTick;
+    if (screen === "cooking") return;
+    const restore = navKind === "back" || navKind === "pop";
+    const y = restore ? useScreenMemory.getState().scrollFor(screen) : 0;
+    const id = requestAnimationFrame(() => window.scrollTo(0, y));
+    return () => cancelAnimationFrame(id);
+  }, [screen, navTick, navKind]);
+
   // Brand intro: one short, CSS-driven opening per app load. The splash is
   // unmounted BY REACT (via state) — never by a native DOM call, which
   // desynchronizes the fiber tree from the DOM and crashes later commits.
@@ -344,7 +388,7 @@ export default function SafeArea({ children }: { children: React.ReactNode }) {
   return (
     <div className="grain min-h-dvh">
       {nav}
-      <main className={`relative z-[1] mx-auto w-full max-w-md px-4 sm:max-w-2xl sm:px-6 lg:max-w-6xl lg:px-8 ${fabScreen ? "pb-[calc(188px+env(safe-area-inset-bottom))] lg:pb-28" : "pb-[calc(104px+env(safe-area-inset-bottom))] lg:pb-16"}`}>
+      <main className={`relative z-[1] mx-auto w-full max-w-md px-4 sm:max-w-2xl sm:px-6 lg:max-w-6xl lg:px-8 ${screen === "meal" ? "pb-0 lg:pb-16" : fabScreen ? "pb-[calc(188px+env(safe-area-inset-bottom))] lg:pb-28" : "pb-[calc(104px+env(safe-area-inset-bottom))] lg:pb-16"}`}>
         {/* Navigation is correctness-critical: never hold the incoming screen
             behind an exit animation. The old screen may finish exiting while
             the new one is already mounted. */}

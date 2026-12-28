@@ -80,7 +80,10 @@ export function MissingIngredientList({
   return (
     <Card className="border-dashed p-4 sm:p-5">
       <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-flame-deep">
-        {items.length === 1 ? "Missing 1 ingredient" : `Missing ${items.length} ingredients`}
+        {items.length === 1 ? "Not in your kitchen yet · 1 ingredient" : `Not in your kitchen yet · ${items.length} ingredients`}
+      </p>
+      <p className="mt-1.5 text-[11.5px] leading-relaxed text-muted">
+        RUCHI only knows what you added to your kitchen. You may already have some of these — tap “I have it” to add one.
       </p>
       <ul className="mt-2.5 space-y-2">
         {items.map(({ ri, name, qty, sub, subBlocked, swapOwned, swapName }) => (

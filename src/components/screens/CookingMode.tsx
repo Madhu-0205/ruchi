@@ -16,6 +16,9 @@ import {
   X,
 } from "lucide-react";
 import { useScreen } from "@/lib/store/screens";
+import { useBackClose } from "@/lib/nav/overlay";
+import { useFocusTrap } from "@/lib/nav/focus-trap";
+import { allergyPreferenceState } from "@/lib/food/allergens";
 import { useRuchi, computeStreak } from "@/lib/store";
 import { useHousehold } from "@/lib/store/household";
 import { scaledQuantity } from "@/lib/engine/units";
@@ -32,7 +35,7 @@ import {
   computeNutritionBreakdown,
 } from "@/lib/engine/nutrition";
 import { partialEstimateNotice, recipePartialEvidence } from "@/lib/food/partial-data";
-import { createCompletionGuard, exitOutcome } from "@/lib/engine/cooking-session";
+import { COMPLETION_EXIT_LABEL, createCompletionGuard, exitOutcome } from "@/lib/engine/cooking-session";
 import {
   initialCookingStep,
   nextCookingStep,
@@ -239,6 +242,12 @@ export default function CookingMode() {
     } else {
       useRuchi.getState().clearPausedCooking();
     }
+    // Entered from a direct link (no internal previous destination): land on
+    // the recipe detail instead of Home or a blank screen.
+    if (!useScreen.getState().canBack()) {
+      go("meal", { recipeId: recipe.id, servings, optionalIds, replace: true });
+      return;
+    }
     screenBack();
   };
 
@@ -320,6 +329,18 @@ export default function CookingMode() {
   // Completion echo — deterministic from total cook count, set once.
   const [echoLine, setEchoLine] = useState<string | null>(null);
   const reduceMotion = useReducedMotion();
+  // Browser / Android Back dismisses the topmost sheet or dialog first.
+  useBackClose(stopOpen, "cook-stop", () => setStopOpen(false));
+  useBackClose(helpOpen, "cook-help", () => setHelpOpen(false));
+  useBackClose(subHelp !== null, "cook-sub", () => setSubHelp(null));
+
+  // Modal keyboard behaviour for the three cooking sheets.
+  const stopDialogRef = useRef<HTMLDivElement | null>(null);
+  const subDialogRef = useRef<HTMLDivElement | null>(null);
+  const helpDialogRef = useRef<HTMLDivElement | null>(null);
+  useFocusTrap(stopOpen, stopDialogRef, { onEscape: () => setStopOpen(false) });
+  useFocusTrap(subHelp !== null, subDialogRef, { onEscape: () => setSubHelp(null) });
+  useFocusTrap(helpOpen, helpDialogRef, { onEscape: () => setHelpOpen(false) });
 
   const recipe = recipeId ? getRecipe(recipeId) : undefined;
   const steps = recipe?.steps ?? [];
@@ -531,10 +552,37 @@ export default function CookingMode() {
     setCompleted(true);
   };
 
-  if (!recipe) return null;
+  if (!recipe) {
+    return (
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink px-5 text-cream">
+        <div className="w-full max-w-md rounded-[2rem] border border-cream/15 bg-cream/5 p-6 text-center">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cream/60">
+            Cooking
+          </p>
+          <h1 className="mt-3 font-display text-[28px] font-semibold leading-tight">
+            We couldn&apos;t find that recipe.
+          </h1>
+          <p className="mt-3 text-[14px] leading-relaxed text-cream/75">
+            The link may be incomplete, or the dish is not in this catalog.
+          </p>
+          <div className="mt-6 flex flex-col gap-2.5">
+            <button
+              type="button"
+              onClick={() => useScreen.getState().backToHome()}
+              className="rounded-2xl bg-flame-cta px-5 py-3.5 text-[15px] font-bold text-white"
+            >
+              Go to Home
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   const cooking = evaluateCooking(recipe, prefs);
   if (!cooking.allowed) {
+    const prefsState = allergyPreferenceState(prefs);
+    const needsReview = prefsState === "needs_review" || prefsState === "unrecognized";
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink px-5 text-cream">
         <div className="w-full max-w-md rounded-[2rem] border border-cream/15 bg-cream/5 p-6 text-center">
@@ -542,19 +590,41 @@ export default function CookingMode() {
             Before you cook
           </p>
           <h1 className="mt-3 font-display text-[28px] font-semibold leading-tight">
-            Let&apos;s confirm your allergies first.
+            {needsReview
+              ? "Let's confirm your allergies first."
+              : "This dish doesn't fit your preferences."}
           </h1>
           <p className="mt-3 text-[14px] leading-relaxed text-cream/75">
             {cooking.reason}
           </p>
           <div className="mt-6 flex flex-col gap-2.5">
-            <button
-              type="button"
-              onClick={() => go("profile")}
-              className="rounded-2xl bg-flame-cta px-5 py-3.5 text-[15px] font-bold text-white"
-            >
-              Review allergy preferences
-            </button>
+            {needsReview ? (
+              <button
+                type="button"
+                onClick={() =>
+                  go("profile", {
+                    section: "allergies",
+                    returnTo: {
+                      screen: "meal",
+                      recipeId: recipe.id,
+                      servings,
+                      optionalIds,
+                    },
+                  })
+                }
+                className="rounded-2xl bg-flame-cta px-5 py-3.5 text-[15px] font-bold text-white"
+              >
+                Review allergy preferences
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => go("discover")}
+                className="rounded-2xl bg-flame-cta px-5 py-3.5 text-[15px] font-bold text-white"
+              >
+                Browse dishes that fit your preferences
+              </button>
+            )}
             <button
               type="button"
               onClick={() => back()}
@@ -592,7 +662,9 @@ export default function CookingMode() {
           <PantryConfirm recipe={recipe} servings={servings} token={sessionToken} />
         }
         onHome={() => {
-          go("home");
+          // Replace the cooking entry: Back from Home must not reopen a
+          // finished cook.
+          go("home", { replace: true });
           setCompleted(false);
           setStepIndex(0);
         }}
@@ -1008,6 +1080,7 @@ export default function CookingMode() {
             onClick={() => setStopOpen(false)}
           >
             <motion.div
+              ref={stopDialogRef}
               role="dialog"
               aria-modal="true"
               aria-labelledby="stop-cooking-title"
@@ -1058,6 +1131,10 @@ export default function CookingMode() {
             onClick={() => setSubHelp(null)}
           >
             <motion.div
+              ref={subDialogRef}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="cook-sub-title"
               className="w-full rounded-t-3xl bg-ink border-t border-cream/15 p-5 pb-[max(env(safe-area-inset-bottom),20px)] text-cream"
               initial={{ y: "100%" }}
               animate={{ y: 0 }}
@@ -1067,7 +1144,7 @@ export default function CookingMode() {
             >
               <div className="mb-3 flex items-center justify-between">
                 <div>
-                  <h3 className="text-[17px] font-bold">Don&apos;t have it?</h3>
+                  <h3 id="cook-sub-title" className="text-[17px] font-bold">Don&apos;t have it?</h3>
                   <p className="mt-0.5 text-[13px] text-cream/60">
                     Here are the swaps from this recipe.
                   </p>
@@ -1102,6 +1179,10 @@ export default function CookingMode() {
             onClick={() => setHelpOpen(false)}
           >
             <motion.div
+              ref={helpDialogRef}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="cook-help-title"
               className="max-h-[75dvh] w-full overflow-y-auto rounded-t-3xl bg-ink border-t border-cream/15 p-5 pb-[max(env(safe-area-inset-bottom),20px)] text-cream"
               initial={{ y: "100%" }}
               animate={{ y: 0 }}
@@ -1110,7 +1191,7 @@ export default function CookingMode() {
               onClick={(e) => e.stopPropagation()}
             >
               <div className="mb-3 flex items-center justify-between">
-                <h3 className="text-[17px] font-bold">While you cook</h3>
+                <h3 id="cook-help-title" className="text-[17px] font-bold">While you cook</h3>
                 <button
                   onClick={() => setHelpOpen(false)}
                   aria-label="Close help"
@@ -1375,7 +1456,7 @@ function CompletionView({
             onClick={onHome}
             className="mt-3 w-full rounded-2xl py-3 text-[15px] font-semibold text-cream/70 transition-colors hover:text-cream"
           >
-            Back to kitchen
+            {COMPLETION_EXIT_LABEL}
           </button>
         </motion.div>
       </div>

@@ -27,6 +27,7 @@ import { Button, EmptyState, SectionHeading } from "@/components/ui";
 import { useHousehold, localDateKey, MEAL_SLOTS, type MealSlot } from "@/lib/store/household";
 import { useRuchi } from "@/lib/store";
 import { useScreen } from "@/lib/store/screens";
+import { useScreenMemory } from "@/lib/store/screen-memory";
 import { useAsk } from "@/lib/store/ask";
 import { RECIPES, getRecipe } from "@/lib/data/recipes";
 import { computeCostPerServing, computeNutrition } from "@/lib/engine/nutrition";
@@ -67,9 +68,14 @@ export default function MealPlannerScreen() {
   const saveGroceryList = useHousehold((s) => s.saveGroceryList);
 
   const [request, setRequest] = useState("");
-  const [range, setRange] = useState<"today" | "7" | "30" | "custom">("7");
-  const [start, setStart] = useState(() => localDateKey());
-  const [customDays, setCustomDays] = useState(7);
+  // Planner range + start date survive Recipe detail → Back.
+  const range = useScreenMemory((s) => s.planner.range);
+  const start = useScreenMemory((s) => s.planner.start) || localDateKey();
+  const customDays = useScreenMemory((s) => s.planner.customDays);
+  const patchPlanner = useScreenMemory((s) => s.patchPlanner);
+  const setRange = (r: "today" | "7" | "30" | "custom") => patchPlanner({ range: r });
+  const setStart = (d: string) => patchPlanner({ start: d });
+  const setCustomDays = (n: number) => patchPlanner({ customDays: n });
   const [generated, setGenerated] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 

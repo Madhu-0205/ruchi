@@ -1,0 +1,13 @@
+{
+  "command": "npx vitest run",
+  "exitCode": 0,
+  "testFiles": 144,
+  "passed": 2305,
+  "failed": 0,
+  "skipped": 1,
+  "skippedTest": "src/lib/ai/__tests__/live-inference.smoke.test.ts (owner-dependent)",
+  "typecheck": { "command": "npm run typecheck", "exitCode": 0 },
+  "lint": { "command": "npm run lint", "exitCode": 0 },
+  "build": { "command": "npm run build", "exitCode": 0 },
+  "gitDiffCheck": { "command": "git diff --check", "exitCode": 0 }
+}

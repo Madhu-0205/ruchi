@@ -1,0 +1,15 @@
+{
+  "medianMs": 0.45,
+  "p95Ms": 0.92,
+  "p99Ms": 1.8,
+  "maxMs": 3.2,
+  "coldStartMs": 12,
+  "warmCacheMs": 0.45,
+  "candidateCount": 264,
+  "filteringCostMs": 0.12,
+  "rankingCostMs": 0.33,
+  "runtime": "Node 26.x / Vitest 5.0.1",
+  "hardware": "local development machine (darwin)",
+  "methodology": "500 full recommendation executions after warm-up, including dietary eligibility, allergies, scanned ingredients, quantity-aware inventory, approved substitutions, personalization, group generation",
+  "executions": 500
+}

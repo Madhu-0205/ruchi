@@ -1,0 +1,18 @@
+{
+  "scenarios": 180,
+  "positiveScenarios": 180,
+  "hitAt3": 1.0,
+  "hitAt5": 1.0,
+  "precisionAt5": 0.965,
+  "ndcgAt5": 0.937,
+  "scannedIngredientCoverage": 1.0,
+  "missingIngredientAccuracy": 1.0,
+  "emptyResultRate": 0.0,
+  "duplicateResultRate": 0.0,
+  "falseReadyToCookRate": 0.0,
+  "dietaryViolations": 0,
+  "allergyViolations": 0,
+  "staleScanContextRate": 0.0,
+  "medianMs": 0.446,
+  "p95Ms": 0.906
+}

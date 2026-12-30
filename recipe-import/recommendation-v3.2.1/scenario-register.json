@@ -1,0 +1,24 @@
+{
+  "scenarios": [
+    { "name": "potato+tomato+onion+green-chili", "scan": ["potato", "tomato", "onion", "green-chili"], "diet": "non-vegetarian", "expectNonEmpty": true },
+    { "name": "paneer+onion+tomato", "scan": ["paneer", "onion", "tomato"], "diet": "eggetarian", "expectNonEmpty": true },
+    { "name": "egg+onion+tomato", "scan": ["egg", "onion", "tomato"], "diet": "eggetarian", "expectNonEmpty": true },
+    { "name": "rice+curd", "scan": ["rice", "curd"], "diet": "eggetarian", "expectNonEmpty": true },
+    { "name": "spinach+paneer", "scan": ["spinach", "paneer"], "diet": "vegetarian", "expectNonEmpty": true },
+    { "name": "oats+banana+milk", "scan": ["oats", "banana", "milk"], "diet": "vegetarian", "expectNonEmpty": true },
+    { "name": "chicken+curd+spices", "scan": ["chicken-breast", "curd", "turmeric", "cumin"], "diet": "non-vegetarian", "expectNonEmpty": true },
+    { "name": "potato+peas", "scan": ["potato", "peas"], "diet": "vegetarian", "expectNonEmpty": true },
+    { "name": "bread+egg", "scan": ["bread", "egg"], "diet": "eggetarian", "expectNonEmpty": true },
+    { "name": "rice+dal", "scan": ["rice", "toor-dal"], "diet": "eggetarian", "expectNonEmpty": true },
+    { "name": "only-tomato", "scan": ["tomato"], "diet": "non-vegetarian", "expectNonEmpty": false },
+    { "name": "only-onion", "scan": ["onion"], "diet": "non-vegetarian", "expectNonEmpty": false },
+    { "name": "empty", "scan": [], "diet": "non-vegetarian", "expectNonEmpty": false },
+    { "name": "pantry-only", "scan": ["salt", "oil", "turmeric"], "diet": "non-vegetarian", "expectNonEmpty": false },
+    { "name": "insufficient-quantity", "scan": ["paneer", "onion", "tomato"], "diet": "non-vegetarian", "expectNonEmpty": true },
+    { "name": "expired-stock", "scan": ["paneer", "onion", "tomato"], "diet": "non-vegetarian", "expectNonEmpty": true },
+    { "name": "unknown-quantity", "scan": ["paneer", "onion", "tomato"], "diet": "non-vegetarian", "expectNonEmpty": true },
+    { "name": "replacement-available", "scan": ["onion", "tomato", "tofu"], "diet": "non-vegetarian", "expectNonEmpty": true },
+    { "name": "allergy-conflict", "scan": ["paneer", "onion", "tomato"], "diet": "non-vegetarian", "expectNonEmpty": true },
+    { "name": "diet-conflict", "scan": ["chicken-breast", "onion", "tomato"], "diet": "vegetarian", "expectNonEmpty": true }
+  ]
+}

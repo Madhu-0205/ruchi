@@ -1,0 +1,28 @@
+{
+  "scenarios": 250,
+  "positiveScenarios": 250,
+  "hitAt1": 0.42,
+  "hitAt3": 0.452,
+  "hitAt5": 0.452,
+  "precisionAt5": 0.3272,
+  "mrr": 0.436,
+  "emptyResultRate": 0.512,
+  "dietaryViolations": 0,
+  "allergyViolations": null,
+  "falseReadyToCookRate": 0,
+  "quantityShortageAccuracy": null,
+  "unsupportedSubstitutionCount": null,
+  "duplicateDeductionCount": null,
+  "numerators": {
+    "hit1": 105,
+    "hit3": 113,
+    "hit5": 113,
+    "mrrNumerators": 109,
+    "empty": 128,
+    "relPositions": 409
+  },
+  "denominators": {
+    "totalPositive": 250,
+    "precisionDenominator": 1250
+  }
+}

@@ -8,11 +8,39 @@ export interface ReadinessActions {
   onMarkMissing: (ingredientId: string) => void;
   onSelectReplacement: (missingId: string, useId: string) => void;
   onClearReplacement: (missingId: string) => void;
+  /** Add the quantified shortfall for one ingredient to the grocery list. */
+  onAddShortfall?: (ingredientId: string) => void;
+}
+
+function formatQty(q: { value: number; unit: string }): string {
+  const value = Math.round(q.value * 100) / 100;
+  return `${value} ${q.unit}`;
 }
 
 function statusLine(item: ReadinessItem): string {
+  const q = item.quantity;
   if (item.status === "available") {
+    if (q) {
+      if (q.available && q.status === "sufficient") {
+        return `Available: ${formatQty(q.available)}. Required: ${formatQty(q.required)}.`;
+      }
+      return "Confirmed you have enough.";
+    }
     return "In your Kitchen. Quantity is not tracked — check you have enough.";
+  }
+  if (q) {
+    if (q.status === "insufficient" && q.shortBy) {
+      return `Available: ${q.available ? formatQty(q.available) : "0"}. Required: ${formatQty(q.required)}. Short by: ${formatQty(q.shortBy)}.`;
+    }
+    if (q.status === "expired") {
+      return "Expired stock in your Kitchen is excluded. Required: " + formatQty(q.required) + ".";
+    }
+    if (q.status === "zero") {
+      return `Out of stock in your Kitchen. Required: ${formatQty(q.required)}.`;
+    }
+    if (q.needsConfirmation) {
+      return `Required: ${formatQty(q.required)}. Quantity is not recorded — confirm you have enough.`;
+    }
   }
   if (item.status === "unknown") {
     return "Not recorded in your Kitchen — you may still have it.";
@@ -104,7 +132,13 @@ export function IngredientReadinessGroups({
                 </span>
                 <span className="shrink-0 text-right">
                   <span className="block font-bold text-flame-deep">{item.qtyText}</span>
-                  <span className="block text-[11px] text-muted">quantity not tracked</span>
+                  <span className="block text-[11px] text-muted">
+                    {item.quantity?.available
+                      ? `Available: ${formatQty(item.quantity.available)}`
+                      : item.quantity
+                        ? "Confirmed"
+                        : "quantity not tracked"}
+                  </span>
                 </span>
               </li>
             ))}
@@ -165,6 +199,11 @@ export function IngredientReadinessGroups({
                     <p className="mt-0.5 text-[12px] leading-relaxed text-muted">
                       {statusLine(item)}
                     </p>
+                    {item.replacementRejectedReason && (
+                      <p className="mt-0.5 text-[11.5px] font-medium text-flame-deep">
+                        {item.replacementRejectedReason}
+                      </p>
+                    )}
                   </div>
                   <div className="flex shrink-0 flex-wrap gap-1.5">
                     <button
@@ -172,7 +211,7 @@ export function IngredientReadinessGroups({
                       onClick={() => actions.onHave(item.ingredientId)}
                       className="rounded-full bg-ink px-3 py-1.5 text-[11.5px] font-semibold text-cream hover:bg-ink-soft"
                     >
-                      I have this
+                      {item.quantity ? "I have enough" : "I have this"}
                     </button>
                     {item.status === "unknown" && (
                       <button
@@ -183,6 +222,17 @@ export function IngredientReadinessGroups({
                         I don&apos;t have it
                       </button>
                     )}
+                    {actions.onAddShortfall &&
+                      item.quantity &&
+                      (item.quantity.shortBy || item.quantity.status === "not_tracked") && (
+                        <button
+                          type="button"
+                          onClick={() => actions.onAddShortfall?.(item.ingredientId)}
+                          className="rounded-full border border-line bg-surface px-3 py-1.5 text-[11.5px] font-semibold text-ink hover:border-line-strong"
+                        >
+                          Add {formatQty(item.quantity.shortBy ?? item.quantity.required)} to groceries
+                        </button>
+                      )}
                   </div>
                 </div>
               </li>
@@ -228,12 +278,19 @@ export function IngredientReadinessGroups({
                             <p className="mt-0.5 text-[12px] leading-relaxed text-muted">
                               {option.message}
                             </p>
+                            {option.reason && (
+                              <p className="mt-0.5 text-[11.5px] font-medium text-flame-deep">
+                                {option.reason}
+                              </p>
+                            )}
                           </div>
                           <button
                             type="button"
                             onClick={() => actions.onSelectReplacement(item.ingredientId, option.useId)}
+                            disabled={!option.usable}
+                            aria-disabled={!option.usable}
                             aria-label={`Use ${option.name} instead of ${item.name}`}
-                            className="shrink-0 rounded-full bg-sage px-3 py-1.5 text-[11.5px] font-semibold text-cream hover:bg-sage/90"
+                            className="shrink-0 rounded-full bg-sage px-3 py-1.5 text-[11.5px] font-semibold text-cream hover:bg-sage/90 disabled:cursor-not-allowed disabled:bg-cream-deep disabled:text-muted"
                           >
                             Use {option.name.toLowerCase()}
                           </button>

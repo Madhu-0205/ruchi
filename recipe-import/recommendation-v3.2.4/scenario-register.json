@@ -1,0 +1,4717 @@
+{
+  "scenarios": [
+    {
+      "id": "S001",
+      "scan": [
+        "potato"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S002",
+      "scan": [
+        "tomato"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S003",
+      "scan": [
+        "onion"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S004",
+      "scan": [
+        "green-chili"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S005",
+      "scan": [
+        "paneer"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S006",
+      "scan": [
+        "egg"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S007",
+      "scan": [
+        "rice"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S008",
+      "scan": [
+        "curd"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S009",
+      "scan": [
+        "spinach"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S010",
+      "scan": [
+        "bread"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S011",
+      "scan": [
+        "chicken-breast"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S012",
+      "scan": [
+        "toor-dal"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S013",
+      "scan": [
+        "oats"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S014",
+      "scan": [
+        "milk"
+      ],
+      "expected": [],
+      "returned": [
+        "filter-coffee"
+      ],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S015",
+      "scan": [
+        "banana"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S016",
+      "scan": [
+        "potato",
+        "tomato"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S017",
+      "scan": [
+        "potato",
+        "onion"
+      ],
+      "expected": [
+        "veg-pulao",
+        "masala-dosa",
+        "aloo-curry",
+        "one-pot-veg-rice",
+        "mixed-veg-curry",
+        "aloo-tikki",
+        "pav-bhaji",
+        "veg-biryani-pot",
+        "aloo-sandwich",
+        "malai-kofta",
+        "dum-aloo",
+        "sev-puri",
+        "ragda-chaat",
+        "aloo-tikka-masala",
+        "layered-matar-kachori",
+        "poha-cutlets",
+        "corn-cheese-tikki",
+        "soya-potato-patties"
+      ],
+      "returned": [
+        "aloo-curry",
+        "dum-aloo",
+        "masala-dosa",
+        "aloo-tikki",
+        "aloo-tikka-masala"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S018",
+      "scan": [
+        "potato",
+        "green-chili"
+      ],
+      "expected": [
+        "vada-pav",
+        "pani-puri",
+        "aloo-posto",
+        "avial",
+        "livezy-pepper-chicken-potato",
+        "vrat-sabudana-khichdi",
+        "corn-cheese-tikki",
+        "soya-potato-patties"
+      ],
+      "returned": [
+        "aloo-posto",
+        "vada-pav",
+        "avial",
+        "pani-puri",
+        "livezy-pepper-chicken-potato"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S019",
+      "scan": [
+        "potato",
+        "paneer"
+      ],
+      "expected": [
+        "malai-kofta",
+        "corn-cheese-tikki"
+      ],
+      "returned": [
+        "malai-kofta"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 1
+    },
+    {
+      "id": "S020",
+      "scan": [
+        "potato",
+        "egg"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S021",
+      "scan": [
+        "potato",
+        "rice"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S022",
+      "scan": [
+        "potato",
+        "curd"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S023",
+      "scan": [
+        "potato",
+        "spinach"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S024",
+      "scan": [
+        "potato",
+        "bread"
+      ],
+      "expected": [
+        "pav-bhaji",
+        "aloo-sandwich",
+        "vada-pav"
+      ],
+      "returned": [
+        "aloo-sandwich",
+        "vada-pav",
+        "pav-bhaji"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 3
+    },
+    {
+      "id": "S025",
+      "scan": [
+        "potato",
+        "chicken-breast"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S026",
+      "scan": [
+        "potato",
+        "toor-dal"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S027",
+      "scan": [
+        "potato",
+        "oats"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S028",
+      "scan": [
+        "potato",
+        "milk"
+      ],
+      "expected": [],
+      "returned": [
+        "filter-coffee"
+      ],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S029",
+      "scan": [
+        "potato",
+        "banana"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S030",
+      "scan": [
+        "tomato",
+        "onion"
+      ],
+      "expected": [
+        "masala-omelette",
+        "egg-bhurji",
+        "paneer-bhurji",
+        "tomato-rice",
+        "paneer-curry",
+        "oats-veg-bowl",
+        "paneer-egg-bhurji",
+        "quick-chicken-curry",
+        "soya-chunks-curry",
+        "egg-curry",
+        "besan-chilla",
+        "dal-fry",
+        "sambar-rice",
+        "chole-masala",
+        "rajma-masala",
+        "chana-masala-quick",
+        "kadai-paneer",
+        "aloo-curry",
+        "mushroom-masala",
+        "sambar",
+        "tomato-egg-curry",
+        "veg-sandwich",
+        "tomato-omelette",
+        "mixed-veg-curry",
+        "pav-bhaji",
+        "peanut-chaat",
+        "soya-fry",
+        "quick-chicken-biryani",
+        "paneer-masala",
+        "shahi-paneer",
+        "matar-paneer",
+        "baingan-bharta",
+        "malai-kofta",
+        "dum-aloo",
+        "veg-kolhapuri",
+        "bhel-puri",
+        "sev-puri",
+        "chicken-tikka-masala",
+        "kadai-chicken",
+        "chicken-chettinad",
+        "chicken-kolhapuri",
+        "andhra-chicken-curry",
+        "chicken-keema",
+        "mutton-curry",
+        "mutton-keema",
+        "fish-curry",
+        "kerala-fish-curry",
+        "prawn-masala",
+        "egg-biryani",
+        "egg-masala",
+        "livezy-pepper-chicken-potato",
+        "livezy-paneer-onion",
+        "livezy-bhendi-pepper",
+        "livezy-brinjal-omelette",
+        "paneer-bhurji-rice-raita",
+        "high-fiber-oats-chilla",
+        "malai-chole",
+        "amritsari-paneer-bhurji",
+        "aloo-tikka-masala",
+        "maharashtrian-masala-khichdi",
+        "crispy-corn-chaat",
+        "paneer-stuffed-moong-dal-chilla",
+        "besan-toast",
+        "sprouted-kala-chana-chaat",
+        "bharli-vangi",
+        "sprouted-matki-usal",
+        "soya-chunk-pulao",
+        "chicken-bhuna-masala",
+        "peanut-dhaniya-anda-masala",
+        "soya-pav-bhaji",
+        "chickpea-masala-rice",
+        "soya-keema-bhurji",
+        "besan-egg-white-omelette-wrap",
+        "paneer-capsicum-kadhai",
+        "zero-oil-chicken-keema-matar",
+        "egg-bhurji-whole-wheat-toast",
+        "paneer-tikka-masala",
+        "tofu-bhurji-peas-tomatoes",
+        "roasted-chana-peanut-chaat"
+      ],
+      "returned": [
+        "paneer-masala",
+        "quick-chicken-curry",
+        "paneer-bhurji",
+        "prawn-masala",
+        "kadai-chicken"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S031",
+      "scan": [
+        "tomato",
+        "green-chili"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S032",
+      "scan": [
+        "tomato",
+        "paneer"
+      ],
+      "expected": [
+        "paneer-bhurji",
+        "paneer-curry",
+        "paneer-egg-bhurji",
+        "kadai-paneer",
+        "paneer-butter-masala",
+        "paneer-masala",
+        "shahi-paneer",
+        "matar-paneer",
+        "malai-kofta",
+        "livezy-paneer-onion",
+        "paneer-bhurji-rice-raita",
+        "amritsari-paneer-bhurji",
+        "paneer-stuffed-moong-dal-chilla",
+        "paneer-tikka-masala"
+      ],
+      "returned": [
+        "paneer-masala",
+        "paneer-bhurji",
+        "paneer-curry",
+        "livezy-paneer-onion",
+        "matar-paneer"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S033",
+      "scan": [
+        "tomato",
+        "egg"
+      ],
+      "expected": [
+        "masala-omelette",
+        "egg-bhurji",
+        "paneer-egg-bhurji",
+        "egg-curry",
+        "tomato-egg-curry",
+        "egg-biryani",
+        "egg-masala",
+        "livezy-brinjal-omelette",
+        "peanut-dhaniya-anda-masala",
+        "besan-egg-white-omelette-wrap",
+        "egg-bhurji-whole-wheat-toast"
+      ],
+      "returned": [
+        "tomato-egg-curry",
+        "egg-masala",
+        "egg-bhurji",
+        "masala-omelette",
+        "paneer-egg-bhurji"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S034",
+      "scan": [
+        "tomato",
+        "rice"
+      ],
+      "expected": [
+        "dal-rice",
+        "tomato-rice",
+        "sambar-rice",
+        "maharashtrian-masala-khichdi",
+        "soya-chunk-pulao"
+      ],
+      "returned": [
+        "tomato-rice",
+        "dal-rice",
+        "sambar-rice",
+        "maharashtrian-masala-khichdi",
+        "soya-chunk-pulao"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S035",
+      "scan": [
+        "tomato",
+        "curd"
+      ],
+      "expected": [
+        "dum-aloo",
+        "paneer-bhurji-rice-raita",
+        "amritsari-paneer-bhurji"
+      ],
+      "returned": [
+        "masala-chaas",
+        "dum-aloo",
+        "amritsari-paneer-bhurji",
+        "paneer-bhurji-rice-raita"
+      ],
+      "firstRelIndex": 1,
+      "relInTop5": 3
+    },
+    {
+      "id": "S036",
+      "scan": [
+        "tomato",
+        "spinach"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S037",
+      "scan": [
+        "tomato",
+        "bread"
+      ],
+      "expected": [
+        "veg-sandwich",
+        "pav-bhaji"
+      ],
+      "returned": [
+        "veg-sandwich",
+        "pav-bhaji"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 2
+    },
+    {
+      "id": "S038",
+      "scan": [
+        "tomato",
+        "chicken-breast"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S039",
+      "scan": [
+        "tomato",
+        "toor-dal"
+      ],
+      "expected": [
+        "dal-rice",
+        "dal-tadka",
+        "dal-fry",
+        "sambar-rice",
+        "sambar",
+        "tomato-pappu",
+        "tomato-rasam"
+      ],
+      "returned": [
+        "dal-fry",
+        "tomato-rasam",
+        "dal-rice",
+        "dal-tadka",
+        "tomato-pappu"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S040",
+      "scan": [
+        "tomato",
+        "oats"
+      ],
+      "expected": [
+        "oats-veg-bowl",
+        "high-fiber-oats-chilla"
+      ],
+      "returned": [
+        "oats-veg-bowl",
+        "high-fiber-oats-chilla"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 2
+    },
+    {
+      "id": "S041",
+      "scan": [
+        "tomato",
+        "milk"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S042",
+      "scan": [
+        "tomato",
+        "banana"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S043",
+      "scan": [
+        "onion",
+        "green-chili"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S044",
+      "scan": [
+        "onion",
+        "paneer"
+      ],
+      "expected": [
+        "paneer-bhurji",
+        "paneer-curry",
+        "paneer-egg-bhurji",
+        "palak-paneer",
+        "kadai-paneer",
+        "paneer-rice",
+        "paneer-fried-rice",
+        "egg-paneer-wrap",
+        "paneer-tikka-pan",
+        "paneer-masala",
+        "shahi-paneer",
+        "matar-paneer",
+        "malai-kofta",
+        "chilli-paneer",
+        "livezy-paneer-onion",
+        "paneer-sprouts-sandwich",
+        "paneer-bhurji-rice-raita",
+        "amritsari-paneer-bhurji",
+        "paneer-stuffed-moong-dal-chilla",
+        "corn-cheese-tikki",
+        "paneer-cheese-grill-sandwich",
+        "besan-paneer-chilla-pizza",
+        "paneer-tikka-masala"
+      ],
+      "returned": [
+        "paneer-masala",
+        "paneer-bhurji",
+        "paneer-curry",
+        "kadai-paneer",
+        "livezy-paneer-onion"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S045",
+      "scan": [
+        "onion",
+        "egg"
+      ],
+      "expected": [
+        "masala-omelette",
+        "egg-bhurji",
+        "egg-fried-rice",
+        "paneer-egg-bhurji",
+        "egg-curry",
+        "egg-rice",
+        "masala-egg-sandwich",
+        "bread-omelette",
+        "tomato-egg-curry",
+        "egg-sandwich",
+        "egg-paneer-wrap",
+        "oat-omelette",
+        "egg-biryani",
+        "egg-masala",
+        "egg-podi-curry",
+        "livezy-cauliflower-egg",
+        "livezy-brinjal-omelette",
+        "peanut-dhaniya-anda-masala",
+        "besan-egg-white-omelette-wrap",
+        "egg-bhurji-whole-wheat-toast"
+      ],
+      "returned": [
+        "egg-podi-curry",
+        "tomato-egg-curry",
+        "egg-masala",
+        "egg-bhurji",
+        "masala-omelette"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S046",
+      "scan": [
+        "onion",
+        "rice"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S047",
+      "scan": [
+        "onion",
+        "curd"
+      ],
+      "expected": [
+        "paneer-tikka-pan",
+        "dum-aloo",
+        "kadhi-pakora",
+        "paneer-bhurji-rice-raita",
+        "amritsari-paneer-bhurji",
+        "ragi-vegetable-dosa"
+      ],
+      "returned": [
+        "masala-chaas",
+        "kadhi-pakora",
+        "dum-aloo",
+        "paneer-tikka-pan",
+        "amritsari-paneer-bhurji"
+      ],
+      "firstRelIndex": 1,
+      "relInTop5": 4
+    },
+    {
+      "id": "S048",
+      "scan": [
+        "onion",
+        "spinach"
+      ],
+      "expected": [
+        "palak-paneer",
+        "high-fiber-oats-chilla"
+      ],
+      "returned": [
+        "palak-paneer",
+        "high-fiber-oats-chilla"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 2
+    },
+    {
+      "id": "S049",
+      "scan": [
+        "onion",
+        "bread"
+      ],
+      "expected": [
+        "veg-sandwich",
+        "bread-upma",
+        "pav-bhaji",
+        "aloo-sandwich"
+      ],
+      "returned": [
+        "bread-upma",
+        "aloo-sandwich",
+        "veg-sandwich",
+        "pav-bhaji"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 4
+    },
+    {
+      "id": "S050",
+      "scan": [
+        "onion",
+        "chicken-breast"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S051",
+      "scan": [
+        "onion",
+        "toor-dal"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S052",
+      "scan": [
+        "onion",
+        "oats"
+      ],
+      "expected": [
+        "oats-veg-bowl",
+        "high-fiber-oats-chilla",
+        "soya-oats-upma"
+      ],
+      "returned": [
+        "oats-veg-bowl",
+        "soya-oats-upma",
+        "high-fiber-oats-chilla"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 3
+    },
+    {
+      "id": "S053",
+      "scan": [
+        "onion",
+        "milk"
+      ],
+      "expected": [],
+      "returned": [
+        "filter-coffee"
+      ],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S054",
+      "scan": [
+        "onion",
+        "banana"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S055",
+      "scan": [
+        "green-chili",
+        "paneer"
+      ],
+      "expected": [
+        "palak-paneer",
+        "paneer-paratha",
+        "chilli-paneer",
+        "paneer-bhurji-rice-raita",
+        "amritsari-paneer-bhurji",
+        "paneer-stuffed-moong-dal-chilla",
+        "corn-cheese-tikki"
+      ],
+      "returned": [
+        "paneer-paratha",
+        "chilli-paneer",
+        "palak-paneer",
+        "amritsari-paneer-bhurji",
+        "paneer-bhurji-rice-raita"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S056",
+      "scan": [
+        "green-chili",
+        "egg"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S057",
+      "scan": [
+        "green-chili",
+        "rice"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S058",
+      "scan": [
+        "green-chili",
+        "curd"
+      ],
+      "expected": [
+        "avial",
+        "paneer-bhurji-rice-raita",
+        "amritsari-paneer-bhurji",
+        "ragi-vegetable-dosa"
+      ],
+      "returned": [
+        "masala-chaas",
+        "avial",
+        "amritsari-paneer-bhurji",
+        "ragi-vegetable-dosa",
+        "paneer-bhurji-rice-raita"
+      ],
+      "firstRelIndex": 1,
+      "relInTop5": 4
+    },
+    {
+      "id": "S059",
+      "scan": [
+        "green-chili",
+        "spinach"
+      ],
+      "expected": [
+        "palak-paneer",
+        "high-fiber-oats-chilla"
+      ],
+      "returned": [
+        "palak-paneer",
+        "high-fiber-oats-chilla"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 2
+    },
+    {
+      "id": "S060",
+      "scan": [
+        "green-chili",
+        "bread"
+      ],
+      "expected": [
+        "vada-pav"
+      ],
+      "returned": [
+        "vada-pav"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 1
+    },
+    {
+      "id": "S061",
+      "scan": [
+        "green-chili",
+        "chicken-breast"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S062",
+      "scan": [
+        "green-chili",
+        "toor-dal"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S063",
+      "scan": [
+        "green-chili",
+        "oats"
+      ],
+      "expected": [
+        "high-fiber-oats-chilla",
+        "soya-oats-upma",
+        "oats-egg-white-dosa"
+      ],
+      "returned": [
+        "oats-egg-white-dosa",
+        "soya-oats-upma",
+        "high-fiber-oats-chilla"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 3
+    },
+    {
+      "id": "S064",
+      "scan": [
+        "green-chili",
+        "milk"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S065",
+      "scan": [
+        "green-chili",
+        "banana"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S066",
+      "scan": [
+        "paneer",
+        "egg"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S067",
+      "scan": [
+        "paneer",
+        "rice"
+      ],
+      "expected": [
+        "paneer-rice",
+        "paneer-fried-rice",
+        "paneer-rice-bowl",
+        "moong-dal-paneer-khichdi"
+      ],
+      "returned": [
+        "paneer-rice-bowl",
+        "paneer-rice",
+        "paneer-fried-rice",
+        "moong-dal-paneer-khichdi"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 4
+    },
+    {
+      "id": "S068",
+      "scan": [
+        "paneer",
+        "curd"
+      ],
+      "expected": [
+        "paneer-tikka-pan",
+        "paneer-bhurji-rice-raita",
+        "amritsari-paneer-bhurji"
+      ],
+      "returned": [
+        "masala-chaas",
+        "paneer-tikka-pan",
+        "amritsari-paneer-bhurji",
+        "paneer-bhurji-rice-raita"
+      ],
+      "firstRelIndex": 1,
+      "relInTop5": 3
+    },
+    {
+      "id": "S069",
+      "scan": [
+        "paneer",
+        "spinach"
+      ],
+      "expected": [
+        "palak-paneer",
+        "moong-dal-paneer-khichdi"
+      ],
+      "returned": [
+        "palak-paneer",
+        "moong-dal-paneer-khichdi"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 2
+    },
+    {
+      "id": "S070",
+      "scan": [
+        "paneer",
+        "bread"
+      ],
+      "expected": [
+        "paneer-toast",
+        "shahi-tukda-rolls"
+      ],
+      "returned": [
+        "paneer-toast"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 1
+    },
+    {
+      "id": "S071",
+      "scan": [
+        "paneer",
+        "chicken-breast"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S072",
+      "scan": [
+        "paneer",
+        "toor-dal"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S073",
+      "scan": [
+        "paneer",
+        "oats"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S074",
+      "scan": [
+        "paneer",
+        "milk"
+      ],
+      "expected": [
+        "paneer-butter-masala",
+        "shahi-tukda-rolls"
+      ],
+      "returned": [
+        "filter-coffee",
+        "paneer-butter-masala"
+      ],
+      "firstRelIndex": 1,
+      "relInTop5": 1
+    },
+    {
+      "id": "S075",
+      "scan": [
+        "paneer",
+        "banana"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S076",
+      "scan": [
+        "egg",
+        "rice"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S077",
+      "scan": [
+        "egg",
+        "curd"
+      ],
+      "expected": [],
+      "returned": [
+        "masala-chaas"
+      ],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S078",
+      "scan": [
+        "egg",
+        "spinach"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S079",
+      "scan": [
+        "egg",
+        "bread"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S080",
+      "scan": [
+        "egg",
+        "chicken-breast"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S081",
+      "scan": [
+        "egg",
+        "toor-dal"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S082",
+      "scan": [
+        "egg",
+        "oats"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S083",
+      "scan": [
+        "egg",
+        "milk"
+      ],
+      "expected": [
+        "french-toast"
+      ],
+      "returned": [
+        "filter-coffee",
+        "french-toast"
+      ],
+      "firstRelIndex": 1,
+      "relInTop5": 1
+    },
+    {
+      "id": "S084",
+      "scan": [
+        "egg",
+        "banana"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S085",
+      "scan": [
+        "rice",
+        "curd"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S086",
+      "scan": [
+        "rice",
+        "spinach"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S087",
+      "scan": [
+        "rice",
+        "bread"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S088",
+      "scan": [
+        "rice",
+        "chicken-breast"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S089",
+      "scan": [
+        "rice",
+        "toor-dal"
+      ],
+      "expected": [
+        "dal-rice",
+        "sambar-rice",
+        "bisibele-bath"
+      ],
+      "returned": [
+        "dal-rice",
+        "bisibele-bath",
+        "sambar-rice"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 3
+    },
+    {
+      "id": "S090",
+      "scan": [
+        "rice",
+        "oats"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S091",
+      "scan": [
+        "rice",
+        "milk"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S092",
+      "scan": [
+        "rice",
+        "banana"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S093",
+      "scan": [
+        "curd",
+        "spinach"
+      ],
+      "expected": [],
+      "returned": [
+        "masala-chaas"
+      ],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S094",
+      "scan": [
+        "curd",
+        "bread"
+      ],
+      "expected": [],
+      "returned": [
+        "masala-chaas"
+      ],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S095",
+      "scan": [
+        "curd",
+        "chicken-breast"
+      ],
+      "expected": [],
+      "returned": [
+        "masala-chaas"
+      ],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S096",
+      "scan": [
+        "curd",
+        "toor-dal"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S097",
+      "scan": [
+        "curd",
+        "oats"
+      ],
+      "expected": [
+        "curd-oats-bowl"
+      ],
+      "returned": [
+        "masala-chaas",
+        "curd-oats-bowl"
+      ],
+      "firstRelIndex": 1,
+      "relInTop5": 1
+    },
+    {
+      "id": "S098",
+      "scan": [
+        "curd",
+        "milk"
+      ],
+      "expected": [
+        "sweet-lassi",
+        "curd-oats-bowl",
+        "no-maida-no-yeast-bread"
+      ],
+      "returned": [
+        "sweet-lassi",
+        "filter-coffee",
+        "masala-chaas",
+        "curd-oats-bowl",
+        "no-maida-no-yeast-bread"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 3
+    },
+    {
+      "id": "S099",
+      "scan": [
+        "curd",
+        "banana"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S100",
+      "scan": [
+        "spinach",
+        "bread"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S101",
+      "scan": [
+        "spinach",
+        "chicken-breast"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S102",
+      "scan": [
+        "spinach",
+        "toor-dal"
+      ],
+      "expected": [
+        "dal-palak"
+      ],
+      "returned": [
+        "dal-palak"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 1
+    },
+    {
+      "id": "S103",
+      "scan": [
+        "spinach",
+        "oats"
+      ],
+      "expected": [
+        "high-fiber-oats-chilla"
+      ],
+      "returned": [
+        "high-fiber-oats-chilla"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 1
+    },
+    {
+      "id": "S104",
+      "scan": [
+        "spinach",
+        "milk"
+      ],
+      "expected": [],
+      "returned": [
+        "filter-coffee"
+      ],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S105",
+      "scan": [
+        "spinach",
+        "banana"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S106",
+      "scan": [
+        "bread",
+        "chicken-breast"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S107",
+      "scan": [
+        "bread",
+        "toor-dal"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S108",
+      "scan": [
+        "bread",
+        "oats"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S109",
+      "scan": [
+        "bread",
+        "milk"
+      ],
+      "expected": [
+        "shahi-tukda-rolls"
+      ],
+      "returned": [
+        "filter-coffee"
+      ],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S110",
+      "scan": [
+        "bread",
+        "banana"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S111",
+      "scan": [
+        "chicken-breast",
+        "toor-dal"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S112",
+      "scan": [
+        "chicken-breast",
+        "oats"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S113",
+      "scan": [
+        "chicken-breast",
+        "milk"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S114",
+      "scan": [
+        "chicken-breast",
+        "banana"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S115",
+      "scan": [
+        "toor-dal",
+        "oats"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S116",
+      "scan": [
+        "toor-dal",
+        "milk"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S117",
+      "scan": [
+        "toor-dal",
+        "banana"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S118",
+      "scan": [
+        "oats",
+        "milk"
+      ],
+      "expected": [
+        "banana-oats-smoothie",
+        "curd-oats-bowl",
+        "banana-oat-pancakes",
+        "chocolate-protein-porridge",
+        "peanut-butter-choc-chip-balls"
+      ],
+      "returned": [
+        "filter-coffee",
+        "banana-oats-smoothie",
+        "chocolate-protein-porridge",
+        "curd-oats-bowl",
+        "banana-oat-pancakes"
+      ],
+      "firstRelIndex": 1,
+      "relInTop5": 4
+    },
+    {
+      "id": "S119",
+      "scan": [
+        "oats",
+        "banana"
+      ],
+      "expected": [
+        "banana-oats-smoothie",
+        "curd-oats-bowl",
+        "banana-oat-pancakes"
+      ],
+      "returned": [
+        "banana-oats-smoothie",
+        "curd-oats-bowl",
+        "banana-oat-pancakes"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 3
+    },
+    {
+      "id": "S120",
+      "scan": [
+        "milk",
+        "banana"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S121",
+      "scan": [
+        "potato",
+        "tomato",
+        "onion"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S122",
+      "scan": [
+        "potato",
+        "tomato",
+        "green-chili"
+      ],
+      "expected": [
+        "tomato-rice",
+        "aloo-curry",
+        "mixed-veg-curry",
+        "dum-aloo",
+        "aloo-posto",
+        "avial",
+        "aloo-tikka-masala",
+        "soya-potato-patties",
+        "soya-keema-bhurji"
+      ],
+      "returned": [
+        "aloo-curry",
+        "aloo-posto",
+        "dum-aloo",
+        "tomato-rice",
+        "aloo-tikka-masala"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S123",
+      "scan": [
+        "potato",
+        "tomato",
+        "paneer"
+      ],
+      "expected": [
+        "paneer-bhurji",
+        "paneer-curry",
+        "paneer-egg-bhurji",
+        "kadai-paneer",
+        "aloo-curry",
+        "mixed-veg-curry",
+        "paneer-butter-masala",
+        "paneer-masala",
+        "shahi-paneer",
+        "matar-paneer",
+        "malai-kofta",
+        "dum-aloo",
+        "livezy-paneer-onion",
+        "aloo-tikka-masala",
+        "paneer-tikka-masala"
+      ],
+      "returned": [
+        "paneer-masala",
+        "paneer-bhurji",
+        "aloo-curry",
+        "paneer-curry",
+        "livezy-paneer-onion"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S124",
+      "scan": [
+        "potato",
+        "tomato",
+        "egg"
+      ],
+      "expected": [
+        "aloo-curry",
+        "mixed-veg-curry",
+        "dum-aloo",
+        "aloo-tikka-masala"
+      ],
+      "returned": [
+        "aloo-curry",
+        "dum-aloo",
+        "aloo-tikka-masala",
+        "mixed-veg-curry"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 4
+    },
+    {
+      "id": "S125",
+      "scan": [
+        "potato",
+        "tomato",
+        "rice"
+      ],
+      "expected": [
+        "dal-rice",
+        "tomato-rice",
+        "veg-pulao",
+        "sambar-rice",
+        "aloo-curry",
+        "one-pot-veg-rice",
+        "mixed-veg-curry",
+        "aloo-rice",
+        "dum-aloo",
+        "egg-biryani",
+        "aloo-tikka-masala"
+      ],
+      "returned": [
+        "aloo-rice",
+        "aloo-curry",
+        "tomato-rice",
+        "dum-aloo",
+        "dal-rice"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S126",
+      "scan": [
+        "potato",
+        "tomato",
+        "curd"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S127",
+      "scan": [
+        "potato",
+        "tomato",
+        "spinach"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S128",
+      "scan": [
+        "potato",
+        "tomato",
+        "bread"
+      ],
+      "expected": [
+        "aloo-curry",
+        "mixed-veg-curry",
+        "pav-bhaji",
+        "aloo-sandwich",
+        "dum-aloo",
+        "aloo-tikka-masala"
+      ],
+      "returned": [
+        "aloo-curry",
+        "dum-aloo",
+        "aloo-sandwich",
+        "pav-bhaji",
+        "aloo-tikka-masala"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S129",
+      "scan": [
+        "potato",
+        "tomato",
+        "chicken-breast"
+      ],
+      "expected": [
+        "quick-chicken-curry",
+        "aloo-curry",
+        "mixed-veg-curry",
+        "quick-chicken-biryani",
+        "dum-aloo",
+        "chicken-tikka-masala",
+        "butter-chicken",
+        "kadai-chicken",
+        "chicken-chettinad",
+        "chicken-kolhapuri",
+        "andhra-chicken-curry",
+        "chicken-keema",
+        "livezy-pepper-chicken-potato",
+        "aloo-tikka-masala",
+        "chicken-bhuna-masala",
+        "chicken-lentil-dal-stew"
+      ],
+      "returned": [
+        "quick-chicken-curry",
+        "aloo-curry",
+        "kadai-chicken",
+        "chicken-keema",
+        "chicken-lentil-dal-stew"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S130",
+      "scan": [
+        "potato",
+        "tomato",
+        "toor-dal"
+      ],
+      "expected": [
+        "dal-rice",
+        "dal-tadka",
+        "dal-fry",
+        "sambar-rice",
+        "aloo-curry",
+        "sambar",
+        "mixed-veg-curry",
+        "tomato-pappu",
+        "tomato-rasam",
+        "dum-aloo",
+        "aloo-tikka-masala"
+      ],
+      "returned": [
+        "dal-fry",
+        "aloo-curry",
+        "tomato-rasam",
+        "dal-rice",
+        "dal-tadka"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S131",
+      "scan": [
+        "potato",
+        "tomato",
+        "oats"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S132",
+      "scan": [
+        "potato",
+        "tomato",
+        "milk"
+      ],
+      "expected": [
+        "aloo-curry",
+        "mixed-veg-curry",
+        "paneer-butter-masala",
+        "dum-aloo",
+        "aloo-tikka-masala"
+      ],
+      "returned": [
+        "aloo-curry",
+        "dum-aloo",
+        "aloo-tikka-masala",
+        "mixed-veg-curry",
+        "paneer-butter-masala"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S133",
+      "scan": [
+        "potato",
+        "tomato",
+        "banana"
+      ],
+      "expected": [
+        "aloo-curry",
+        "mixed-veg-curry",
+        "dum-aloo",
+        "aloo-tikka-masala"
+      ],
+      "returned": [
+        "aloo-curry",
+        "dum-aloo",
+        "aloo-tikka-masala",
+        "mixed-veg-curry"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 4
+    },
+    {
+      "id": "S134",
+      "scan": [
+        "potato",
+        "onion",
+        "green-chili"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S135",
+      "scan": [
+        "potato",
+        "onion",
+        "paneer"
+      ],
+      "expected": [
+        "paneer-bhurji",
+        "veg-pulao",
+        "paneer-curry",
+        "paneer-egg-bhurji",
+        "palak-paneer",
+        "masala-dosa",
+        "kadai-paneer",
+        "aloo-curry",
+        "paneer-rice",
+        "paneer-fried-rice",
+        "one-pot-veg-rice",
+        "mixed-veg-curry",
+        "egg-paneer-wrap",
+        "aloo-tikki",
+        "paneer-tikka-pan",
+        "aloo-sandwich",
+        "paneer-masala",
+        "shahi-paneer",
+        "matar-paneer",
+        "malai-kofta",
+        "dum-aloo",
+        "livezy-paneer-onion",
+        "aloo-tikka-masala",
+        "corn-cheese-tikki",
+        "soya-potato-patties",
+        "paneer-tikka-masala"
+      ],
+      "returned": [
+        "paneer-masala",
+        "paneer-bhurji",
+        "aloo-curry",
+        "paneer-curry",
+        "kadai-paneer"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S136",
+      "scan": [
+        "potato",
+        "onion",
+        "egg"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S137",
+      "scan": [
+        "potato",
+        "onion",
+        "rice"
+      ],
+      "expected": [
+        "egg-fried-rice",
+        "tomato-rice",
+        "veg-pulao",
+        "egg-rice",
+        "masala-dosa",
+        "sambar-rice",
+        "aloo-curry",
+        "paneer-rice",
+        "paneer-fried-rice",
+        "one-pot-veg-rice",
+        "mixed-veg-curry",
+        "aloo-rice",
+        "chana-rice",
+        "aloo-tikki",
+        "veg-biryani-pot",
+        "aloo-sandwich",
+        "dum-aloo",
+        "egg-biryani",
+        "aloo-tikka-masala",
+        "soya-potato-patties",
+        "kala-chana-pulao"
+      ],
+      "returned": [
+        "aloo-rice",
+        "aloo-curry",
+        "egg-rice",
+        "chana-rice",
+        "veg-pulao"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S138",
+      "scan": [
+        "potato",
+        "onion",
+        "curd"
+      ],
+      "expected": [
+        "veg-pulao",
+        "masala-dosa",
+        "aloo-curry",
+        "one-pot-veg-rice",
+        "mixed-veg-curry",
+        "aloo-tikki",
+        "paneer-tikka-pan",
+        "quick-chicken-biryani",
+        "aloo-sandwich",
+        "dum-aloo",
+        "kadhi-pakora",
+        "avial",
+        "chicken-tikka-masala",
+        "mutton-curry",
+        "mutton-biryani",
+        "mutton-rogan-josh",
+        "aloo-tikka-masala",
+        "soya-potato-patties"
+      ],
+      "returned": [
+        "dum-aloo",
+        "aloo-curry",
+        "kadhi-pakora",
+        "mutton-curry",
+        "mutton-rogan-josh"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S139",
+      "scan": [
+        "potato",
+        "onion",
+        "spinach"
+      ],
+      "expected": [
+        "veg-pulao",
+        "palak-paneer",
+        "masala-dosa",
+        "aloo-curry",
+        "one-pot-veg-rice",
+        "mixed-veg-curry",
+        "aloo-tikki",
+        "aloo-sandwich",
+        "dum-aloo",
+        "aloo-tikka-masala",
+        "soya-potato-patties"
+      ],
+      "returned": [
+        "aloo-curry",
+        "dum-aloo",
+        "masala-dosa",
+        "palak-paneer",
+        "aloo-tikki"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S140",
+      "scan": [
+        "potato",
+        "onion",
+        "bread"
+      ],
+      "expected": [
+        "veg-pulao",
+        "masala-egg-sandwich",
+        "masala-dosa",
+        "bread-omelette",
+        "aloo-curry",
+        "one-pot-veg-rice",
+        "mixed-veg-curry",
+        "egg-sandwich",
+        "aloo-tikki",
+        "bread-upma",
+        "pav-bhaji",
+        "aloo-sandwich",
+        "dum-aloo",
+        "aloo-tikka-masala",
+        "soya-potato-patties"
+      ],
+      "returned": [
+        "aloo-curry",
+        "bread-upma",
+        "masala-egg-sandwich",
+        "bread-omelette",
+        "aloo-sandwich"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S141",
+      "scan": [
+        "potato",
+        "onion",
+        "chicken-breast"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S142",
+      "scan": [
+        "potato",
+        "onion",
+        "toor-dal"
+      ],
+      "expected": [
+        "veg-pulao",
+        "masala-dosa",
+        "dal-fry",
+        "sambar-rice",
+        "aloo-curry",
+        "sambar",
+        "one-pot-veg-rice",
+        "mixed-veg-curry",
+        "aloo-tikki",
+        "aloo-sandwich",
+        "dum-aloo",
+        "aloo-tikka-masala",
+        "soya-potato-patties"
+      ],
+      "returned": [
+        "dal-fry",
+        "aloo-curry",
+        "dum-aloo",
+        "masala-dosa",
+        "sambar"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S143",
+      "scan": [
+        "potato",
+        "onion",
+        "oats"
+      ],
+      "expected": [
+        "veg-pulao",
+        "oats-veg-bowl",
+        "masala-dosa",
+        "aloo-curry",
+        "one-pot-veg-rice",
+        "mixed-veg-curry",
+        "aloo-tikki",
+        "oat-omelette",
+        "aloo-sandwich",
+        "dum-aloo",
+        "aloo-tikka-masala",
+        "soya-potato-patties",
+        "soya-oats-upma"
+      ],
+      "returned": [
+        "oats-veg-bowl",
+        "aloo-curry",
+        "oat-omelette",
+        "dum-aloo",
+        "masala-dosa"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S144",
+      "scan": [
+        "potato",
+        "onion",
+        "milk"
+      ],
+      "expected": [
+        "veg-pulao",
+        "masala-dosa",
+        "aloo-curry",
+        "one-pot-veg-rice",
+        "mixed-veg-curry",
+        "aloo-tikki",
+        "aloo-sandwich",
+        "dum-aloo",
+        "aloo-tikka-masala",
+        "soya-potato-patties"
+      ],
+      "returned": [
+        "aloo-curry",
+        "dum-aloo",
+        "masala-dosa",
+        "aloo-tikki",
+        "aloo-tikka-masala"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S145",
+      "scan": [
+        "potato",
+        "onion",
+        "banana"
+      ],
+      "expected": [
+        "veg-pulao",
+        "masala-dosa",
+        "aloo-curry",
+        "one-pot-veg-rice",
+        "mixed-veg-curry",
+        "aloo-tikki",
+        "aloo-sandwich",
+        "dum-aloo",
+        "aloo-tikka-masala",
+        "soya-potato-patties"
+      ],
+      "returned": [
+        "aloo-curry",
+        "dum-aloo",
+        "masala-dosa",
+        "aloo-tikki",
+        "aloo-tikka-masala"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S146",
+      "scan": [
+        "potato",
+        "green-chili",
+        "paneer"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S147",
+      "scan": [
+        "potato",
+        "green-chili",
+        "egg"
+      ],
+      "expected": [
+        "aloo-posto",
+        "avial",
+        "soya-potato-patties"
+      ],
+      "returned": [
+        "aloo-posto",
+        "avial"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 2
+    },
+    {
+      "id": "S148",
+      "scan": [
+        "potato",
+        "green-chili",
+        "rice"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S149",
+      "scan": [
+        "potato",
+        "green-chili",
+        "curd"
+      ],
+      "expected": [
+        "dum-aloo",
+        "aloo-posto",
+        "avial",
+        "soya-potato-patties"
+      ],
+      "returned": [
+        "aloo-posto",
+        "dum-aloo",
+        "avial"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 3
+    },
+    {
+      "id": "S150",
+      "scan": [
+        "potato",
+        "green-chili",
+        "spinach"
+      ],
+      "expected": [
+        "palak-paneer",
+        "aloo-posto",
+        "avial",
+        "soya-potato-patties"
+      ],
+      "returned": [
+        "aloo-posto",
+        "palak-paneer",
+        "avial"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 3
+    },
+    {
+      "id": "S151",
+      "scan": [
+        "potato",
+        "green-chili",
+        "bread"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S152",
+      "scan": [
+        "potato",
+        "green-chili",
+        "chicken-breast"
+      ],
+      "expected": [
+        "aloo-posto",
+        "avial",
+        "soya-potato-patties"
+      ],
+      "returned": [
+        "aloo-posto",
+        "avial"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 2
+    },
+    {
+      "id": "S153",
+      "scan": [
+        "potato",
+        "green-chili",
+        "toor-dal"
+      ],
+      "expected": [
+        "aloo-posto",
+        "avial",
+        "soya-potato-patties"
+      ],
+      "returned": [
+        "aloo-posto",
+        "avial"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 2
+    },
+    {
+      "id": "S154",
+      "scan": [
+        "potato",
+        "green-chili",
+        "oats"
+      ],
+      "expected": [
+        "aloo-posto",
+        "avial",
+        "soya-potato-patties",
+        "soya-oats-upma"
+      ],
+      "returned": [
+        "aloo-posto",
+        "soya-oats-upma",
+        "avial"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 3
+    },
+    {
+      "id": "S155",
+      "scan": [
+        "potato",
+        "green-chili",
+        "milk"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S156",
+      "scan": [
+        "potato",
+        "green-chili",
+        "banana"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S157",
+      "scan": [
+        "potato",
+        "paneer",
+        "egg"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S158",
+      "scan": [
+        "potato",
+        "paneer",
+        "rice"
+      ],
+      "expected": [
+        "veg-pulao",
+        "paneer-rice",
+        "paneer-fried-rice",
+        "one-pot-veg-rice",
+        "paneer-rice-bowl",
+        "aloo-rice"
+      ],
+      "returned": [
+        "aloo-rice",
+        "paneer-rice-bowl",
+        "paneer-rice",
+        "paneer-fried-rice",
+        "veg-pulao"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S159",
+      "scan": [
+        "potato",
+        "paneer",
+        "curd"
+      ],
+      "expected": [
+        "paneer-tikka-pan",
+        "dum-aloo",
+        "avial"
+      ],
+      "returned": [
+        "dum-aloo",
+        "paneer-tikka-pan",
+        "avial"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 3
+    },
+    {
+      "id": "S160",
+      "scan": [
+        "potato",
+        "paneer",
+        "spinach"
+      ],
+      "expected": [
+        "palak-paneer"
+      ],
+      "returned": [
+        "palak-paneer"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 1
+    },
+    {
+      "id": "S161",
+      "scan": [
+        "potato",
+        "paneer",
+        "bread"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S162",
+      "scan": [
+        "potato",
+        "paneer",
+        "chicken-breast"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S163",
+      "scan": [
+        "potato",
+        "paneer",
+        "toor-dal"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S164",
+      "scan": [
+        "potato",
+        "paneer",
+        "oats"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S165",
+      "scan": [
+        "potato",
+        "paneer",
+        "milk"
+      ],
+      "expected": [
+        "paneer-butter-masala"
+      ],
+      "returned": [
+        "paneer-butter-masala"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 1
+    },
+    {
+      "id": "S166",
+      "scan": [
+        "potato",
+        "paneer",
+        "banana"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S167",
+      "scan": [
+        "potato",
+        "egg",
+        "rice"
+      ],
+      "expected": [
+        "egg-fried-rice",
+        "veg-pulao",
+        "egg-rice",
+        "one-pot-veg-rice",
+        "garlic-egg-rice",
+        "aloo-rice",
+        "egg-biryani"
+      ],
+      "returned": [
+        "aloo-rice",
+        "egg-rice",
+        "egg-fried-rice",
+        "garlic-egg-rice",
+        "egg-biryani"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S168",
+      "scan": [
+        "potato",
+        "egg",
+        "curd"
+      ],
+      "expected": [
+        "dum-aloo",
+        "avial"
+      ],
+      "returned": [
+        "dum-aloo",
+        "avial"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 2
+    },
+    {
+      "id": "S169",
+      "scan": [
+        "potato",
+        "egg",
+        "spinach"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S170",
+      "scan": [
+        "potato",
+        "egg",
+        "bread"
+      ],
+      "expected": [
+        "masala-egg-sandwich",
+        "french-toast",
+        "bread-omelette",
+        "egg-toast",
+        "egg-sandwich",
+        "aloo-sandwich"
+      ],
+      "returned": [
+        "egg-toast",
+        "masala-egg-sandwich",
+        "bread-omelette",
+        "egg-sandwich",
+        "french-toast"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S171",
+      "scan": [
+        "potato",
+        "egg",
+        "chicken-breast"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S172",
+      "scan": [
+        "potato",
+        "egg",
+        "toor-dal"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S173",
+      "scan": [
+        "potato",
+        "egg",
+        "oats"
+      ],
+      "expected": [
+        "oat-omelette"
+      ],
+      "returned": [
+        "oat-omelette"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 1
+    },
+    {
+      "id": "S174",
+      "scan": [
+        "potato",
+        "egg",
+        "milk"
+      ],
+      "expected": [
+        "french-toast"
+      ],
+      "returned": [
+        "french-toast"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 1
+    },
+    {
+      "id": "S175",
+      "scan": [
+        "potato",
+        "egg",
+        "banana"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S176",
+      "scan": [
+        "potato",
+        "rice",
+        "curd"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S177",
+      "scan": [
+        "potato",
+        "rice",
+        "spinach"
+      ],
+      "expected": [
+        "veg-pulao",
+        "one-pot-veg-rice",
+        "aloo-rice"
+      ],
+      "returned": [
+        "aloo-rice",
+        "veg-pulao",
+        "one-pot-veg-rice"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 3
+    },
+    {
+      "id": "S178",
+      "scan": [
+        "potato",
+        "rice",
+        "bread"
+      ],
+      "expected": [
+        "veg-pulao",
+        "one-pot-veg-rice",
+        "aloo-rice",
+        "aloo-sandwich"
+      ],
+      "returned": [
+        "aloo-rice",
+        "aloo-sandwich",
+        "veg-pulao",
+        "one-pot-veg-rice"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 4
+    },
+    {
+      "id": "S179",
+      "scan": [
+        "potato",
+        "rice",
+        "chicken-breast"
+      ],
+      "expected": [
+        "veg-pulao",
+        "one-pot-veg-rice",
+        "aloo-rice"
+      ],
+      "returned": [
+        "aloo-rice",
+        "veg-pulao",
+        "one-pot-veg-rice"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 3
+    },
+    {
+      "id": "S180",
+      "scan": [
+        "potato",
+        "rice",
+        "toor-dal"
+      ],
+      "expected": [
+        "dal-rice",
+        "veg-pulao",
+        "sambar-rice",
+        "one-pot-veg-rice",
+        "aloo-rice",
+        "bisibele-bath"
+      ],
+      "returned": [
+        "aloo-rice",
+        "dal-rice",
+        "bisibele-bath",
+        "veg-pulao",
+        "one-pot-veg-rice"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S181",
+      "scan": [
+        "potato",
+        "rice",
+        "oats"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S182",
+      "scan": [
+        "potato",
+        "rice",
+        "milk"
+      ],
+      "expected": [
+        "veg-pulao",
+        "one-pot-veg-rice",
+        "aloo-rice"
+      ],
+      "returned": [
+        "aloo-rice",
+        "veg-pulao",
+        "one-pot-veg-rice"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 3
+    },
+    {
+      "id": "S183",
+      "scan": [
+        "potato",
+        "rice",
+        "banana"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S184",
+      "scan": [
+        "potato",
+        "curd",
+        "spinach"
+      ],
+      "expected": [
+        "dum-aloo",
+        "avial"
+      ],
+      "returned": [
+        "dum-aloo",
+        "avial"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 2
+    },
+    {
+      "id": "S185",
+      "scan": [
+        "potato",
+        "curd",
+        "bread"
+      ],
+      "expected": [
+        "aloo-sandwich",
+        "dum-aloo",
+        "avial"
+      ],
+      "returned": [
+        "dum-aloo",
+        "aloo-sandwich",
+        "avial"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 3
+    },
+    {
+      "id": "S186",
+      "scan": [
+        "potato",
+        "curd",
+        "chicken-breast"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S187",
+      "scan": [
+        "potato",
+        "curd",
+        "toor-dal"
+      ],
+      "expected": [
+        "dum-aloo",
+        "avial"
+      ],
+      "returned": [
+        "dum-aloo",
+        "avial"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 2
+    },
+    {
+      "id": "S188",
+      "scan": [
+        "potato",
+        "curd",
+        "oats"
+      ],
+      "expected": [
+        "curd-oats-bowl",
+        "dum-aloo",
+        "avial"
+      ],
+      "returned": [
+        "curd-oats-bowl",
+        "dum-aloo",
+        "avial"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 3
+    },
+    {
+      "id": "S189",
+      "scan": [
+        "potato",
+        "curd",
+        "milk"
+      ],
+      "expected": [
+        "sweet-lassi",
+        "curd-oats-bowl",
+        "dum-aloo",
+        "avial"
+      ],
+      "returned": [
+        "sweet-lassi",
+        "dum-aloo",
+        "curd-oats-bowl",
+        "avial"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 4
+    },
+    {
+      "id": "S190",
+      "scan": [
+        "potato",
+        "curd",
+        "banana"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S191",
+      "scan": [
+        "potato",
+        "spinach",
+        "bread"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S192",
+      "scan": [
+        "potato",
+        "spinach",
+        "chicken-breast"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S193",
+      "scan": [
+        "potato",
+        "spinach",
+        "toor-dal"
+      ],
+      "expected": [
+        "dal-palak"
+      ],
+      "returned": [
+        "dal-palak"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 1
+    },
+    {
+      "id": "S194",
+      "scan": [
+        "potato",
+        "spinach",
+        "oats"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S195",
+      "scan": [
+        "potato",
+        "spinach",
+        "milk"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S196",
+      "scan": [
+        "potato",
+        "spinach",
+        "banana"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S197",
+      "scan": [
+        "potato",
+        "bread",
+        "chicken-breast"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S198",
+      "scan": [
+        "potato",
+        "bread",
+        "toor-dal"
+      ],
+      "expected": [
+        "aloo-sandwich"
+      ],
+      "returned": [
+        "aloo-sandwich"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 1
+    },
+    {
+      "id": "S199",
+      "scan": [
+        "potato",
+        "bread",
+        "oats"
+      ],
+      "expected": [
+        "aloo-sandwich"
+      ],
+      "returned": [
+        "aloo-sandwich"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 1
+    },
+    {
+      "id": "S200",
+      "scan": [
+        "potato",
+        "bread",
+        "milk"
+      ],
+      "expected": [
+        "french-toast",
+        "aloo-sandwich"
+      ],
+      "returned": [
+        "french-toast",
+        "aloo-sandwich"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 2
+    },
+    {
+      "id": "S201",
+      "scan": [
+        "potato",
+        "bread",
+        "banana"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S202",
+      "scan": [
+        "potato",
+        "chicken-breast",
+        "toor-dal"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S203",
+      "scan": [
+        "potato",
+        "chicken-breast",
+        "oats"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S204",
+      "scan": [
+        "potato",
+        "chicken-breast",
+        "milk"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S205",
+      "scan": [
+        "potato",
+        "chicken-breast",
+        "banana"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S206",
+      "scan": [
+        "potato",
+        "toor-dal",
+        "oats"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S207",
+      "scan": [
+        "potato",
+        "toor-dal",
+        "milk"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S208",
+      "scan": [
+        "potato",
+        "toor-dal",
+        "banana"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S209",
+      "scan": [
+        "potato",
+        "oats",
+        "milk"
+      ],
+      "expected": [
+        "banana-oats-smoothie",
+        "curd-oats-bowl",
+        "banana-oat-pancakes",
+        "chocolate-protein-porridge",
+        "peanut-butter-choc-chip-balls"
+      ],
+      "returned": [
+        "banana-oats-smoothie",
+        "chocolate-protein-porridge",
+        "curd-oats-bowl",
+        "banana-oat-pancakes"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 4
+    },
+    {
+      "id": "S210",
+      "scan": [
+        "potato",
+        "oats",
+        "banana"
+      ],
+      "expected": [
+        "banana-oats-smoothie",
+        "curd-oats-bowl",
+        "banana-oat-pancakes"
+      ],
+      "returned": [
+        "banana-oats-smoothie",
+        "curd-oats-bowl",
+        "banana-oat-pancakes"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 3
+    },
+    {
+      "id": "S211",
+      "scan": [
+        "potato",
+        "milk",
+        "banana"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S212",
+      "scan": [
+        "tomato",
+        "onion",
+        "green-chili"
+      ],
+      "expected": [
+        "masala-omelette",
+        "egg-bhurji",
+        "paneer-bhurji",
+        "tomato-rice",
+        "upma",
+        "poha",
+        "paneer-curry",
+        "oats-veg-bowl",
+        "paneer-egg-bhurji",
+        "soya-chunks-curry",
+        "egg-curry",
+        "palak-paneer",
+        "besan-chilla",
+        "dal-fry",
+        "sambar-rice",
+        "chole-masala",
+        "rajma-masala",
+        "chana-masala-quick",
+        "kadai-paneer",
+        "aloo-curry",
+        "mushroom-masala",
+        "sambar",
+        "tomato-egg-curry",
+        "tomato-omelette",
+        "mixed-veg-curry",
+        "peanut-chaat",
+        "soya-fry",
+        "paneer-masala",
+        "rava-dosa",
+        "onion-uttapam",
+        "veg-paniyaram",
+        "shahi-paneer",
+        "matar-paneer",
+        "baingan-bharta",
+        "dum-aloo",
+        "veg-kolhapuri",
+        "egg-biryani",
+        "egg-masala",
+        "livezy-paneer-onion",
+        "livezy-bhendi-pepper",
+        "livezy-brinjal-omelette",
+        "paneer-bhurji-rice-raita",
+        "high-fiber-oats-chilla",
+        "malai-chole",
+        "amritsari-paneer-bhurji",
+        "aloo-tikka-masala",
+        "paneer-stuffed-moong-dal-chilla",
+        "besan-toast",
+        "peanut-dhaniya-anda-masala",
+        "soya-potato-patties",
+        "chickpea-masala-rice",
+        "soya-keema-bhurji",
+        "soya-oats-upma",
+        "paneer-capsicum-kadhai",
+        "egg-bhurji-whole-wheat-toast",
+        "paneer-tikka-masala",
+        "tofu-bhurji-peas-tomatoes",
+        "roasted-chana-peanut-chaat"
+      ],
+      "returned": [
+        "tomato-rice",
+        "paneer-masala",
+        "paneer-bhurji",
+        "tomato-egg-curry",
+        "kadai-paneer"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S213",
+      "scan": [
+        "tomato",
+        "onion",
+        "paneer"
+      ],
+      "expected": [
+        "masala-omelette",
+        "egg-bhurji",
+        "paneer-bhurji",
+        "tomato-rice",
+        "paneer-curry",
+        "oats-veg-bowl",
+        "paneer-egg-bhurji",
+        "quick-chicken-curry",
+        "soya-chunks-curry",
+        "egg-curry",
+        "palak-paneer",
+        "besan-chilla",
+        "dal-fry",
+        "sambar-rice",
+        "chole-masala",
+        "rajma-masala",
+        "chana-masala-quick",
+        "kadai-paneer",
+        "aloo-curry",
+        "mushroom-masala",
+        "sambar",
+        "tomato-egg-curry",
+        "tomato-omelette",
+        "paneer-rice",
+        "paneer-fried-rice",
+        "mixed-veg-curry",
+        "egg-paneer-wrap",
+        "paneer-butter-masala",
+        "paneer-tikka-pan",
+        "peanut-chaat",
+        "soya-fry",
+        "quick-chicken-biryani",
+        "paneer-masala",
+        "shahi-paneer",
+        "matar-paneer",
+        "baingan-bharta",
+        "malai-kofta",
+        "dum-aloo",
+        "veg-kolhapuri",
+        "chicken-tikka-masala",
+        "kadai-chicken",
+        "chicken-chettinad",
+        "chicken-kolhapuri",
+        "andhra-chicken-curry",
+        "chicken-keema",
+        "mutton-curry",
+        "mutton-keema",
+        "fish-curry",
+        "prawn-masala",
+        "egg-biryani",
+        "egg-masala",
+        "livezy-paneer-onion",
+        "livezy-bhendi-pepper",
+        "paneer-bhurji-rice-raita",
+        "amritsari-paneer-bhurji",
+        "aloo-tikka-masala",
+        "paneer-stuffed-moong-dal-chilla",
+        "chicken-bhuna-masala",
+        "chickpea-masala-rice",
+        "soya-keema-bhurji",
+        "paneer-capsicum-kadhai",
+        "zero-oil-chicken-keema-matar",
+        "paneer-tikka-masala",
+        "tofu-bhurji-peas-tomatoes"
+      ],
+      "returned": [
+        "paneer-masala",
+        "paneer-bhurji",
+        "paneer-curry",
+        "kadai-paneer",
+        "paneer-egg-bhurji"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S214",
+      "scan": [
+        "tomato",
+        "onion",
+        "egg"
+      ],
+      "expected": [
+        "paneer-bhurji",
+        "tomato-rice",
+        "paneer-curry",
+        "oats-veg-bowl",
+        "soya-chunks-curry",
+        "besan-chilla",
+        "dal-fry",
+        "sambar-rice",
+        "chole-masala",
+        "rajma-masala",
+        "chana-masala-quick",
+        "kadai-paneer",
+        "aloo-curry",
+        "mushroom-masala",
+        "sambar",
+        "tomato-omelette",
+        "mixed-veg-curry",
+        "peanut-chaat",
+        "soya-fry",
+        "paneer-masala",
+        "shahi-paneer",
+        "matar-paneer",
+        "baingan-bharta",
+        "dum-aloo",
+        "veg-kolhapuri",
+        "livezy-paneer-onion",
+        "livezy-bhendi-pepper",
+        "aloo-tikka-masala",
+        "chickpea-masala-rice",
+        "soya-keema-bhurji",
+        "paneer-capsicum-kadhai",
+        "paneer-tikka-masala",
+        "tofu-bhurji-peas-tomatoes"
+      ],
+      "returned": [
+        "paneer-masala",
+        "paneer-bhurji",
+        "soya-chunks-curry",
+        "besan-chilla",
+        "kadai-paneer"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S215",
+      "scan": [
+        "tomato",
+        "onion",
+        "rice"
+      ],
+      "expected": [
+        "masala-omelette",
+        "egg-bhurji",
+        "paneer-bhurji",
+        "egg-fried-rice",
+        "dal-rice",
+        "tomato-rice",
+        "veg-pulao",
+        "paneer-curry",
+        "oats-veg-bowl",
+        "paneer-egg-bhurji",
+        "soya-chunks-curry",
+        "egg-curry",
+        "egg-rice",
+        "besan-chilla",
+        "dal-fry",
+        "sambar-rice",
+        "chole-masala",
+        "rajma-masala",
+        "chana-masala-quick",
+        "kadai-paneer",
+        "aloo-curry",
+        "mushroom-masala",
+        "sambar",
+        "tomato-egg-curry",
+        "tomato-omelette",
+        "paneer-rice",
+        "paneer-fried-rice",
+        "one-pot-veg-rice",
+        "mixed-veg-curry",
+        "chana-rice",
+        "peanut-chaat",
+        "soya-fry",
+        "paneer-masala",
+        "shahi-paneer",
+        "matar-paneer",
+        "baingan-bharta",
+        "dum-aloo",
+        "veg-kolhapuri",
+        "egg-biryani",
+        "egg-masala",
+        "livezy-paneer-onion",
+        "livezy-bhendi-pepper",
+        "aloo-tikka-masala",
+        "maharashtrian-masala-khichdi",
+        "soya-chunk-pulao",
+        "chickpea-masala-rice",
+        "soya-keema-bhurji",
+        "kala-chana-pulao",
+        "paneer-capsicum-kadhai",
+        "paneer-tikka-masala",
+        "tofu-bhurji-peas-tomatoes"
+      ],
+      "returned": [
+        "tomato-rice",
+        "egg-rice",
+        "chana-rice",
+        "paneer-masala",
+        "paneer-rice"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S216",
+      "scan": [
+        "tomato",
+        "onion",
+        "curd"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S217",
+      "scan": [
+        "tomato",
+        "onion",
+        "spinach"
+      ],
+      "expected": [
+        "paneer-bhurji",
+        "tomato-rice",
+        "paneer-curry",
+        "oats-veg-bowl",
+        "soya-chunks-curry",
+        "palak-paneer",
+        "besan-chilla",
+        "dal-fry",
+        "sambar-rice",
+        "chole-masala",
+        "rajma-masala",
+        "chana-masala-quick",
+        "kadai-paneer",
+        "aloo-curry",
+        "mushroom-masala",
+        "sambar",
+        "tomato-omelette",
+        "mixed-veg-curry",
+        "peanut-chaat",
+        "soya-fry",
+        "paneer-masala",
+        "shahi-paneer",
+        "matar-paneer",
+        "baingan-bharta",
+        "dum-aloo",
+        "veg-kolhapuri",
+        "livezy-paneer-onion",
+        "livezy-bhendi-pepper",
+        "high-fiber-oats-chilla",
+        "aloo-tikka-masala",
+        "chickpea-masala-rice",
+        "soya-keema-bhurji",
+        "paneer-capsicum-kadhai",
+        "masoor-dal-spinach-curry",
+        "paneer-tikka-masala",
+        "tofu-bhurji-peas-tomatoes"
+      ],
+      "returned": [
+        "masoor-dal-spinach-curry",
+        "paneer-masala",
+        "paneer-bhurji",
+        "soya-chunks-curry",
+        "kadai-paneer"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S218",
+      "scan": [
+        "tomato",
+        "onion",
+        "bread"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S219",
+      "scan": [
+        "tomato",
+        "onion",
+        "chicken-breast"
+      ],
+      "expected": [
+        "masala-omelette",
+        "egg-bhurji",
+        "paneer-bhurji",
+        "tomato-rice",
+        "paneer-curry",
+        "oats-veg-bowl",
+        "paneer-egg-bhurji",
+        "chicken-stir-fry",
+        "chicken-fried-rice",
+        "quick-chicken-curry",
+        "chicken-pulao",
+        "soya-chunks-curry",
+        "egg-curry",
+        "besan-chilla",
+        "dal-fry",
+        "sambar-rice",
+        "chole-masala",
+        "rajma-masala",
+        "chana-masala-quick",
+        "kadai-paneer",
+        "aloo-curry",
+        "mushroom-masala",
+        "chicken-pepper-fry",
+        "sambar",
+        "tomato-egg-curry",
+        "tomato-omelette",
+        "mixed-veg-curry",
+        "chicken-rice",
+        "peanut-chaat",
+        "soya-fry",
+        "quick-chicken-biryani",
+        "paneer-masala",
+        "shahi-paneer",
+        "matar-paneer",
+        "baingan-bharta",
+        "dum-aloo",
+        "veg-kolhapuri",
+        "chicken-tikka-masala",
+        "butter-chicken",
+        "kadai-chicken",
+        "chicken-chettinad",
+        "chicken-kolhapuri",
+        "andhra-chicken-curry",
+        "chicken-sukka",
+        "chicken-keema",
+        "mutton-curry",
+        "mutton-keema",
+        "fish-curry",
+        "prawn-masala",
+        "egg-biryani",
+        "egg-masala",
+        "livezy-pepper-chicken-potato",
+        "livezy-paneer-onion",
+        "livezy-bhendi-pepper",
+        "aloo-tikka-masala",
+        "chicken-bhuna-masala",
+        "chickpea-masala-rice",
+        "soya-keema-bhurji",
+        "paneer-capsicum-kadhai",
+        "zero-oil-chicken-keema-matar",
+        "paneer-tikka-masala",
+        "tofu-bhurji-peas-tomatoes",
+        "chicken-lentil-dal-stew"
+      ],
+      "returned": [
+        "quick-chicken-curry",
+        "kadai-chicken",
+        "chicken-keema",
+        "chicken-kolhapuri",
+        "chicken-bhuna-masala"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S220",
+      "scan": [
+        "tomato",
+        "onion",
+        "toor-dal"
+      ],
+      "expected": [
+        "paneer-bhurji",
+        "dal-rice",
+        "tomato-rice",
+        "paneer-curry",
+        "oats-veg-bowl",
+        "soya-chunks-curry",
+        "besan-chilla",
+        "dal-tadka",
+        "dal-fry",
+        "sambar-rice",
+        "chole-masala",
+        "rajma-masala",
+        "chana-masala-quick",
+        "kadai-paneer",
+        "aloo-curry",
+        "mushroom-masala",
+        "sambar",
+        "tomato-omelette",
+        "mixed-veg-curry",
+        "tomato-pappu",
+        "tomato-rasam",
+        "peanut-chaat",
+        "soya-fry",
+        "paneer-masala",
+        "shahi-paneer",
+        "matar-paneer",
+        "baingan-bharta",
+        "dum-aloo",
+        "veg-kolhapuri",
+        "livezy-paneer-onion",
+        "livezy-bhendi-pepper",
+        "aloo-tikka-masala",
+        "chickpea-masala-rice",
+        "soya-keema-bhurji",
+        "paneer-capsicum-kadhai",
+        "paneer-tikka-masala",
+        "tofu-bhurji-peas-tomatoes"
+      ],
+      "returned": [
+        "dal-fry",
+        "tomato-rasam",
+        "paneer-masala",
+        "paneer-bhurji",
+        "soya-chunks-curry"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S221",
+      "scan": [
+        "tomato",
+        "onion",
+        "oats"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S222",
+      "scan": [
+        "tomato",
+        "onion",
+        "milk"
+      ],
+      "expected": [
+        "masala-omelette",
+        "egg-bhurji",
+        "paneer-bhurji",
+        "tomato-rice",
+        "paneer-curry",
+        "oats-veg-bowl",
+        "paneer-egg-bhurji",
+        "quick-chicken-curry",
+        "soya-chunks-curry",
+        "egg-curry",
+        "besan-chilla",
+        "dal-fry",
+        "sambar-rice",
+        "chole-masala",
+        "rajma-masala",
+        "chana-masala-quick",
+        "kadai-paneer",
+        "aloo-curry",
+        "mushroom-masala",
+        "sambar",
+        "tomato-egg-curry",
+        "tomato-omelette",
+        "mixed-veg-curry",
+        "paneer-butter-masala",
+        "peanut-chaat",
+        "soya-fry",
+        "quick-chicken-biryani",
+        "paneer-masala",
+        "shahi-paneer",
+        "matar-paneer",
+        "baingan-bharta",
+        "dum-aloo",
+        "veg-kolhapuri",
+        "chicken-tikka-masala",
+        "kadai-chicken",
+        "chicken-chettinad",
+        "chicken-kolhapuri",
+        "andhra-chicken-curry",
+        "chicken-keema",
+        "mutton-curry",
+        "mutton-keema",
+        "fish-curry",
+        "prawn-masala",
+        "egg-biryani",
+        "egg-masala",
+        "livezy-paneer-onion",
+        "livezy-bhendi-pepper",
+        "aloo-tikka-masala",
+        "chicken-bhuna-masala",
+        "chickpea-masala-rice",
+        "soya-keema-bhurji",
+        "paneer-capsicum-kadhai",
+        "zero-oil-chicken-keema-matar",
+        "paneer-tikka-masala",
+        "tofu-bhurji-peas-tomatoes"
+      ],
+      "returned": [
+        "paneer-masala",
+        "quick-chicken-curry",
+        "paneer-bhurji",
+        "prawn-masala",
+        "kadai-chicken"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S223",
+      "scan": [
+        "tomato",
+        "onion",
+        "banana"
+      ],
+      "expected": [
+        "paneer-bhurji",
+        "tomato-rice",
+        "paneer-curry",
+        "oats-veg-bowl",
+        "soya-chunks-curry",
+        "besan-chilla",
+        "dal-fry",
+        "sambar-rice",
+        "chole-masala",
+        "rajma-masala",
+        "chana-masala-quick",
+        "kadai-paneer",
+        "aloo-curry",
+        "mushroom-masala",
+        "sambar",
+        "tomato-omelette",
+        "mixed-veg-curry",
+        "peanut-chaat",
+        "soya-fry",
+        "paneer-masala",
+        "shahi-paneer",
+        "matar-paneer",
+        "baingan-bharta",
+        "dum-aloo",
+        "veg-kolhapuri",
+        "livezy-paneer-onion",
+        "livezy-bhendi-pepper",
+        "aloo-tikka-masala",
+        "chickpea-masala-rice",
+        "soya-keema-bhurji",
+        "paneer-capsicum-kadhai",
+        "paneer-tikka-masala",
+        "tofu-bhurji-peas-tomatoes"
+      ],
+      "returned": [
+        "paneer-masala",
+        "paneer-bhurji",
+        "soya-chunks-curry",
+        "besan-chilla",
+        "kadai-paneer"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S224",
+      "scan": [
+        "tomato",
+        "green-chili",
+        "paneer"
+      ],
+      "expected": [
+        "paneer-bhurji",
+        "tomato-rice",
+        "paneer-curry",
+        "paneer-egg-bhurji",
+        "palak-paneer",
+        "paneer-paratha",
+        "kadai-paneer",
+        "paneer-butter-masala",
+        "paneer-masala",
+        "shahi-paneer",
+        "matar-paneer",
+        "livezy-paneer-onion",
+        "paneer-bhurji-rice-raita",
+        "amritsari-paneer-bhurji",
+        "paneer-stuffed-moong-dal-chilla",
+        "soya-keema-bhurji",
+        "paneer-tikka-masala"
+      ],
+      "returned": [
+        "paneer-masala",
+        "paneer-bhurji",
+        "paneer-curry",
+        "livezy-paneer-onion",
+        "matar-paneer"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S225",
+      "scan": [
+        "tomato",
+        "green-chili",
+        "egg"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S226",
+      "scan": [
+        "tomato",
+        "green-chili",
+        "rice"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S227",
+      "scan": [
+        "tomato",
+        "green-chili",
+        "curd"
+      ],
+      "expected": [
+        "tomato-rice",
+        "dum-aloo",
+        "avial",
+        "paneer-bhurji-rice-raita",
+        "amritsari-paneer-bhurji",
+        "soya-keema-bhurji"
+      ],
+      "returned": [
+        "tomato-rice",
+        "dum-aloo",
+        "amritsari-paneer-bhurji",
+        "soya-keema-bhurji",
+        "avial"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S228",
+      "scan": [
+        "tomato",
+        "green-chili",
+        "spinach"
+      ],
+      "expected": [
+        "tomato-rice",
+        "palak-paneer",
+        "andhra-chicken-curry",
+        "high-fiber-oats-chilla",
+        "soya-keema-bhurji",
+        "masoor-dal-spinach-curry"
+      ],
+      "returned": [
+        "masoor-dal-spinach-curry",
+        "tomato-rice",
+        "palak-paneer",
+        "andhra-chicken-curry",
+        "soya-keema-bhurji"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S229",
+      "scan": [
+        "tomato",
+        "green-chili",
+        "bread"
+      ],
+      "expected": [
+        "tomato-rice",
+        "soya-keema-bhurji"
+      ],
+      "returned": [
+        "tomato-rice",
+        "soya-keema-bhurji"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 2
+    },
+    {
+      "id": "S230",
+      "scan": [
+        "tomato",
+        "green-chili",
+        "chicken-breast"
+      ],
+      "expected": [
+        "tomato-rice",
+        "soya-keema-bhurji"
+      ],
+      "returned": [
+        "tomato-rice",
+        "soya-keema-bhurji"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 2
+    },
+    {
+      "id": "S231",
+      "scan": [
+        "tomato",
+        "green-chili",
+        "toor-dal"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S232",
+      "scan": [
+        "tomato",
+        "green-chili",
+        "oats"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S233",
+      "scan": [
+        "tomato",
+        "green-chili",
+        "milk"
+      ],
+      "expected": [
+        "tomato-rice",
+        "paneer-butter-masala",
+        "soya-keema-bhurji"
+      ],
+      "returned": [
+        "tomato-rice",
+        "paneer-butter-masala",
+        "soya-keema-bhurji"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 3
+    },
+    {
+      "id": "S234",
+      "scan": [
+        "tomato",
+        "green-chili",
+        "banana"
+      ],
+      "expected": [
+        "tomato-rice",
+        "andhra-chicken-curry",
+        "soya-keema-bhurji"
+      ],
+      "returned": [
+        "tomato-rice",
+        "andhra-chicken-curry",
+        "soya-keema-bhurji"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 3
+    },
+    {
+      "id": "S235",
+      "scan": [
+        "tomato",
+        "paneer",
+        "egg"
+      ],
+      "expected": [
+        "paneer-bhurji",
+        "paneer-curry",
+        "kadai-paneer",
+        "paneer-butter-masala",
+        "paneer-masala",
+        "shahi-paneer",
+        "matar-paneer",
+        "livezy-paneer-onion",
+        "paneer-tikka-masala"
+      ],
+      "returned": [
+        "paneer-masala",
+        "paneer-bhurji",
+        "paneer-curry",
+        "livezy-paneer-onion",
+        "matar-paneer"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S236",
+      "scan": [
+        "tomato",
+        "paneer",
+        "rice"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S237",
+      "scan": [
+        "tomato",
+        "paneer",
+        "curd"
+      ],
+      "expected": [
+        "paneer-bhurji",
+        "paneer-curry",
+        "paneer-egg-bhurji",
+        "kadai-paneer",
+        "paneer-butter-masala",
+        "paneer-tikka-pan",
+        "quick-chicken-biryani",
+        "paneer-masala",
+        "shahi-paneer",
+        "matar-paneer",
+        "dum-aloo",
+        "chicken-tikka-masala",
+        "butter-chicken",
+        "mutton-curry",
+        "livezy-paneer-onion",
+        "paneer-bhurji-rice-raita",
+        "amritsari-paneer-bhurji",
+        "paneer-tikka-masala"
+      ],
+      "returned": [
+        "paneer-masala",
+        "paneer-bhurji",
+        "paneer-curry",
+        "livezy-paneer-onion",
+        "matar-paneer"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S238",
+      "scan": [
+        "tomato",
+        "paneer",
+        "spinach"
+      ],
+      "expected": [
+        "paneer-bhurji",
+        "paneer-curry",
+        "palak-paneer",
+        "kadai-paneer",
+        "paneer-butter-masala",
+        "paneer-masala",
+        "shahi-paneer",
+        "matar-paneer",
+        "livezy-paneer-onion",
+        "masoor-dal-spinach-curry",
+        "paneer-tikka-masala"
+      ],
+      "returned": [
+        "paneer-masala",
+        "paneer-bhurji",
+        "paneer-curry",
+        "masoor-dal-spinach-curry",
+        "livezy-paneer-onion"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S239",
+      "scan": [
+        "tomato",
+        "paneer",
+        "bread"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S240",
+      "scan": [
+        "tomato",
+        "paneer",
+        "chicken-breast"
+      ],
+      "expected": [
+        "paneer-bhurji",
+        "paneer-curry",
+        "paneer-egg-bhurji",
+        "quick-chicken-curry",
+        "kadai-paneer",
+        "paneer-butter-masala",
+        "quick-chicken-biryani",
+        "paneer-masala",
+        "shahi-paneer",
+        "matar-paneer",
+        "chicken-tikka-masala",
+        "butter-chicken",
+        "kadai-chicken",
+        "chicken-chettinad",
+        "chicken-kolhapuri",
+        "andhra-chicken-curry",
+        "chicken-keema",
+        "livezy-paneer-onion",
+        "chicken-bhuna-masala",
+        "paneer-tikka-masala",
+        "chicken-lentil-dal-stew"
+      ],
+      "returned": [
+        "paneer-masala",
+        "paneer-bhurji",
+        "quick-chicken-curry",
+        "paneer-curry",
+        "kadai-chicken"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S241",
+      "scan": [
+        "tomato",
+        "paneer",
+        "toor-dal"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S242",
+      "scan": [
+        "tomato",
+        "paneer",
+        "oats"
+      ],
+      "expected": [
+        "paneer-bhurji",
+        "paneer-curry",
+        "oats-veg-bowl",
+        "paneer-egg-bhurji",
+        "kadai-paneer",
+        "paneer-butter-masala",
+        "paneer-masala",
+        "shahi-paneer",
+        "matar-paneer",
+        "livezy-paneer-onion",
+        "paneer-tikka-masala"
+      ],
+      "returned": [
+        "paneer-masala",
+        "paneer-bhurji",
+        "oats-veg-bowl",
+        "paneer-curry",
+        "livezy-paneer-onion"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S243",
+      "scan": [
+        "tomato",
+        "paneer",
+        "milk"
+      ],
+      "expected": [
+        "paneer-bhurji",
+        "paneer-curry",
+        "paneer-egg-bhurji",
+        "kadai-paneer",
+        "paneer-butter-masala",
+        "paneer-masala",
+        "shahi-paneer",
+        "matar-paneer",
+        "livezy-paneer-onion",
+        "paneer-tikka-masala"
+      ],
+      "returned": [
+        "paneer-masala",
+        "paneer-bhurji",
+        "paneer-curry",
+        "paneer-butter-masala",
+        "livezy-paneer-onion"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S244",
+      "scan": [
+        "tomato",
+        "paneer",
+        "banana"
+      ],
+      "expected": [
+        "paneer-bhurji",
+        "paneer-curry",
+        "kadai-paneer",
+        "paneer-butter-masala",
+        "paneer-masala",
+        "shahi-paneer",
+        "matar-paneer",
+        "livezy-paneer-onion",
+        "paneer-tikka-masala"
+      ],
+      "returned": [
+        "paneer-masala",
+        "paneer-bhurji",
+        "paneer-curry",
+        "livezy-paneer-onion",
+        "matar-paneer"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S245",
+      "scan": [
+        "tomato",
+        "egg",
+        "rice"
+      ],
+      "expected": [
+        "masala-omelette",
+        "egg-bhurji",
+        "egg-fried-rice",
+        "dal-rice",
+        "tomato-rice",
+        "paneer-egg-bhurji",
+        "egg-curry",
+        "egg-rice",
+        "sambar-rice",
+        "tomato-egg-curry",
+        "garlic-egg-rice",
+        "egg-biryani",
+        "egg-masala"
+      ],
+      "returned": [
+        "egg-rice",
+        "tomato-egg-curry",
+        "egg-masala",
+        "egg-bhurji",
+        "egg-biryani"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S246",
+      "scan": [
+        "tomato",
+        "egg",
+        "curd"
+      ],
+      "expected": [],
+      "returned": [],
+      "firstRelIndex": -1,
+      "relInTop5": 0
+    },
+    {
+      "id": "S247",
+      "scan": [
+        "tomato",
+        "egg",
+        "spinach"
+      ],
+      "expected": [
+        "masoor-dal-spinach-curry"
+      ],
+      "returned": [
+        "masoor-dal-spinach-curry"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 1
+    },
+    {
+      "id": "S248",
+      "scan": [
+        "tomato",
+        "egg",
+        "bread"
+      ],
+      "expected": [
+        "masala-omelette",
+        "egg-bhurji",
+        "paneer-egg-bhurji",
+        "egg-curry",
+        "masala-egg-sandwich",
+        "french-toast",
+        "bread-omelette",
+        "tomato-egg-curry",
+        "egg-toast",
+        "egg-sandwich",
+        "egg-biryani",
+        "egg-masala"
+      ],
+      "returned": [
+        "egg-toast",
+        "masala-egg-sandwich",
+        "bread-omelette",
+        "tomato-egg-curry",
+        "egg-masala"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S249",
+      "scan": [
+        "tomato",
+        "egg",
+        "chicken-breast"
+      ],
+      "expected": [
+        "masala-omelette",
+        "egg-bhurji",
+        "paneer-egg-bhurji",
+        "quick-chicken-curry",
+        "egg-curry",
+        "tomato-egg-curry",
+        "chicken-egg-rice",
+        "quick-chicken-biryani",
+        "chicken-tikka-masala",
+        "butter-chicken",
+        "kadai-chicken",
+        "chicken-chettinad",
+        "chicken-kolhapuri",
+        "andhra-chicken-curry",
+        "chicken-keema",
+        "egg-biryani",
+        "egg-masala",
+        "chicken-bhuna-masala",
+        "chicken-lentil-dal-stew"
+      ],
+      "returned": [
+        "quick-chicken-curry",
+        "tomato-egg-curry",
+        "egg-masala",
+        "egg-bhurji",
+        "kadai-chicken"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    },
+    {
+      "id": "S250",
+      "scan": [
+        "tomato",
+        "egg",
+        "toor-dal"
+      ],
+      "expected": [
+        "dal-rice",
+        "dal-tadka",
+        "dal-fry",
+        "sambar-rice",
+        "sambar",
+        "tomato-pappu",
+        "tomato-rasam"
+      ],
+      "returned": [
+        "dal-fry",
+        "tomato-rasam",
+        "dal-rice",
+        "dal-tadka",
+        "tomato-pappu"
+      ],
+      "firstRelIndex": 0,
+      "relInTop5": 5
+    }
+  ]
+}

@@ -223,6 +223,7 @@ describe("home's decision: which publication wins (pure)", () => {
       apply: true,
       revision: 3,
       goals: ["budget", "quick"],
+      scannedIds: [],
     });
   });
 
@@ -245,6 +246,7 @@ describe("home's decision: which publication wins (pure)", () => {
       apply: true,
       revision: 4,
       goals: ["healthy"],
+      scannedIds: [],
     });
   });
 
@@ -252,7 +254,7 @@ describe("home's decision: which publication wins (pure)", () => {
     // Documented contract: this codebase has no `prefs.intents`, and clearing
     // every chip on the scan screen is an explicit "no goal" choice — home
     // must not keep recommending a goal the user just removed.
-    expect(decideScanGoalTransfer(view([], 2), 0)).toEqual({ apply: true, revision: 2, goals: [] });
+    expect(decideScanGoalTransfer(view([], 2), 0)).toEqual({ apply: true, revision: 2, goals: [], scannedIds: [] });
   });
 
   it("drops ids the product does not expose as goal chips, keeping the chosen order", () => {
@@ -261,12 +263,13 @@ describe("home's decision: which publication wins (pure)", () => {
       apply: true,
       revision: 1,
       goals: ["quick", "budget"],
+      scannedIds: [],
     });
   });
 
   it("activeGoals prefers the transfer and otherwise returns the screen's own selection by reference", () => {
     const own: Intent[] = ["high-protein"];
-    expect(activeGoals({ apply: true, revision: 1, goals: ["budget"] }, own)).toEqual(["budget"]);
+    expect(activeGoals({ apply: true, revision: 1, goals: ["budget"], scannedIds: [] }, own)).toEqual(["budget"]);
     // By reference, not a copy: HomeScreen's memoized `filters` (and the AI
     // re-rank effect that depends on it) must not churn every render.
     expect(activeGoals({ apply: false }, own)).toBe(own);

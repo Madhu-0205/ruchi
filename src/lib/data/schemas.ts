@@ -107,11 +107,13 @@ export const recipeSchema = z.object({
   diet: z.enum(["veg", "egg", "nonveg"]),
   category: z.enum(["breakfast", "lunch", "dinner", "snack", "drink"]),
   heroEmoji: z.string().min(1),
-  // Extended 120 → 240 for honest chilling times (e.g. chia pudding, 2 h+).
-  timeMin: z.number().int().min(5).max(240),
+  // Extended 120 → 240 for chilling, then 240 → 720 for honest overnight
+  // refrigeration (recipe #31: 5 prep + 480 rest = 485 min). Quick remains
+  // derived from timeMin <= 20; this only raises the upper bound.
+  timeMin: z.number().int().min(5).max(720),
   prepMin: z.number().int().min(0).max(120).optional(),
   cookMin: z.number().int().min(0).max(120).optional(),
-  restMin: z.number().int().min(0).max(240).optional(),
+  restMin: z.number().int().min(0).max(720).optional(),
   testStatus: z.enum(["estimated", "tested"]).optional(),
   difficulty: z.enum(["easy", "medium"]),
   servings: z.number().int().min(1).max(100), // recipe-specific scaling baseline
@@ -160,6 +162,7 @@ export const recipeSchema = z.object({
       "pressure_cooker",
       "oven",
       "microwave",
+      "blender",
       "none",
     ]),
   ),

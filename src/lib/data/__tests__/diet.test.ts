@@ -31,7 +31,7 @@ describe("diet consistency — every recipe checked against its ingredients", ()
   it("veg recipes contain no meat/seafood ingredients", () => {
     const meat = new Set(
       INGREDIENTS.filter((i) =>
-        ["chicken-breast", "chicken-mince", "mutton", "fish", "salmon", "prawn"].includes(i.id),
+        ["chicken-breast", "chicken-mince", "mutton", "fish", "salmon", "prawn", "tilapia"].includes(i.id),
       ).map((i) => i.id),
     );
     for (const r of RECIPES.filter((x) => x.diet === "veg")) {
@@ -42,7 +42,7 @@ describe("diet consistency — every recipe checked against its ingredients", ()
   });
 
   it("nonveg recipes each contain a real meat/seafood ingredient", () => {
-    const meat = new Set(["chicken-breast", "chicken-mince", "mutton", "fish", "salmon", "prawn"]);
+    const meat = new Set(["chicken-breast", "chicken-mince", "mutton", "fish", "salmon", "prawn", "tilapia"]);
     const nonveg = RECIPES.filter((r) => r.diet === "nonveg");
     expect(nonveg.length).toBeGreaterThan(20);
     for (const r of nonveg) {
@@ -52,10 +52,10 @@ describe("diet consistency — every recipe checked against its ingredients", ()
   });
 
   it("egg recipes contain egg and no meat/seafood", () => {
-    const meat = new Set(["chicken-breast", "chicken-mince", "mutton", "fish", "salmon", "prawn"]);
+    const meat = new Set(["chicken-breast", "chicken-mince", "mutton", "fish", "salmon", "prawn", "tilapia"]);
     for (const r of RECIPES.filter((x) => x.diet === "egg")) {
       expect(
-        r.ingredients.some((i) => i.ingredientId === "egg"),
+        r.ingredients.some((i) => i.ingredientId === "egg" || i.ingredientId === "egg-white"),
         `${r.id} declared egg but has no egg`,
       ).toBe(true);
       for (const ing of r.ingredients) {

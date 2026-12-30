@@ -241,80 +241,83 @@ export default function AskRuchi() {
               </button>
             </div>
 
-            {/* Conversation */}
+            {/* Conversation + start chips scroll together so short viewports
+                never squeeze the intro card into a clipped sliver. */}
             <div
               ref={listRef}
-              className="flex-1 space-y-3 overflow-y-auto px-5 py-4"
+              className="flex-1 overflow-y-auto px-5 py-4"
               aria-live="polite"
               aria-busy={busy}
             >
-              {messages.length === 0 && (
-                <div className="rounded-3xl border border-line bg-surface p-4">
-                  <p className="font-display text-[17px] font-semibold text-ink">
-                    What are we cooking?
-                  </p>
-                  <p className="mt-1 text-[13.5px] leading-relaxed text-muted">
-                    {ctx.kitchen.length > 0
-                      ? `I can see ${ctx.kitchen.slice(0, 4).join(", ")}${
-                          ctx.kitchen.length > 4 ? ` and ${ctx.kitchen.length - 4} more` : ""
-                        } in your kitchen. Ask me anything — what to cook, what to swap, or what to do next.`
-                      : "Tell me what's in your kitchen, or ask me anything about a step you're cooking."}
-                  </p>
-                </div>
-              )}
-
-              {messages.map((m) =>
-                m.role === "user" ? (
-                  <div key={m.id} className="flex justify-end">
-                    <p className="max-w-[85%] rounded-2xl rounded-br-md bg-ink px-4 py-2.5 text-[14px] leading-relaxed text-cream">
-                      {m.text}
+              <div className="space-y-3">
+                {messages.length === 0 && (
+                  <div className="rounded-3xl border border-line bg-surface p-4">
+                    <p className="font-display text-[17px] font-semibold text-ink">
+                      What are we cooking?
+                    </p>
+                    <p className="mt-1 text-[13.5px] leading-relaxed text-muted">
+                      {ctx.kitchen.length > 0
+                        ? `I can see ${ctx.kitchen.slice(0, 4).join(", ")}${
+                            ctx.kitchen.length > 4 ? ` and ${ctx.kitchen.length - 4} more` : ""
+                          } in your kitchen. Ask me anything — what to cook, what to swap, or what to do next.`
+                        : "Tell me what's in your kitchen, or ask me anything about a step you're cooking."}
                     </p>
                   </div>
-                ) : m.role === "note" ? (
-                  <p
-                    key={m.id}
-                    className="rounded-2xl border border-line bg-surface/70 px-4 py-2.5 text-[13px] leading-relaxed text-muted"
-                  >
-                    {m.text}
-                  </p>
-                ) : (
-                  <div key={m.id} className="flex justify-start">
-                    <div
-                      className={`max-w-[90%] rounded-2xl rounded-bl-md border px-4 py-3 ${
-                        m.tone === "rescue"
-                          ? "border-flame/20 bg-flame-soft/60"
-                          : "border-line bg-surface"
-                      }`}
-                    >
-                      <p className="text-[14px] leading-relaxed text-ink">{m.text}</p>
-                      {m.local && (
-                        <p className="mt-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted">
-                          Offline answer
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                ),
-              )}
+                )}
 
-              {busy && (
-                <div className="flex items-center gap-2 px-1 text-muted" aria-label="RUCHI is thinking">
-                  <Loader2 size={15} className="animate-spin" />
-                  <span className="text-[13px]">Thinking…</span>
+                {messages.map((m) =>
+                  m.role === "user" ? (
+                    <div key={m.id} className="flex justify-end">
+                      <p className="max-w-[85%] rounded-2xl rounded-br-md bg-ink px-4 py-2.5 text-[14px] leading-relaxed text-cream">
+                        {m.text}
+                      </p>
+                    </div>
+                  ) : m.role === "note" ? (
+                    <p
+                      key={m.id}
+                      className="rounded-2xl border border-line bg-surface/70 px-4 py-2.5 text-[13px] leading-relaxed text-muted"
+                    >
+                      {m.text}
+                    </p>
+                  ) : (
+                    <div key={m.id} className="flex justify-start">
+                      <div
+                        className={`max-w-[90%] rounded-2xl rounded-bl-md border px-4 py-3 ${
+                          m.tone === "rescue"
+                            ? "border-flame/20 bg-flame-soft/60"
+                            : "border-line bg-surface"
+                        }`}
+                      >
+                        <p className="text-[14px] leading-relaxed text-ink">{m.text}</p>
+                        {m.local && (
+                          <p className="mt-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted">
+                            Offline answer
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  ),
+                )}
+
+                {busy && (
+                  <div className="flex items-center gap-2 px-1 text-muted" aria-label="RUCHI is thinking">
+                    <Loader2 size={15} className="animate-spin" />
+                    <span className="text-[13px]">Thinking…</span>
+                  </div>
+                )}
+              </div>
+
+              {/* Quick actions */}
+              {messages.length === 0 && (
+                <div className="mt-3 flex flex-wrap gap-2 pb-1">
+                  {quick.map((a) => (
+                    <Chip key={a.id} onClick={() => void send(a.prompt)} className="text-[13px]">
+                      {a.label}
+                    </Chip>
+                  ))}
                 </div>
               )}
             </div>
-
-            {/* Quick actions */}
-            {messages.length === 0 && (
-              <div className="flex flex-wrap gap-2 px-5 pb-2">
-                {quick.map((a) => (
-                  <Chip key={a.id} onClick={() => void send(a.prompt)} className="text-[13px]">
-                    {a.label}
-                  </Chip>
-                ))}
-              </div>
-            )}
 
             {/* Composer */}
             <form

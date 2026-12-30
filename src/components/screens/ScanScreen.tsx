@@ -321,7 +321,7 @@ export default function ScanScreen() {
     // selection, not the absence of one. Only ids the scan screen actually
     // exposes as chips are forwarded; any other intent stays behind until
     // the scan UI grows to offer it.
-    setPendingScanGoals(goals.filter(isIntentGoalChipId));
+    setPendingScanGoals(goals.filter(isIntentGoalChipId), selection.ids);
     go("home");
   };
 
@@ -695,13 +695,15 @@ export default function ScanScreen() {
               </Button>
             </div>
 
-            {/* Goal quick-picks (photo + goal) */}            <div className="mt-6">
+            {/* Goal quick-picks (photo + goal) */}
+            <div className="mt-4">
               <SectionTitle>What did you have in mind?</SectionTitle>
-              <div className="flex flex-wrap gap-2">
+              <div className="no-scrollbar relative -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
                 {GOAL_CHIPS.map((g) => (
                   <Chip
                     key={g.id}
                     selected={goals.includes(g.id)}
+                    className="shrink-0"
                     onClick={() =>
                       setGoals((cur) =>
                         cur.includes(g.id) ? cur.filter((x) => x !== g.id) : [...cur, g.id],
@@ -715,7 +717,7 @@ export default function ScanScreen() {
               </div>
             </div>
 
-            <div className="sticky bottom-4 mt-8 pb-2">
+            <div className="mt-8 pb-2 sm:sticky sm:bottom-4">
               <Button
                 variant="flame"
                 size="lg"

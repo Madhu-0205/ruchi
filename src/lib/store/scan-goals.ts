@@ -37,6 +37,8 @@ import type { Intent } from "@/lib/types";
 export interface ScanGoalTransfer {
   /** Goals published by the scan screen. `[]` = the user chose no goal. */
   goals: readonly Intent[];
+  /** Confirmed scanned ingredient ids from this scan. */
+  scannedIds?: readonly string[];
   /** Publication identity. 0 = no publication has ever happened. */
   revision: number;
   /** True once the publication at `revision` was consumed. */
@@ -46,7 +48,7 @@ export interface ScanGoalTransfer {
 /** The consumer's verdict for one render. */
 export type ScanGoalDecision =
   | { apply: false }
-  | { apply: true; revision: number; goals: Intent[] };
+  | { apply: true; revision: number; goals: Intent[]; scannedIds: string[] };
 
 const NOTHING_TO_APPLY: ScanGoalDecision = { apply: false };
 
@@ -67,6 +69,7 @@ export function decideScanGoalTransfer(
     apply: true,
     revision: transfer.revision,
     goals: transfer.goals.filter(isIntentGoalChipId),
+    scannedIds: [...(transfer.scannedIds ?? [])],
   };
 }
 

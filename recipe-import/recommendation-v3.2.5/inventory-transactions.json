@@ -1,0 +1,46 @@
+{
+  "sessionId": "cook:test:paneer",
+  "before": [
+    {
+      "id": "p1",
+      "ingredientId": "paneer",
+      "name": "Paneer",
+      "quantity": 250,
+      "unit": "g",
+      "category": "dairy",
+      "storage": "fridge",
+      "updatedAt": 1798615262924
+    }
+  ],
+  "after": [
+    {
+      "id": "p1",
+      "ingredientId": "paneer",
+      "name": "Paneer",
+      "quantity": 50,
+      "unit": "g",
+      "category": "dairy",
+      "storage": "fridge",
+      "updatedAt": 1798615262924
+    }
+  ],
+  "applied": true,
+  "deductions": [
+    {
+      "itemId": "p1",
+      "ingredientId": "paneer",
+      "requested": {
+        "value": 200,
+        "unit": "g"
+      },
+      "deducted": {
+        "value": 200,
+        "unit": "g"
+      },
+      "partial": false,
+      "quantityUnknown": false
+    }
+  ],
+  "transactionCount": 1,
+  "doubleClick": true
+}

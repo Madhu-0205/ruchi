@@ -1,0 +1,148 @@
+{
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scan": [
+    "potato",
+    "tomato",
+    "onion",
+    "green-chili"
+  ],
+  "diet": "vegetarian",
+  "groups": {
+    "readyToCook": [
+      {
+        "id": "aloo-curry",
+        "name": "Aloo Curry",
+        "category": "CAN_COOK_NOW",
+        "missing": []
+      }
+    ],
+    "readyAfterCheckingQuantities": [],
+    "cookWithReplacement": [],
+    "oneIngredientMissing": [
+      {
+        "id": "dum-aloo",
+        "name": "Dum Aloo",
+        "category": "ONE_OR_FEW_AWAY",
+        "missing": [
+          "curd"
+        ]
+      },
+      {
+        "id": "aloo-posto",
+        "name": "Aloo Posto",
+        "category": "ONE_OR_FEW_AWAY",
+        "missing": [
+          "poppy-seeds"
+        ]
+      },
+      {
+        "id": "tomato-rice",
+        "name": "Tomato Rice",
+        "category": "ONE_OR_FEW_AWAY",
+        "missing": [
+          "rice"
+        ]
+      },
+      {
+        "id": "paneer-masala",
+        "name": "Paneer Masala",
+        "category": "ONE_OR_FEW_AWAY",
+        "missing": [
+          "paneer"
+        ]
+      }
+    ],
+    "twoIngredientsMissing": [
+      {
+        "id": "mixed-veg-curry",
+        "name": "Mixed Vegetable Curry",
+        "category": "ONE_OR_FEW_AWAY",
+        "missing": [
+          "cauliflower",
+          "carrot"
+        ]
+      },
+      {
+        "id": "kadai-paneer",
+        "name": "Kadai Paneer",
+        "category": "ONE_OR_FEW_AWAY",
+        "missing": [
+          "paneer",
+          "capsicum"
+        ]
+      },
+      {
+        "id": "livezy-paneer-onion",
+        "name": "Onion Tomato Paneer",
+        "category": "ONE_OR_FEW_AWAY",
+        "missing": [
+          "paneer",
+          "ghee"
+        ]
+      },
+      {
+        "id": "matar-paneer",
+        "name": "Matar Paneer",
+        "category": "ONE_OR_FEW_AWAY",
+        "missing": [
+          "paneer",
+          "peas"
+        ]
+      }
+    ],
+    "moreUsingScannedIngredients": [
+      {
+        "id": "paneer-bhurji",
+        "name": "Paneer Bhurji",
+        "category": "ONE_OR_FEW_AWAY",
+        "missing": [
+          "paneer"
+        ]
+      },
+      {
+        "id": "aloo-tikka-masala",
+        "name": "Aloo Tikka Masala",
+        "category": "ONE_OR_FEW_AWAY",
+        "missing": [
+          "cream",
+          "corn-flour",
+          "coriander-leaves"
+        ]
+      },
+      {
+        "id": "soya-chunks-curry",
+        "name": "Soya Chunks Curry",
+        "category": "ONE_OR_FEW_AWAY",
+        "missing": [
+          "soya-chunks"
+        ]
+      },
+      {
+        "id": "besan-chilla",
+        "name": "Besan Chilla",
+        "category": "ONE_OR_FEW_AWAY",
+        "missing": [
+          "besan"
+        ]
+      }
+    ]
+  },
+  "allIds": [
+    "aloo-curry",
+    "dum-aloo",
+    "aloo-posto",
+    "tomato-rice",
+    "paneer-masala",
+    "mixed-veg-curry",
+    "kadai-paneer",
+    "livezy-paneer-onion",
+    "matar-paneer",
+    "paneer-bhurji",
+    "aloo-tikka-masala",
+    "soya-chunks-curry",
+    "besan-chilla"
+  ]
+}

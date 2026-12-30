@@ -1,0 +1,15 @@
+{
+  "branch": "main",
+  "head": "944bc1377919ab9d7d26b5fd4a50b08b60a537ba",
+  "activeRecipes": 264,
+  "canonicalIngredients": 184,
+  "webpAssets": 267,
+  "testFiles": 144,
+  "testsPassed": 2305,
+  "testsSkipped": 1,
+  "vitestRunExitCode": 0,
+  "typecheckExitCode": 0,
+  "lintExitCode": 0,
+  "buildExitCode": 0,
+  "gitDiffCheckExitCode": 0
+}

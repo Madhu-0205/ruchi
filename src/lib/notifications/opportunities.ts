@@ -215,6 +215,7 @@ function buildFromEngine(signals: ServerSignals): Opportunity[] {
     diet: diet ?? "non-vegetarian",
     allergies: signals.allergies ?? [],
     allergyStatus: preferenceStatusOf(signals),
+    context: "home",
   };
   const best: Recommendation | null =
     kitchenIds.length > 0 ? (recommend(filters)[0] ?? null) : null;
@@ -574,6 +575,7 @@ export function bestRecipeFor(
     diet: diet ?? "non-vegetarian",
     allergies,
     allergyStatus,
+    context: "home",
   };
   const recs = recommend(f);
   return recs.length ? recs[0]!.recipe.id : null;

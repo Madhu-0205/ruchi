@@ -1,0 +1,525 @@
+{
+  "base": "http://127.0.0.1:53125",
+  "ranAt": "2026-12-30T05:51:44.949Z",
+  "checks": [
+    {
+      "journey": "setup",
+      "name": "seed loaded: 11 pantry items, 2 prior history, tofu 300 g, no paneer",
+      "pass": true,
+      "detail": {
+        "history": [
+          {
+            "id": "seed-hist-1",
+            "recipeId": "egg-fried-rice",
+            "servings": 1,
+            "cookedAt": 1798437067679
+          },
+          {
+            "id": "seed-hist-2",
+            "recipeId": "dal-rice",
+            "servings": 1,
+            "cookedAt": 1798523467679
+          }
+        ],
+        "pausedCooking": null,
+        "inventoryCount": 11,
+        "pantry": [
+          {
+            "ingredientId": "tofu",
+            "quantity": 300,
+            "unit": "g"
+          },
+          {
+            "ingredientId": "onion",
+            "quantity": 4,
+            "unit": "piece"
+          },
+          {
+            "ingredientId": "tomato",
+            "quantity": 4,
+            "unit": "piece"
+          },
+          {
+            "ingredientId": "rice",
+            "quantity": 1,
+            "unit": "kg"
+          },
+          {
+            "ingredientId": "toor-dal",
+            "quantity": 500,
+            "unit": "g"
+          },
+          {
+            "ingredientId": "egg",
+            "quantity": 4,
+            "unit": "piece"
+          },
+          {
+            "ingredientId": "milk",
+            "quantity": 1,
+            "unit": "l"
+          },
+          {
+            "ingredientId": "curd",
+            "quantity": 400,
+            "unit": "g"
+          },
+          {
+            "ingredientId": "atta",
+            "quantity": 1,
+            "unit": "kg"
+          },
+          {
+            "ingredientId": "sugar",
+            "quantity": 500,
+            "unit": "g"
+          },
+          {
+            "ingredientId": "tea",
+            "quantity": 100,
+            "unit": "g"
+          }
+        ],
+        "appliedKeys": [],
+        "transactions": 0
+      }
+    },
+    {
+      "journey": "recipe back",
+      "name": "Discover search 'egg' returns results and is scrolled",
+      "pass": true,
+      "detail": {
+        "query": "egg",
+        "count": 30,
+        "first": "Egg Bhurji",
+        "max": 14245,
+        "scrollY": 650
+      }
+    },
+    {
+      "journey": "recipe back",
+      "name": "Recipe card opens recipe detail",
+      "pass": true,
+      "detail": {
+        "href": "/?screen=meal&id=egg-bhurji&servings=1&optional=green-chili%2Cginger-garlic%2Ccoriander-leaves",
+        "h1": "Egg Bhurji"
+      }
+    },
+    {
+      "journey": "recipe back",
+      "name": "In-app Back returns to Discover, same search and results",
+      "pass": true,
+      "detail": {
+        "href": "/?screen=discover",
+        "query": "egg",
+        "scrollY": 650,
+        "count": 30
+      }
+    },
+    {
+      "journey": "recipe back",
+      "name": "In-app Back restores Discover scroll position",
+      "pass": true,
+      "detail": {
+        "before": 650,
+        "after": 650
+      }
+    },
+    {
+      "journey": "recipe back",
+      "name": "Browser Back returns to Discover, same search restored",
+      "pass": true,
+      "detail": {
+        "recipe": "Egg Bhurji",
+        "after": {
+          "href": "/?screen=discover",
+          "query": "egg",
+          "scrollY": 650
+        }
+      }
+    },
+    {
+      "journey": "recipe back",
+      "name": "Browser Back restores Discover scroll position",
+      "pass": true,
+      "detail": {
+        "before": 650,
+        "after": 650
+      }
+    },
+    {
+      "journey": "serving and scroll",
+      "name": "Paneer Bhurji detail opens from Discover search",
+      "pass": true,
+      "detail": {
+        "href": "/?screen=meal&id=paneer-bhurji&servings=1&optional=capsicum%2Ccoriander-leaves",
+        "h1": "Paneer Bhurji"
+      }
+    },
+    {
+      "journey": "serving and scroll",
+      "name": "Selecting 2 servings updates route and pressed state",
+      "pass": true,
+      "detail": {
+        "href": "/?screen=meal&id=paneer-bhurji&servings=2&optional=capsicum%2Ccoriander-leaves",
+        "pressed": "true",
+        "bodyHas2": true
+      }
+    },
+    {
+      "journey": "serving and scroll",
+      "name": "Reload restores 2 servings on the same recipe",
+      "pass": true,
+      "detail": {
+        "href": "/?screen=meal&id=paneer-bhurji&servings=2&optional=capsicum%2Ccoriander-leaves",
+        "h1": "Paneer Bhurji",
+        "pressed": "true"
+      }
+    },
+    {
+      "journey": "serving and scroll",
+      "name": "Recipe page has scroll position before opening prep sheet",
+      "pass": true,
+      "detail": {
+        "scrollY": 680,
+        "maxRecipe": 2579
+      }
+    },
+    {
+      "journey": "replacement selection",
+      "name": "Start cooking opens ingredient check; tofu is offered for missing paneer",
+      "pass": true,
+      "detail": {
+        "dialog": true,
+        "overlay": "meal-prep",
+        "useTofu": {
+          "label": "Use Tofu instead of Paneer",
+          "text": "Use tofu",
+          "disabled": false
+        },
+        "text": "Check your ingredients\n\nConfirm what you have or choose a suitable replacement. Nothing is marked as missing unless you say so.\n\n×\n\nKITCHEN CHECK\n\nYou're almost ready to cook.\n\n2 of 3 ingredients available. Let's check what you have.\n\n2/3\n\nAVAILABLE IN YOUR KITCHEN\n\n✓\nOnion\n1 medium\nAvailable: 4 piece\n✓\nTomato\n1 small\nAvailable: 4 piece\n\nINGREDIENTS TO CHECK OR OBTAIN\n\nLet's check what you have. Your Kitchen list only records what you added — an empty list does not mean your kitchen is empty.\n\nP"
+      }
+    },
+    {
+      "journey": "overlay dismissal",
+      "name": "Browser Back closes prep sheet overlay and keeps recipe URL",
+      "pass": true,
+      "detail": {
+        "href": "/?screen=meal&id=paneer-bhurji&servings=2&optional=capsicum%2Ccoriander-leaves",
+        "dialog": null,
+        "overlay": null
+      }
+    },
+    {
+      "journey": "serving and scroll",
+      "name": "Closing prep sheet returns to the recipe scroll position",
+      "pass": true,
+      "detail": {
+        "before": 680,
+        "after": 680
+      }
+    },
+    {
+      "journey": "replacement selection",
+      "name": "Choosing tofu updates URL swap and keeps prep sheet open",
+      "pass": true,
+      "detail": {
+        "href": "/?screen=meal&id=paneer-bhurji&servings=2&optional=capsicum%2Ccoriander-leaves&swap=paneer%3Atofu",
+        "dialogTextHasUsingTofu": true,
+        "useOriginal": true,
+        "startDisabled": false,
+        "startText": "Start cooking"
+      }
+    },
+    {
+      "journey": "replacement selection",
+      "name": "After swap, ingredient check is ready and Start cooking enabled",
+      "pass": true,
+      "detail": {
+        "usingText": true,
+        "useOriginal": true,
+        "startDisabled": false
+      }
+    },
+    {
+      "journey": "overlay dismissal",
+      "name": "Escape closes prep sheet overlay and keeps recipe URL with swap and servings",
+      "pass": true,
+      "detail": {
+        "href": "/?screen=meal&id=paneer-bhurji&servings=2&optional=capsicum%2Ccoriander-leaves&swap=paneer%3Atofu",
+        "dialog": null
+      }
+    },
+    {
+      "journey": "replacement selection",
+      "name": "Recipe shows tofu replacement active after Escape dismissal",
+      "pass": true,
+      "detail": {
+        "scrollY": 680,
+        "hasUsingTofu": true,
+        "hasUseOriginal": true
+      }
+    },
+    {
+      "journey": "serving and scroll",
+      "name": "Recipe scroll position is kept after Escape dismissal",
+      "pass": true,
+      "detail": {
+        "before": 680,
+        "after": 680
+      }
+    },
+    {
+      "journey": "cooking start",
+      "name": "Start cooking with tofu selected enters Cooking Mode step 1",
+      "pass": true,
+      "detail": {
+        "href": "/?screen=cooking&id=paneer-bhurji&servings=2&optional=capsicum%2Ccoriander-leaves&swap=paneer%3Atofu",
+        "step": "STEP 1 OF 6",
+        "firstStepTitle": true
+      }
+    },
+    {
+      "journey": "cooking start",
+      "name": "Cooking step and route use the tofu replacement",
+      "pass": true,
+      "detail": {
+        "href": "/?screen=cooking&id=paneer-bhurji&servings=2&optional=capsicum%2Ccoriander-leaves&swap=paneer%3Atofu",
+        "bodyHasTofu": true
+      }
+    },
+    {
+      "journey": "keep cooking",
+      "name": "Keep cooking closes stop dialog and stays on the same step",
+      "pass": true,
+      "detail": {
+        "href": "/?screen=cooking&id=paneer-bhurji&servings=2&optional=capsicum%2Ccoriander-leaves&swap=paneer%3Atofu",
+        "step": "STEP 1 OF 6",
+        "overlay": null
+      }
+    },
+    {
+      "journey": "overlay dismissal",
+      "name": "Browser Back closes stop dialog and stays in Cooking Mode step 1",
+      "pass": true,
+      "detail": {
+        "href": "/?screen=cooking&id=paneer-bhurji&servings=2&optional=capsicum%2Ccoriander-leaves&swap=paneer%3Atofu",
+        "step": "STEP 1 OF 6",
+        "overlay": null
+      }
+    },
+    {
+      "journey": "stop cooking",
+      "name": "Confirmed Stop cooking returns to recipe with servings and swap intact",
+      "pass": true,
+      "detail": {
+        "href": "/?screen=meal&id=paneer-bhurji&servings=2&optional=capsicum%2Ccoriander-leaves&swap=paneer%3Atofu",
+        "h1": "Paneer Bhurji"
+      }
+    },
+    {
+      "journey": "stop cooking",
+      "name": "Confirmed Stop cooking records no completion and clears paused cook",
+      "pass": true,
+      "detail": {
+        "historyLength": 2,
+        "pausedCooking": null
+      }
+    },
+    {
+      "journey": "serving and scroll",
+      "name": "Stop cooking returns to the saved recipe scroll position",
+      "pass": true,
+      "detail": {
+        "before": 680,
+        "after": 680
+      }
+    },
+    {
+      "journey": "replacement selection",
+      "name": "Recipe shows tofu replacement still active after stop",
+      "pass": true,
+      "detail": {
+        "bodySample": "Back\n\nEASY / INDIAN\n\nBREAKFAST\n\nPaneer Bhurji\n\nపన్నీర్ బుర్జీ\n\nCrumbed paneer in 12 minutes. Protein without the pan-frying anxiety.\n\n15 min\n·\n17g protein\n·\n₹37 / serving\n·\nVegetarian\n\nSERVINGS\n\nQuant"
+      }
+    },
+    {
+      "journey": "cooking start",
+      "name": "Second cooking start enters Cooking Mode step 1 with swap",
+      "pass": true,
+      "detail": {
+        "href": "/?screen=cooking&id=paneer-bhurji&servings=2&optional=capsicum%2Ccoriander-leaves&swap=paneer%3Atofu",
+        "initialDialog": false
+      }
+    },
+    {
+      "journey": "completion",
+      "name": "Next advances through all 6 steps to the final step",
+      "pass": true,
+      "detail": {
+        "trail": [
+          {
+            "clicked": true,
+            "step": "STEP 2 OF 6",
+            "nextPresent": true,
+            "bodyHasSafety": false
+          },
+          {
+            "clicked": true,
+            "step": "STEP 3 OF 6",
+            "nextPresent": true,
+            "bodyHasSafety": false
+          },
+          {
+            "clicked": true,
+            "step": "STEP 4 OF 6",
+            "nextPresent": true,
+            "bodyHasSafety": false
+          },
+          {
+            "clicked": true,
+            "step": "STEP 5 OF 6",
+            "nextPresent": true,
+            "bodyHasSafety": false
+          },
+          {
+            "clicked": true,
+            "step": "STEP 6 OF 6",
+            "nextPresent": true,
+            "bodyHasSafety": false
+          }
+        ],
+        "onLast": {
+          "step": "STEP 6 OF 6",
+          "madeIt": true,
+          "stopHidden": true
+        }
+      }
+    },
+    {
+      "journey": "completion",
+      "name": "I made it opens the completion screen with meal #3",
+      "pass": true,
+      "detail": {
+        "href": "/?screen=cooking&id=paneer-bhurji&servings=2&optional=capsicum%2Ccoriander-leaves&swap=paneer%3Atofu",
+        "number3": true,
+        "hasMeal3": true,
+        "body": "DINNER DONE.\n\nPaneer Bhurji\n\n17g protein · 284 kcal\n\nNutrition figures are estimates, not lab-verified values.\n\n3\n\nThat's meal #3.\n\n₹187 estimated saved.Estimates, not invoices.\n\nYou didn't order dinner.\nYou made it.\n\n3 days in a row.\n\nNot bad, chef.\n\nPANTRY\n\nDeduct what you used from 3 tracked ingredients?\n\nUpdate pantry\nNot now\nCook it againBack to home"
+      }
+    },
+    {
+      "journey": "completion",
+      "name": "Completion writes exactly one new history entry (2 -> 3) for Paneer Bhurji at 2 servings",
+      "pass": true,
+      "detail": {
+        "before": 2,
+        "after": [
+          {
+            "id": "my9pw60u-1e0k09",
+            "recipeId": "paneer-bhurji",
+            "servings": 2,
+            "cookedAt": 1798609896318
+          },
+          {
+            "id": "seed-hist-1",
+            "recipeId": "egg-fried-rice",
+            "servings": 1,
+            "cookedAt": 1798437067679
+          },
+          {
+            "id": "seed-hist-2",
+            "recipeId": "dal-rice",
+            "servings": 1,
+            "cookedAt": 1798523467679
+          }
+        ]
+      }
+    },
+    {
+      "journey": "completion",
+      "name": "Completion offers pantry deduction for the tracked tofu",
+      "pass": true,
+      "detail": {
+        "updatePantry": true,
+        "notNow": true
+      }
+    },
+    {
+      "journey": "completion",
+      "name": "Update pantry deducts once (tofu 300 g -> 100 g for 2 servings) and confirms",
+      "pass": true,
+      "detail": {
+        "tofuBefore": 300,
+        "tofuAfter": 100,
+        "appliedKeys": [
+          "cook:s-my9pw386-ck5sci:paneer-bhurji:1798609897280"
+        ],
+        "transactions": 3
+      }
+    },
+    {
+      "journey": "completion",
+      "name": "Back to home returns to Home and clears the completion screen",
+      "pass": true,
+      "detail": {
+        "href": "/"
+      }
+    },
+    {
+      "journey": "completion",
+      "name": "Browser Back from Home does not reopen the finished cooking screen",
+      "pass": true,
+      "detail": {
+        "href": "/?screen=meal&id=paneer-bhurji&servings=2&optional=capsicum%2Ccoriander-leaves&swap=paneer%3Atofu",
+        "h1": "Paneer Bhurji"
+      }
+    },
+    {
+      "journey": "overlay dismissal",
+      "name": "Ask RUCHI opens over the recipe",
+      "pass": true,
+      "detail": {
+        "href": "/?screen=meal&id=paneer-bhurji&servings=2&optional=capsicum%2Ccoriander-leaves&swap=paneer%3Atofu",
+        "dialog": "ask-ruchi-title",
+        "overlay": "ask"
+      }
+    },
+    {
+      "journey": "overlay dismissal",
+      "name": "Browser Back closes Ask RUCHI and keeps the recipe URL",
+      "pass": true,
+      "detail": {
+        "href": "/?screen=meal&id=paneer-bhurji&servings=2&optional=capsicum%2Ccoriander-leaves&swap=paneer%3Atofu",
+        "dialog": null
+      }
+    },
+    {
+      "journey": "overlay dismissal",
+      "name": "Escape closes Ask RUCHI and keeps the recipe URL",
+      "pass": true,
+      "detail": {
+        "href": "/?screen=meal&id=paneer-bhurji&servings=2&optional=capsicum%2Ccoriander-leaves&swap=paneer%3Atofu",
+        "dialog": null
+      }
+    },
+    {
+      "journey": "recipe back",
+      "name": "Direct-loaded recipe Back falls back to Home",
+      "pass": true,
+      "detail": {
+        "from": "/?screen=meal&id=paneer-bhurji&servings=1&optional=capsicum%2Ccoriander-leaves",
+        "to": "/",
+        "backButton": true
+      }
+    },
+    {
+      "journey": "console",
+      "name": "No runtime exceptions or console errors during journeys",
+      "pass": true,
+      "detail": {
+        "errors": []
+      }
+    }
+  ],
+  "errors": []
+}

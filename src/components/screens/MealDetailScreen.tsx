@@ -27,9 +27,10 @@ import { AllergyReviewBody } from "@/components/cooking/AllergyReviewSheet";
 import { CookingSheet } from "@/components/cooking/CookingSheet";
 import {
   buildCookingPlan,
+  buildGroceryDeficits,
   evaluateIngredientReadiness,
   decideStartAction,
-  sanitizeReplacements,
+  sanitizeReplacementsForKitchen,
 } from "@/lib/cooking/readiness";
 import { useScreen } from "@/lib/store/screens";
 import { useRuchi } from "@/lib/store";
@@ -45,7 +46,6 @@ import {
 import { defensibleSavings } from "@/lib/personality";
 import { partialEstimateNotice, recipePartialEvidence } from "@/lib/food/partial-data";
 import { formatNumber, scaledQuantity, unitLabel } from "@/lib/engine/units";
-import { groceryUnitFor } from "@/lib/household/grocery";
 import { fromBase, toBase } from "@/lib/household/units";
 import { evaluateCooking, filterForUser } from "@/lib/food/recommendation-policy";
 import { allergyPreferenceState } from "@/lib/food/allergens";
@@ -92,6 +92,7 @@ export default function MealDetailScreen() {
   const prefs = useRuchi((s) => s.prefs);
   const inventory = useRuchi((s) => s.inventory);
   const inventoryIds = useMemo(() => inventory.map((i) => i.ingredientId), [inventory]);
+  const pantry = useHousehold((s) => s.pantry);
   const savedRecipes = useHousehold((s) => s.savedRecipes);
   const toggleSavedRecipe = useHousehold((s) => s.toggleSavedRecipe);
   const addMealPlanEntry = useHousehold((s) => s.addMealPlanEntry);
@@ -102,6 +103,7 @@ export default function MealDetailScreen() {
     () => routeSubstitutions ?? {},
   );
   const [markedMissingIds, setMarkedMissingIds] = useState<string[]>([]);
+  const [confirmedIds, setConfirmedIds] = useState<string[]>([]);
   // One prep sheet swaps body content in place: confirming allergies can move
   // straight to the ingredient check without closing/reopening the overlay.
   const [prepSheet, setPrepSheet] = useState<"allergy" | "ingredients" | null>(null);
@@ -133,6 +135,7 @@ export default function MealDetailScreen() {
     setPeople(validRouteServings(routeServings) ?? 1);
     setSelectedReplacements(routeSubstitutions ?? {});
     setMarkedMissingIds([]);
+    setConfirmedIds([]);
   }
 
   // Keep the chosen portion in the current route entry so cooking → Back and
@@ -157,7 +160,11 @@ export default function MealDetailScreen() {
     swapPreferenceState !== "needs_review" &&
     swapPreferenceState !== "unrecognized"
   ) {
-    const valid = sanitizeReplacements(recipe, selectedReplacements, prefs);
+    const valid = sanitizeReplacementsForKitchen(recipe, selectedReplacements, prefs, {
+      pantry,
+      inventoryIds,
+      servings: people,
+    });
     if (JSON.stringify(valid) !== JSON.stringify(selectedReplacements)) {
       setSelectedReplacements(valid);
     }
@@ -181,9 +188,11 @@ export default function MealDetailScreen() {
             prefs,
             markedMissingIds,
             selectedReplacements,
+            confirmedIds,
+            pantry,
           })
         : null,
-    [recipe, servings, inventoryIds, prefs, markedMissingIds, selectedReplacements],
+    [recipe, servings, inventoryIds, prefs, markedMissingIds, selectedReplacements, confirmedIds, pantry],
   );
   const startDecision = useMemo(
     () => (recipe && readiness ? decideStartAction(recipe, prefs, readiness) : null),
@@ -198,9 +207,11 @@ export default function MealDetailScreen() {
             includedOptionalIds,
             selectedReplacements,
             prefs,
+            pantry,
+            inventoryIds,
           })
         : null,
-    [recipe, servings, includedOptionalIds, selectedReplacements, prefs],
+    [recipe, servings, includedOptionalIds, selectedReplacements, prefs, pantry, inventoryIds],
   );
   const nutritionOptions = useMemo(
     () => activePlan?.nutritionOptions ?? { includedOptionalIds: [...selectedOptional] },
@@ -231,7 +242,11 @@ export default function MealDetailScreen() {
   const startCookingNow = () => {
     if (!recipe) return;
     const currentPrefs = useRuchi.getState().prefs;
-    const validSwaps = sanitizeReplacements(recipe, selectedReplacements, currentPrefs);
+    const validSwaps = sanitizeReplacementsForKitchen(recipe, selectedReplacements, currentPrefs, {
+      pantry: useHousehold.getState().pantry,
+      inventoryIds,
+      servings: people,
+    });
     useRuchi.getState().setPrefs({ defaultServings: people });
     setPrepSheet(null);
     go("cooking", {
@@ -270,6 +285,8 @@ export default function MealDetailScreen() {
       prefs: nextPrefs,
       markedMissingIds,
       selectedReplacements,
+      confirmedIds,
+      pantry,
     });
     const decision = decideStartAction(recipe, nextPrefs, nextReadiness);
     if (decision.action === "cook") {
@@ -292,6 +309,7 @@ export default function MealDetailScreen() {
   const readinessActions: ReadinessActions = {
     onHave: (ingredientId) => {
       addItem(ingredientId);
+      setConfirmedIds((prev) => (prev.includes(ingredientId) ? prev : [...prev, ingredientId]));
       setMarkedMissingIds((prev) => prev.filter((id) => id !== ingredientId));
       setSelectedReplacements((prev) => {
         if (!(ingredientId in prev)) return prev;
@@ -299,6 +317,31 @@ export default function MealDetailScreen() {
         delete next[ingredientId];
         return next;
       });
+    },
+    onAddShortfall: (ingredientId) => {
+      if (!recipe || !readiness) return;
+      const deficits = buildGroceryDeficits(readiness).filter(
+        (d) => d.ingredientId === ingredientId,
+      );
+      if (deficits.length === 0) return;
+      const existing = useHousehold
+        .getState()
+        .groceryLists.find((l) => l.name === `Shortfall for ${recipe.name}`);
+      saveGroceryList({
+        ...(existing ? { id: existing.id } : {}),
+        name: `Shortfall for ${recipe.name}`,
+        mode: "plan",
+        items: deficits.map((d) => ({
+          id: d.ingredientId,
+          ingredientId: d.ingredientId,
+          name: d.name,
+          quantity: d.quantity.value,
+          unit: d.unit,
+        })),
+        totalPaise: null,
+        people: servings,
+      });
+      setDetailFlash(`Added shortfall for ${findIngredient(ingredientId)?.name ?? ingredientId} to groceries.`);
     },
     onMarkMissing: (ingredientId) =>
       setMarkedMissingIds((prev) =>
@@ -853,35 +896,25 @@ export default function MealDetailScreen() {
             />
             <ActionPill
               onClick={() => {
-                const missing = recipe.ingredients
-                  .filter(
-                    (ri) =>
-                      !ri.optional &&
-                      !isAssumedPantry(ri.ingredientId) &&
-                      !inventoryIds.includes(ri.ingredientId),
-                  )
-                  .map((ri) => {
-                    const ing = findIngredient(ri.ingredientId);
-                    return {
-                      id: ri.ingredientId,
-                      ingredientId: ri.ingredientId,
-                      name: ing?.name ?? ri.ingredientId,
-                      quantity: scaledQuantity(ri, servings, recipe.servings),
-                      unit: groceryUnitFor(ri.unit),
-                    };
-                  });
-                if (missing.length === 0) {
+                const deficits = readiness ? buildGroceryDeficits(readiness) : [];
+                if (deficits.length === 0) {
                   setDetailFlash("Nothing missing — you can cook this now.");
                   return;
                 }
                 saveGroceryList({
                   name: `Missing for ${recipe.name}`,
                   mode: "plan",
-                  items: missing,
+                  items: deficits.map((d) => ({
+                    id: d.ingredientId,
+                    ingredientId: d.ingredientId,
+                    name: d.name,
+                    quantity: d.quantity.value,
+                    unit: d.unit,
+                  })),
                   totalPaise: null,
                   people: servings,
                 });
-                setDetailFlash("Missing ingredients saved to a grocery list.");
+                setDetailFlash("Ingredient shortfalls saved to a grocery list.");
               }}
               icon={<ShoppingBag size={15} />}
               label="Add groceries"

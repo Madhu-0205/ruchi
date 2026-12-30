@@ -308,6 +308,8 @@ function readEntry(): RouteEntry | null {
 
 let listenerInstalled = false;
 let pendingSyncedRoute: RouteTarget | null = null;
+/** Route changes made while an overlay is open must also land on the base entry. */
+let pendingOverlayRoute: RouteTarget | null = null;
 
 function stateFor(entry: RouteEntry): { ruchi: RouteEntry } {
   // Keep Next.js history internals (__NA and the router tree) on every entry.
@@ -349,9 +351,30 @@ export const useScreen = create<ScreenState>()((set, get) => {
 
   const handlePop = (event: { state?: unknown } | Event) => {
     const state = (event as { state?: unknown }).state;
-    const entry = routeFromHistoryState(state);
+    let entry = routeFromHistoryState(state);
     const current = get();
     if (entry) {
+      // Leaving an overlay must not roll back route choices (servings, swaps,
+      // optional ingredients) made while it was open. The history entry under
+      // the overlay still holds the old route, so write the latest route there.
+      if (pendingOverlayRoute && !entry.overlay) {
+        const pending = pendingOverlayRoute;
+        pendingOverlayRoute = null;
+        if (
+          entry.route.screen === pending.screen &&
+          entry.route.recipeId === pending.recipeId
+        ) {
+          const route = sanitizeRoute(pending);
+          entry = {
+            ...entry,
+            route,
+            stack: entry.stack.map((r, i) => (i === entry!.index ? route : r)),
+          };
+          replaceBrowserEntry(entry);
+        }
+      } else if (!entry.overlay) {
+        pendingOverlayRoute = null;
+      }
       // Same route: an overlay entry was pushed/popped. Only sync the overlay.
       if (
         entry.route.screen === current.screen &&
@@ -430,6 +453,7 @@ export const useScreen = create<ScreenState>()((set, get) => {
     navTick: 0,
 
     go: (s, opts) => {
+      pendingOverlayRoute = null;
       const st = get();
       const recipeId =
         opts?.recipeId ?? (s === "meal" || s === "cooking" ? st.recipeId : undefined);
@@ -486,6 +510,7 @@ export const useScreen = create<ScreenState>()((set, get) => {
     },
 
     back: () => {
+      pendingOverlayRoute = null;
       const st = get();
       const h = browserHistory();
       const entry = readEntry();
@@ -630,14 +655,19 @@ export const useScreen = create<ScreenState>()((set, get) => {
       const next = sanitizeRoute({ ...current, ...patch });
       if (sameRoute(current, next)) return;
       const h = browserHistory();
-      if (h) {
-        const entry = readEntry();
-        if (entry && sameRoute(entry.route, current)) {
-          const stack = entry.stack.map((r, i) =>
-            i === entry.index ? next : r,
-          );
-          replaceBrowserEntry({ route: next, stack, index: entry.index });
-        }
+      const entry = h ? readEntry() : null;
+      if (entry?.overlay) pendingOverlayRoute = next;
+      else if (entry) pendingOverlayRoute = null;
+      if (h && entry && sameRoute(entry.route, current)) {
+        const stack = entry.stack.map((r, i) =>
+          i === entry.index ? next : r,
+        );
+        replaceBrowserEntry({
+          route: next,
+          stack,
+          index: entry.index,
+          ...(entry.overlay ? { overlay: entry.overlay } : {}),
+        });
       }
       set({
         screen: next.screen,
@@ -700,6 +730,14 @@ export const useScreen = create<ScreenState>()((set, get) => {
       const h = browserHistory();
       const entry = readEntry();
       if (h && entry?.overlay === id) {
+        pendingOverlayRoute = sanitizeRoute({
+          screen: st.screen,
+          recipeId: st.recipeId,
+          servings: st.servings,
+          optionalIds: st.optionalIds,
+          substitutions: st.substitutions,
+          section: st.profileSection,
+        });
         set({ overlayId: undefined });
         try {
           h.back();

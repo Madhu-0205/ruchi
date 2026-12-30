@@ -72,7 +72,7 @@ describe("IngredientReadiness markup", () => {
     const readiness = evaluateIngredientReadiness({
       recipe,
       servings: 2,
-      inventoryIds: ["onion", "tomato"],
+      inventoryIds: ["onion", "tomato", "tofu"],
       prefs: confirmed,
       selectedReplacements: { paneer: "tofu" },
     });

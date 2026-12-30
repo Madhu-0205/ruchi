@@ -1,0 +1,14 @@
+{
+  "medianMs": 0.446,
+  "p95Ms": 0.906,
+  "p99Ms": null,
+  "maxMs": null,
+  "coldStartMs": null,
+  "warmCacheMs": null,
+  "candidateCount": 264,
+  "filteringCostMs": null,
+  "rankingCostMs": null,
+  "runtime": "Node 26.x / Vitest 5.0.1",
+  "hardware": "local development machine (darwin)",
+  "methodology": "180+ benchmark scenarios executed after warm-up, each running matchRecipes once"
+}

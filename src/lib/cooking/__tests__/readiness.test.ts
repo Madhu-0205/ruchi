@@ -101,10 +101,11 @@ describe("automatic Kitchen matching", () => {
   });
 
   it("treats an approved replacement as meeting the ingredient need", () => {
+    // V3.1: a selected replacement must actually be stocked to satisfy the need.
     const readiness = evaluateIngredientReadiness({
       recipe: paneerBhurji,
       servings: 2,
-      inventoryIds: ["onion", "tomato"],
+      inventoryIds: ["onion", "tomato", "tofu"],
       prefs: prefs(),
       selectedReplacements: { paneer: "tofu" },
     });
@@ -416,6 +417,6 @@ describe("Start Cooking decision", () => {
     });
     expect(readiness.readyForCooking).toBe(true);
     expect(decideStartAction(paneerBhurji, prefs(), readiness).action).toBe("cook");
-    expect(RECIPES.length).toBe(230);
+    expect(RECIPES.length).toBe(264);
   });
 });

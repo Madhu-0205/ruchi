@@ -307,6 +307,53 @@ describe("history-backed screen navigation", () => {
     );
   });
 
+  it("keeps the overlay history entry when the recipe route syncs while a sheet is open", async () => {
+    const browser = installBrowser();
+    const { useScreen } = await loadRouter();
+    useScreen.getState().hydrate();
+    useScreen.getState().go("meal", { recipeId: "paneer-bhurji", servings: 1 });
+    useScreen.getState().pushOverlay("meal-prep");
+
+    useScreen.getState().syncRoute({ servings: 2 });
+    expect(useScreen.getState().servings).toBe(2);
+    expect(useScreen.getState().overlayId).toBe("meal-prep");
+    expect((browser.entries[browser.index]!.state as { ruchi: { overlay?: string } }).ruchi.overlay).toBe(
+      "meal-prep",
+    );
+
+    // Back still closes only the sheet and keeps the recipe screen.
+    browser.index -= 1;
+    const state = browser.entries[browser.index]!.state;
+    for (const fn of browser.listeners) fn({ state });
+    expect(useScreen.getState().overlayId).toBeUndefined();
+    expect(useScreen.getState().screen).toBe("meal");
+    expect(useScreen.getState().recipeId).toBe("paneer-bhurji");
+    // The route sync survives closing the sheet: base entry and URL stay at 2.
+    expect(useScreen.getState().servings).toBe(2);
+    expect(browser.entries[browser.index]!.url).toBe(
+      "https://ruchi.test/?screen=meal&id=paneer-bhurji&servings=2",
+    );
+  });
+
+  it("closing a sheet after choosing a swap keeps the swap on the base recipe entry", async () => {
+    const browser = installBrowser();
+    const { useScreen } = await loadRouter();
+    useScreen.getState().hydrate();
+    useScreen.getState().go("meal", { recipeId: "paneer-bhurji", servings: 1 });
+    useScreen.getState().pushOverlay("meal-prep");
+    useScreen.getState().syncRoute({ servings: 2, substitutions: { paneer: "tofu" } });
+    useScreen.getState().closeOverlay("meal-prep");
+    expect(useScreen.getState().overlayId).toBeUndefined();
+    expect(useScreen.getState().substitutions).toEqual({ paneer: "tofu" });
+    expect(browser.entries[browser.index]!.url).toBe(
+      "https://ruchi.test/?screen=meal&id=paneer-bhurji&servings=2&swap=paneer%3Atofu",
+    );
+    const baseState = browser.entries[browser.index]!.state as {
+      ruchi: { route: { substitutions?: Record<string, string> } };
+    };
+    expect(baseState.ruchi.route.substitutions).toEqual({ paneer: "tofu" });
+  });
+
   it("an overlay entry is dismissed by Back without leaving the screen", async () => {
     const browser = installBrowser();
     const { useScreen } = await loadRouter();

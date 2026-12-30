@@ -22,8 +22,7 @@ import { useFocusTrap } from "@/lib/nav/focus-trap";
 import { allergyPreferenceState } from "@/lib/food/allergens";
 import { useRuchi, computeStreak } from "@/lib/store";
 import { useHousehold } from "@/lib/store/household";
-import { scaledQuantity, scaleStepTextForRecipe } from "@/lib/engine/units";
-import { groceryUnitFor } from "@/lib/household/grocery";
+import { scaleStepTextForRecipe } from "@/lib/engine/units";
 import { getRecipe } from "@/lib/data/recipes";
 import { evaluateCooking, substitutionAllowed } from "@/lib/food/recommendation-policy";
 import { findIngredient } from "@/lib/data/ingredients";
@@ -63,6 +62,7 @@ import { AllergyReviewSheet } from "@/components/cooking/AllergyReviewSheet";
 import {
   adaptInstructionForPlan,
   buildCookingPlan,
+  cookedPantryRequirements,
   sanitizeReplacements,
 } from "@/lib/cooking/readiness";
 import {
@@ -813,7 +813,13 @@ export default function CookingMode() {
         streakDays={streakAtDone}
         echo={echoLine}
         pantrySlot={
-          <PantryConfirm recipe={recipe} servings={servings} token={sessionToken} />
+          <PantryConfirm
+            recipe={recipe}
+            servings={servings}
+            token={sessionToken}
+            selectedReplacements={routeSubstitutions}
+            prefs={prefs}
+          />
         }
         onHome={() => {
           // Replace the cooking entry: Back from Home must not reopen a
@@ -1267,8 +1273,13 @@ export default function CookingMode() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setStopOpen(false)}
           >
+            <button
+              type="button"
+              aria-label="Dismiss stop cooking dialog"
+              className="absolute inset-0 cursor-default"
+              onClick={() => setStopOpen(false)}
+            />
             <motion.div
               ref={stopDialogRef}
               role="dialog"
@@ -1734,10 +1745,14 @@ function PantryConfirm({
   recipe,
   servings,
   token,
+  selectedReplacements,
+  prefs,
 }: {
   recipe: Recipe;
   servings: number;
   token: string | null;
+  selectedReplacements?: Record<string, string>;
+  prefs: Parameters<typeof cookedPantryRequirements>[0]["prefs"];
 }) {
   const recordConsumption = useHousehold((s) => s.recordConsumption);
   const pantry = useHousehold((s) => s.pantry);
@@ -1745,14 +1760,20 @@ function PantryConfirm({
   // Minted on first confirmation, never during render.
   const keyRef = useRef<string | null>(null);
 
-  const tracked = recipe.ingredients
-    .filter((ri) => !ri.optional && pantry.some((p) => p.ingredientId === ri.ingredientId))
-    .map((ri) => ({
-      ingredientId: ri.ingredientId,
-      quantity: { value: scaledQuantity(ri, servings, recipe.servings), unit: groceryUnitFor(ri.unit) },
-    }));
+  const tracked = cookedPantryRequirements({
+    recipe,
+    servings,
+    selectedReplacements,
+    prefs,
+  }).filter((req) => pantry.some((p) => p.ingredientId === req.ingredientId));
 
   if (tracked.length === 0 || state === "skipped") return null;
+
+  const substitutionKey = Object.keys(selectedReplacements ?? {})
+    .sort()
+    .map((k) => `${k}:${selectedReplacements?.[k]}`)
+    .join(",");
+  const sessionStoreKey = `ruchi:cook-consumption:${recipe.id}:${servings}:${substitutionKey}`;
 
   return (
     <div className="rounded-2xl border border-cream/15 bg-cream/8 p-3.5 text-left">
@@ -1771,12 +1792,17 @@ function PantryConfirm({
             <button
               type="button"
               onClick={() => {
-                keyRef.current ??= `cook:${token ?? "session"}:${recipe.id}:${Date.now()}`;
+                if (!keyRef.current) {
+                  const stored = typeof window !== "undefined" ? window.sessionStorage.getItem(sessionStoreKey) : null;
+                  keyRef.current = stored ?? `cook:${token ?? "session"}:${recipe.id}:${servings}:${substitutionKey}`;
+                  if (!stored && typeof window !== "undefined") window.sessionStorage.setItem(sessionStoreKey, keyRef.current);
+                }
                 recordConsumption({
                   key: keyRef.current,
                   requirements: tracked,
                   note: recipe.name,
                 });
+                if (typeof window !== "undefined") window.sessionStorage.removeItem(sessionStoreKey);
                 setState("done");
               }}
               className="rounded-full bg-cream px-3 py-1.5 text-[11.5px] font-bold text-ink"

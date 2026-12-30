@@ -380,6 +380,55 @@ export const INGREDIENT_ALLERGENS: Readonly<Record<string, IngredientAllergenPro
     unknownFor: ["tree_nut", "peanut", "wheat"],
     note: "Provisional: most chocolate chips contain milk or soy lecithin and may share lines with nuts. Label required.",
   },
+  // ── Stage P7 protein collection additions ──────────────────
+  "soya-granules": { allergens: ["soy"], note: "Soy protein (dry granules)." },
+  "soya-boiled": { allergens: ["soy"], note: "Soy protein; prepared/boiled weight." },
+  broccoli: { allergens: [] },
+  quinoa: { allergens: [] },
+  "rajma-cooked": { allergens: [], note: "Boiled kidney beans; distinct from dry rajma." },
+  "sweet-potato": { allergens: [] },
+  "peri-peri-seasoning": {
+    allergens: [],
+    unknownFor: ["wheat", "milk", "soy", "mustard", "sesame"],
+    note: "Composite seasoning blend; carrier and cross-contact allergens need a product label.",
+  },
+  "paneer-low-fat": { allergens: ["milk"] },
+  zucchini: { allergens: [] },
+  tilapia: { allergens: ["fish"] },
+  lettuce: { allergens: [] },
+  "pita-bread": {
+    allergens: ["wheat"],
+    unknownFor: ["milk", "soy", "sesame"],
+    note: "Wheat flatbread; commercial pita may carry milk, soy or sesame traces. Label required.",
+  },
+  "foxtail-millet": { allergens: [] },
+  "skimmed-milk": { allergens: ["milk"] },
+  "masoor-dal": { allergens: [] },
+  "kala-chana-cooked": { allergens: [], note: "Boiled black chickpeas; distinct from kabuli chickpeas and raw sprouts." },
+  "biryani-masala": {
+    allergens: [],
+    unknownFor: ["wheat", "milk", "soy", "mustard", "sesame"],
+    note: "Composite spice blend; carrier and cross-contact allergens need a product label.",
+  },
+  "roasted-chana": {
+    allergens: [],
+    note: "Whole roasted Bengal gram; check the brand label for cross-contact allergens.",
+  },
+  "tomato-sauce": {
+    allergens: [],
+    unknownFor: ["milk", "wheat", "soy", "mustard", "sesame"],
+    note: "Bottled composite tomato/pizza sauce; carrier and cross-contact allergens need a product label.",
+  },
+  mozzarella: { allergens: ["milk"], note: "Mozzarella cheese; distinct from processed cheese." },
+  "whole-wheat-chapati": {
+    allergens: ["wheat"],
+    unknownFor: ["milk", "soy", "sesame"],
+    note: "Whole-wheat flatbread; commercial chapati may carry milk, soy or sesame traces. Label required.",
+  },
+  "oat-flour": {
+    allergens: [],
+    note: "Oats are not wheat; cross-contact with wheat is common in milling. Check the label.",
+  },
 };
 
 export function allergenProfile(ingredientId: string): IngredientAllergenProfile | undefined {

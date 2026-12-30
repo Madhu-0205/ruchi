@@ -1,0 +1,387 @@
+[
+  {
+    "kind": "prep",
+    "viewport": "320x568",
+    "startEnabledBefore": true,
+    "open1": true,
+    "closeButton": {
+      "inVp": true,
+      "label": "Close ingredient check",
+      "rect": {
+        "l": 271,
+        "t": 89,
+        "w": 29,
+        "h": 28
+      }
+    },
+    "closed": true,
+    "startEnabledAfterClose": true,
+    "reopened": true,
+    "escapeClosed": true
+  },
+  {
+    "kind": "ask",
+    "viewport": "320x568",
+    "trigger": true,
+    "open1": true,
+    "closeButton": {
+      "inVp": true,
+      "rect": {
+        "l": 264,
+        "t": 89,
+        "w": 39,
+        "h": 44
+      }
+    },
+    "closed": true,
+    "reopened": true,
+    "escapeClosed": true
+  },
+  {
+    "kind": "scan-text",
+    "viewport": "320x568",
+    "typeInstead": true,
+    "textarea": true,
+    "beforeType": {
+      "text": "Find meals from these →",
+      "disabled": true,
+      "visible": true
+    },
+    "afterType": {
+      "text": "Find meals from these →",
+      "disabled": false,
+      "visible": true
+    },
+    "enabledAfterType": true
+  },
+  {
+    "kind": "prep",
+    "viewport": "360x800",
+    "startEnabledBefore": true,
+    "open1": true,
+    "closeButton": {
+      "inVp": true,
+      "label": "Close ingredient check",
+      "rect": {
+        "l": 311,
+        "t": 117,
+        "w": 29,
+        "h": 28
+      }
+    },
+    "closed": true,
+    "startEnabledAfterClose": true,
+    "reopened": true,
+    "escapeClosed": true
+  },
+  {
+    "kind": "ask",
+    "viewport": "360x800",
+    "trigger": true,
+    "open1": true,
+    "closeButton": {
+      "inVp": true,
+      "rect": {
+        "l": 299,
+        "t": 117,
+        "w": 44,
+        "h": 44
+      }
+    },
+    "closed": true,
+    "reopened": true,
+    "escapeClosed": true
+  },
+  {
+    "kind": "scan-text",
+    "viewport": "360x800",
+    "typeInstead": true,
+    "textarea": true,
+    "beforeType": {
+      "text": "Find meals from these →",
+      "disabled": true,
+      "visible": true
+    },
+    "afterType": {
+      "text": "Find meals from these →",
+      "disabled": false,
+      "visible": true
+    },
+    "enabledAfterType": true
+  },
+  {
+    "kind": "prep",
+    "viewport": "430x932",
+    "startEnabledBefore": true,
+    "open1": true,
+    "closeButton": {
+      "inVp": true,
+      "label": "Close ingredient check",
+      "rect": {
+        "l": 381,
+        "t": 133,
+        "w": 29,
+        "h": 28
+      }
+    },
+    "closed": true,
+    "startEnabledAfterClose": true,
+    "reopened": true,
+    "escapeClosed": true
+  },
+  {
+    "kind": "ask",
+    "viewport": "430x932",
+    "trigger": true,
+    "open1": true,
+    "closeButton": {
+      "inVp": true,
+      "rect": {
+        "l": 369,
+        "t": 133,
+        "w": 44,
+        "h": 44
+      }
+    },
+    "closed": true,
+    "reopened": true,
+    "escapeClosed": true
+  },
+  {
+    "kind": "scan-text",
+    "viewport": "430x932",
+    "typeInstead": true,
+    "textarea": true,
+    "beforeType": {
+      "text": "Find meals from these →",
+      "disabled": true,
+      "visible": true
+    },
+    "afterType": {
+      "text": "Find meals from these →",
+      "disabled": false,
+      "visible": true
+    },
+    "enabledAfterType": true
+  },
+  {
+    "kind": "prep",
+    "viewport": "768x1024",
+    "startEnabledBefore": true,
+    "open1": true,
+    "closeButton": {
+      "inVp": true,
+      "label": "Close ingredient check",
+      "rect": {
+        "l": 622,
+        "t": 82,
+        "w": 29,
+        "h": 28
+      }
+    },
+    "closed": true,
+    "startEnabledAfterClose": true,
+    "reopened": true,
+    "escapeClosed": true
+  },
+  {
+    "kind": "ask",
+    "viewport": "768x1024",
+    "trigger": true,
+    "open1": true,
+    "closeButton": {
+      "inVp": true,
+      "rect": {
+        "l": 579,
+        "t": 123,
+        "w": 44,
+        "h": 44
+      }
+    },
+    "closed": true,
+    "reopened": true,
+    "escapeClosed": true
+  },
+  {
+    "kind": "scan-text",
+    "viewport": "768x1024",
+    "typeInstead": true,
+    "textarea": true,
+    "beforeType": {
+      "text": "Find meals from these →",
+      "disabled": true,
+      "visible": true
+    },
+    "afterType": {
+      "text": "Find meals from these →",
+      "disabled": false,
+      "visible": true
+    },
+    "enabledAfterType": true
+  },
+  {
+    "kind": "prep",
+    "viewport": "1024x1366",
+    "startEnabledBefore": true,
+    "open1": true,
+    "closeButton": {
+      "inVp": true,
+      "label": "Close ingredient check",
+      "rect": {
+        "l": 750,
+        "t": 104,
+        "w": 29,
+        "h": 28
+      }
+    },
+    "closed": true,
+    "startEnabledAfterClose": true,
+    "reopened": true,
+    "escapeClosed": true
+  },
+  {
+    "kind": "ask",
+    "viewport": "1024x1366",
+    "trigger": true,
+    "open1": true,
+    "closeButton": {
+      "inVp": true,
+      "rect": {
+        "l": 707,
+        "t": 158,
+        "w": 44,
+        "h": 44
+      }
+    },
+    "closed": true,
+    "reopened": true,
+    "escapeClosed": true
+  },
+  {
+    "kind": "scan-text",
+    "viewport": "1024x1366",
+    "typeInstead": true,
+    "textarea": true,
+    "beforeType": {
+      "text": "Find meals from these →",
+      "disabled": true,
+      "visible": true
+    },
+    "afterType": {
+      "text": "Find meals from these →",
+      "disabled": false,
+      "visible": true
+    },
+    "enabledAfterType": true
+  },
+  {
+    "kind": "prep",
+    "viewport": "1440x900",
+    "startEnabledBefore": true,
+    "open1": true,
+    "closeButton": {
+      "inVp": true,
+      "label": "Close ingredient check",
+      "rect": {
+        "l": 958,
+        "t": 75,
+        "w": 29,
+        "h": 28
+      }
+    },
+    "closed": true,
+    "startEnabledAfterClose": true,
+    "reopened": true,
+    "escapeClosed": true
+  },
+  {
+    "kind": "ask",
+    "viewport": "1440x900",
+    "trigger": true,
+    "open1": true,
+    "closeButton": {
+      "inVp": true,
+      "rect": {
+        "l": 915,
+        "t": 111,
+        "w": 44,
+        "h": 44
+      }
+    },
+    "closed": true,
+    "reopened": true,
+    "escapeClosed": true
+  },
+  {
+    "kind": "scan-text",
+    "viewport": "1440x900",
+    "typeInstead": true,
+    "textarea": true,
+    "beforeType": {
+      "text": "Find meals from these →",
+      "disabled": true,
+      "visible": true
+    },
+    "afterType": {
+      "text": "Find meals from these →",
+      "disabled": false,
+      "visible": true
+    },
+    "enabledAfterType": true
+  },
+  {
+    "kind": "prep",
+    "viewport": "390x844",
+    "startEnabledBefore": true,
+    "open1": true,
+    "closeButton": {
+      "inVp": true,
+      "label": "Close ingredient check",
+      "rect": {
+        "l": 341,
+        "t": 122,
+        "w": 29,
+        "h": 28
+      }
+    },
+    "closed": true,
+    "startEnabledAfterClose": true,
+    "reopened": true,
+    "escapeClosed": true
+  },
+  {
+    "kind": "ask",
+    "viewport": "390x844",
+    "trigger": true,
+    "open1": true,
+    "closeButton": {
+      "inVp": true,
+      "rect": {
+        "l": 329,
+        "t": 122,
+        "w": 44,
+        "h": 44
+      }
+    },
+    "closed": true,
+    "reopened": true,
+    "escapeClosed": true
+  },
+  {
+    "kind": "scan-text",
+    "viewport": "390x844",
+    "typeInstead": true,
+    "textarea": true,
+    "beforeType": {
+      "text": "Find meals from these →",
+      "disabled": true,
+      "visible": true
+    },
+    "afterType": {
+      "text": "Find meals from these →",
+      "disabled": false,
+      "visible": true
+    },
+    "enabledAfterType": true
+  }
+]

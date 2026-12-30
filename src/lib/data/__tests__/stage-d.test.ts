@@ -57,8 +57,8 @@ const HELD_KULFI_IDS = [
 ];
 
 describe("Stage D recipe expansion", () => {
-  it("reaches the approved 230-recipe catalog and keeps Kulfi held", () => {
-    expect(RECIPE_COUNT).toBe(230);
+  it("reaches the approved 265-recipe catalog and keeps Kulfi held", () => {
+    expect(RECIPE_COUNT).toBe(264);
     for (const id of NEW_IDS) expect(getRecipe(id), id).toBeDefined();
     for (const id of HELD_KULFI_IDS) expect(getRecipe(id), id).toBeUndefined();
     expect(getRecipe("palak-paneer")).toBeDefined();
@@ -66,7 +66,7 @@ describe("Stage D recipe expansion", () => {
   });
 
   it("classifies every new ingredient for allergens and every active recipe role", () => {
-    expect(INGREDIENTS.length).toBe(162);
+    expect(INGREDIENTS.length).toBe(184);
     for (const ing of INGREDIENTS) {
       // dosakaya is the documented fail-closed legacy gap; every Stage D
       // addition must carry an explicit profile.

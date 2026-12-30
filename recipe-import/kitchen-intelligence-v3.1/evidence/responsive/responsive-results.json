@@ -1,0 +1,8095 @@
+[
+  {
+    "viewport": "320x568",
+    "width": 320,
+    "height": 568,
+    "screen": "home",
+    "metrics": {
+      "url": "/",
+      "vw": 320,
+      "vh": 568,
+      "scrollW": 320,
+      "scrollH": 14352,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 477,
+          "w": 320,
+          "h": 91,
+          "top": 477,
+          "bottom": 568,
+          "left": 0,
+          "right": 320
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 477,
+          "w": 320,
+          "h": 91,
+          "top": 477,
+          "bottom": 568,
+          "left": 0,
+          "right": 320
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "GOOD MORNING, GUEST\n\nWhat's for dinner, really?\n\nYour kitchen, your budget, your",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "320x568",
+    "width": 320,
+    "height": 568,
+    "screen": "discover",
+    "metrics": {
+      "url": "/?screen=discover",
+      "vw": 320,
+      "vh": 568,
+      "scrollW": 320,
+      "scrollH": 25059,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 477,
+          "w": 320,
+          "h": 91,
+          "top": 477,
+          "bottom": 568,
+          "left": 0,
+          "right": 320
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 477,
+          "w": 320,
+          "h": 91,
+          "top": 477,
+          "bottom": 568,
+          "left": 0,
+          "right": 320
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "THE WHOLE KITCHEN\n\nThe cookbook\n\n15 chapters, one real catalog. Turn to a sectio",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "320x568",
+    "width": 320,
+    "height": 568,
+    "screen": "meal",
+    "metrics": {
+      "url": "/?screen=meal&id=paneer-bhurji&servings=2&optional=capsicum%2Ccoriander-leaves",
+      "vw": 320,
+      "vh": 568,
+      "scrollW": 320,
+      "scrollH": 3511,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "div.sticky.bottom-0.z-30.mt-6",
+          "x": 0,
+          "y": 462,
+          "w": 320,
+          "h": 106,
+          "top": 462,
+          "bottom": 568,
+          "left": 0,
+          "right": 320
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [
+        {
+          "el": "button.shrink-0.rounded-full.bg-sage.px-3",
+          "text": "Use tofu"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "Back\n\nEASY / INDIAN\n\nBREAKFAST\n\nPaneer Bhurji\n\nపన్నీర్ బుర్జీ\n\nCrumbed paneer in",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "320x568",
+    "width": 320,
+    "height": 568,
+    "screen": "cooking",
+    "metrics": {
+      "url": "/?screen=cooking&id=paneer-bhurji&servings=2",
+      "vw": 320,
+      "vh": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "div.fixed.inset-0.z-50.flex",
+          "x": 0,
+          "y": 0,
+          "w": 320,
+          "h": 568,
+          "top": 0,
+          "bottom": 568,
+          "left": 0,
+          "right": 320
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "Exit\n1\n2\n3\n4\n6\n\nSTEP 1 OF 6\n\nPaneer Bhurji\nపన్నీర్ బుర్జీ\n\nYou're ~13 minutes aw",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": "cooking-lock"
+    },
+    "errors": []
+  },
+  {
+    "viewport": "320x568",
+    "width": 320,
+    "height": 568,
+    "screen": "scan",
+    "metrics": {
+      "url": "/?screen=scan",
+      "vw": 320,
+      "vh": 568,
+      "scrollW": 320,
+      "scrollH": 1099,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [],
+      "smallTargets": [],
+      "disabledButtons": [
+        {
+          "el": "button.absolute.right-2.5.top-3.rounded-xl",
+          "text": "Attach a photo to your note"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "Back\nShow me the kitchen\n\nOne photo and RUCHI reads what you have — then it deci",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "320x568",
+    "width": 320,
+    "height": 568,
+    "screen": "scan-text",
+    "metrics": {
+      "url": "/?screen=scan",
+      "vw": 320,
+      "vh": 568,
+      "scrollW": 320,
+      "scrollH": 684,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [],
+      "smallTargets": [],
+      "disabledButtons": [
+        {
+          "el": "button.relative.inline-flex.items-center.justify-center",
+          "text": "Find meals from these →"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "Back\nI have…\n\nType them naturally, like you'd tell a flatmate.\n\n \nFind meals fro",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "320x568",
+    "width": 320,
+    "height": 568,
+    "screen": "kitchen",
+    "metrics": {
+      "url": "/?screen=kitchen",
+      "vw": 320,
+      "vh": 568,
+      "scrollW": 320,
+      "scrollH": 2705,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 477,
+          "w": 320,
+          "h": 91,
+          "top": 477,
+          "bottom": 568,
+          "left": 0,
+          "right": 320
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 477,
+          "w": 320,
+          "h": 91,
+          "top": 477,
+          "bottom": 568,
+          "left": 0,
+          "right": 320
+        },
+        {
+          "el": "button.fixed.bottom-[calc(env(safe-area-inset-bottom)+98px)].right-4.z-40",
+          "x": 256,
+          "y": 422,
+          "w": 48,
+          "h": 48,
+          "top": 422,
+          "bottom": 470,
+          "left": 256,
+          "right": 304
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "THE PANTRY\n\nKitchen\n\nWhat you actually have, with quantities when you know them.",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "320x568",
+    "width": 320,
+    "height": 568,
+    "screen": "grocery",
+    "metrics": {
+      "url": "/?screen=grocery",
+      "vw": 320,
+      "vh": 568,
+      "scrollW": 320,
+      "scrollH": 1427,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 477,
+          "w": 320,
+          "h": 91,
+          "top": 477,
+          "bottom": 568,
+          "left": 0,
+          "right": 320
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 477,
+          "w": 320,
+          "h": 91,
+          "top": 477,
+          "bottom": 568,
+          "left": 0,
+          "right": 320
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "HOUSEHOLD MONEY\n\nGrocery calculator\n\nPrice a shopping trip, a month for the fami",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "320x568",
+    "width": 320,
+    "height": 568,
+    "screen": "planner",
+    "metrics": {
+      "url": "/?screen=planner",
+      "vw": 320,
+      "vh": 568,
+      "scrollW": 320,
+      "scrollH": 1538,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 477,
+          "w": 320,
+          "h": 91,
+          "top": 477,
+          "bottom": 568,
+          "left": 0,
+          "right": 320
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 477,
+          "w": 320,
+          "h": 91,
+          "top": 477,
+          "bottom": 568,
+          "left": 0,
+          "right": 320
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "THE WEEK, PRICED\n\nMeal planner\n\nSay it in one line. RUCHI builds a plan from rea",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "320x568",
+    "width": 320,
+    "height": 568,
+    "screen": "builder",
+    "metrics": {
+      "url": "/?screen=builder",
+      "vw": 320,
+      "vh": 568,
+      "scrollW": 320,
+      "scrollH": 2249,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 477,
+          "w": 320,
+          "h": 91,
+          "top": 477,
+          "bottom": 568,
+          "left": 0,
+          "right": 320
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 477,
+          "w": 320,
+          "h": 91,
+          "top": 477,
+          "bottom": 568,
+          "left": 0,
+          "right": 320
+        },
+        {
+          "el": "button.fixed.bottom-[calc(env(safe-area-inset-bottom)+98px)].right-4.z-40",
+          "x": 256,
+          "y": 422,
+          "w": 48,
+          "h": 48,
+          "top": 422,
+          "bottom": 470,
+          "left": 256,
+          "right": 304
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [
+        {
+          "el": "button.relative.inline-flex.items-center.justify-center",
+          "text": "Add to today's plan"
+        },
+        {
+          "el": "button.relative.inline-flex.items-center.justify-center",
+          "text": "Groceries"
+        },
+        {
+          "el": "button.relative.inline-flex.items-center.justify-center",
+          "text": "Cook"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "YOUR PLATE\n\nBuild your own thali\n\nRice, dal, a curry, something cool on the side",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "320x568",
+    "width": 320,
+    "height": 568,
+    "screen": "profile",
+    "metrics": {
+      "url": "/?screen=profile",
+      "vw": 320,
+      "vh": 568,
+      "scrollW": 320,
+      "scrollH": 3496,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 477,
+          "w": 320,
+          "h": 91,
+          "top": 477,
+          "bottom": 568,
+          "left": 0,
+          "right": 320
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 477,
+          "w": 320,
+          "h": 91,
+          "top": 477,
+          "bottom": 568,
+          "left": 0,
+          "right": 320
+        },
+        {
+          "el": "button.fixed.bottom-[calc(env(safe-area-inset-bottom)+98px)].right-4.z-40",
+          "x": 256,
+          "y": 422,
+          "w": 48,
+          "h": 48,
+          "top": 422,
+          "bottom": 470,
+          "left": 256,
+          "right": 304
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "YOUR RUCHI\n\nHey Guest\n\n2 meals cooked on this device\n\nHOUSEHOLD MONEY\n\nSpending ",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "320x568",
+    "width": 320,
+    "height": 568,
+    "screen": "profile-allergies",
+    "metrics": {
+      "url": "/?screen=profile&section=allergies",
+      "vw": 320,
+      "vh": 568,
+      "scrollW": 320,
+      "scrollH": 3496,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 477,
+          "w": 320,
+          "h": 91,
+          "top": 477,
+          "bottom": 568,
+          "left": 0,
+          "right": 320
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 477,
+          "w": 320,
+          "h": 91,
+          "top": 477,
+          "bottom": 568,
+          "left": 0,
+          "right": 320
+        },
+        {
+          "el": "button.fixed.bottom-[calc(env(safe-area-inset-bottom)+98px)].right-4.z-40",
+          "x": 256,
+          "y": 422,
+          "w": 48,
+          "h": 48,
+          "top": 422,
+          "bottom": 470,
+          "left": 256,
+          "right": 304
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "YOUR RUCHI\n\nHey Guest\n\n2 meals cooked on this device\n\nHOUSEHOLD MONEY\n\nSpending ",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "320x568",
+    "width": 320,
+    "height": 568,
+    "screen": "prep-sheet",
+    "metrics": {
+      "url": "/?screen=meal&id=paneer-bhurji&servings=2&optional=capsicum%2Ccoriander-leaves",
+      "vw": 320,
+      "vh": 568,
+      "scrollW": 320,
+      "scrollH": 3511,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": {
+        "rect": {
+          "x": 0,
+          "y": 68,
+          "w": 320,
+          "h": 500,
+          "top": 68,
+          "bottom": 568,
+          "left": 0,
+          "right": 320
+        },
+        "fitsX": true,
+        "fitsY": true,
+        "scrollH": 1066,
+        "clientH": 499,
+        "closeRect": {
+          "x": 271,
+          "y": 89,
+          "w": 29,
+          "h": 28,
+          "top": 89,
+          "bottom": 117,
+          "left": 271,
+          "right": 300
+        },
+        "closeInViewport": true
+      },
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "div.sticky.bottom-0.z-30.mt-6",
+          "x": 0,
+          "y": 462,
+          "w": 320,
+          "h": 106,
+          "top": 462,
+          "bottom": 568,
+          "left": 0,
+          "right": 320
+        },
+        {
+          "el": "div.fixed.inset-0.z-[70].flex",
+          "x": 0,
+          "y": 0,
+          "w": 320,
+          "h": 568,
+          "top": 0,
+          "bottom": 568,
+          "left": 0,
+          "right": 320
+        },
+        {
+          "el": "div.sticky.bottom-0.mt-4.border-t",
+          "x": 20,
+          "y": 440,
+          "w": 280,
+          "h": 108,
+          "top": 440,
+          "bottom": 548,
+          "left": 20,
+          "right": 300
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [
+        {
+          "el": "button.shrink-0.rounded-full.bg-sage.px-3",
+          "text": "Use tofu"
+        },
+        {
+          "el": "button.shrink-0.rounded-full.bg-sage.px-3",
+          "text": "Use tofu"
+        },
+        {
+          "el": "button.min-h-[48px].flex-[1.4].rounded-2xl.bg-flame-cta",
+          "text": "Start cooking"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "Back\n\nEASY / INDIAN\n\nBREAKFAST\n\nPaneer Bhurji\n\nపన్నీర్ బుర్జీ\n\nCrumbed paneer in",
+      "hasMain": true,
+      "hasDialog": true,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "320x568",
+    "width": 320,
+    "height": 568,
+    "screen": "ask-ruchi",
+    "metrics": {
+      "url": "/",
+      "vw": 320,
+      "vh": 568,
+      "scrollW": 320,
+      "scrollH": 14352,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": {
+        "rect": {
+          "x": 0,
+          "y": 68,
+          "w": 320,
+          "h": 500,
+          "top": 68,
+          "bottom": 568,
+          "left": 0,
+          "right": 320
+        },
+        "fitsX": true,
+        "fitsY": true,
+        "scrollH": 498,
+        "clientH": 498,
+        "closeRect": {
+          "x": 264,
+          "y": 89,
+          "w": 39,
+          "h": 44,
+          "top": 89,
+          "bottom": 133,
+          "left": 264,
+          "right": 303
+        },
+        "closeInViewport": true
+      },
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 477,
+          "w": 320,
+          "h": 91,
+          "top": 477,
+          "bottom": 568,
+          "left": 0,
+          "right": 320
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 477,
+          "w": 320,
+          "h": 91,
+          "top": 477,
+          "bottom": 568,
+          "left": 0,
+          "right": 320
+        },
+        {
+          "el": "div.fixed.inset-0.z-[70].flex",
+          "x": 0,
+          "y": 0,
+          "w": 320,
+          "h": 568,
+          "top": 0,
+          "bottom": 568,
+          "left": 0,
+          "right": 320
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [
+        {
+          "el": "button.flex.h-12.w-12.shrink-0",
+          "text": "Send question"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "GOOD MORNING, GUEST\n\nWhat's for dinner, really?\n\nYour kitchen, your budget, your",
+      "hasMain": true,
+      "hasDialog": true,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "320x568",
+    "width": 320,
+    "height": 568,
+    "screen": "cookbook",
+    "metrics": {
+      "url": "/cookbook",
+      "vw": 320,
+      "vh": 568,
+      "scrollW": 320,
+      "scrollH": 15529,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": {
+          "x": 24,
+          "y": 40,
+          "w": 272,
+          "h": 196,
+          "top": 40,
+          "bottom": 236,
+          "left": 24,
+          "right": 296
+        }
+      },
+      "sticky": [],
+      "smallTargets": [
+        {
+          "el": "a.underline-offset-2.hover:underline",
+          "w": 208,
+          "h": 17,
+          "text": "One-Pot Tandoori Chicken Rice"
+        },
+        {
+          "el": "a.underline-offset-2.hover:underline",
+          "w": 191,
+          "h": 17,
+          "text": "Pepper Chicken & Potato Pot"
+        },
+        {
+          "el": "a.underline-offset-2.hover:underline",
+          "w": 154,
+          "h": 17,
+          "text": "Lemon Pepper Chicken"
+        },
+        {
+          "el": "a.underline-offset-2.hover:underline",
+          "w": 143,
+          "h": 17,
+          "text": "Onion Tomato Paneer"
+        }
+      ],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "RUCHI\n\nOne-Pan Kitchen\n\nLess mess. More flavour.\n\nDiscover delicious everyday me",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "320x568",
+    "width": 320,
+    "height": 568,
+    "screen": "privacy",
+    "metrics": {
+      "url": "/privacy",
+      "vw": 320,
+      "vh": 568,
+      "scrollW": 320,
+      "scrollH": 3443,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "Privacy & account deletion · RUCHI",
+      "mainText": "RUCHI\n\nPrivacy & account deletion\n\nRUCHI is a small cooking app. This page expla",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "320x568",
+    "width": 320,
+    "height": 568,
+    "screen": "scan-confirm",
+    "metrics": {
+      "url": "/?screen=scan",
+      "vw": 320,
+      "vh": 568,
+      "scrollW": 320,
+      "scrollH": 717,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [],
+      "smallTargets": [
+        {
+          "el": "button.ml-2.text-[12px].font-medium.text-muted",
+          "w": 68,
+          "h": 19,
+          "text": "set quantity"
+        },
+        {
+          "el": "button.rounded-full.p-1.5.text-muted.transition-colors",
+          "w": 27,
+          "h": 27,
+          "text": "Remove Paneer"
+        },
+        {
+          "el": "button.ml-2.text-[12px].font-medium.text-muted",
+          "w": 68,
+          "h": 19,
+          "text": "set quantity"
+        },
+        {
+          "el": "button.rounded-full.p-1.5.text-muted.transition-colors",
+          "w": 27,
+          "h": 27,
+          "text": "Remove Onion"
+        },
+        {
+          "el": "button.ml-2.text-[12px].font-medium.text-muted",
+          "w": 68,
+          "h": 19,
+          "text": "set quantity"
+        },
+        {
+          "el": "button.rounded-full.p-1.5.text-muted.transition-colors",
+          "w": 27,
+          "h": 27,
+          "text": "Remove Tomato"
+        }
+      ],
+      "disabledButtons": [
+        {
+          "el": "button.relative.inline-flex.items-center.justify-center",
+          "text": ""
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "Back\nGot it — here's what I heard\n\n3 ingredients ready. Remove anything wrong, a",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "320x568",
+    "width": 320,
+    "height": 568,
+    "screen": "scan-results",
+    "metrics": {
+      "url": "/",
+      "vw": 320,
+      "vh": 568,
+      "scrollW": 320,
+      "scrollH": 14328,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 477,
+          "w": 320,
+          "h": 91,
+          "top": 477,
+          "bottom": 568,
+          "left": 0,
+          "right": 320
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 477,
+          "w": 320,
+          "h": 91,
+          "top": 477,
+          "bottom": 568,
+          "left": 0,
+          "right": 320
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "GOOD MORNING, GUEST\n\nWhat's for dinner, really?\n\nYour kitchen, your budget, your",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "320x568",
+    "width": 320,
+    "height": 568,
+    "screen": "cooking-completion",
+    "metrics": {
+      "url": "/?screen=cooking&id=paneer-bhurji&servings=2",
+      "vw": 320,
+      "vh": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "div.fixed.inset-0.z-50.overflow-y-auto",
+          "x": 0,
+          "y": 0,
+          "w": 320,
+          "h": 568,
+          "top": 0,
+          "bottom": 568,
+          "left": 0,
+          "right": 320
+        },
+        {
+          "el": "div.pointer-events-none.fixed.inset-0",
+          "x": 0,
+          "y": 0,
+          "w": 320,
+          "h": 568,
+          "top": 0,
+          "bottom": 568,
+          "left": 0,
+          "right": 320
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "DINNER DONE.\n\nPaneer Bhurji\n\n22g protein · 436 kcal\n\nNutrition figures are estim",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": "cooking-lock"
+    },
+    "errors": []
+  },
+  {
+    "viewport": "360x800",
+    "width": 360,
+    "height": 800,
+    "screen": "home",
+    "metrics": {
+      "url": "/",
+      "vw": 360,
+      "vh": 800,
+      "scrollW": 360,
+      "scrollH": 14454,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 709,
+          "w": 360,
+          "h": 91,
+          "top": 709,
+          "bottom": 800,
+          "left": 0,
+          "right": 360
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 709,
+          "w": 360,
+          "h": 91,
+          "top": 709,
+          "bottom": 800,
+          "left": 0,
+          "right": 360
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "GOOD MORNING, GUEST\n\nWhat's for dinner, really?\n\nYour kitchen, your budget, your",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "360x800",
+    "width": 360,
+    "height": 800,
+    "screen": "discover",
+    "metrics": {
+      "url": "/?screen=discover",
+      "vw": 360,
+      "vh": 800,
+      "scrollW": 360,
+      "scrollH": 25812,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 709,
+          "w": 360,
+          "h": 91,
+          "top": 709,
+          "bottom": 800,
+          "left": 0,
+          "right": 360
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 709,
+          "w": 360,
+          "h": 91,
+          "top": 709,
+          "bottom": 800,
+          "left": 0,
+          "right": 360
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "THE WHOLE KITCHEN\n\nThe cookbook\n\n15 chapters, one real catalog. Turn to a sectio",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "360x800",
+    "width": 360,
+    "height": 800,
+    "screen": "meal",
+    "metrics": {
+      "url": "/?screen=meal&id=paneer-bhurji&servings=2&optional=capsicum%2Ccoriander-leaves",
+      "vw": 360,
+      "vh": 800,
+      "scrollW": 360,
+      "scrollH": 3756,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "div.sticky.bottom-0.z-30.mt-6",
+          "x": 0,
+          "y": 694,
+          "w": 360,
+          "h": 106,
+          "top": 694,
+          "bottom": 800,
+          "left": 0,
+          "right": 360
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [
+        {
+          "el": "button.shrink-0.rounded-full.bg-sage.px-3",
+          "text": "Use tofu"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "Back\n\nEASY / INDIAN\n\nBREAKFAST\n\nPaneer Bhurji\n\nపన్నీర్ బుర్జీ\n\nCrumbed paneer in",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "360x800",
+    "width": 360,
+    "height": 800,
+    "screen": "cooking",
+    "metrics": {
+      "url": "/?screen=cooking&id=paneer-bhurji&servings=2",
+      "vw": 360,
+      "vh": 800,
+      "scrollW": 360,
+      "scrollH": 800,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "div.fixed.inset-0.z-50.flex",
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 800,
+          "top": 0,
+          "bottom": 800,
+          "left": 0,
+          "right": 360
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "Exit\n1\n2\n3\n4\n6\n\nSTEP 1 OF 6\n\nPaneer Bhurji\nపన్నీర్ బుర్జీ\n\nYou're ~13 minutes aw",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": "cooking-lock"
+    },
+    "errors": []
+  },
+  {
+    "viewport": "360x800",
+    "width": 360,
+    "height": 800,
+    "screen": "scan",
+    "metrics": {
+      "url": "/?screen=scan",
+      "vw": 360,
+      "vh": 800,
+      "scrollW": 360,
+      "scrollH": 1061,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [],
+      "smallTargets": [],
+      "disabledButtons": [
+        {
+          "el": "button.absolute.right-2.5.top-3.rounded-xl",
+          "text": "Attach a photo to your note"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "Back\nShow me the kitchen\n\nOne photo and RUCHI reads what you have — then it deci",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "360x800",
+    "width": 360,
+    "height": 800,
+    "screen": "scan-text",
+    "metrics": {
+      "url": "/?screen=scan",
+      "vw": 360,
+      "vh": 800,
+      "scrollW": 360,
+      "scrollH": 800,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [],
+      "smallTargets": [],
+      "disabledButtons": [
+        {
+          "el": "button.relative.inline-flex.items-center.justify-center",
+          "text": "Find meals from these →"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "Back\nI have…\n\nType them naturally, like you'd tell a flatmate.\n\n \nFind meals fro",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "360x800",
+    "width": 360,
+    "height": 800,
+    "screen": "kitchen",
+    "metrics": {
+      "url": "/?screen=kitchen",
+      "vw": 360,
+      "vh": 800,
+      "scrollW": 360,
+      "scrollH": 2513,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 709,
+          "w": 360,
+          "h": 91,
+          "top": 709,
+          "bottom": 800,
+          "left": 0,
+          "right": 360
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 709,
+          "w": 360,
+          "h": 91,
+          "top": 709,
+          "bottom": 800,
+          "left": 0,
+          "right": 360
+        },
+        {
+          "el": "button.fixed.bottom-[calc(env(safe-area-inset-bottom)+98px)].right-4.z-40",
+          "x": 296,
+          "y": 654,
+          "w": 48,
+          "h": 48,
+          "top": 654,
+          "bottom": 702,
+          "left": 296,
+          "right": 344
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "THE PANTRY\n\nKitchen\n\nWhat you actually have, with quantities when you know them.",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "360x800",
+    "width": 360,
+    "height": 800,
+    "screen": "grocery",
+    "metrics": {
+      "url": "/?screen=grocery",
+      "vw": 360,
+      "vh": 800,
+      "scrollW": 360,
+      "scrollH": 1427,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 709,
+          "w": 360,
+          "h": 91,
+          "top": 709,
+          "bottom": 800,
+          "left": 0,
+          "right": 360
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 709,
+          "w": 360,
+          "h": 91,
+          "top": 709,
+          "bottom": 800,
+          "left": 0,
+          "right": 360
+        }
+      ],
+      "smallTargets": [
+        {
+          "el": "button.rounded-full.p-1.5.text-muted.hover:text-flame-deep",
+          "w": 27,
+          "h": 27,
+          "text": "Remove Rice"
+        },
+        {
+          "el": "button.rounded-full.p-1.5.text-muted.hover:text-flame-deep",
+          "w": 27,
+          "h": 27,
+          "text": "Remove Toor dal"
+        }
+      ],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "HOUSEHOLD MONEY\n\nGrocery calculator\n\nPrice a shopping trip, a month for the fami",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "360x800",
+    "width": 360,
+    "height": 800,
+    "screen": "planner",
+    "metrics": {
+      "url": "/?screen=planner",
+      "vw": 360,
+      "vh": 800,
+      "scrollW": 360,
+      "scrollH": 1476,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 709,
+          "w": 360,
+          "h": 91,
+          "top": 709,
+          "bottom": 800,
+          "left": 0,
+          "right": 360
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 709,
+          "w": 360,
+          "h": 91,
+          "top": 709,
+          "bottom": 800,
+          "left": 0,
+          "right": 360
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "THE WEEK, PRICED\n\nMeal planner\n\nSay it in one line. RUCHI builds a plan from rea",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "360x800",
+    "width": 360,
+    "height": 800,
+    "screen": "builder",
+    "metrics": {
+      "url": "/?screen=builder",
+      "vw": 360,
+      "vh": 800,
+      "scrollW": 360,
+      "scrollH": 2150,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 709,
+          "w": 360,
+          "h": 91,
+          "top": 709,
+          "bottom": 800,
+          "left": 0,
+          "right": 360
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 709,
+          "w": 360,
+          "h": 91,
+          "top": 709,
+          "bottom": 800,
+          "left": 0,
+          "right": 360
+        },
+        {
+          "el": "button.fixed.bottom-[calc(env(safe-area-inset-bottom)+98px)].right-4.z-40",
+          "x": 296,
+          "y": 654,
+          "w": 48,
+          "h": 48,
+          "top": 654,
+          "bottom": 702,
+          "left": 296,
+          "right": 344
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [
+        {
+          "el": "button.relative.inline-flex.items-center.justify-center",
+          "text": "Add to today's plan"
+        },
+        {
+          "el": "button.relative.inline-flex.items-center.justify-center",
+          "text": "Groceries"
+        },
+        {
+          "el": "button.relative.inline-flex.items-center.justify-center",
+          "text": "Cook"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "YOUR PLATE\n\nBuild your own thali\n\nRice, dal, a curry, something cool on the side",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "360x800",
+    "width": 360,
+    "height": 800,
+    "screen": "profile",
+    "metrics": {
+      "url": "/?screen=profile",
+      "vw": 360,
+      "vh": 800,
+      "scrollW": 360,
+      "scrollH": 3389,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 709,
+          "w": 360,
+          "h": 91,
+          "top": 709,
+          "bottom": 800,
+          "left": 0,
+          "right": 360
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 709,
+          "w": 360,
+          "h": 91,
+          "top": 709,
+          "bottom": 800,
+          "left": 0,
+          "right": 360
+        },
+        {
+          "el": "button.fixed.bottom-[calc(env(safe-area-inset-bottom)+98px)].right-4.z-40",
+          "x": 296,
+          "y": 654,
+          "w": 48,
+          "h": 48,
+          "top": 654,
+          "bottom": 702,
+          "left": 296,
+          "right": 344
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "YOUR RUCHI\n\nHey Guest\n\n3 meals cooked on this device\n\nHOUSEHOLD MONEY\n\nSpending ",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "360x800",
+    "width": 360,
+    "height": 800,
+    "screen": "profile-allergies",
+    "metrics": {
+      "url": "/?screen=profile&section=allergies",
+      "vw": 360,
+      "vh": 800,
+      "scrollW": 360,
+      "scrollH": 3389,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 709,
+          "w": 360,
+          "h": 91,
+          "top": 709,
+          "bottom": 800,
+          "left": 0,
+          "right": 360
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 709,
+          "w": 360,
+          "h": 91,
+          "top": 709,
+          "bottom": 800,
+          "left": 0,
+          "right": 360
+        },
+        {
+          "el": "button.fixed.bottom-[calc(env(safe-area-inset-bottom)+98px)].right-4.z-40",
+          "x": 296,
+          "y": 654,
+          "w": 48,
+          "h": 48,
+          "top": 654,
+          "bottom": 702,
+          "left": 296,
+          "right": 344
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "YOUR RUCHI\n\nHey Guest\n\n3 meals cooked on this device\n\nHOUSEHOLD MONEY\n\nSpending ",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "360x800",
+    "width": 360,
+    "height": 800,
+    "screen": "prep-sheet",
+    "metrics": {
+      "url": "/?screen=meal&id=paneer-bhurji&servings=2&optional=capsicum%2Ccoriander-leaves",
+      "vw": 360,
+      "vh": 800,
+      "scrollW": 360,
+      "scrollH": 3756,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": {
+        "rect": {
+          "x": 0,
+          "y": 96,
+          "w": 360,
+          "h": 704,
+          "top": 96,
+          "bottom": 800,
+          "left": 0,
+          "right": 360
+        },
+        "fitsX": true,
+        "fitsY": true,
+        "scrollH": 1402,
+        "clientH": 703,
+        "closeRect": {
+          "x": 311,
+          "y": 117,
+          "w": 29,
+          "h": 28,
+          "top": 117,
+          "bottom": 145,
+          "left": 311,
+          "right": 340
+        },
+        "closeInViewport": true
+      },
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "div.sticky.bottom-0.z-30.mt-6",
+          "x": 0,
+          "y": 694,
+          "w": 360,
+          "h": 106,
+          "top": 694,
+          "bottom": 800,
+          "left": 0,
+          "right": 360
+        },
+        {
+          "el": "div.fixed.inset-0.z-[70].flex",
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 800,
+          "top": 0,
+          "bottom": 800,
+          "left": 0,
+          "right": 360
+        },
+        {
+          "el": "div.sticky.bottom-0.mt-4.border-t",
+          "x": 20,
+          "y": 672,
+          "w": 320,
+          "h": 108,
+          "top": 672,
+          "bottom": 780,
+          "left": 20,
+          "right": 340
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [
+        {
+          "el": "button.shrink-0.rounded-full.bg-sage.px-3",
+          "text": "Use tofu"
+        },
+        {
+          "el": "button.shrink-0.rounded-full.bg-sage.px-3",
+          "text": "Use tofu"
+        },
+        {
+          "el": "button.min-h-[48px].flex-[1.4].rounded-2xl.bg-flame-cta",
+          "text": "Start cooking"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "Back\n\nEASY / INDIAN\n\nBREAKFAST\n\nPaneer Bhurji\n\nపన్నీర్ బుర్జీ\n\nCrumbed paneer in",
+      "hasMain": true,
+      "hasDialog": true,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "360x800",
+    "width": 360,
+    "height": 800,
+    "screen": "ask-ruchi",
+    "metrics": {
+      "url": "/",
+      "vw": 360,
+      "vh": 800,
+      "scrollW": 360,
+      "scrollH": 14454,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": {
+        "rect": {
+          "x": 0,
+          "y": 96,
+          "w": 360,
+          "h": 704,
+          "top": 96,
+          "bottom": 800,
+          "left": 0,
+          "right": 360
+        },
+        "fitsX": true,
+        "fitsY": true,
+        "scrollH": 702,
+        "clientH": 702,
+        "closeRect": {
+          "x": 299,
+          "y": 117,
+          "w": 44,
+          "h": 44,
+          "top": 117,
+          "bottom": 161,
+          "left": 299,
+          "right": 343
+        },
+        "closeInViewport": true
+      },
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 709,
+          "w": 360,
+          "h": 91,
+          "top": 709,
+          "bottom": 800,
+          "left": 0,
+          "right": 360
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 709,
+          "w": 360,
+          "h": 91,
+          "top": 709,
+          "bottom": 800,
+          "left": 0,
+          "right": 360
+        },
+        {
+          "el": "div.fixed.inset-0.z-[70].flex",
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 800,
+          "top": 0,
+          "bottom": 800,
+          "left": 0,
+          "right": 360
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [
+        {
+          "el": "button.flex.h-12.w-12.shrink-0",
+          "text": "Send question"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "GOOD MORNING, GUEST\n\nWhat's for dinner, really?\n\nYour kitchen, your budget, your",
+      "hasMain": true,
+      "hasDialog": true,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "360x800",
+    "width": 360,
+    "height": 800,
+    "screen": "cookbook",
+    "metrics": {
+      "url": "/cookbook",
+      "vw": 360,
+      "vh": 800,
+      "scrollW": 360,
+      "scrollH": 14629,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": {
+          "x": 24,
+          "y": 40,
+          "w": 312,
+          "h": 172,
+          "top": 40,
+          "bottom": 212,
+          "left": 24,
+          "right": 336
+        }
+      },
+      "sticky": [],
+      "smallTargets": [
+        {
+          "el": "a.underline-offset-2.hover:underline",
+          "w": 208,
+          "h": 17,
+          "text": "One-Pot Tandoori Chicken Rice"
+        },
+        {
+          "el": "a.underline-offset-2.hover:underline",
+          "w": 191,
+          "h": 17,
+          "text": "Pepper Chicken & Potato Pot"
+        },
+        {
+          "el": "a.underline-offset-2.hover:underline",
+          "w": 154,
+          "h": 17,
+          "text": "Lemon Pepper Chicken"
+        },
+        {
+          "el": "a.underline-offset-2.hover:underline",
+          "w": 143,
+          "h": 17,
+          "text": "Onion Tomato Paneer"
+        },
+        {
+          "el": "a.underline-offset-2.hover:underline",
+          "w": 182,
+          "h": 17,
+          "text": "Coconut Lime Tawa Paneer"
+        },
+        {
+          "el": "a.underline-offset-2.hover:underline",
+          "w": 118,
+          "h": 17,
+          "text": "Pepper Bhindi Fry"
+        }
+      ],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "RUCHI\n\nOne-Pan Kitchen\n\nLess mess. More flavour.\n\nDiscover delicious everyday me",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "360x800",
+    "width": 360,
+    "height": 800,
+    "screen": "privacy",
+    "metrics": {
+      "url": "/privacy",
+      "vw": 360,
+      "vh": 800,
+      "scrollW": 360,
+      "scrollH": 3126,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "Privacy & account deletion · RUCHI",
+      "mainText": "RUCHI\n\nPrivacy & account deletion\n\nRUCHI is a small cooking app. This page expla",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "360x800",
+    "width": 360,
+    "height": 800,
+    "screen": "scan-confirm",
+    "metrics": {
+      "url": "/?screen=scan",
+      "vw": 360,
+      "vh": 800,
+      "scrollW": 360,
+      "scrollH": 800,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [],
+      "smallTargets": [
+        {
+          "el": "button.ml-2.text-[12px].font-medium.text-muted",
+          "w": 68,
+          "h": 19,
+          "text": "set quantity"
+        },
+        {
+          "el": "button.rounded-full.p-1.5.text-muted.transition-colors",
+          "w": 27,
+          "h": 27,
+          "text": "Remove Paneer"
+        },
+        {
+          "el": "button.ml-2.text-[12px].font-medium.text-muted",
+          "w": 68,
+          "h": 19,
+          "text": "set quantity"
+        },
+        {
+          "el": "button.rounded-full.p-1.5.text-muted.transition-colors",
+          "w": 27,
+          "h": 27,
+          "text": "Remove Onion"
+        },
+        {
+          "el": "button.ml-2.text-[12px].font-medium.text-muted",
+          "w": 68,
+          "h": 19,
+          "text": "set quantity"
+        },
+        {
+          "el": "button.rounded-full.p-1.5.text-muted.transition-colors",
+          "w": 27,
+          "h": 27,
+          "text": "Remove Tomato"
+        }
+      ],
+      "disabledButtons": [
+        {
+          "el": "button.relative.inline-flex.items-center.justify-center",
+          "text": ""
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "Back\nGot it — here's what I heard\n\n3 ingredients ready. Remove anything wrong, a",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "360x800",
+    "width": 360,
+    "height": 800,
+    "screen": "scan-results",
+    "metrics": {
+      "url": "/",
+      "vw": 360,
+      "vh": 800,
+      "scrollW": 360,
+      "scrollH": 14430,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 709,
+          "w": 360,
+          "h": 91,
+          "top": 709,
+          "bottom": 800,
+          "left": 0,
+          "right": 360
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 709,
+          "w": 360,
+          "h": 91,
+          "top": 709,
+          "bottom": 800,
+          "left": 0,
+          "right": 360
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "GOOD MORNING, GUEST\n\nWhat's for dinner, really?\n\nYour kitchen, your budget, your",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "360x800",
+    "width": 360,
+    "height": 800,
+    "screen": "cooking-completion",
+    "metrics": {
+      "url": "/?screen=cooking&id=paneer-bhurji&servings=2",
+      "vw": 360,
+      "vh": 800,
+      "scrollW": 360,
+      "scrollH": 800,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "div.fixed.inset-0.z-50.overflow-y-auto",
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 800,
+          "top": 0,
+          "bottom": 800,
+          "left": 0,
+          "right": 360
+        },
+        {
+          "el": "div.pointer-events-none.fixed.inset-0",
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 800,
+          "top": 0,
+          "bottom": 800,
+          "left": 0,
+          "right": 360
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "DINNER DONE.\n\nPaneer Bhurji\n\n22g protein · 436 kcal\n\nNutrition figures are estim",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": "cooking-lock"
+    },
+    "errors": []
+  },
+  {
+    "viewport": "430x932",
+    "width": 430,
+    "height": 932,
+    "screen": "home",
+    "metrics": {
+      "url": "/",
+      "vw": 430,
+      "vh": 932,
+      "scrollW": 430,
+      "scrollH": 15301,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 841,
+          "w": 430,
+          "h": 91,
+          "top": 841,
+          "bottom": 932,
+          "left": 0,
+          "right": 430
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 841,
+          "w": 430,
+          "h": 91,
+          "top": 841,
+          "bottom": 932,
+          "left": 0,
+          "right": 430
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "GOOD MORNING, GUEST\n\nWhat's for dinner, really?\n\nYour kitchen, your budget, your",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "430x932",
+    "width": 430,
+    "height": 932,
+    "screen": "discover",
+    "metrics": {
+      "url": "/?screen=discover",
+      "vw": 430,
+      "vh": 932,
+      "scrollW": 430,
+      "scrollH": 28754,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 841,
+          "w": 430,
+          "h": 91,
+          "top": 841,
+          "bottom": 932,
+          "left": 0,
+          "right": 430
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 841,
+          "w": 430,
+          "h": 91,
+          "top": 841,
+          "bottom": 932,
+          "left": 0,
+          "right": 430
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "THE WHOLE KITCHEN\n\nThe cookbook\n\n15 chapters, one real catalog. Turn to a sectio",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "430x932",
+    "width": 430,
+    "height": 932,
+    "screen": "meal",
+    "metrics": {
+      "url": "/?screen=meal&id=paneer-bhurji&servings=2&optional=capsicum%2Ccoriander-leaves",
+      "vw": 430,
+      "vh": 932,
+      "scrollW": 430,
+      "scrollH": 3669,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "div.sticky.bottom-0.z-30.mt-6",
+          "x": 0,
+          "y": 826,
+          "w": 430,
+          "h": 106,
+          "top": 826,
+          "bottom": 932,
+          "left": 0,
+          "right": 430
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [
+        {
+          "el": "button.shrink-0.rounded-full.bg-sage.px-3",
+          "text": "Use tofu"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "Back\n\nEASY / INDIAN\n\nBREAKFAST\n\nPaneer Bhurji\n\nపన్నీర్ బుర్జీ\n\nCrumbed paneer in",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "430x932",
+    "width": 430,
+    "height": 932,
+    "screen": "cooking",
+    "metrics": {
+      "url": "/?screen=cooking&id=paneer-bhurji&servings=2",
+      "vw": 430,
+      "vh": 932,
+      "scrollW": 430,
+      "scrollH": 932,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "div.fixed.inset-0.z-50.flex",
+          "x": 0,
+          "y": 0,
+          "w": 430,
+          "h": 932,
+          "top": 0,
+          "bottom": 932,
+          "left": 0,
+          "right": 430
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "Exit\n1\n2\n3\n4\n6\n\nSTEP 1 OF 6\n\nPaneer Bhurji\nపన్నీర్ బుర్జీ\n\nYou're ~13 minutes aw",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": "cooking-lock"
+    },
+    "errors": []
+  },
+  {
+    "viewport": "430x932",
+    "width": 430,
+    "height": 932,
+    "screen": "scan",
+    "metrics": {
+      "url": "/?screen=scan",
+      "vw": 430,
+      "vh": 932,
+      "scrollW": 430,
+      "scrollH": 968,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [],
+      "smallTargets": [],
+      "disabledButtons": [
+        {
+          "el": "button.absolute.right-2.5.top-3.rounded-xl",
+          "text": "Attach a photo to your note"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "Back\nShow me the kitchen\n\nOne photo and RUCHI reads what you have — then it deci",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "430x932",
+    "width": 430,
+    "height": 932,
+    "screen": "scan-text",
+    "metrics": {
+      "url": "/?screen=scan",
+      "vw": 430,
+      "vh": 932,
+      "scrollW": 430,
+      "scrollH": 932,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [],
+      "smallTargets": [],
+      "disabledButtons": [
+        {
+          "el": "button.relative.inline-flex.items-center.justify-center",
+          "text": "Find meals from these →"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "Back\nI have…\n\nType them naturally, like you'd tell a flatmate.\n\n \nFind meals fro",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "430x932",
+    "width": 430,
+    "height": 932,
+    "screen": "kitchen",
+    "metrics": {
+      "url": "/?screen=kitchen",
+      "vw": 430,
+      "vh": 932,
+      "scrollW": 430,
+      "scrollH": 2440,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 841,
+          "w": 430,
+          "h": 91,
+          "top": 841,
+          "bottom": 932,
+          "left": 0,
+          "right": 430
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 841,
+          "w": 430,
+          "h": 91,
+          "top": 841,
+          "bottom": 932,
+          "left": 0,
+          "right": 430
+        },
+        {
+          "el": "button.fixed.bottom-[calc(env(safe-area-inset-bottom)+98px)].right-4.z-40",
+          "x": 366,
+          "y": 786,
+          "w": 48,
+          "h": 48,
+          "top": 786,
+          "bottom": 834,
+          "left": 366,
+          "right": 414
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "THE PANTRY\n\nKitchen\n\nWhat you actually have, with quantities when you know them.",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "430x932",
+    "width": 430,
+    "height": 932,
+    "screen": "grocery",
+    "metrics": {
+      "url": "/?screen=grocery",
+      "vw": 430,
+      "vh": 932,
+      "scrollW": 430,
+      "scrollH": 1348,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 841,
+          "w": 430,
+          "h": 91,
+          "top": 841,
+          "bottom": 932,
+          "left": 0,
+          "right": 430
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 841,
+          "w": 430,
+          "h": 91,
+          "top": 841,
+          "bottom": 932,
+          "left": 0,
+          "right": 430
+        }
+      ],
+      "smallTargets": [
+        {
+          "el": "button.rounded-full.p-1.5.text-muted.hover:text-flame-deep",
+          "w": 27,
+          "h": 27,
+          "text": "Remove Rice"
+        },
+        {
+          "el": "button.rounded-full.p-1.5.text-muted.hover:text-flame-deep",
+          "w": 27,
+          "h": 27,
+          "text": "Remove Toor dal"
+        },
+        {
+          "el": "button.rounded-full.p-1.5.text-muted.hover:text-flame-deep",
+          "w": 27,
+          "h": 27,
+          "text": "Remove Onions"
+        }
+      ],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "HOUSEHOLD MONEY\n\nGrocery calculator\n\nPrice a shopping trip, a month for the fami",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "430x932",
+    "width": 430,
+    "height": 932,
+    "screen": "planner",
+    "metrics": {
+      "url": "/?screen=planner",
+      "vw": 430,
+      "vh": 932,
+      "scrollW": 430,
+      "scrollH": 1372,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 841,
+          "w": 430,
+          "h": 91,
+          "top": 841,
+          "bottom": 932,
+          "left": 0,
+          "right": 430
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 841,
+          "w": 430,
+          "h": 91,
+          "top": 841,
+          "bottom": 932,
+          "left": 0,
+          "right": 430
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "THE WEEK, PRICED\n\nMeal planner\n\nSay it in one line. RUCHI builds a plan from rea",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "430x932",
+    "width": 430,
+    "height": 932,
+    "screen": "builder",
+    "metrics": {
+      "url": "/?screen=builder",
+      "vw": 430,
+      "vh": 932,
+      "scrollW": 430,
+      "scrollH": 2121,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 841,
+          "w": 430,
+          "h": 91,
+          "top": 841,
+          "bottom": 932,
+          "left": 0,
+          "right": 430
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 841,
+          "w": 430,
+          "h": 91,
+          "top": 841,
+          "bottom": 932,
+          "left": 0,
+          "right": 430
+        },
+        {
+          "el": "button.fixed.bottom-[calc(env(safe-area-inset-bottom)+98px)].right-4.z-40",
+          "x": 366,
+          "y": 786,
+          "w": 48,
+          "h": 48,
+          "top": 786,
+          "bottom": 834,
+          "left": 366,
+          "right": 414
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [
+        {
+          "el": "button.relative.inline-flex.items-center.justify-center",
+          "text": "Add to today's plan"
+        },
+        {
+          "el": "button.relative.inline-flex.items-center.justify-center",
+          "text": "Groceries"
+        },
+        {
+          "el": "button.relative.inline-flex.items-center.justify-center",
+          "text": "Cook"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "YOUR PLATE\n\nBuild your own thali\n\nRice, dal, a curry, something cool on the side",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "430x932",
+    "width": 430,
+    "height": 932,
+    "screen": "profile",
+    "metrics": {
+      "url": "/?screen=profile",
+      "vw": 430,
+      "vh": 932,
+      "scrollW": 430,
+      "scrollH": 3049,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 841,
+          "w": 430,
+          "h": 91,
+          "top": 841,
+          "bottom": 932,
+          "left": 0,
+          "right": 430
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 841,
+          "w": 430,
+          "h": 91,
+          "top": 841,
+          "bottom": 932,
+          "left": 0,
+          "right": 430
+        },
+        {
+          "el": "button.fixed.bottom-[calc(env(safe-area-inset-bottom)+98px)].right-4.z-40",
+          "x": 366,
+          "y": 786,
+          "w": 48,
+          "h": 48,
+          "top": 786,
+          "bottom": 834,
+          "left": 366,
+          "right": 414
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "YOUR RUCHI\n\nHey Guest\n\n3 meals cooked on this device\n\nHOUSEHOLD MONEY\n\nSpending ",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "430x932",
+    "width": 430,
+    "height": 932,
+    "screen": "profile-allergies",
+    "metrics": {
+      "url": "/?screen=profile&section=allergies",
+      "vw": 430,
+      "vh": 932,
+      "scrollW": 430,
+      "scrollH": 3049,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 841,
+          "w": 430,
+          "h": 91,
+          "top": 841,
+          "bottom": 932,
+          "left": 0,
+          "right": 430
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 841,
+          "w": 430,
+          "h": 91,
+          "top": 841,
+          "bottom": 932,
+          "left": 0,
+          "right": 430
+        },
+        {
+          "el": "button.fixed.bottom-[calc(env(safe-area-inset-bottom)+98px)].right-4.z-40",
+          "x": 366,
+          "y": 786,
+          "w": 48,
+          "h": 48,
+          "top": 786,
+          "bottom": 834,
+          "left": 366,
+          "right": 414
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "YOUR RUCHI\n\nHey Guest\n\n3 meals cooked on this device\n\nHOUSEHOLD MONEY\n\nSpending ",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "430x932",
+    "width": 430,
+    "height": 932,
+    "screen": "prep-sheet",
+    "metrics": {
+      "url": "/?screen=meal&id=paneer-bhurji&servings=2&optional=capsicum%2Ccoriander-leaves",
+      "vw": 430,
+      "vh": 932,
+      "scrollW": 430,
+      "scrollH": 3669,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": {
+        "rect": {
+          "x": 0,
+          "y": 112,
+          "w": 430,
+          "h": 820,
+          "top": 112,
+          "bottom": 932,
+          "left": 0,
+          "right": 430
+        },
+        "fitsX": true,
+        "fitsY": true,
+        "scrollH": 1334,
+        "clientH": 819,
+        "closeRect": {
+          "x": 381,
+          "y": 133,
+          "w": 29,
+          "h": 28,
+          "top": 133,
+          "bottom": 161,
+          "left": 381,
+          "right": 410
+        },
+        "closeInViewport": true
+      },
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "div.sticky.bottom-0.z-30.mt-6",
+          "x": 0,
+          "y": 826,
+          "w": 430,
+          "h": 106,
+          "top": 826,
+          "bottom": 932,
+          "left": 0,
+          "right": 430
+        },
+        {
+          "el": "div.fixed.inset-0.z-[70].flex",
+          "x": 0,
+          "y": 0,
+          "w": 430,
+          "h": 932,
+          "top": 0,
+          "bottom": 932,
+          "left": 0,
+          "right": 430
+        },
+        {
+          "el": "div.sticky.bottom-0.mt-4.border-t",
+          "x": 20,
+          "y": 824,
+          "w": 390,
+          "h": 89,
+          "top": 824,
+          "bottom": 912,
+          "left": 20,
+          "right": 410
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [
+        {
+          "el": "button.shrink-0.rounded-full.bg-sage.px-3",
+          "text": "Use tofu"
+        },
+        {
+          "el": "button.shrink-0.rounded-full.bg-sage.px-3",
+          "text": "Use tofu"
+        },
+        {
+          "el": "button.min-h-[48px].flex-[1.4].rounded-2xl.bg-flame-cta",
+          "text": "Start cooking"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "Back\n\nEASY / INDIAN\n\nBREAKFAST\n\nPaneer Bhurji\n\nపన్నీర్ బుర్జీ\n\nCrumbed paneer in",
+      "hasMain": true,
+      "hasDialog": true,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "430x932",
+    "width": 430,
+    "height": 932,
+    "screen": "ask-ruchi",
+    "metrics": {
+      "url": "/",
+      "vw": 430,
+      "vh": 932,
+      "scrollW": 430,
+      "scrollH": 15301,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": {
+        "rect": {
+          "x": 0,
+          "y": 112,
+          "w": 430,
+          "h": 820,
+          "top": 112,
+          "bottom": 932,
+          "left": 0,
+          "right": 430
+        },
+        "fitsX": true,
+        "fitsY": true,
+        "scrollH": 818,
+        "clientH": 818,
+        "closeRect": {
+          "x": 369,
+          "y": 133,
+          "w": 44,
+          "h": 44,
+          "top": 133,
+          "bottom": 177,
+          "left": 369,
+          "right": 413
+        },
+        "closeInViewport": true
+      },
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 841,
+          "w": 430,
+          "h": 91,
+          "top": 841,
+          "bottom": 932,
+          "left": 0,
+          "right": 430
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 841,
+          "w": 430,
+          "h": 91,
+          "top": 841,
+          "bottom": 932,
+          "left": 0,
+          "right": 430
+        },
+        {
+          "el": "div.fixed.inset-0.z-[70].flex",
+          "x": 0,
+          "y": 0,
+          "w": 430,
+          "h": 932,
+          "top": 0,
+          "bottom": 932,
+          "left": 0,
+          "right": 430
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [
+        {
+          "el": "button.flex.h-12.w-12.shrink-0",
+          "text": "Send question"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "GOOD MORNING, GUEST\n\nWhat's for dinner, really?\n\nYour kitchen, your budget, your",
+      "hasMain": true,
+      "hasDialog": true,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "430x932",
+    "width": 430,
+    "height": 932,
+    "screen": "cookbook",
+    "metrics": {
+      "url": "/cookbook",
+      "vw": 430,
+      "vh": 932,
+      "scrollW": 430,
+      "scrollH": 13871,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": {
+          "x": 24,
+          "y": 40,
+          "w": 382,
+          "h": 172,
+          "top": 40,
+          "bottom": 212,
+          "left": 24,
+          "right": 406
+        }
+      },
+      "sticky": [],
+      "smallTargets": [
+        {
+          "el": "a.underline-offset-2.hover:underline",
+          "w": 208,
+          "h": 17,
+          "text": "One-Pot Tandoori Chicken Rice"
+        },
+        {
+          "el": "a.underline-offset-2.hover:underline",
+          "w": 191,
+          "h": 17,
+          "text": "Pepper Chicken & Potato Pot"
+        },
+        {
+          "el": "a.underline-offset-2.hover:underline",
+          "w": 154,
+          "h": 17,
+          "text": "Lemon Pepper Chicken"
+        },
+        {
+          "el": "a.underline-offset-2.hover:underline",
+          "w": 143,
+          "h": 17,
+          "text": "Onion Tomato Paneer"
+        },
+        {
+          "el": "a.underline-offset-2.hover:underline",
+          "w": 182,
+          "h": 17,
+          "text": "Coconut Lime Tawa Paneer"
+        },
+        {
+          "el": "a.underline-offset-2.hover:underline",
+          "w": 118,
+          "h": 17,
+          "text": "Pepper Bhindi Fry"
+        }
+      ],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "RUCHI\n\nOne-Pan Kitchen\n\nLess mess. More flavour.\n\nDiscover delicious everyday me",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "430x932",
+    "width": 430,
+    "height": 932,
+    "screen": "privacy",
+    "metrics": {
+      "url": "/privacy",
+      "vw": 430,
+      "vh": 932,
+      "scrollW": 430,
+      "scrollH": 2651,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "Privacy & account deletion · RUCHI",
+      "mainText": "RUCHI\n\nPrivacy & account deletion\n\nRUCHI is a small cooking app. This page expla",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "430x932",
+    "width": 430,
+    "height": 932,
+    "screen": "scan-confirm",
+    "metrics": {
+      "url": "/?screen=scan",
+      "vw": 430,
+      "vh": 932,
+      "scrollW": 430,
+      "scrollH": 932,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [],
+      "smallTargets": [
+        {
+          "el": "button.ml-2.text-[12px].font-medium.text-muted",
+          "w": 68,
+          "h": 19,
+          "text": "set quantity"
+        },
+        {
+          "el": "button.rounded-full.p-1.5.text-muted.transition-colors",
+          "w": 27,
+          "h": 27,
+          "text": "Remove Paneer"
+        },
+        {
+          "el": "button.ml-2.text-[12px].font-medium.text-muted",
+          "w": 68,
+          "h": 19,
+          "text": "set quantity"
+        },
+        {
+          "el": "button.rounded-full.p-1.5.text-muted.transition-colors",
+          "w": 27,
+          "h": 27,
+          "text": "Remove Onion"
+        },
+        {
+          "el": "button.ml-2.text-[12px].font-medium.text-muted",
+          "w": 68,
+          "h": 19,
+          "text": "set quantity"
+        },
+        {
+          "el": "button.rounded-full.p-1.5.text-muted.transition-colors",
+          "w": 27,
+          "h": 27,
+          "text": "Remove Tomato"
+        }
+      ],
+      "disabledButtons": [
+        {
+          "el": "button.relative.inline-flex.items-center.justify-center",
+          "text": ""
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "Back\nGot it — here's what I heard\n\n3 ingredients ready. Remove anything wrong, a",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "430x932",
+    "width": 430,
+    "height": 932,
+    "screen": "scan-results",
+    "metrics": {
+      "url": "/",
+      "vw": 430,
+      "vh": 932,
+      "scrollW": 430,
+      "scrollH": 15277,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 841,
+          "w": 430,
+          "h": 91,
+          "top": 841,
+          "bottom": 932,
+          "left": 0,
+          "right": 430
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 841,
+          "w": 430,
+          "h": 91,
+          "top": 841,
+          "bottom": 932,
+          "left": 0,
+          "right": 430
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "GOOD MORNING, GUEST\n\nWhat's for dinner, really?\n\nYour kitchen, your budget, your",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "430x932",
+    "width": 430,
+    "height": 932,
+    "screen": "cooking-completion",
+    "metrics": {
+      "url": "/?screen=cooking&id=paneer-bhurji&servings=2",
+      "vw": 430,
+      "vh": 932,
+      "scrollW": 430,
+      "scrollH": 932,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "div.fixed.inset-0.z-50.overflow-y-auto",
+          "x": 0,
+          "y": 0,
+          "w": 430,
+          "h": 932,
+          "top": 0,
+          "bottom": 932,
+          "left": 0,
+          "right": 430
+        },
+        {
+          "el": "div.pointer-events-none.fixed.inset-0",
+          "x": 0,
+          "y": 0,
+          "w": 430,
+          "h": 932,
+          "top": 0,
+          "bottom": 932,
+          "left": 0,
+          "right": 430
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "DINNER DONE.\n\nPaneer Bhurji\n\n22g protein · 436 kcal\n\nNutrition figures are estim",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": "cooking-lock"
+    },
+    "errors": []
+  },
+  {
+    "viewport": "768x1024",
+    "width": 768,
+    "height": 1024,
+    "screen": "home",
+    "metrics": {
+      "url": "/",
+      "vw": 768,
+      "vh": 1024,
+      "scrollW": 768,
+      "scrollH": 10089,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 933,
+          "w": 768,
+          "h": 91,
+          "top": 933,
+          "bottom": 1024,
+          "left": 0,
+          "right": 768
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 933,
+          "w": 768,
+          "h": 91,
+          "top": 933,
+          "bottom": 1024,
+          "left": 0,
+          "right": 768
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "GOOD MORNING, GUEST\n\nWhat's for dinner,\nreally?\n\nYour kitchen, your budget, your",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "768x1024",
+    "width": 768,
+    "height": 1024,
+    "screen": "discover",
+    "metrics": {
+      "url": "/?screen=discover",
+      "vw": 768,
+      "vh": 1024,
+      "scrollW": 768,
+      "scrollH": 13848,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 933,
+          "w": 768,
+          "h": 91,
+          "top": 933,
+          "bottom": 1024,
+          "left": 0,
+          "right": 768
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 933,
+          "w": 768,
+          "h": 91,
+          "top": 933,
+          "bottom": 1024,
+          "left": 0,
+          "right": 768
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "THE WHOLE KITCHEN\n\nThe cookbook\n\n15 chapters, one real catalog. Turn to a sectio",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "768x1024",
+    "width": 768,
+    "height": 1024,
+    "screen": "meal",
+    "metrics": {
+      "url": "/?screen=meal&id=paneer-bhurji&servings=2&optional=capsicum%2Ccoriander-leaves",
+      "vw": 768,
+      "vh": 1024,
+      "scrollW": 768,
+      "scrollH": 3541,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "div.sticky.bottom-0.z-30.mt-6",
+          "x": 56,
+          "y": 918,
+          "w": 656,
+          "h": 106,
+          "top": 918,
+          "bottom": 1024,
+          "left": 56,
+          "right": 712
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [
+        {
+          "el": "button.shrink-0.rounded-full.bg-sage.px-3",
+          "text": "Use tofu"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "Back\n\nEASY / INDIAN\n\nBREAKFAST\n\nPaneer Bhurji\n\nపన్నీర్ బుర్జీ\n\nCrumbed paneer in",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "768x1024",
+    "width": 768,
+    "height": 1024,
+    "screen": "cooking",
+    "metrics": {
+      "url": "/?screen=cooking&id=paneer-bhurji&servings=2",
+      "vw": 768,
+      "vh": 1024,
+      "scrollW": 768,
+      "scrollH": 1024,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "div.fixed.inset-0.z-50.flex",
+          "x": 0,
+          "y": 0,
+          "w": 768,
+          "h": 1024,
+          "top": 0,
+          "bottom": 1024,
+          "left": 0,
+          "right": 768
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "Exit\n1\n2\n3\n4\n6\nIngredients\n\nSTEP 1 OF 6\n\nPaneer Bhurji\nపన్నీర్ బుర్జీ\n\nYou're ~1",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": "cooking-lock"
+    },
+    "errors": []
+  },
+  {
+    "viewport": "768x1024",
+    "width": 768,
+    "height": 1024,
+    "screen": "scan",
+    "metrics": {
+      "url": "/?screen=scan",
+      "vw": 768,
+      "vh": 1024,
+      "scrollW": 768,
+      "scrollH": 1024,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [],
+      "smallTargets": [],
+      "disabledButtons": [
+        {
+          "el": "button.absolute.right-2.5.top-3.rounded-xl",
+          "text": "Attach a photo to your note"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "Back\nShow me the kitchen\n\nOne photo and RUCHI reads what you have — then it deci",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "768x1024",
+    "width": 768,
+    "height": 1024,
+    "screen": "scan-text",
+    "metrics": {
+      "url": "/?screen=scan",
+      "vw": 768,
+      "vh": 1024,
+      "scrollW": 768,
+      "scrollH": 1024,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [],
+      "smallTargets": [],
+      "disabledButtons": [
+        {
+          "el": "button.relative.inline-flex.items-center.justify-center",
+          "text": "Find meals from these →"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "Back\nI have…\n\nType them naturally, like you'd tell a flatmate.\n\n \nFind meals fro",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "768x1024",
+    "width": 768,
+    "height": 1024,
+    "screen": "kitchen",
+    "metrics": {
+      "url": "/?screen=kitchen",
+      "vw": 768,
+      "vh": 1024,
+      "scrollW": 768,
+      "scrollH": 2333,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 933,
+          "w": 768,
+          "h": 91,
+          "top": 933,
+          "bottom": 1024,
+          "left": 0,
+          "right": 768
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 933,
+          "w": 768,
+          "h": 91,
+          "top": 933,
+          "bottom": 1024,
+          "left": 0,
+          "right": 768
+        },
+        {
+          "el": "button.fixed.bottom-[calc(env(safe-area-inset-bottom)+98px)].right-4.z-40",
+          "x": 644,
+          "y": 862,
+          "w": 100,
+          "h": 64,
+          "top": 862,
+          "bottom": 926,
+          "left": 644,
+          "right": 744
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "THE PANTRY\n\nKitchen\n\nWhat you actually have, with quantities when you know them.",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "768x1024",
+    "width": 768,
+    "height": 1024,
+    "screen": "grocery",
+    "metrics": {
+      "url": "/?screen=grocery",
+      "vw": 768,
+      "vh": 1024,
+      "scrollW": 768,
+      "scrollH": 1060,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 933,
+          "w": 768,
+          "h": 91,
+          "top": 933,
+          "bottom": 1024,
+          "left": 0,
+          "right": 768
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 933,
+          "w": 768,
+          "h": 91,
+          "top": 933,
+          "bottom": 1024,
+          "left": 0,
+          "right": 768
+        }
+      ],
+      "smallTargets": [
+        {
+          "el": "button.rounded-full.p-1.5.text-muted.hover:text-flame-deep",
+          "w": 27,
+          "h": 27,
+          "text": "Remove Rice"
+        },
+        {
+          "el": "button.rounded-full.p-1.5.text-muted.hover:text-flame-deep",
+          "w": 27,
+          "h": 27,
+          "text": "Remove Toor dal"
+        },
+        {
+          "el": "button.rounded-full.p-1.5.text-muted.hover:text-flame-deep",
+          "w": 27,
+          "h": 27,
+          "text": "Remove Onions"
+        }
+      ],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "HOUSEHOLD MONEY\n\nGrocery calculator\n\nPrice a shopping trip, a month for the fami",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "768x1024",
+    "width": 768,
+    "height": 1024,
+    "screen": "planner",
+    "metrics": {
+      "url": "/?screen=planner",
+      "vw": 768,
+      "vh": 1024,
+      "scrollW": 768,
+      "scrollH": 1116,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 933,
+          "w": 768,
+          "h": 91,
+          "top": 933,
+          "bottom": 1024,
+          "left": 0,
+          "right": 768
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 933,
+          "w": 768,
+          "h": 91,
+          "top": 933,
+          "bottom": 1024,
+          "left": 0,
+          "right": 768
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "THE WEEK, PRICED\n\nMeal planner\n\nSay it in one line. RUCHI builds a plan from rea",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "768x1024",
+    "width": 768,
+    "height": 1024,
+    "screen": "builder",
+    "metrics": {
+      "url": "/?screen=builder",
+      "vw": 768,
+      "vh": 1024,
+      "scrollW": 768,
+      "scrollH": 1731,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 933,
+          "w": 768,
+          "h": 91,
+          "top": 933,
+          "bottom": 1024,
+          "left": 0,
+          "right": 768
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 933,
+          "w": 768,
+          "h": 91,
+          "top": 933,
+          "bottom": 1024,
+          "left": 0,
+          "right": 768
+        },
+        {
+          "el": "button.fixed.bottom-[calc(env(safe-area-inset-bottom)+98px)].right-4.z-40",
+          "x": 644,
+          "y": 862,
+          "w": 100,
+          "h": 64,
+          "top": 862,
+          "bottom": 926,
+          "left": 644,
+          "right": 744
+        }
+      ],
+      "smallTargets": [
+        {
+          "el": "button.rounded-full.border.border-line.p-1.5",
+          "w": 27,
+          "h": 27,
+          "text": "Fewer servings"
+        },
+        {
+          "el": "button.rounded-full.border.border-line.p-1.5",
+          "w": 27,
+          "h": 27,
+          "text": "More servings"
+        }
+      ],
+      "disabledButtons": [
+        {
+          "el": "button.relative.inline-flex.items-center.justify-center",
+          "text": "Add to today's plan"
+        },
+        {
+          "el": "button.relative.inline-flex.items-center.justify-center",
+          "text": "Groceries"
+        },
+        {
+          "el": "button.relative.inline-flex.items-center.justify-center",
+          "text": "Cook"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "YOUR PLATE\n\nBuild your own thali\n\nRice, dal, a curry, something cool on the side",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "768x1024",
+    "width": 768,
+    "height": 1024,
+    "screen": "profile",
+    "metrics": {
+      "url": "/?screen=profile",
+      "vw": 768,
+      "vh": 1024,
+      "scrollW": 768,
+      "scrollH": 2593,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 933,
+          "w": 768,
+          "h": 91,
+          "top": 933,
+          "bottom": 1024,
+          "left": 0,
+          "right": 768
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 933,
+          "w": 768,
+          "h": 91,
+          "top": 933,
+          "bottom": 1024,
+          "left": 0,
+          "right": 768
+        },
+        {
+          "el": "button.fixed.bottom-[calc(env(safe-area-inset-bottom)+98px)].right-4.z-40",
+          "x": 644,
+          "y": 862,
+          "w": 100,
+          "h": 64,
+          "top": 862,
+          "bottom": 926,
+          "left": 644,
+          "right": 744
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "YOUR RUCHI\n\nHey Guest\n\n3 meals cooked on this device\n\nHOUSEHOLD MONEY\n\nSpending ",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "768x1024",
+    "width": 768,
+    "height": 1024,
+    "screen": "profile-allergies",
+    "metrics": {
+      "url": "/?screen=profile&section=allergies",
+      "vw": 768,
+      "vh": 1024,
+      "scrollW": 768,
+      "scrollH": 2593,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 933,
+          "w": 768,
+          "h": 91,
+          "top": 933,
+          "bottom": 1024,
+          "left": 0,
+          "right": 768
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 933,
+          "w": 768,
+          "h": 91,
+          "top": 933,
+          "bottom": 1024,
+          "left": 0,
+          "right": 768
+        },
+        {
+          "el": "button.fixed.bottom-[calc(env(safe-area-inset-bottom)+98px)].right-4.z-40",
+          "x": 644,
+          "y": 862,
+          "w": 100,
+          "h": 64,
+          "top": 862,
+          "bottom": 926,
+          "left": 644,
+          "right": 744
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "YOUR RUCHI\n\nHey Guest\n\n3 meals cooked on this device\n\nHOUSEHOLD MONEY\n\nSpending ",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "768x1024",
+    "width": 768,
+    "height": 1024,
+    "screen": "prep-sheet",
+    "metrics": {
+      "url": "/?screen=meal&id=paneer-bhurji&servings=2&optional=capsicum%2Ccoriander-leaves",
+      "vw": 768,
+      "vh": 1024,
+      "scrollW": 768,
+      "scrollH": 3541,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": {
+        "rect": {
+          "x": 96,
+          "y": 61,
+          "w": 576,
+          "h": 901,
+          "top": 61,
+          "bottom": 963,
+          "left": 96,
+          "right": 672
+        },
+        "fitsX": true,
+        "fitsY": true,
+        "scrollH": 1198,
+        "clientH": 899,
+        "closeRect": {
+          "x": 622,
+          "y": 82,
+          "w": 29,
+          "h": 28,
+          "top": 82,
+          "bottom": 110,
+          "left": 622,
+          "right": 651
+        },
+        "closeInViewport": true
+      },
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "div.sticky.bottom-0.z-30.mt-6",
+          "x": 56,
+          "y": 918,
+          "w": 656,
+          "h": 106,
+          "top": 918,
+          "bottom": 1024,
+          "left": 56,
+          "right": 712
+        },
+        {
+          "el": "div.fixed.inset-0.z-[70].flex",
+          "x": 0,
+          "y": 0,
+          "w": 768,
+          "h": 1024,
+          "top": 0,
+          "bottom": 1024,
+          "left": 0,
+          "right": 768
+        },
+        {
+          "el": "div.sticky.bottom-0.mt-4.border-t",
+          "x": 117,
+          "y": 853,
+          "w": 534,
+          "h": 89,
+          "top": 853,
+          "bottom": 942,
+          "left": 117,
+          "right": 651
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [
+        {
+          "el": "button.shrink-0.rounded-full.bg-sage.px-3",
+          "text": "Use tofu"
+        },
+        {
+          "el": "button.shrink-0.rounded-full.bg-sage.px-3",
+          "text": "Use tofu"
+        },
+        {
+          "el": "button.min-h-[48px].flex-[1.4].rounded-2xl.bg-flame-cta",
+          "text": "Start cooking"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "Back\n\nEASY / INDIAN\n\nBREAKFAST\n\nPaneer Bhurji\n\nపన్నీర్ బుర్జీ\n\nCrumbed paneer in",
+      "hasMain": true,
+      "hasDialog": true,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "768x1024",
+    "width": 768,
+    "height": 1024,
+    "screen": "ask-ruchi",
+    "metrics": {
+      "url": "/",
+      "vw": 768,
+      "vh": 1024,
+      "scrollW": 768,
+      "scrollH": 10089,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": {
+        "rect": {
+          "x": 128,
+          "y": 102,
+          "w": 512,
+          "h": 819,
+          "top": 102,
+          "bottom": 922,
+          "left": 128,
+          "right": 640
+        },
+        "fitsX": true,
+        "fitsY": true,
+        "scrollH": 817,
+        "clientH": 817,
+        "closeRect": {
+          "x": 579,
+          "y": 123,
+          "w": 44,
+          "h": 44,
+          "top": 123,
+          "bottom": 167,
+          "left": 579,
+          "right": 623
+        },
+        "closeInViewport": true
+      },
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 933,
+          "w": 768,
+          "h": 91,
+          "top": 933,
+          "bottom": 1024,
+          "left": 0,
+          "right": 768
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 933,
+          "w": 768,
+          "h": 91,
+          "top": 933,
+          "bottom": 1024,
+          "left": 0,
+          "right": 768
+        },
+        {
+          "el": "div.fixed.inset-0.z-[70].flex",
+          "x": 0,
+          "y": 0,
+          "w": 768,
+          "h": 1024,
+          "top": 0,
+          "bottom": 1024,
+          "left": 0,
+          "right": 768
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [
+        {
+          "el": "button.flex.h-12.w-12.shrink-0",
+          "text": "Send question"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "GOOD MORNING, GUEST\n\nWhat's for dinner,\nreally?\n\nYour kitchen, your budget, your",
+      "hasMain": true,
+      "hasDialog": true,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "768x1024",
+    "width": 768,
+    "height": 1024,
+    "screen": "cookbook",
+    "metrics": {
+      "url": "/cookbook",
+      "vw": 768,
+      "vh": 1024,
+      "scrollW": 768,
+      "scrollH": 12035,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": {
+          "x": 24,
+          "y": 40,
+          "w": 720,
+          "h": 148,
+          "top": 40,
+          "bottom": 188,
+          "left": 24,
+          "right": 744
+        }
+      },
+      "sticky": [],
+      "smallTargets": [
+        {
+          "el": "a.underline-offset-2.hover:underline",
+          "w": 208,
+          "h": 17,
+          "text": "One-Pot Tandoori Chicken Rice"
+        },
+        {
+          "el": "a.underline-offset-2.hover:underline",
+          "w": 191,
+          "h": 17,
+          "text": "Pepper Chicken & Potato Pot"
+        },
+        {
+          "el": "a.underline-offset-2.hover:underline",
+          "w": 154,
+          "h": 17,
+          "text": "Lemon Pepper Chicken"
+        },
+        {
+          "el": "a.underline-offset-2.hover:underline",
+          "w": 143,
+          "h": 17,
+          "text": "Onion Tomato Paneer"
+        },
+        {
+          "el": "a.underline-offset-2.hover:underline",
+          "w": 182,
+          "h": 17,
+          "text": "Coconut Lime Tawa Paneer"
+        },
+        {
+          "el": "a.underline-offset-2.hover:underline",
+          "w": 118,
+          "h": 17,
+          "text": "Pepper Bhindi Fry"
+        }
+      ],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "RUCHI\n\nOne-Pan Kitchen\n\nLess mess. More flavour.\n\nDiscover delicious everyday me",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "768x1024",
+    "width": 768,
+    "height": 1024,
+    "screen": "privacy",
+    "metrics": {
+      "url": "/privacy",
+      "vw": 768,
+      "vh": 1024,
+      "scrollW": 768,
+      "scrollH": 2066,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "Privacy & account deletion · RUCHI",
+      "mainText": "RUCHI\n\nPrivacy & account deletion\n\nRUCHI is a small cooking app. This page expla",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "768x1024",
+    "width": 768,
+    "height": 1024,
+    "screen": "scan-confirm",
+    "metrics": {
+      "url": "/?screen=scan",
+      "vw": 768,
+      "vh": 1024,
+      "scrollW": 768,
+      "scrollH": 1024,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "div.mt-8.pb-2.sm:sticky.sm:bottom-4",
+          "x": 72,
+          "y": 502,
+          "w": 624,
+          "h": 66,
+          "top": 502,
+          "bottom": 567,
+          "left": 72,
+          "right": 696
+        }
+      ],
+      "smallTargets": [
+        {
+          "el": "button.ml-2.text-[12px].font-medium.text-muted",
+          "w": 68,
+          "h": 19,
+          "text": "set quantity"
+        },
+        {
+          "el": "button.rounded-full.p-1.5.text-muted.transition-colors",
+          "w": 27,
+          "h": 27,
+          "text": "Remove Paneer"
+        },
+        {
+          "el": "button.ml-2.text-[12px].font-medium.text-muted",
+          "w": 68,
+          "h": 19,
+          "text": "set quantity"
+        },
+        {
+          "el": "button.rounded-full.p-1.5.text-muted.transition-colors",
+          "w": 27,
+          "h": 27,
+          "text": "Remove Onion"
+        },
+        {
+          "el": "button.ml-2.text-[12px].font-medium.text-muted",
+          "w": 68,
+          "h": 19,
+          "text": "set quantity"
+        },
+        {
+          "el": "button.rounded-full.p-1.5.text-muted.transition-colors",
+          "w": 27,
+          "h": 27,
+          "text": "Remove Tomato"
+        }
+      ],
+      "disabledButtons": [
+        {
+          "el": "button.relative.inline-flex.items-center.justify-center",
+          "text": ""
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "Back\nGot it — here's what I heard\n\n3 ingredients ready. Remove anything wrong, a",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "768x1024",
+    "width": 768,
+    "height": 1024,
+    "screen": "scan-results",
+    "metrics": {
+      "url": "/",
+      "vw": 768,
+      "vh": 1024,
+      "scrollW": 768,
+      "scrollH": 10065,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 933,
+          "w": 768,
+          "h": 91,
+          "top": 933,
+          "bottom": 1024,
+          "left": 0,
+          "right": 768
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 933,
+          "w": 768,
+          "h": 91,
+          "top": 933,
+          "bottom": 1024,
+          "left": 0,
+          "right": 768
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "GOOD MORNING, GUEST\n\nWhat's for dinner,\nreally?\n\nYour kitchen, your budget, your",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "768x1024",
+    "width": 768,
+    "height": 1024,
+    "screen": "cooking-completion",
+    "metrics": {
+      "url": "/?screen=cooking&id=paneer-bhurji&servings=2",
+      "vw": 768,
+      "vh": 1024,
+      "scrollW": 768,
+      "scrollH": 1024,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "div.fixed.inset-0.z-50.overflow-y-auto",
+          "x": 0,
+          "y": 0,
+          "w": 768,
+          "h": 1024,
+          "top": 0,
+          "bottom": 1024,
+          "left": 0,
+          "right": 768
+        },
+        {
+          "el": "div.pointer-events-none.fixed.inset-0",
+          "x": 0,
+          "y": 0,
+          "w": 768,
+          "h": 1024,
+          "top": 0,
+          "bottom": 1024,
+          "left": 0,
+          "right": 768
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "DINNER DONE.\n\nPaneer Bhurji\n\n22g protein · 436 kcal\n\nNutrition figures are estim",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": "cooking-lock"
+    },
+    "errors": []
+  },
+  {
+    "viewport": "1024x1366",
+    "width": 1024,
+    "height": 1366,
+    "screen": "home",
+    "metrics": {
+      "url": "/",
+      "vw": 1024,
+      "vh": 1366,
+      "scrollW": 1024,
+      "scrollH": 10414,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": {
+          "x": 0,
+          "y": 0,
+          "w": 1024,
+          "h": 65,
+          "top": 0,
+          "bottom": 65,
+          "left": 0,
+          "right": 1024
+        }
+      },
+      "sticky": [
+        {
+          "el": "header.glass.sticky.top-0.z-40",
+          "x": 0,
+          "y": 0,
+          "w": 1024,
+          "h": 65,
+          "top": 0,
+          "bottom": 65,
+          "left": 0,
+          "right": 1024
+        },
+        {
+          "el": "div.lg:sticky.lg:top-24",
+          "x": 449,
+          "y": 371,
+          "w": 543,
+          "h": 1443,
+          "top": 371,
+          "bottom": 1814,
+          "left": 449,
+          "right": 992
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "GOOD MORNING, GUEST\n\nWhat's for dinner,\nreally?\n\nYour kitchen, your budget, your",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "1024x1366",
+    "width": 1024,
+    "height": 1366,
+    "screen": "discover",
+    "metrics": {
+      "url": "/?screen=discover",
+      "vw": 1024,
+      "vh": 1366,
+      "scrollW": 1024,
+      "scrollH": 16869,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": {
+          "x": 0,
+          "y": 0,
+          "w": 1024,
+          "h": 65,
+          "top": 0,
+          "bottom": 65,
+          "left": 0,
+          "right": 1024
+        }
+      },
+      "sticky": [
+        {
+          "el": "header.glass.sticky.top-0.z-40",
+          "x": 0,
+          "y": 0,
+          "w": 1024,
+          "h": 65,
+          "top": 0,
+          "bottom": 65,
+          "left": 0,
+          "right": 1024
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "THE WHOLE KITCHEN\n\nThe cookbook\n\n15 chapters, one real catalog. Turn to a sectio",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "1024x1366",
+    "width": 1024,
+    "height": 1366,
+    "screen": "meal",
+    "metrics": {
+      "url": "/?screen=meal&id=paneer-bhurji&servings=2&optional=capsicum%2Ccoriander-leaves",
+      "vw": 1024,
+      "vh": 1366,
+      "scrollW": 1024,
+      "scrollH": 2909,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [],
+      "smallTargets": [],
+      "disabledButtons": [
+        {
+          "el": "button.shrink-0.rounded-full.bg-sage.px-3",
+          "text": "Use tofu"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "Back\n\nEASY / INDIAN\n\nBREAKFAST\n\nPaneer Bhurji\n\nపన్నీర్ బుర్జీ\n\nCrumbed paneer in",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "1024x1366",
+    "width": 1024,
+    "height": 1366,
+    "screen": "cooking",
+    "metrics": {
+      "url": "/?screen=cooking&id=paneer-bhurji&servings=2",
+      "vw": 1024,
+      "vh": 1366,
+      "scrollW": 1024,
+      "scrollH": 1366,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "div.fixed.inset-0.z-50.flex",
+          "x": 0,
+          "y": 0,
+          "w": 1024,
+          "h": 1366,
+          "top": 0,
+          "bottom": 1366,
+          "left": 0,
+          "right": 1024
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "Exit\n1\n2\n3\n4\n6\nIngredients\n\nSTEP 1 OF 6\n\nPaneer Bhurji\nపన్నీర్ బుర్జీ\n\nYou're ~1",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": "cooking-lock"
+    },
+    "errors": []
+  },
+  {
+    "viewport": "1024x1366",
+    "width": 1024,
+    "height": 1366,
+    "screen": "scan",
+    "metrics": {
+      "url": "/?screen=scan",
+      "vw": 1024,
+      "vh": 1366,
+      "scrollW": 1024,
+      "scrollH": 1366,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [],
+      "smallTargets": [],
+      "disabledButtons": [
+        {
+          "el": "button.absolute.right-2.5.top-3.rounded-xl",
+          "text": "Attach a photo to your note"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "Back\nShow me the kitchen\n\nOne photo and RUCHI reads what you have — then it deci",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "1024x1366",
+    "width": 1024,
+    "height": 1366,
+    "screen": "scan-text",
+    "metrics": {
+      "url": "/?screen=scan",
+      "vw": 1024,
+      "vh": 1366,
+      "scrollW": 1024,
+      "scrollH": 1366,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [],
+      "smallTargets": [],
+      "disabledButtons": [
+        {
+          "el": "button.relative.inline-flex.items-center.justify-center",
+          "text": "Find meals from these →"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "Back\nI have…\n\nType them naturally, like you'd tell a flatmate.\n\n \nFind meals fro",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "1024x1366",
+    "width": 1024,
+    "height": 1366,
+    "screen": "kitchen",
+    "metrics": {
+      "url": "/?screen=kitchen",
+      "vw": 1024,
+      "vh": 1366,
+      "scrollW": 1024,
+      "scrollH": 2295,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": {
+          "x": 0,
+          "y": 0,
+          "w": 1024,
+          "h": 65,
+          "top": 0,
+          "bottom": 65,
+          "left": 0,
+          "right": 1024
+        }
+      },
+      "sticky": [
+        {
+          "el": "header.glass.sticky.top-0.z-40",
+          "x": 0,
+          "y": 0,
+          "w": 1024,
+          "h": 65,
+          "top": 0,
+          "bottom": 65,
+          "left": 0,
+          "right": 1024
+        },
+        {
+          "el": "button.fixed.bottom-[calc(env(safe-area-inset-bottom)+98px)].right-4.z-40",
+          "x": 892,
+          "y": 1270,
+          "w": 100,
+          "h": 64,
+          "top": 1270,
+          "bottom": 1334,
+          "left": 892,
+          "right": 992
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "THE PANTRY\n\nKitchen\n\nWhat you actually have, with quantities when you know them.",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "1024x1366",
+    "width": 1024,
+    "height": 1366,
+    "screen": "grocery",
+    "metrics": {
+      "url": "/?screen=grocery",
+      "vw": 1024,
+      "vh": 1366,
+      "scrollW": 1024,
+      "scrollH": 1366,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": {
+          "x": 0,
+          "y": 0,
+          "w": 1024,
+          "h": 65,
+          "top": 0,
+          "bottom": 65,
+          "left": 0,
+          "right": 1024
+        }
+      },
+      "sticky": [
+        {
+          "el": "header.glass.sticky.top-0.z-40",
+          "x": 0,
+          "y": 0,
+          "w": 1024,
+          "h": 65,
+          "top": 0,
+          "bottom": 65,
+          "left": 0,
+          "right": 1024
+        },
+        {
+          "el": "aside.scroll-mt-24.lg:sticky.lg:top-24",
+          "x": 602,
+          "y": 390,
+          "w": 390,
+          "h": 597,
+          "top": 390,
+          "bottom": 986,
+          "left": 602,
+          "right": 992
+        }
+      ],
+      "smallTargets": [
+        {
+          "el": "button.rounded-full.p-1.5.text-muted.hover:text-flame-deep",
+          "w": 27,
+          "h": 27,
+          "text": "Remove Rice"
+        },
+        {
+          "el": "button.rounded-full.p-1.5.text-muted.hover:text-flame-deep",
+          "w": 27,
+          "h": 27,
+          "text": "Remove Toor dal"
+        },
+        {
+          "el": "button.rounded-full.p-1.5.text-muted.hover:text-flame-deep",
+          "w": 27,
+          "h": 27,
+          "text": "Remove Onions"
+        }
+      ],
+      "disabledButtons": [
+        {
+          "el": "button.col-span-2.inline-flex.min-h-[44px].items-center",
+          "text": "Confirm purchases"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "HOUSEHOLD MONEY\n\nGrocery calculator\n\nPrice a shopping trip, a month for the fami",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "1024x1366",
+    "width": 1024,
+    "height": 1366,
+    "screen": "planner",
+    "metrics": {
+      "url": "/?screen=planner",
+      "vw": 1024,
+      "vh": 1366,
+      "scrollW": 1024,
+      "scrollH": 1366,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": {
+          "x": 0,
+          "y": 0,
+          "w": 1024,
+          "h": 65,
+          "top": 0,
+          "bottom": 65,
+          "left": 0,
+          "right": 1024
+        }
+      },
+      "sticky": [
+        {
+          "el": "header.glass.sticky.top-0.z-40",
+          "x": 0,
+          "y": 0,
+          "w": 1024,
+          "h": 65,
+          "top": 0,
+          "bottom": 65,
+          "left": 0,
+          "right": 1024
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "THE WEEK, PRICED\n\nMeal planner\n\nSay it in one line. RUCHI builds a plan from rea",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "1024x1366",
+    "width": 1024,
+    "height": 1366,
+    "screen": "builder",
+    "metrics": {
+      "url": "/?screen=builder",
+      "vw": 1024,
+      "vh": 1366,
+      "scrollW": 1024,
+      "scrollH": 1366,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": {
+          "x": 0,
+          "y": 0,
+          "w": 1024,
+          "h": 65,
+          "top": 0,
+          "bottom": 65,
+          "left": 0,
+          "right": 1024
+        }
+      },
+      "sticky": [
+        {
+          "el": "header.glass.sticky.top-0.z-40",
+          "x": 0,
+          "y": 0,
+          "w": 1024,
+          "h": 65,
+          "top": 0,
+          "bottom": 65,
+          "left": 0,
+          "right": 1024
+        },
+        {
+          "el": "aside.lg:sticky.lg:top-24",
+          "x": 632,
+          "y": 340,
+          "w": 360,
+          "h": 587,
+          "top": 340,
+          "bottom": 927,
+          "left": 632,
+          "right": 992
+        },
+        {
+          "el": "button.fixed.bottom-[calc(env(safe-area-inset-bottom)+98px)].right-4.z-40",
+          "x": 868,
+          "y": 1288,
+          "w": 124,
+          "h": 46,
+          "top": 1288,
+          "bottom": 1334,
+          "left": 868,
+          "right": 992
+        }
+      ],
+      "smallTargets": [
+        {
+          "el": "button.rounded-full.border.border-line.p-1.5",
+          "w": 27,
+          "h": 27,
+          "text": "Fewer servings"
+        },
+        {
+          "el": "button.rounded-full.border.border-line.p-1.5",
+          "w": 27,
+          "h": 27,
+          "text": "More servings"
+        }
+      ],
+      "disabledButtons": [
+        {
+          "el": "button.relative.inline-flex.items-center.justify-center",
+          "text": "Add to today's plan"
+        },
+        {
+          "el": "button.relative.inline-flex.items-center.justify-center",
+          "text": "Groceries"
+        },
+        {
+          "el": "button.relative.inline-flex.items-center.justify-center",
+          "text": "Cook"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "YOUR PLATE\n\nBuild your own thali\n\nRice, dal, a curry, something cool on the side",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "1024x1366",
+    "width": 1024,
+    "height": 1366,
+    "screen": "profile",
+    "metrics": {
+      "url": "/?screen=profile",
+      "vw": 1024,
+      "vh": 1366,
+      "scrollW": 1024,
+      "scrollH": 2356,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": {
+          "x": 0,
+          "y": 0,
+          "w": 1024,
+          "h": 65,
+          "top": 0,
+          "bottom": 65,
+          "left": 0,
+          "right": 1024
+        }
+      },
+      "sticky": [
+        {
+          "el": "header.glass.sticky.top-0.z-40",
+          "x": 0,
+          "y": 0,
+          "w": 1024,
+          "h": 65,
+          "top": 0,
+          "bottom": 65,
+          "left": 0,
+          "right": 1024
+        },
+        {
+          "el": "button.fixed.bottom-[calc(env(safe-area-inset-bottom)+98px)].right-4.z-40",
+          "x": 892,
+          "y": 1270,
+          "w": 100,
+          "h": 64,
+          "top": 1270,
+          "bottom": 1334,
+          "left": 892,
+          "right": 992
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "YOUR RUCHI\n\nHey Guest\n\n3 meals cooked on this device\n\nHOUSEHOLD MONEY\n\nSpending ",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "1024x1366",
+    "width": 1024,
+    "height": 1366,
+    "screen": "profile-allergies",
+    "metrics": {
+      "url": "/?screen=profile&section=allergies",
+      "vw": 1024,
+      "vh": 1366,
+      "scrollW": 1024,
+      "scrollH": 2356,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": {
+          "x": 0,
+          "y": -859,
+          "w": 1024,
+          "h": 65,
+          "top": -859,
+          "bottom": -794,
+          "left": 0,
+          "right": 1024
+        }
+      },
+      "sticky": [
+        {
+          "el": "header.glass.sticky.top-0.z-40",
+          "x": 0,
+          "y": -859,
+          "w": 1024,
+          "h": 65,
+          "top": -859,
+          "bottom": -794,
+          "left": 0,
+          "right": 1024
+        },
+        {
+          "el": "button.fixed.bottom-[calc(env(safe-area-inset-bottom)+98px)].right-4.z-40",
+          "x": 868,
+          "y": 1288,
+          "w": 124,
+          "h": 46,
+          "top": 1288,
+          "bottom": 1334,
+          "left": 868,
+          "right": 992
+        }
+      ],
+      "smallTargets": [
+        {
+          "el": "button.underline.hover:text-ink",
+          "w": 151,
+          "h": 20,
+          "text": "Privacy & account deletion"
+        }
+      ],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "YOUR RUCHI\n\nHey Guest\n\n3 meals cooked on this device\n\nHOUSEHOLD MONEY\n\nSpending ",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "1024x1366",
+    "width": 1024,
+    "height": 1366,
+    "screen": "prep-sheet",
+    "metrics": {
+      "url": "/?screen=meal&id=paneer-bhurji&servings=2&optional=capsicum%2Ccoriander-leaves",
+      "vw": 1024,
+      "vh": 1366,
+      "scrollW": 1024,
+      "scrollH": 2909,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": {
+        "rect": {
+          "x": 224,
+          "y": 83,
+          "w": 576,
+          "h": 1200,
+          "top": 83,
+          "bottom": 1283,
+          "left": 224,
+          "right": 800
+        },
+        "fitsX": true,
+        "fitsY": true,
+        "scrollH": 1198,
+        "clientH": 1198,
+        "closeRect": {
+          "x": 750,
+          "y": 104,
+          "w": 29,
+          "h": 28,
+          "top": 104,
+          "bottom": 132,
+          "left": 750,
+          "right": 779
+        },
+        "closeInViewport": true
+      },
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "div.fixed.inset-0.z-[70].flex",
+          "x": 0,
+          "y": 0,
+          "w": 1024,
+          "h": 1366,
+          "top": 0,
+          "bottom": 1366,
+          "left": 0,
+          "right": 1024
+        },
+        {
+          "el": "div.sticky.bottom-0.mt-4.border-t",
+          "x": 245,
+          "y": 1174,
+          "w": 534,
+          "h": 89,
+          "top": 1174,
+          "bottom": 1262,
+          "left": 245,
+          "right": 779
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [
+        {
+          "el": "button.shrink-0.rounded-full.bg-sage.px-3",
+          "text": "Use tofu"
+        },
+        {
+          "el": "button.shrink-0.rounded-full.bg-sage.px-3",
+          "text": "Use tofu"
+        },
+        {
+          "el": "button.min-h-[48px].flex-[1.4].rounded-2xl.bg-flame-cta",
+          "text": "Start cooking"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "Back\n\nEASY / INDIAN\n\nBREAKFAST\n\nPaneer Bhurji\n\nపన్నీర్ బుర్జీ\n\nCrumbed paneer in",
+      "hasMain": true,
+      "hasDialog": true,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "1024x1366",
+    "width": 1024,
+    "height": 1366,
+    "screen": "ask-ruchi",
+    "metrics": {
+      "url": "/",
+      "vw": 1024,
+      "vh": 1366,
+      "scrollW": 1024,
+      "scrollH": 10414,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": {
+        "rect": {
+          "x": 256,
+          "y": 137,
+          "w": 512,
+          "h": 1093,
+          "top": 137,
+          "bottom": 1229,
+          "left": 256,
+          "right": 768
+        },
+        "fitsX": true,
+        "fitsY": true,
+        "scrollH": 1091,
+        "clientH": 1091,
+        "closeRect": {
+          "x": 707,
+          "y": 158,
+          "w": 44,
+          "h": 44,
+          "top": 158,
+          "bottom": 202,
+          "left": 707,
+          "right": 751
+        },
+        "closeInViewport": true
+      },
+      "nav": {
+        "bottom": null,
+        "top": {
+          "x": 0,
+          "y": 0,
+          "w": 1024,
+          "h": 65,
+          "top": 0,
+          "bottom": 65,
+          "left": 0,
+          "right": 1024
+        }
+      },
+      "sticky": [
+        {
+          "el": "header.glass.sticky.top-0.z-40",
+          "x": 0,
+          "y": 0,
+          "w": 1024,
+          "h": 65,
+          "top": 0,
+          "bottom": 65,
+          "left": 0,
+          "right": 1024
+        },
+        {
+          "el": "div.lg:sticky.lg:top-24",
+          "x": 449,
+          "y": 371,
+          "w": 543,
+          "h": 1443,
+          "top": 371,
+          "bottom": 1814,
+          "left": 449,
+          "right": 992
+        },
+        {
+          "el": "div.fixed.inset-0.z-[70].flex",
+          "x": 0,
+          "y": 0,
+          "w": 1024,
+          "h": 1366,
+          "top": 0,
+          "bottom": 1366,
+          "left": 0,
+          "right": 1024
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [
+        {
+          "el": "button.flex.h-12.w-12.shrink-0",
+          "text": "Send question"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "GOOD MORNING, GUEST\n\nWhat's for dinner,\nreally?\n\nYour kitchen, your budget, your",
+      "hasMain": true,
+      "hasDialog": true,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "1024x1366",
+    "width": 1024,
+    "height": 1366,
+    "screen": "cookbook",
+    "metrics": {
+      "url": "/cookbook",
+      "vw": 1024,
+      "vh": 1366,
+      "scrollW": 1024,
+      "scrollH": 11915,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": {
+          "x": 88,
+          "y": 40,
+          "w": 848,
+          "h": 148,
+          "top": 40,
+          "bottom": 188,
+          "left": 88,
+          "right": 936
+        }
+      },
+      "sticky": [],
+      "smallTargets": [
+        {
+          "el": "a.underline-offset-2.hover:underline",
+          "w": 208,
+          "h": 17,
+          "text": "One-Pot Tandoori Chicken Rice"
+        },
+        {
+          "el": "a.underline-offset-2.hover:underline",
+          "w": 191,
+          "h": 17,
+          "text": "Pepper Chicken & Potato Pot"
+        },
+        {
+          "el": "a.underline-offset-2.hover:underline",
+          "w": 154,
+          "h": 17,
+          "text": "Lemon Pepper Chicken"
+        },
+        {
+          "el": "a.underline-offset-2.hover:underline",
+          "w": 143,
+          "h": 17,
+          "text": "Onion Tomato Paneer"
+        },
+        {
+          "el": "a.underline-offset-2.hover:underline",
+          "w": 182,
+          "h": 17,
+          "text": "Coconut Lime Tawa Paneer"
+        },
+        {
+          "el": "a.underline-offset-2.hover:underline",
+          "w": 118,
+          "h": 17,
+          "text": "Pepper Bhindi Fry"
+        }
+      ],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "RUCHI\n\nOne-Pan Kitchen\n\nLess mess. More flavour.\n\nDiscover delicious everyday me",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "1024x1366",
+    "width": 1024,
+    "height": 1366,
+    "screen": "privacy",
+    "metrics": {
+      "url": "/privacy",
+      "vw": 1024,
+      "vh": 1366,
+      "scrollW": 1024,
+      "scrollH": 2066,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "Privacy & account deletion · RUCHI",
+      "mainText": "RUCHI\n\nPrivacy & account deletion\n\nRUCHI is a small cooking app. This page expla",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "1024x1366",
+    "width": 1024,
+    "height": 1366,
+    "screen": "scan-confirm",
+    "metrics": {
+      "url": "/?screen=scan",
+      "vw": 1024,
+      "vh": 1366,
+      "scrollW": 1024,
+      "scrollH": 1366,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "div.mt-8.pb-2.sm:sticky.sm:bottom-4",
+          "x": 32,
+          "y": 522,
+          "w": 960,
+          "h": 66,
+          "top": 522,
+          "bottom": 587,
+          "left": 32,
+          "right": 992
+        }
+      ],
+      "smallTargets": [
+        {
+          "el": "button.ml-2.text-[12px].font-medium.text-muted",
+          "w": 68,
+          "h": 19,
+          "text": "set quantity"
+        },
+        {
+          "el": "button.rounded-full.p-1.5.text-muted.transition-colors",
+          "w": 27,
+          "h": 27,
+          "text": "Remove Paneer"
+        },
+        {
+          "el": "button.ml-2.text-[12px].font-medium.text-muted",
+          "w": 68,
+          "h": 19,
+          "text": "set quantity"
+        },
+        {
+          "el": "button.rounded-full.p-1.5.text-muted.transition-colors",
+          "w": 27,
+          "h": 27,
+          "text": "Remove Onion"
+        },
+        {
+          "el": "button.ml-2.text-[12px].font-medium.text-muted",
+          "w": 68,
+          "h": 19,
+          "text": "set quantity"
+        },
+        {
+          "el": "button.rounded-full.p-1.5.text-muted.transition-colors",
+          "w": 27,
+          "h": 27,
+          "text": "Remove Tomato"
+        }
+      ],
+      "disabledButtons": [
+        {
+          "el": "button.relative.inline-flex.items-center.justify-center",
+          "text": ""
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "Back\nGot it — here's what I heard\n\n3 ingredients ready. Remove anything wrong, a",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "1024x1366",
+    "width": 1024,
+    "height": 1366,
+    "screen": "scan-results",
+    "metrics": {
+      "url": "/",
+      "vw": 1024,
+      "vh": 1366,
+      "scrollW": 1024,
+      "scrollH": 10393,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": {
+          "x": 0,
+          "y": 0,
+          "w": 1024,
+          "h": 65,
+          "top": 0,
+          "bottom": 65,
+          "left": 0,
+          "right": 1024
+        }
+      },
+      "sticky": [
+        {
+          "el": "header.glass.sticky.top-0.z-40",
+          "x": 0,
+          "y": 0,
+          "w": 1024,
+          "h": 65,
+          "top": 0,
+          "bottom": 65,
+          "left": 0,
+          "right": 1024
+        },
+        {
+          "el": "div.lg:sticky.lg:top-24",
+          "x": 449,
+          "y": 371,
+          "w": 543,
+          "h": 1443,
+          "top": 371,
+          "bottom": 1814,
+          "left": 449,
+          "right": 992
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "GOOD MORNING, GUEST\n\nWhat's for dinner,\nreally?\n\nYour kitchen, your budget, your",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "1024x1366",
+    "width": 1024,
+    "height": 1366,
+    "screen": "cooking-completion",
+    "metrics": {
+      "url": "/?screen=cooking&id=paneer-bhurji&servings=2",
+      "vw": 1024,
+      "vh": 1366,
+      "scrollW": 1024,
+      "scrollH": 1366,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "div.fixed.inset-0.z-50.overflow-y-auto",
+          "x": 0,
+          "y": 0,
+          "w": 1024,
+          "h": 1366,
+          "top": 0,
+          "bottom": 1366,
+          "left": 0,
+          "right": 1024
+        },
+        {
+          "el": "div.pointer-events-none.fixed.inset-0",
+          "x": 0,
+          "y": 0,
+          "w": 1024,
+          "h": 1366,
+          "top": 0,
+          "bottom": 1366,
+          "left": 0,
+          "right": 1024
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "DINNER DONE.\n\nPaneer Bhurji\n\n22g protein · 436 kcal\n\nNutrition figures are estim",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": "cooking-lock"
+    },
+    "errors": []
+  },
+  {
+    "viewport": "1440x900",
+    "width": 1440,
+    "height": 900,
+    "screen": "home",
+    "metrics": {
+      "url": "/",
+      "vw": 1440,
+      "vh": 900,
+      "scrollW": 1440,
+      "scrollH": 6554,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 65,
+          "top": 0,
+          "bottom": 65,
+          "left": 0,
+          "right": 1440
+        }
+      },
+      "sticky": [
+        {
+          "el": "header.glass.sticky.top-0.z-40",
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 65,
+          "top": 0,
+          "bottom": 65,
+          "left": 0,
+          "right": 1440
+        },
+        {
+          "el": "div.lg:sticky.lg:top-24",
+          "x": 646,
+          "y": 390,
+          "w": 618,
+          "h": 928,
+          "top": 390,
+          "bottom": 1318,
+          "left": 646,
+          "right": 1264
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "GOOD MORNING, GUEST\n\nWhat's for dinner,\nreally?\n\nYour kitchen, your budget, your",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "1440x900",
+    "width": 1440,
+    "height": 900,
+    "screen": "discover",
+    "metrics": {
+      "url": "/?screen=discover",
+      "vw": 1440,
+      "vh": 900,
+      "scrollW": 1440,
+      "scrollH": 10026,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 65,
+          "top": 0,
+          "bottom": 65,
+          "left": 0,
+          "right": 1440
+        }
+      },
+      "sticky": [
+        {
+          "el": "header.glass.sticky.top-0.z-40",
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 65,
+          "top": 0,
+          "bottom": 65,
+          "left": 0,
+          "right": 1440
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "THE WHOLE KITCHEN\n\nThe cookbook\n\n15 chapters, one real catalog. Turn to a sectio",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "1440x900",
+    "width": 1440,
+    "height": 900,
+    "screen": "meal",
+    "metrics": {
+      "url": "/?screen=meal&id=paneer-bhurji&servings=2&optional=capsicum%2Ccoriander-leaves",
+      "vw": 1440,
+      "vh": 900,
+      "scrollW": 1440,
+      "scrollH": 2962,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [],
+      "smallTargets": [],
+      "disabledButtons": [
+        {
+          "el": "button.shrink-0.rounded-full.bg-sage.px-3",
+          "text": "Use tofu"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "Back\n\nEASY / INDIAN\n\nBREAKFAST\n\nPaneer Bhurji\n\nపన్నీర్ బుర్జీ\n\nCrumbed paneer in",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "1440x900",
+    "width": 1440,
+    "height": 900,
+    "screen": "cooking",
+    "metrics": {
+      "url": "/?screen=cooking&id=paneer-bhurji&servings=2",
+      "vw": 1440,
+      "vh": 900,
+      "scrollW": 1440,
+      "scrollH": 900,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "div.fixed.inset-0.z-50.flex",
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 900,
+          "top": 0,
+          "bottom": 900,
+          "left": 0,
+          "right": 1440
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "Exit\n1\n2\n3\n4\n6\nIngredients\n\nSTEP 1 OF 6\n\nPaneer Bhurji\nపన్నీర్ బుర్జీ\n\nYou're ~1",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": "cooking-lock"
+    },
+    "errors": []
+  },
+  {
+    "viewport": "1440x900",
+    "width": 1440,
+    "height": 900,
+    "screen": "scan",
+    "metrics": {
+      "url": "/?screen=scan",
+      "vw": 1440,
+      "vh": 900,
+      "scrollW": 1440,
+      "scrollH": 941,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [],
+      "smallTargets": [],
+      "disabledButtons": [
+        {
+          "el": "button.absolute.right-2.5.top-3.rounded-xl",
+          "text": "Attach a photo to your note"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "Back\nShow me the kitchen\n\nOne photo and RUCHI reads what you have — then it deci",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "1440x900",
+    "width": 1440,
+    "height": 900,
+    "screen": "scan-text",
+    "metrics": {
+      "url": "/?screen=scan",
+      "vw": 1440,
+      "vh": 900,
+      "scrollW": 1440,
+      "scrollH": 900,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [],
+      "smallTargets": [],
+      "disabledButtons": [
+        {
+          "el": "button.relative.inline-flex.items-center.justify-center",
+          "text": "Find meals from these →"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "Back\nI have…\n\nType them naturally, like you'd tell a flatmate.\n\n \nFind meals fro",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "1440x900",
+    "width": 1440,
+    "height": 900,
+    "screen": "kitchen",
+    "metrics": {
+      "url": "/?screen=kitchen",
+      "vw": 1440,
+      "vh": 900,
+      "scrollW": 1440,
+      "scrollH": 2299,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 65,
+          "top": 0,
+          "bottom": 65,
+          "left": 0,
+          "right": 1440
+        }
+      },
+      "sticky": [
+        {
+          "el": "header.glass.sticky.top-0.z-40",
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 65,
+          "top": 0,
+          "bottom": 65,
+          "left": 0,
+          "right": 1440
+        },
+        {
+          "el": "button.fixed.bottom-[calc(env(safe-area-inset-bottom)+98px)].right-4.z-40",
+          "x": 1308,
+          "y": 804,
+          "w": 100,
+          "h": 64,
+          "top": 804,
+          "bottom": 868,
+          "left": 1308,
+          "right": 1408
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "THE PANTRY\n\nKitchen\n\nWhat you actually have, with quantities when you know them.",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "1440x900",
+    "width": 1440,
+    "height": 900,
+    "screen": "grocery",
+    "metrics": {
+      "url": "/?screen=grocery",
+      "vw": 1440,
+      "vh": 900,
+      "scrollW": 1440,
+      "scrollH": 1054,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 65,
+          "top": 0,
+          "bottom": 65,
+          "left": 0,
+          "right": 1440
+        }
+      },
+      "sticky": [
+        {
+          "el": "header.glass.sticky.top-0.z-40",
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 65,
+          "top": 0,
+          "bottom": 65,
+          "left": 0,
+          "right": 1440
+        },
+        {
+          "el": "aside.scroll-mt-24.lg:sticky.lg:top-24",
+          "x": 874,
+          "y": 393,
+          "w": 390,
+          "h": 597,
+          "top": 393,
+          "bottom": 990,
+          "left": 874,
+          "right": 1264
+        }
+      ],
+      "smallTargets": [
+        {
+          "el": "button.rounded-full.p-1.5.text-muted.hover:text-flame-deep",
+          "w": 27,
+          "h": 27,
+          "text": "Remove Rice"
+        },
+        {
+          "el": "button.rounded-full.p-1.5.text-muted.hover:text-flame-deep",
+          "w": 27,
+          "h": 27,
+          "text": "Remove Toor dal"
+        },
+        {
+          "el": "button.rounded-full.p-1.5.text-muted.hover:text-flame-deep",
+          "w": 27,
+          "h": 27,
+          "text": "Remove Onions"
+        }
+      ],
+      "disabledButtons": [
+        {
+          "el": "button.col-span-2.inline-flex.min-h-[44px].items-center",
+          "text": "Confirm purchases"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "HOUSEHOLD MONEY\n\nGrocery calculator\n\nPrice a shopping trip, a month for the fami",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "1440x900",
+    "width": 1440,
+    "height": 900,
+    "screen": "planner",
+    "metrics": {
+      "url": "/?screen=planner",
+      "vw": 1440,
+      "vh": 900,
+      "scrollW": 1440,
+      "scrollH": 1076,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 65,
+          "top": 0,
+          "bottom": 65,
+          "left": 0,
+          "right": 1440
+        }
+      },
+      "sticky": [
+        {
+          "el": "header.glass.sticky.top-0.z-40",
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 65,
+          "top": 0,
+          "bottom": 65,
+          "left": 0,
+          "right": 1440
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "THE WEEK, PRICED\n\nMeal planner\n\nSay it in one line. RUCHI builds a plan from rea",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "1440x900",
+    "width": 1440,
+    "height": 900,
+    "screen": "builder",
+    "metrics": {
+      "url": "/?screen=builder",
+      "vw": 1440,
+      "vh": 900,
+      "scrollW": 1440,
+      "scrollH": 1317,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 65,
+          "top": 0,
+          "bottom": 65,
+          "left": 0,
+          "right": 1440
+        }
+      },
+      "sticky": [
+        {
+          "el": "header.glass.sticky.top-0.z-40",
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 65,
+          "top": 0,
+          "bottom": 65,
+          "left": 0,
+          "right": 1440
+        },
+        {
+          "el": "aside.lg:sticky.lg:top-24",
+          "x": 904,
+          "y": 344,
+          "w": 360,
+          "h": 587,
+          "top": 344,
+          "bottom": 930,
+          "left": 904,
+          "right": 1264
+        },
+        {
+          "el": "button.fixed.bottom-[calc(env(safe-area-inset-bottom)+98px)].right-4.z-40",
+          "x": 1308,
+          "y": 804,
+          "w": 100,
+          "h": 64,
+          "top": 804,
+          "bottom": 868,
+          "left": 1308,
+          "right": 1408
+        }
+      ],
+      "smallTargets": [
+        {
+          "el": "button.rounded-full.border.border-line.p-1.5",
+          "w": 27,
+          "h": 27,
+          "text": "Fewer servings"
+        },
+        {
+          "el": "button.rounded-full.border.border-line.p-1.5",
+          "w": 27,
+          "h": 27,
+          "text": "More servings"
+        }
+      ],
+      "disabledButtons": [
+        {
+          "el": "button.relative.inline-flex.items-center.justify-center",
+          "text": "Add to today's plan"
+        },
+        {
+          "el": "button.relative.inline-flex.items-center.justify-center",
+          "text": "Groceries"
+        },
+        {
+          "el": "button.relative.inline-flex.items-center.justify-center",
+          "text": "Cook"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "YOUR PLATE\n\nBuild your own thali\n\nRice, dal, a curry, something cool on the side",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "1440x900",
+    "width": 1440,
+    "height": 900,
+    "screen": "profile",
+    "metrics": {
+      "url": "/?screen=profile",
+      "vw": 1440,
+      "vh": 900,
+      "scrollW": 1440,
+      "scrollH": 2291,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 65,
+          "top": 0,
+          "bottom": 65,
+          "left": 0,
+          "right": 1440
+        }
+      },
+      "sticky": [
+        {
+          "el": "header.glass.sticky.top-0.z-40",
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 65,
+          "top": 0,
+          "bottom": 65,
+          "left": 0,
+          "right": 1440
+        },
+        {
+          "el": "button.fixed.bottom-[calc(env(safe-area-inset-bottom)+98px)].right-4.z-40",
+          "x": 1308,
+          "y": 804,
+          "w": 100,
+          "h": 64,
+          "top": 804,
+          "bottom": 868,
+          "left": 1308,
+          "right": 1408
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "YOUR RUCHI\n\nHey Guest\n\n3 meals cooked on this device\n\nHOUSEHOLD MONEY\n\nSpending ",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "1440x900",
+    "width": 1440,
+    "height": 900,
+    "screen": "profile-allergies",
+    "metrics": {
+      "url": "/?screen=profile&section=allergies",
+      "vw": 1440,
+      "vh": 900,
+      "scrollW": 1440,
+      "scrollH": 2291,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": {
+          "x": 0,
+          "y": -1087,
+          "w": 1440,
+          "h": 65,
+          "top": -1087,
+          "bottom": -1022,
+          "left": 0,
+          "right": 1440
+        }
+      },
+      "sticky": [
+        {
+          "el": "header.glass.sticky.top-0.z-40",
+          "x": 0,
+          "y": -1087,
+          "w": 1440,
+          "h": 65,
+          "top": -1087,
+          "bottom": -1022,
+          "left": 0,
+          "right": 1440
+        },
+        {
+          "el": "button.fixed.bottom-[calc(env(safe-area-inset-bottom)+98px)].right-4.z-40",
+          "x": 1308,
+          "y": 804,
+          "w": 100,
+          "h": 64,
+          "top": 804,
+          "bottom": 868,
+          "left": 1308,
+          "right": 1408
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "YOUR RUCHI\n\nHey Guest\n\n3 meals cooked on this device\n\nHOUSEHOLD MONEY\n\nSpending ",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "1440x900",
+    "width": 1440,
+    "height": 900,
+    "screen": "prep-sheet",
+    "metrics": {
+      "url": "/?screen=meal&id=paneer-bhurji&servings=2&optional=capsicum%2Ccoriander-leaves",
+      "vw": 1440,
+      "vh": 900,
+      "scrollW": 1440,
+      "scrollH": 2962,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": {
+        "rect": {
+          "x": 432,
+          "y": 54,
+          "w": 576,
+          "h": 792,
+          "top": 54,
+          "bottom": 846,
+          "left": 432,
+          "right": 1008
+        },
+        "fitsX": true,
+        "fitsY": true,
+        "scrollH": 1198,
+        "clientH": 790,
+        "closeRect": {
+          "x": 958,
+          "y": 75,
+          "w": 29,
+          "h": 28,
+          "top": 75,
+          "bottom": 103,
+          "left": 958,
+          "right": 987
+        },
+        "closeInViewport": true
+      },
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "div.fixed.inset-0.z-[70].flex",
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 900,
+          "top": 0,
+          "bottom": 900,
+          "left": 0,
+          "right": 1440
+        },
+        {
+          "el": "div.sticky.bottom-0.mt-4.border-t",
+          "x": 453,
+          "y": 737,
+          "w": 534,
+          "h": 89,
+          "top": 737,
+          "bottom": 825,
+          "left": 453,
+          "right": 987
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [
+        {
+          "el": "button.shrink-0.rounded-full.bg-sage.px-3",
+          "text": "Use tofu"
+        },
+        {
+          "el": "button.shrink-0.rounded-full.bg-sage.px-3",
+          "text": "Use tofu"
+        },
+        {
+          "el": "button.min-h-[48px].flex-[1.4].rounded-2xl.bg-flame-cta",
+          "text": "Start cooking"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "Back\n\nEASY / INDIAN\n\nBREAKFAST\n\nPaneer Bhurji\n\nపన్నీర్ బుర్జీ\n\nCrumbed paneer in",
+      "hasMain": true,
+      "hasDialog": true,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "1440x900",
+    "width": 1440,
+    "height": 900,
+    "screen": "ask-ruchi",
+    "metrics": {
+      "url": "/",
+      "vw": 1440,
+      "vh": 900,
+      "scrollW": 1440,
+      "scrollH": 6554,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": {
+        "rect": {
+          "x": 464,
+          "y": 90,
+          "w": 512,
+          "h": 720,
+          "top": 90,
+          "bottom": 810,
+          "left": 464,
+          "right": 976
+        },
+        "fitsX": true,
+        "fitsY": true,
+        "scrollH": 718,
+        "clientH": 718,
+        "closeRect": {
+          "x": 915,
+          "y": 111,
+          "w": 44,
+          "h": 44,
+          "top": 111,
+          "bottom": 155,
+          "left": 915,
+          "right": 959
+        },
+        "closeInViewport": true
+      },
+      "nav": {
+        "bottom": null,
+        "top": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 65,
+          "top": 0,
+          "bottom": 65,
+          "left": 0,
+          "right": 1440
+        }
+      },
+      "sticky": [
+        {
+          "el": "header.glass.sticky.top-0.z-40",
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 65,
+          "top": 0,
+          "bottom": 65,
+          "left": 0,
+          "right": 1440
+        },
+        {
+          "el": "div.lg:sticky.lg:top-24",
+          "x": 646,
+          "y": 390,
+          "w": 618,
+          "h": 928,
+          "top": 390,
+          "bottom": 1318,
+          "left": 646,
+          "right": 1264
+        },
+        {
+          "el": "div.fixed.inset-0.z-[70].flex",
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 900,
+          "top": 0,
+          "bottom": 900,
+          "left": 0,
+          "right": 1440
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [
+        {
+          "el": "button.flex.h-12.w-12.shrink-0",
+          "text": "Send question"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "GOOD MORNING, GUEST\n\nWhat's for dinner,\nreally?\n\nYour kitchen, your budget, your",
+      "hasMain": true,
+      "hasDialog": true,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "1440x900",
+    "width": 1440,
+    "height": 900,
+    "screen": "cookbook",
+    "metrics": {
+      "url": "/cookbook",
+      "vw": 1440,
+      "vh": 900,
+      "scrollW": 1440,
+      "scrollH": 11915,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": {
+          "x": 296,
+          "y": 40,
+          "w": 848,
+          "h": 148,
+          "top": 40,
+          "bottom": 188,
+          "left": 296,
+          "right": 1144
+        }
+      },
+      "sticky": [],
+      "smallTargets": [
+        {
+          "el": "a.underline-offset-2.hover:underline",
+          "w": 208,
+          "h": 17,
+          "text": "One-Pot Tandoori Chicken Rice"
+        },
+        {
+          "el": "a.underline-offset-2.hover:underline",
+          "w": 191,
+          "h": 17,
+          "text": "Pepper Chicken & Potato Pot"
+        },
+        {
+          "el": "a.underline-offset-2.hover:underline",
+          "w": 154,
+          "h": 17,
+          "text": "Lemon Pepper Chicken"
+        },
+        {
+          "el": "a.underline-offset-2.hover:underline",
+          "w": 143,
+          "h": 17,
+          "text": "Onion Tomato Paneer"
+        },
+        {
+          "el": "a.underline-offset-2.hover:underline",
+          "w": 182,
+          "h": 17,
+          "text": "Coconut Lime Tawa Paneer"
+        },
+        {
+          "el": "a.underline-offset-2.hover:underline",
+          "w": 118,
+          "h": 17,
+          "text": "Pepper Bhindi Fry"
+        }
+      ],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "RUCHI\n\nOne-Pan Kitchen\n\nLess mess. More flavour.\n\nDiscover delicious everyday me",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "1440x900",
+    "width": 1440,
+    "height": 900,
+    "screen": "privacy",
+    "metrics": {
+      "url": "/privacy",
+      "vw": 1440,
+      "vh": 900,
+      "scrollW": 1440,
+      "scrollH": 2066,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "Privacy & account deletion · RUCHI",
+      "mainText": "RUCHI\n\nPrivacy & account deletion\n\nRUCHI is a small cooking app. This page expla",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "1440x900",
+    "width": 1440,
+    "height": 900,
+    "screen": "scan-confirm",
+    "metrics": {
+      "url": "/?screen=scan",
+      "vw": 1440,
+      "vh": 900,
+      "scrollW": 1440,
+      "scrollH": 900,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "div.mt-8.pb-2.sm:sticky.sm:bottom-4",
+          "x": 176,
+          "y": 523,
+          "w": 1088,
+          "h": 66,
+          "top": 523,
+          "bottom": 588,
+          "left": 176,
+          "right": 1264
+        }
+      ],
+      "smallTargets": [
+        {
+          "el": "button.ml-2.text-[12px].font-medium.text-muted",
+          "w": 68,
+          "h": 19,
+          "text": "set quantity"
+        },
+        {
+          "el": "button.rounded-full.p-1.5.text-muted.transition-colors",
+          "w": 27,
+          "h": 27,
+          "text": "Remove Paneer"
+        },
+        {
+          "el": "button.ml-2.text-[12px].font-medium.text-muted",
+          "w": 68,
+          "h": 19,
+          "text": "set quantity"
+        },
+        {
+          "el": "button.rounded-full.p-1.5.text-muted.transition-colors",
+          "w": 27,
+          "h": 27,
+          "text": "Remove Onion"
+        },
+        {
+          "el": "button.ml-2.text-[12px].font-medium.text-muted",
+          "w": 68,
+          "h": 19,
+          "text": "set quantity"
+        },
+        {
+          "el": "button.rounded-full.p-1.5.text-muted.transition-colors",
+          "w": 27,
+          "h": 27,
+          "text": "Remove Tomato"
+        }
+      ],
+      "disabledButtons": [
+        {
+          "el": "button.relative.inline-flex.items-center.justify-center",
+          "text": ""
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "Back\nGot it — here's what I heard\n\n3 ingredients ready. Remove anything wrong, a",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "1440x900",
+    "width": 1440,
+    "height": 900,
+    "screen": "scan-results",
+    "metrics": {
+      "url": "/",
+      "vw": 1440,
+      "vh": 900,
+      "scrollW": 1440,
+      "scrollH": 6530,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 65,
+          "top": 0,
+          "bottom": 65,
+          "left": 0,
+          "right": 1440
+        }
+      },
+      "sticky": [
+        {
+          "el": "header.glass.sticky.top-0.z-40",
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 65,
+          "top": 0,
+          "bottom": 65,
+          "left": 0,
+          "right": 1440
+        },
+        {
+          "el": "div.lg:sticky.lg:top-24",
+          "x": 646,
+          "y": 390,
+          "w": 618,
+          "h": 928,
+          "top": 390,
+          "bottom": 1318,
+          "left": 646,
+          "right": 1264
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "GOOD MORNING, GUEST\n\nWhat's for dinner,\nreally?\n\nYour kitchen, your budget, your",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "1440x900",
+    "width": 1440,
+    "height": 900,
+    "screen": "cooking-completion",
+    "metrics": {
+      "url": "/?screen=cooking&id=paneer-bhurji&servings=2",
+      "vw": 1440,
+      "vh": 900,
+      "scrollW": 1440,
+      "scrollH": 900,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "div.fixed.inset-0.z-50.overflow-y-auto",
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 900,
+          "top": 0,
+          "bottom": 900,
+          "left": 0,
+          "right": 1440
+        },
+        {
+          "el": "div.pointer-events-none.fixed.inset-0",
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 900,
+          "top": 0,
+          "bottom": 900,
+          "left": 0,
+          "right": 1440
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "DINNER DONE.\n\nPaneer Bhurji\n\n22g protein · 436 kcal\n\nNutrition figures are estim",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": "cooking-lock"
+    },
+    "errors": []
+  },
+  {
+    "viewport": "390x844",
+    "width": 390,
+    "height": 844,
+    "screen": "home",
+    "metrics": {
+      "url": "/",
+      "vw": 390,
+      "vh": 844,
+      "scrollW": 390,
+      "scrollH": 14773,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 753,
+          "w": 390,
+          "h": 91,
+          "top": 753,
+          "bottom": 844,
+          "left": 0,
+          "right": 390
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 753,
+          "w": 390,
+          "h": 91,
+          "top": 753,
+          "bottom": 844,
+          "left": 0,
+          "right": 390
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "GOOD MORNING, GUEST\n\nWhat's for dinner, really?\n\nYour kitchen, your budget, your",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "390x844",
+    "width": 390,
+    "height": 844,
+    "screen": "discover",
+    "metrics": {
+      "url": "/?screen=discover",
+      "vw": 390,
+      "vh": 844,
+      "scrollW": 390,
+      "scrollH": 27074,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 753,
+          "w": 390,
+          "h": 91,
+          "top": 753,
+          "bottom": 844,
+          "left": 0,
+          "right": 390
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 753,
+          "w": 390,
+          "h": 91,
+          "top": 753,
+          "bottom": 844,
+          "left": 0,
+          "right": 390
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "THE WHOLE KITCHEN\n\nThe cookbook\n\n15 chapters, one real catalog. Turn to a sectio",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "390x844",
+    "width": 390,
+    "height": 844,
+    "screen": "meal",
+    "metrics": {
+      "url": "/?screen=meal&id=paneer-bhurji&servings=2&optional=capsicum%2Ccoriander-leaves",
+      "vw": 390,
+      "vh": 844,
+      "scrollW": 390,
+      "scrollH": 3735,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "div.sticky.bottom-0.z-30.mt-6",
+          "x": 0,
+          "y": 738,
+          "w": 390,
+          "h": 106,
+          "top": 738,
+          "bottom": 844,
+          "left": 0,
+          "right": 390
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [
+        {
+          "el": "button.shrink-0.rounded-full.bg-sage.px-3",
+          "text": "Use tofu"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "Back\n\nEASY / INDIAN\n\nBREAKFAST\n\nPaneer Bhurji\n\nపన్నీర్ బుర్జీ\n\nCrumbed paneer in",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "390x844",
+    "width": 390,
+    "height": 844,
+    "screen": "cooking",
+    "metrics": {
+      "url": "/?screen=cooking&id=paneer-bhurji&servings=2",
+      "vw": 390,
+      "vh": 844,
+      "scrollW": 390,
+      "scrollH": 844,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "div.fixed.inset-0.z-50.flex",
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 844,
+          "top": 0,
+          "bottom": 844,
+          "left": 0,
+          "right": 390
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "Exit\n1\n2\n3\n4\n6\n\nSTEP 1 OF 6\n\nPaneer Bhurji\nపన్నీర్ బుర్జీ\n\nYou're ~13 minutes aw",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": "cooking-lock"
+    },
+    "errors": []
+  },
+  {
+    "viewport": "390x844",
+    "width": 390,
+    "height": 844,
+    "screen": "scan",
+    "metrics": {
+      "url": "/?screen=scan",
+      "vw": 390,
+      "vh": 844,
+      "scrollW": 390,
+      "scrollH": 988,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [],
+      "smallTargets": [],
+      "disabledButtons": [
+        {
+          "el": "button.absolute.right-2.5.top-3.rounded-xl",
+          "text": "Attach a photo to your note"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "Back\nShow me the kitchen\n\nOne photo and RUCHI reads what you have — then it deci",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "390x844",
+    "width": 390,
+    "height": 844,
+    "screen": "scan-text",
+    "metrics": {
+      "url": "/?screen=scan",
+      "vw": 390,
+      "vh": 844,
+      "scrollW": 390,
+      "scrollH": 844,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [],
+      "smallTargets": [],
+      "disabledButtons": [
+        {
+          "el": "button.relative.inline-flex.items-center.justify-center",
+          "text": "Find meals from these →"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "Back\nI have…\n\nType them naturally, like you'd tell a flatmate.\n\n \nFind meals fro",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "390x844",
+    "width": 390,
+    "height": 844,
+    "screen": "kitchen",
+    "metrics": {
+      "url": "/?screen=kitchen",
+      "vw": 390,
+      "vh": 844,
+      "scrollW": 390,
+      "scrollH": 2440,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 753,
+          "w": 390,
+          "h": 91,
+          "top": 753,
+          "bottom": 844,
+          "left": 0,
+          "right": 390
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 753,
+          "w": 390,
+          "h": 91,
+          "top": 753,
+          "bottom": 844,
+          "left": 0,
+          "right": 390
+        },
+        {
+          "el": "button.fixed.bottom-[calc(env(safe-area-inset-bottom)+98px)].right-4.z-40",
+          "x": 326,
+          "y": 698,
+          "w": 48,
+          "h": 48,
+          "top": 698,
+          "bottom": 746,
+          "left": 326,
+          "right": 374
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "THE PANTRY\n\nKitchen\n\nWhat you actually have, with quantities when you know them.",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "390x844",
+    "width": 390,
+    "height": 844,
+    "screen": "grocery",
+    "metrics": {
+      "url": "/?screen=grocery",
+      "vw": 390,
+      "vh": 844,
+      "scrollW": 390,
+      "scrollH": 1398,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 753,
+          "w": 390,
+          "h": 91,
+          "top": 753,
+          "bottom": 844,
+          "left": 0,
+          "right": 390
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 753,
+          "w": 390,
+          "h": 91,
+          "top": 753,
+          "bottom": 844,
+          "left": 0,
+          "right": 390
+        }
+      ],
+      "smallTargets": [
+        {
+          "el": "button.rounded-full.p-1.5.text-muted.hover:text-flame-deep",
+          "w": 27,
+          "h": 27,
+          "text": "Remove Rice"
+        },
+        {
+          "el": "button.rounded-full.p-1.5.text-muted.hover:text-flame-deep",
+          "w": 27,
+          "h": 27,
+          "text": "Remove Toor dal"
+        }
+      ],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "HOUSEHOLD MONEY\n\nGrocery calculator\n\nPrice a shopping trip, a month for the fami",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "390x844",
+    "width": 390,
+    "height": 844,
+    "screen": "planner",
+    "metrics": {
+      "url": "/?screen=planner",
+      "vw": 390,
+      "vh": 844,
+      "scrollW": 390,
+      "scrollH": 1447,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 753,
+          "w": 390,
+          "h": 91,
+          "top": 753,
+          "bottom": 844,
+          "left": 0,
+          "right": 390
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 753,
+          "w": 390,
+          "h": 91,
+          "top": 753,
+          "bottom": 844,
+          "left": 0,
+          "right": 390
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "THE WEEK, PRICED\n\nMeal planner\n\nSay it in one line. RUCHI builds a plan from rea",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "390x844",
+    "width": 390,
+    "height": 844,
+    "screen": "builder",
+    "metrics": {
+      "url": "/?screen=builder",
+      "vw": 390,
+      "vh": 844,
+      "scrollW": 390,
+      "scrollH": 2150,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 753,
+          "w": 390,
+          "h": 91,
+          "top": 753,
+          "bottom": 844,
+          "left": 0,
+          "right": 390
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 753,
+          "w": 390,
+          "h": 91,
+          "top": 753,
+          "bottom": 844,
+          "left": 0,
+          "right": 390
+        },
+        {
+          "el": "button.fixed.bottom-[calc(env(safe-area-inset-bottom)+98px)].right-4.z-40",
+          "x": 326,
+          "y": 698,
+          "w": 48,
+          "h": 48,
+          "top": 698,
+          "bottom": 746,
+          "left": 326,
+          "right": 374
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [
+        {
+          "el": "button.relative.inline-flex.items-center.justify-center",
+          "text": "Add to today's plan"
+        },
+        {
+          "el": "button.relative.inline-flex.items-center.justify-center",
+          "text": "Groceries"
+        },
+        {
+          "el": "button.relative.inline-flex.items-center.justify-center",
+          "text": "Cook"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "YOUR PLATE\n\nBuild your own thali\n\nRice, dal, a curry, something cool on the side",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "390x844",
+    "width": 390,
+    "height": 844,
+    "screen": "profile",
+    "metrics": {
+      "url": "/?screen=profile",
+      "vw": 390,
+      "vh": 844,
+      "scrollW": 390,
+      "scrollH": 3152,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 753,
+          "w": 390,
+          "h": 91,
+          "top": 753,
+          "bottom": 844,
+          "left": 0,
+          "right": 390
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 753,
+          "w": 390,
+          "h": 91,
+          "top": 753,
+          "bottom": 844,
+          "left": 0,
+          "right": 390
+        },
+        {
+          "el": "button.fixed.bottom-[calc(env(safe-area-inset-bottom)+98px)].right-4.z-40",
+          "x": 326,
+          "y": 698,
+          "w": 48,
+          "h": 48,
+          "top": 698,
+          "bottom": 746,
+          "left": 326,
+          "right": 374
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "YOUR RUCHI\n\nHey Guest\n\n3 meals cooked on this device\n\nHOUSEHOLD MONEY\n\nSpending ",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "390x844",
+    "width": 390,
+    "height": 844,
+    "screen": "profile-allergies",
+    "metrics": {
+      "url": "/?screen=profile&section=allergies",
+      "vw": 390,
+      "vh": 844,
+      "scrollW": 390,
+      "scrollH": 3152,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 753,
+          "w": 390,
+          "h": 91,
+          "top": 753,
+          "bottom": 844,
+          "left": 0,
+          "right": 390
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 753,
+          "w": 390,
+          "h": 91,
+          "top": 753,
+          "bottom": 844,
+          "left": 0,
+          "right": 390
+        },
+        {
+          "el": "button.fixed.bottom-[calc(env(safe-area-inset-bottom)+98px)].right-4.z-40",
+          "x": 326,
+          "y": 698,
+          "w": 48,
+          "h": 48,
+          "top": 698,
+          "bottom": 746,
+          "left": 326,
+          "right": 374
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "YOUR RUCHI\n\nHey Guest\n\n3 meals cooked on this device\n\nHOUSEHOLD MONEY\n\nSpending ",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "390x844",
+    "width": 390,
+    "height": 844,
+    "screen": "prep-sheet",
+    "metrics": {
+      "url": "/?screen=meal&id=paneer-bhurji&servings=2&optional=capsicum%2Ccoriander-leaves",
+      "vw": 390,
+      "vh": 844,
+      "scrollW": 390,
+      "scrollH": 3735,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": {
+        "rect": {
+          "x": 0,
+          "y": 101,
+          "w": 390,
+          "h": 743,
+          "top": 101,
+          "bottom": 844,
+          "left": 0,
+          "right": 390
+        },
+        "fitsX": true,
+        "fitsY": true,
+        "scrollH": 1382,
+        "clientH": 742,
+        "closeRect": {
+          "x": 341,
+          "y": 122,
+          "w": 29,
+          "h": 28,
+          "top": 122,
+          "bottom": 150,
+          "left": 341,
+          "right": 370
+        },
+        "closeInViewport": true
+      },
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "div.sticky.bottom-0.z-30.mt-6",
+          "x": 0,
+          "y": 738,
+          "w": 390,
+          "h": 106,
+          "top": 738,
+          "bottom": 844,
+          "left": 0,
+          "right": 390
+        },
+        {
+          "el": "div.fixed.inset-0.z-[70].flex",
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 844,
+          "top": 0,
+          "bottom": 844,
+          "left": 0,
+          "right": 390
+        },
+        {
+          "el": "div.sticky.bottom-0.mt-4.border-t",
+          "x": 20,
+          "y": 736,
+          "w": 350,
+          "h": 89,
+          "top": 736,
+          "bottom": 824,
+          "left": 20,
+          "right": 370
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [
+        {
+          "el": "button.shrink-0.rounded-full.bg-sage.px-3",
+          "text": "Use tofu"
+        },
+        {
+          "el": "button.shrink-0.rounded-full.bg-sage.px-3",
+          "text": "Use tofu"
+        },
+        {
+          "el": "button.min-h-[48px].flex-[1.4].rounded-2xl.bg-flame-cta",
+          "text": "Start cooking"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "Back\n\nEASY / INDIAN\n\nBREAKFAST\n\nPaneer Bhurji\n\nపన్నీర్ బుర్జీ\n\nCrumbed paneer in",
+      "hasMain": true,
+      "hasDialog": true,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "390x844",
+    "width": 390,
+    "height": 844,
+    "screen": "ask-ruchi",
+    "metrics": {
+      "url": "/",
+      "vw": 390,
+      "vh": 844,
+      "scrollW": 390,
+      "scrollH": 14773,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": {
+        "rect": {
+          "x": 0,
+          "y": 101,
+          "w": 390,
+          "h": 743,
+          "top": 101,
+          "bottom": 844,
+          "left": 0,
+          "right": 390
+        },
+        "fitsX": true,
+        "fitsY": true,
+        "scrollH": 741,
+        "clientH": 741,
+        "closeRect": {
+          "x": 329,
+          "y": 122,
+          "w": 44,
+          "h": 44,
+          "top": 122,
+          "bottom": 166,
+          "left": 329,
+          "right": 373
+        },
+        "closeInViewport": true
+      },
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 753,
+          "w": 390,
+          "h": 91,
+          "top": 753,
+          "bottom": 844,
+          "left": 0,
+          "right": 390
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 753,
+          "w": 390,
+          "h": 91,
+          "top": 753,
+          "bottom": 844,
+          "left": 0,
+          "right": 390
+        },
+        {
+          "el": "div.fixed.inset-0.z-[70].flex",
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 844,
+          "top": 0,
+          "bottom": 844,
+          "left": 0,
+          "right": 390
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [
+        {
+          "el": "button.flex.h-12.w-12.shrink-0",
+          "text": "Send question"
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "GOOD MORNING, GUEST\n\nWhat's for dinner, really?\n\nYour kitchen, your budget, your",
+      "hasMain": true,
+      "hasDialog": true,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "390x844",
+    "width": 390,
+    "height": 844,
+    "screen": "cookbook",
+    "metrics": {
+      "url": "/cookbook",
+      "vw": 390,
+      "vh": 844,
+      "scrollW": 390,
+      "scrollH": 14354,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": {
+          "x": 24,
+          "y": 40,
+          "w": 342,
+          "h": 172,
+          "top": 40,
+          "bottom": 212,
+          "left": 24,
+          "right": 366
+        }
+      },
+      "sticky": [],
+      "smallTargets": [
+        {
+          "el": "a.underline-offset-2.hover:underline",
+          "w": 208,
+          "h": 17,
+          "text": "One-Pot Tandoori Chicken Rice"
+        },
+        {
+          "el": "a.underline-offset-2.hover:underline",
+          "w": 191,
+          "h": 17,
+          "text": "Pepper Chicken & Potato Pot"
+        },
+        {
+          "el": "a.underline-offset-2.hover:underline",
+          "w": 154,
+          "h": 17,
+          "text": "Lemon Pepper Chicken"
+        },
+        {
+          "el": "a.underline-offset-2.hover:underline",
+          "w": 143,
+          "h": 17,
+          "text": "Onion Tomato Paneer"
+        },
+        {
+          "el": "a.underline-offset-2.hover:underline",
+          "w": 182,
+          "h": 17,
+          "text": "Coconut Lime Tawa Paneer"
+        },
+        {
+          "el": "a.underline-offset-2.hover:underline",
+          "w": 118,
+          "h": 17,
+          "text": "Pepper Bhindi Fry"
+        }
+      ],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "RUCHI\n\nOne-Pan Kitchen\n\nLess mess. More flavour.\n\nDiscover delicious everyday me",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "390x844",
+    "width": 390,
+    "height": 844,
+    "screen": "privacy",
+    "metrics": {
+      "url": "/privacy",
+      "vw": 390,
+      "vh": 844,
+      "scrollW": 390,
+      "scrollH": 2931,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "Privacy & account deletion · RUCHI",
+      "mainText": "RUCHI\n\nPrivacy & account deletion\n\nRUCHI is a small cooking app. This page expla",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "390x844",
+    "width": 390,
+    "height": 844,
+    "screen": "scan-confirm",
+    "metrics": {
+      "url": "/?screen=scan",
+      "vw": 390,
+      "vh": 844,
+      "scrollW": 390,
+      "scrollH": 844,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [],
+      "smallTargets": [
+        {
+          "el": "button.ml-2.text-[12px].font-medium.text-muted",
+          "w": 68,
+          "h": 19,
+          "text": "set quantity"
+        },
+        {
+          "el": "button.rounded-full.p-1.5.text-muted.transition-colors",
+          "w": 27,
+          "h": 27,
+          "text": "Remove Paneer"
+        },
+        {
+          "el": "button.ml-2.text-[12px].font-medium.text-muted",
+          "w": 68,
+          "h": 19,
+          "text": "set quantity"
+        },
+        {
+          "el": "button.rounded-full.p-1.5.text-muted.transition-colors",
+          "w": 27,
+          "h": 27,
+          "text": "Remove Onion"
+        },
+        {
+          "el": "button.ml-2.text-[12px].font-medium.text-muted",
+          "w": 68,
+          "h": 19,
+          "text": "set quantity"
+        },
+        {
+          "el": "button.rounded-full.p-1.5.text-muted.transition-colors",
+          "w": 27,
+          "h": 27,
+          "text": "Remove Tomato"
+        }
+      ],
+      "disabledButtons": [
+        {
+          "el": "button.relative.inline-flex.items-center.justify-center",
+          "text": ""
+        }
+      ],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "Back\nGot it — here's what I heard\n\n3 ingredients ready. Remove anything wrong, a",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "390x844",
+    "width": 390,
+    "height": 844,
+    "screen": "scan-results",
+    "metrics": {
+      "url": "/",
+      "vw": 390,
+      "vh": 844,
+      "scrollW": 390,
+      "scrollH": 14749,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": {
+          "x": 0,
+          "y": 753,
+          "w": 390,
+          "h": 91,
+          "top": 753,
+          "bottom": 844,
+          "left": 0,
+          "right": 390
+        },
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "nav.bottom-nav.fixed.inset-x-0.bottom-0",
+          "x": 0,
+          "y": 753,
+          "w": 390,
+          "h": 91,
+          "top": 753,
+          "bottom": 844,
+          "left": 0,
+          "right": 390
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "GOOD MORNING, GUEST\n\nWhat's for dinner, really?\n\nYour kitchen, your budget, your",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": ""
+    },
+    "errors": []
+  },
+  {
+    "viewport": "390x844",
+    "width": 390,
+    "height": 844,
+    "screen": "cooking-completion",
+    "metrics": {
+      "url": "/?screen=cooking&id=paneer-bhurji&servings=2",
+      "vw": 390,
+      "vh": 844,
+      "scrollW": 390,
+      "scrollH": 844,
+      "overflowX": 0,
+      "offenders": [],
+      "brokenImages": [],
+      "clippedText": [],
+      "dialog": null,
+      "nav": {
+        "bottom": null,
+        "top": null
+      },
+      "sticky": [
+        {
+          "el": "div.fixed.inset-0.z-50.overflow-y-auto",
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 844,
+          "top": 0,
+          "bottom": 844,
+          "left": 0,
+          "right": 390
+        },
+        {
+          "el": "div.pointer-events-none.fixed.inset-0",
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 844,
+          "top": 0,
+          "bottom": 844,
+          "left": 0,
+          "right": 390
+        }
+      ],
+      "smallTargets": [],
+      "disabledButtons": [],
+      "title": "RUCHI — రుచి · Let's cook",
+      "mainText": "DINNER DONE.\n\nPaneer Bhurji\n\n22g protein · 436 kcal\n\nNutrition figures are estim",
+      "hasMain": true,
+      "hasDialog": false,
+      "bodyClass": "cooking-lock"
+    },
+    "errors": []
+  }
+]

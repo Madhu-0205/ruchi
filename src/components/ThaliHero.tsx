@@ -159,8 +159,8 @@ export function ThaliHero() {
 
   const saved = savedRecipes.includes(dish.recipeId);
   const servings = prefs.defaultServings;
-  const prepMin = Math.max(5, Math.round(dish.recipe.timeMin * 0.35));
-  const cookMin = Math.max(1, dish.recipe.timeMin - prepMin);
+  const prepMin = dish.recipe.prepMin ?? Math.max(5, Math.round(dish.recipe.timeMin * 0.35));
+  const cookMin = dish.recipe.cookMin ?? Math.max(1, dish.recipe.timeMin - prepMin);
 
   const angleAt = (event: React.PointerEvent<HTMLDivElement>) => {
     const rect = tableRef.current?.getBoundingClientRect();
@@ -256,11 +256,11 @@ export function ThaliHero() {
         </div>
       </div>
 
-      <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-start lg:gap-6">
+      <div className="mt-5 grid gap-5 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] xl:items-start xl:gap-6">
         <div className="min-w-0">
           {/* One square frame holds the whole plate. The frame is cream so
               the table reads as a serving object, not a floating disc. */}
-          <div className="mx-auto w-[min(88vw,380px)] rounded-[2rem] border border-line bg-surface p-2.5 shadow-card lg:w-full lg:max-w-[440px]">
+          <div className="mx-auto w-[min(88vw,380px)] rounded-[2rem] border border-line bg-surface p-2.5 shadow-card xl:w-full xl:max-w-[440px]">
       <div
         ref={tableRef}
         role="group"

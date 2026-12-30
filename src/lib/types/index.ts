@@ -116,7 +116,16 @@ export interface RecipeYield {
   label?: string;
 }
 
-export type Equipment = "stove" | "kadai" | "pan" | "pot" | "pressure_cooker" | "oven" | "microwave" | "none";
+export type Equipment =
+  | "stove"
+  | "kadai"
+  | "pan"
+  | "pot"
+  | "pressure_cooker"
+  | "oven"
+  | "microwave"
+  | "blender"
+  | "none";
 
 export type HeatLevel = "off" | "low" | "medium-low" | "medium" | "medium-high" | "high";
 

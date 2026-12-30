@@ -373,6 +373,9 @@ export function computeGroceryLine(input: GroceryLineInput): GroceryLine | null 
   const purchaseBase = purchase ? inDimensionBase(purchase, dimension, conv) ?? 0 : 0;
   const closingBase = Math.max(0, availableBase + purchaseBase - needBase);
 
+  const notes: string[] = [];
+  if (stockUnknown) notes.push("Stock quantity not recorded — treated as zero, confirm before buying.");
+  if (purchasePaise === null && missingBase > 0) notes.push("No price recorded — left unpriced.");
   return {
     id: input.id,
     name: input.name,
@@ -387,8 +390,7 @@ export function computeGroceryLine(input: GroceryLineInput): GroceryLine | null 
     purchasePaise,
     closingStock: presentBase({ dimension, amount: closingBase }),
     status,
-    ...(stockUnknown ? { note: "Stock quantity not recorded — treated as zero, confirm before buying." } : {}),
-    ...(purchasePaise === null && missingBase > 0 ? { note: "No price recorded — left unpriced." } : {}),
+    ...(notes.length > 0 ? { note: notes.join(" ") } : {}),
   };
 }
 

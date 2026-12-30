@@ -87,9 +87,9 @@ function match(
 
 describe("Stage P3 catalog and identity preservation", () => {
   it("adds 20 recipes and 18 ingredients to the baseline catalog", () => {
-    expect(RECIPE_COUNT).toBe(230);
-    expect(RECIPES.length).toBe(230);
-    expect(INGREDIENTS.length).toBe(162);
+    expect(RECIPE_COUNT).toBe(264);
+    expect(RECIPES.length).toBe(264);
+    expect(INGREDIENTS.length).toBe(184);
     for (const id of P3_IDS) expect(getRecipe(id), id).toBeDefined();
     expect(new Set(RECIPES.map((r) => r.id)).size).toBe(RECIPES.length);
   });
@@ -110,8 +110,9 @@ describe("Stage P3 catalog and identity preservation", () => {
       expect(INGREDIENTS.some((i) => i.id === id), id).toBe(true);
       expect(used.has(id), `${id} usage`).toBe(true);
     }
-    // Exactly the 18 new records were appended after the legacy 144.
-    expect(INGREDIENTS.slice(144).map((i) => i.id)).toEqual(P3_INGREDIENTS);
+    // The 18 Stage P3 records remain in place after the legacy 144; Stage P7
+    // appended its own 22 records after them.
+    expect(INGREDIENTS.slice(144, 162).map((i) => i.id)).toEqual(P3_INGREDIENTS);
   });
 
   it("keeps all nutrition complete and estimated, with no unresolved lines", () => {
@@ -406,8 +407,8 @@ describe("Stage P3 allergy, diet and recommendation integration", () => {
     }
   });
 
-  it("keeps the manifest at 230 entries with every Stage P3 recipe registered (Stage P4 images)", () => {
-    expect(Object.keys(RECIPE_IMAGE_MANIFEST).length).toBe(230);
+  it("keeps the manifest at 265 entries with every Stage P3 recipe registered (Stage P4 images)", () => {
+    expect(Object.keys(RECIPE_IMAGE_MANIFEST).length).toBe(264);
     for (const id of P3_IDS) {
       const record = RECIPE_IMAGE_MANIFEST[id as keyof typeof RECIPE_IMAGE_MANIFEST];
       expect(record, id).toBeDefined();

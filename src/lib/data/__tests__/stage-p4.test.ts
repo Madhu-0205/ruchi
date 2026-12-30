@@ -57,10 +57,10 @@ function webpSize(path: string): { width: number; height: number } {
 }
 
 describe("Stage P4 image generation", () => {
-  it("registers all 230 recipes with no missing or extra manifest entries", () => {
+  it("registers all 264 recipes with no missing or extra manifest entries", () => {
     const keys = Object.keys(RECIPE_IMAGE_MANIFEST);
-    expect(RECIPE_COUNT).toBe(230);
-    expect(keys.length).toBe(230);
+    expect(RECIPE_COUNT).toBe(264);
+    expect(keys.length).toBe(264);
     const recipeIds = new Set(RECIPES.map((r) => r.id));
     for (const r of RECIPES) {
       expect(RECIPE_IMAGE_MANIFEST[r.id], r.id).toBeDefined();
@@ -102,9 +102,9 @@ describe("Stage P4 image generation", () => {
     expect(hashes.size).toBe(20);
   });
 
-  it("keeps 232 WebP files in public/food and every manifest source present", () => {
+  it("keeps 267 WebP files in public/food and every manifest source present", () => {
     const files = readdirSync(FOOD_DIR).filter((f) => f.endsWith(".webp"));
-    expect(files.length).toBe(232);
+    expect(files.length).toBe(267);
     for (const record of Object.values(RECIPE_IMAGE_MANIFEST)) {
       expect(existsSync(join(FOOD_DIR, record.src.replace(/^\/food\//, ""))), record.src).toBe(true);
     }

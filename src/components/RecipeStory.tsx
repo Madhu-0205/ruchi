@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type RefObject } from "react";
 import { useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion";
 import { FoodVisual } from "@/components/FoodVisual";
 import { findIngredient } from "@/lib/data/ingredients";
@@ -49,6 +49,29 @@ const SCATTER: [number, number, number][] = [
 
 const STAGES = ["What goes in", "Prepped", "On the heat", "Plated"] as const;
 
+/**
+ * Scroll driver mounted only with the animated track. Calling useScroll with a
+ * ref that is never attached (the reduced-motion still has no track) makes
+ * Framer Motion throw "Target ref is defined but not hydrated".
+ */
+function StoryScrollDriver({
+  trackRef,
+  onChange,
+}: {
+  trackRef: RefObject<HTMLDivElement | null>;
+  onChange: (stage: number) => void;
+}) {
+  const { scrollYProgress } = useScroll({
+    target: trackRef,
+    offset: ["start start", "end end"],
+  });
+  useMotionValueEvent(scrollYProgress, "change", (v) => {
+    const next = Math.min(STAGES.length - 1, Math.max(0, Math.floor(v * STAGES.length)));
+    onChange(next);
+  });
+  return null;
+}
+
 export function RecipeStory({
   recipe,
   protein,
@@ -64,16 +87,6 @@ export function RecipeStory({
   const reduce = useReducedMotion();
   const trackRef = useRef<HTMLDivElement>(null);
   const [stage, setStage] = useState(0);
-
-  const { scrollYProgress } = useScroll({
-    target: trackRef,
-    offset: ["start start", "end end"],
-  });
-
-  useMotionValueEvent(scrollYProgress, "change", (v) => {
-    const next = Math.min(STAGES.length - 1, Math.max(0, Math.floor(v * STAGES.length)));
-    setStage((prev) => (prev === next ? prev : next));
-  });
 
   const shown = recipe.ingredients.slice(0, 6);
   const overflow = recipe.ingredients.length - shown.length;
@@ -267,6 +280,10 @@ export function RecipeStory({
       </div>
 
       {/* Short track: one sticky scene, four beats, ~0.6 viewport of scroll. */}
+      <StoryScrollDriver
+        trackRef={trackRef}
+        onChange={(next) => setStage((prev) => (prev === next ? prev : next))}
+      />
       <div ref={trackRef} className="relative h-[150vh]">
         <div className="sticky top-0 flex h-[100svh] max-h-[720px] flex-col justify-center">
           <div className="relative h-[320px] overflow-hidden rounded-[2rem] border border-line bg-cream-deep/40 sm:h-[360px]">

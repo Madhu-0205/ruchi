@@ -229,6 +229,8 @@ interface RuchiState {
   // consumed — never back.
   /** Goal chips handed over by the last published scan, `[]` included. */
   pendingScanGoals: Intent[];
+  /** Confirmed scanned ingredient ids from the last published scan. */
+  pendingScannedIds: string[];
   /** Identity of the newest publication. 0 = nothing ever published. */
   pendingScanGoalsRevision: number;
   /** True once the publication at the current revision was consumed. */
@@ -292,7 +294,7 @@ interface RuchiState {
 
   // ── scan → home goal transfer ────────────────────────────────
   /** Publish a new transfer; returns its revision (strictly increasing). */
-  setPendingScanGoals: (goals: Intent[]) => number;
+  setPendingScanGoals: (goals: Intent[], scannedIds?: string[]) => number;
   /** Consume exactly the publication at `expectedRevision`, once. */
   consumePendingScanGoals: (expectedRevision: number) => boolean;
 }
@@ -316,9 +318,9 @@ interface RuchiState {
  */
 function invalidatedScanTransfer(): Pick<
   RuchiState,
-  "pendingScanGoals" | "pendingScanGoalsConsumed"
+  "pendingScanGoals" | "pendingScannedIds" | "pendingScanGoalsConsumed"
 > {
-  return { pendingScanGoals: [], pendingScanGoalsConsumed: true };
+  return { pendingScanGoals: [], pendingScannedIds: [], pendingScanGoalsConsumed: true };
 }
 
 // ── store ─────────────────────────────────────────────────────
@@ -1089,6 +1091,7 @@ export const useRuchi = create<RuchiState>()(
       pendingConfirmationEmail: null,
 
       pendingScanGoals: [],
+      pendingScannedIds: [],
       pendingScanGoalsRevision: 0,
       pendingScanGoalsConsumed: false,
 
@@ -1460,10 +1463,11 @@ export const useRuchi = create<RuchiState>()(
         void useScreen.getState().go("profile", { recipeId: undefined });
       },
 
-      setPendingScanGoals: (goals: Intent[]) => {
+      setPendingScanGoals: (goals: Intent[], scannedIds?: string[]) => {
         const revision = get().pendingScanGoalsRevision + 1;
         set({
           pendingScanGoals: [...goals],
+          pendingScannedIds: [...(scannedIds ?? [])],
           pendingScanGoalsRevision: revision,
           pendingScanGoalsConsumed: false,
         });

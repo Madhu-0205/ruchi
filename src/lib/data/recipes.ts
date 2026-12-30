@@ -20,6 +20,7 @@ import { RECIPES_J } from "./recipes-j";
 import { RECIPES_K } from "./recipes-k";
 import { RECIPES_L } from "./recipes-l";
 import { RECIPES_M } from "./recipes-m";
+import { RECIPES_PROTEIN_35_BASE } from "./recipes-protein-35";
 import { computeCostPerServing, computeNutrition, proteinForEligibility } from "@/lib/engine/nutrition";
 
 function validate(recipes: Recipe[]): Recipe[] {
@@ -88,6 +89,7 @@ export const RECIPES: Recipe[] = [
   ...validate(RECIPES_K),
   ...finalizeImported(validate(RECIPES_L)),
   ...finalizeImported(validate(RECIPES_M)),
+  ...finalizeImported(validate(RECIPES_PROTEIN_35_BASE)).filter((r) => r.id !== "spinach-egg-white-shakshuka"),
 ];
 
 const byId = new Map(RECIPES.map((r) => [r.id, r]));
